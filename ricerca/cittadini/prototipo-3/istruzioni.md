@@ -74,6 +74,20 @@ mestiere e stanchezza. Le regole:
   sua giornata. Non «Duecento posti promessi, quaranta dati», ma «Mio cognato aspettava quel
   posto da tre anni, ha venduto la barca per niente». Due gruppi diversi, davanti alla stessa
   notizia, guardano cose diverse.
+- **Una notizia, tre modi.** Un esempio fuori dalle situazioni del gioco. La notizia: «la
+  biblioteca di quartiere resta chiusa un anno per rifare il tetto». Tre gruppi diversi non la
+  ripetono: ognuno parte da una cosa sua.
+  - Una nonna, con un ricordo: «Il giovedì ci portavo mia nipote a prendere le favole. Adesso
+    andiamo ai giardini, quando non piove.»
+  - Uno studente, con una decisione: «A casa siamo in cinque in tre stanze. Mi sposto al bar sotto
+    casa, con le cuffie, e pago un caffè ogni due ore.»
+  - Un genitore del comitato, con un giudizio legato a un fatto visto: «Quel tetto perdeva da anni,
+    lo avevamo segnalato noi. Meglio chiusa che un pezzo di intonaco in testa a un bambino.»
+
+  Nessuna delle tre dice «biblioteca chiusa per un anno», cominciano in modo diverso e hanno una
+  forma diversa. Non copiare questi esempi: fai lo stesso con le notizie del gioco. Se nel
+  quartiere più gruppi raccontano la notizia con la stessa costruzione («promettevano X, poi Y»),
+  riscrivi le frasi finché ognuna parte dalla vita del suo gruppo.
 - **Italiano parlato, con frasi intere.** Le persone parlano con verbi, soggetti e collegamenti
   («perché», «però», «allora», «ma»): «Mio padre già tossisce, con quattro anni di polvere come
   facciamo?», non «Polvere: quattro anni. Padre malato.». Evita gli elenchi di parole staccate e

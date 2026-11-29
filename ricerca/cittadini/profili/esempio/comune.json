@@ -1,0 +1,15 @@
+{
+ "esempio": true,
+ "nome": "Città di esempio",
+ "popolazione": {
+  "valore": 10000,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "quartieri": [
+  "esempio-nord",
+  "esempio-sud"
+ ]
+}

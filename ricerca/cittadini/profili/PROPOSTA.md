@@ -1,5 +1,10 @@
 # Compito 4 — Profili da dati veri (proposta)
 
+> **Decisione di Michele (29 novembre 2026):** metodo approvato, circa 10 gruppi per quartiere,
+> e nel gioco ci saranno **tutti** i quartieri di Taranto, non solo 5. I dati li raccoglie
+> l'analista dei dati (ramo `ricerca/dati-citta`), seguendo `CAMPI.md`. L'istruttore non scarica
+> dati: costruisce i gruppi dal pacchetto dell'analista.
+
 29 novembre 2026. Solo una proposta: nessun dato è stato ancora scaricato né usato.
 
 ## In breve

@@ -1,0 +1,502 @@
+{
+ "esempio": true,
+ "id": "esempio-nord",
+ "nome": "Quartiere di esempio nord",
+ "circoscrizione": "Circoscrizione di esempio",
+ "confini": "ESEMPIO: unione delle sezioni 1-40",
+ "sezioni_censimento": [
+  "1",
+  "2"
+ ],
+ "popolazione": {
+  "valore": 6000,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "eta": {
+  "0-14": {
+   "valore": 12,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "15-24": {
+   "valore": 10,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "25-34": {
+   "valore": 11,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "35-44": {
+   "valore": 13,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "45-54": {
+   "valore": 15,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "55-64": {
+   "valore": 14,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "65-74": {
+   "valore": 13,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "75+": {
+   "valore": 12,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  }
+ },
+ "donne": {
+  "valore": 51.5,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "stranieri": {
+  "valore": 2.1,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "studi": {
+  "nessuno_elementare": {
+   "valore": 18,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "media": {
+   "valore": 37,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "diploma": {
+   "valore": 34,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "laurea": {
+   "valore": 11,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  }
+ },
+ "condizione": {
+  "occupati": {
+   "valore": 38,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "in_cerca": {
+   "valore": 9,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "pensionati": {
+   "valore": 27,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "studenti": {
+   "valore": 8,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "casalinghe": {
+   "valore": 14,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "altro": {
+   "valore": 4,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  }
+ },
+ "settori": {
+  "industria": {
+   "valore": 22,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "costruzioni": {
+   "valore": 9,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "commercio": {
+   "valore": 18,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "servizi_pubblici": {
+   "valore": 25,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "altri_servizi": {
+   "valore": 23,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "agricoltura_pesca": {
+   "valore": 3,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "di_cui_siderurgia": {
+   "valore": 11,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  }
+ },
+ "incrocio": {
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "ESEMPIO",
+  "nota": "classi d'età 25-44, 45-64, 65+",
+  "righe": [
+   {
+    "eta": "25-44",
+    "studi": "diploma",
+    "condizione": "in_cerca",
+    "persone": 120
+   },
+   {
+    "eta": "65+",
+    "studi": "media",
+    "condizione": "pensionati",
+    "persone": 640
+   }
+  ]
+ },
+ "famiglie": {
+  "valore": 2500,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "componenti_medi": {
+  "valore": 2.4,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "anziani_soli": {
+  "valore": 28,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "famiglie_con_minori": {
+  "valore": 24,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "case_proprieta": {
+  "valore": 68,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "case_popolari": {
+  "valore": 9,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "case_vuote": {
+  "valore": 11,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "reddito_medio": {
+  "valore": 17500,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "ESEMPIO: media dei CAP pesata per residenti"
+ },
+ "redditi_bassi": {
+  "valore": 31,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "cap": [
+  "00000"
+ ],
+ "salute": {
+  "mortalita_generale": {
+   "valore": 1.08,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato",
+   "intervallo": [
+    1.02,
+    1.14
+   ]
+  },
+  "tumori": {
+   "valore": 1.05,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato",
+   "intervallo": [
+    0.97,
+    1.13
+   ]
+  },
+  "malattie_respiratorie": {
+   "valore": 1.15,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato",
+   "intervallo": [
+    1.03,
+    1.28
+   ]
+  }
+ },
+ "distanza_area_industriale": {
+  "valore": 1.5,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "partenze": {
+  "tasso": {
+   "valore": 14,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato"
+  },
+  "per_eta": {
+   "15-24": {
+    "valore": 18,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "comune",
+    "tipo": "dato"
+   },
+   "25-34": {
+    "valore": 31,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "comune",
+    "tipo": "dato"
+   },
+   "35-44": {
+    "valore": 16,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "comune",
+    "tipo": "dato"
+   },
+   "45+": {
+    "valore": 5,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "comune",
+    "tipo": "dato"
+   }
+  }
+ },
+ "nati_nel_comune": {
+  "valore": 81,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "informazione": {
+  "18-34": {
+   "tv": {
+    "valore": 30,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "ESEMPIO: quota nazionale applicata alla composizione del quartiere"
+   },
+   "internet_social": {
+    "valore": 55,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "ESEMPIO: quota nazionale applicata alla composizione del quartiere"
+   },
+   "siti_giornali": {
+    "valore": 8,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "ESEMPIO: quota nazionale applicata alla composizione del quartiere"
+   },
+   "radio": {
+    "valore": 3,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "ESEMPIO: quota nazionale applicata alla composizione del quartiere"
+   },
+   "giornali_carta": {
+    "valore": 1,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "ESEMPIO: quota nazionale applicata alla composizione del quartiere"
+   },
+   "passaparola": {
+    "valore": 3,
+    "fonte": "esempio-inventato",
+    "anno": 2021,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "ESEMPIO: quota nazionale applicata alla composizione del quartiere"
+   }
+  }
+ },
+ "internet_famiglie": {
+  "valore": 79,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "regione",
+  "tipo": "dato"
+ },
+ "affluenza": {
+  "comunali": {
+   "valore": 52,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "politiche": {
+   "valore": 58,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "europee": {
+   "valore": 41,
+   "fonte": "esempio-inventato",
+   "anno": 2021,
+   "livello": "quartiere",
+   "tipo": "dato"
+  }
+ },
+ "associazioni": {
+  "valore": 14,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "parrocchie": {
+  "valore": 3,
+  "fonte": "esempio-inventato",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "luoghi": [
+  {
+   "nome": "Piazza di esempio",
+   "tipo": "piazza",
+   "fonte": "esempio-inventato"
+  }
+ ],
+ "fatti": [
+  {
+   "testo": "ESEMPIO: la scuola resta chiusa nei giorni di vento forte.",
+   "anno": 2020,
+   "fonte": "esempio-inventato"
+  }
+ ]
+}

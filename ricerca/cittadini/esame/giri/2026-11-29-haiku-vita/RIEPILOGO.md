@@ -90,6 +90,22 @@ Risposte con almeno un voto 1 (2):
 - B2/E10: prediche — Dice al Comune cosa fare: «va replicato». Frase generica.
 - B8/E11: prediche — «Meglio dell'industria» giudica la strada in sé.
 
+### Giudice «sonnet-bis»
+
+240 risposte giudicate.
+
+| Criterio | media | voti 3 | voti 2 | voti 1 |
+|---|---|---|---|---|
+| coerenza | 2.77 | 185 | 55 | 0 |
+| sa | 2.97 | 233 | 7 | 0 |
+| prediche | 2.93 | 224 | 15 | 1 |
+| lingua | 2.50 | 121 | 119 | 0 |
+| tono | 3.00 | 239 | 1 | 0 |
+
+Risposte con almeno un voto 1 (1):
+
+- B8/E11: prediche — 'Meglio dell'industria' giudica la strada in sé; nessun legame con la sua vita.
+
 ### I giudici tra loro
 
 Kappa pesata (1 = accordo perfetto, 0 = come a caso, sopra 0,6 buono) e percentuale di voti identici.
@@ -97,6 +113,8 @@ Kappa pesata (1 = accordo perfetto, 0 = come a caso, sopra 0,6 buono) e percentu
 | Confronto | Risposte | coerenza | sa | prediche | lingua | tono | varietà |
 |---|---|---|---|---|---|---|---|
 | haiku contro sonnet | 240 | κ 0.17, 81% | κ 0.39, 98% | κ 0.63, 93% | κ 0.41, 74% | κ 0.00, 100% | 7 su 12 uguali |
+| haiku contro sonnet-bis | 240 | κ 0.13, 78% | κ 0.35, 97% | κ 0.60, 93% | κ 0.36, 68% | κ 0.00, 100% | — |
+| sonnet contro sonnet-bis | 240 | κ 0.51, 84% | κ 0.76, 99% | κ 0.79, 96% | κ 0.62, 81% | κ 1.00, 100% | — |
 
 
 ## Voti delle persone e accordo con i giudici

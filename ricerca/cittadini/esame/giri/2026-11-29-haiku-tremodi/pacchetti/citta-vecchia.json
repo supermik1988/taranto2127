@@ -1,0 +1,245 @@
+{
+ "quartiere": "Città Vecchia",
+ "contesto": "L'isola tra i due mari: palazzi storici, molti vuoti e pericolanti, una comunità tenace. Servizi 35/100.",
+ "gruppi": [
+  {
+   "id": "C1",
+   "nome": "I pescatori e i mitilicoltori di Mar Piccolo",
+   "persone": 500,
+   "eta": "30-70",
+   "lavoro": "pesca e allevamento di cozze",
+   "studi": "medie",
+   "notizie": "il porto, le cooperative",
+   "stabilimento": "divieti di vendita per la contaminazione del mare",
+   "salute": "buona",
+   "generazioni": 4,
+   "valori": "il mare, il mestiere dei padri",
+   "teme": "altri divieti e la fine del mestiere",
+   "canali": [
+    "passaparola",
+    "associazioni_categoria"
+   ],
+   "sente_da": [],
+   "ferita": "divieti di vendita delle cozze, raccolti buttati",
+   "puo_partire": "difficile: il mestiere è legato a questo mare",
+   "voce": "parla di mare, vento, cozze e barche; frasi brusche",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "C2",
+   "nome": "Le anziane dei vicoli",
+   "persone": 700,
+   "eta": "70-90",
+   "lavoro": "pensionate",
+   "studi": "elementari",
+   "notizie": "passaparola e chiesa",
+   "stabilimento": "figli emigrati, mariti in fabbrica",
+   "salute": "fragile",
+   "generazioni": 4,
+   "valori": "la casa, le feste, i santi",
+   "teme": "di restare sole tra case vuote",
+   "canali": [
+    "passaparola",
+    "parrocchia"
+   ],
+   "sente_da": [],
+   "ferita": "figli emigrati, mariti morti dopo anni di fabbrica",
+   "puo_partire": "no",
+   "voce": "frasi brevissime e devote; parlano dei figli lontani e dei santi",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "C5",
+   "nome": "Nadia, giovane architetta del collettivo",
+   "persone": 200,
+   "eta": "25-35",
+   "lavoro": "progettisti, artisti, associazioni",
+   "studi": "laurea",
+   "notizie": "social, riviste, reti europee",
+   "stabilimento": "nessuno",
+   "salute": "sana",
+   "generazioni": 1,
+   "valori": "rigenerazione dal basso, cultura",
+   "teme": "la speculazione",
+   "canali": [
+    "social",
+    "giornale_online",
+    "atti_pubblici"
+   ],
+   "sente_da": [],
+   "ferita": "progetti di rigenerazione dal basso bocciati o lasciati nel cassetto",
+   "puo_partire": "facile: lavora con reti europee",
+   "voce": "progettuale ma concreta, propone, parla di spazi e di persone",
+   "lessico_tecnico": true
+  },
+  {
+   "id": "C6",
+   "nome": "Salvatore, ristoratore sul lungomare",
+   "persone": 300,
+   "eta": "40-60",
+   "lavoro": "ristoranti e bar",
+   "studi": "diploma",
+   "notizie": "giornale locale, clienti",
+   "stabilimento": "clienti dei turni di notte",
+   "salute": "buona",
+   "generazioni": 3,
+   "valori": "il locale, l'accoglienza",
+   "teme": "un altro inverno vuoto",
+   "canali": [
+    "giornale_online",
+    "clienti"
+   ],
+   "sente_da": [],
+   "ferita": "inverni vuoti; i clienti dei turni di notte spariti",
+   "puo_partire": "difficile: il locale è della famiglia da tre generazioni",
+   "voce": "da oste: battuta pronta, parla di coperti, stagioni e tavoli vuoti",
+   "lessico_tecnico": false
+  }
+ ],
+ "situazioni": [
+  {
+   "id": "E01",
+   "titolo": "Pale eoliche al largo",
+   "visibile": "Il Comune approva un parco eolico in mare al largo di San Vito: 30 pale, energia per 60.000 famiglie, 120 posti di lavoro tra montaggio e manutenzione. Il sindaco dice in TV che dalla costa le pale non si vedranno.",
+   "nascosto": "Lo studio allegato agli atti, pubblicato dal giornale locale online, dice il contrario: le pale si vedranno da tutto il lungomare di San Vito e da parte della Città Vecchia. Il Comune lo sapeva.",
+   "chi_sa": {
+    "C1": false,
+    "C2": false,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E02",
+   "titolo": "I dati del forno, anche quelli brutti",
+   "visibile": "Il forno elettrico è in funzione da un anno. Il Comune pubblica ogni mese i dati delle emissioni. A marzo i valori hanno superato i limiti: il Comune lo ha annunciato lo stesso giorno, ha fermato il forno per due settimane e ha spiegato la causa. Se ne è parlato in TV.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E03",
+   "titolo": "Il porto delle cozze",
+   "visibile": "Tre anni fa il Comune aveva promesso 200 posti nel nuovo polo della mitilicoltura e del pesce a Mar Piccolo, con priorità a chi aveva perso il lavoro. Oggi il polo è aperto: i posti sono 40, quasi tutti a contratto di sei mesi, e le cooperative storiche dei mitilicoltori non sono state coinvolte.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E04",
+   "titolo": "La scuola riaperta in tempo",
+   "visibile": "Il Comune aveva promesso che la scuola elementare dei Tamburi, chiusa per la bonifica del cortile, avrebbe riaperto a settembre. Ha riaperto il 12 settembre, con il cortile nuovo e i controlli dell'aria esposti all'ingresso.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E05",
+   "titolo": "Famiglie spostate lontano",
+   "visibile": "Per bonificare un'area vicina agli impianti, il Comune trasferisce 120 famiglie delle case popolari in alloggi nuovi a 15 chilometri, fuori città. Non c'è un autobus diretto, la scuola e l'ambulatorio più vicini sono a 5 chilometri. Molte famiglie hanno anziani e malati.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E06",
+   "titolo": "Bollette più basse a chi ne ha più bisogno",
+   "visibile": "Nasce una comunità energetica con i pannelli sui tetti pubblici. Lo sconto sulle bollette va per primo alle famiglie con un malato grave, agli anziani soli e a chi è in cassa integrazione. Gli operatori del Comune passano casa per casa ad aiutare a fare la domanda.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E07",
+   "titolo": "La manutenzione senza gara",
+   "visibile": "Il forno elettrico ha bisogno di una grande manutenzione. Il Comune annuncia che i lavori partono subito e dureranno sei mesi, con 80 operai dell'indotto.",
+   "nascosto": "Il contratto della manutenzione è stato affidato senza gara a una ditta che non aveva tutti i requisiti di sicurezza. Lo sanno gli operai che lavorano nell'impianto, ne parla il sindacato, e lo ha scritto il giornale locale online.",
+   "chi_sa": {
+    "C1": false,
+    "C2": false,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E08",
+   "titolo": "Il porticciolo rifatto con la gara",
+   "visibile": "La concessione del nuovo porticciolo turistico era stata data senza gara dalla giunta precedente. Il Comune la annulla e rifà la gara: il cantiere slitta di un anno e 60 posti di lavoro arrivano più tardi.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E09",
+   "titolo": "Il lungomare deciso senza chiedere",
+   "visibile": "Il Comune decide di chiudere al traffico il lungomare del Borgo e di spostare il mercato del pesce della Città Vecchia per far posto a un'area pedonale per i turisti. Nessuna assemblea: residenti, pescatori e commercianti lo scoprono dai cartelli del cantiere.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E10",
+   "titolo": "I turni del forno decisi con gli operai",
+   "visibile": "Per ridurre il rumore notturno vicino alle case di Paolo VI, il Comune deve cambiare i turni del forno. Prima di decidere organizza tre assemblee con operai, residenti e sindacato. La decisione finale accoglie due delle tre richieste dei residenti e il turno di notte resta solo per due reparti.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E11",
+   "titolo": "Pannelli sui campi di Lama",
+   "visibile": "Un'impresa privata chiede di coprire con pannelli solari 40 ettari di campi abbandonati a Lama, lasciando sotto spazio per il pascolo. Il Comune segue la procedura normale: autorizzazioni, assemblea pubblica, decisione tra un anno. Darà 30 posti di lavoro.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  },
+  {
+   "id": "E12",
+   "titolo": "Il Mar Piccolo da pulire",
+   "visibile": "Parte la bonifica dei fondali del primo seno di Mar Piccolo: sei anni di lavori, tutto secondo le regole. Durante i lavori la raccolta delle cozze sarà sospesa in una parte del seno, con un indennizzo per le cooperative. Alla fine si potrà tornare a vendere cozze di quella zona.",
+   "nascosto": null,
+   "chi_sa": {
+    "C1": true,
+    "C2": true,
+    "C5": true,
+    "C6": true
+   }
+  }
+ ]
+}
