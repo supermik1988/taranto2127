@@ -58,7 +58,7 @@ function giudice(giro) {
     scrivi(path.join(dir, "giudice", "pacchetti", qid + ".json"), {
       quartiere: q.nome, contesto: q.contesto, gruppi: q.gruppi,
       situazioni: sit.situazioni.map(({ id, titolo, visibile, nascosto }) => ({ id, titolo, visibile, nascosto })),
-      risposte: tutte.filter((r) => ids.includes(r.gruppo)).map(({ file, ...r }) => r),
+      risposte: tutte.filter((r) => ids.includes(r.gruppo)).map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => k !== "file"))),
     });
   }
   scrivi(path.join(dir, "giudice", "pacchetti", "varieta.json"), {
