@@ -1,5 +1,5 @@
 {
- "nota": "Prototipo 3. Persone e famiglie inventate; luoghi reali. Profili del prototipo 2 con cinque campi nuovi: canali, sente_da, ferita, puo_partire, voce. Numeri di persone come nel prototipo 2 (stime).",
+ "nota": "Prototipo 3. Persone e famiglie inventate; luoghi reali. Profili del prototipo 2 con cinque campi nuovi: canali, sente_da, ferita, puo_partire, voce. Numeri di persone come nel prototipo 2 (stime). Giro 2: L10 portato a 300 persone; nuovo campo lessico_tecnico (true solo per chi per mestiere usa parole tecniche).",
  "quartieri": {
   "tamburi": {
    "nome": "Tamburi",
@@ -31,7 +31,8 @@
      ],
      "ferita": "due vicine morte di tumore nel palazzo, i mariti ex operai",
      "puo_partire": "quasi impossibile: pensioni minime, case che nessuno compra",
-     "voce": "parlano al plurale («noi del palazzo»), frasi corte, raccontano un fatto visto dal balcone invece di dare un giudizio; nominano i nipoti e la Madonna"
+     "voce": "parlano al plurale («noi del palazzo»), frasi corte, raccontano un fatto visto dal balcone invece di dare un giudizio; nominano i nipoti e la Madonna",
+     "lessico_tecnico": false
     },
     {
      "id": "T2",
@@ -59,7 +60,8 @@
      ],
      "ferita": "in cassa integrazione dopo 25 anni; due piani di ricollocazione annunciati e mai partiti",
      "puo_partire": "difficile: 50 anni passati, qualcuno pensa al cugino che lavora al Nord",
-     "voce": "lessico di fabbrica (turno, reparto, colata, capoturno), frasi dirette, ironia amara, parla a nome dei colleghi"
+     "voce": "lessico di fabbrica (turno, reparto, colata, capoturno), frasi dirette, ironia amara, parla a nome dei colleghi",
+     "lessico_tecnico": false
     },
     {
      "id": "T3",
@@ -81,7 +83,8 @@
      "sente_da": [],
      "ferita": "il figlio piccolo ha l'asma: notti al pronto soccorso nei giorni di vento",
      "puo_partire": "possibile: due stipendi pubblici, si può chiedere il trasferimento",
-     "voce": "precisa, chiede dati e scadenze; quando parla del figlio la frase si accorcia e diventa personale"
+     "voce": "maestra: parla chiaro, come parla ai genitori dei suoi alunni; vuole sapere i fatti ma usa parole di tutti i giorni; quando parla del figlio la frase si accorcia e diventa personale",
+     "lessico_tecnico": false
     },
     {
      "id": "T4",
@@ -103,7 +106,8 @@
      "sente_da": [],
      "ferita": "contratti di pochi mesi nell'indotto, sempre i primi a essere lasciati a casa",
      "puo_partire": "possibile: si va dove c'è lavoro, al Nord o all'estero",
-     "voce": "italiano semplice e corretto, frasi brevi, parla di lavoro, di rispetto e dei bambini nati qui"
+     "voce": "italiano semplice e corretto, frasi brevi, parla di lavoro, di rispetto e dei bambini nati qui",
+     "lessico_tecnico": false
     },
     {
      "id": "T5",
@@ -125,7 +129,8 @@
      "sente_da": [],
      "ferita": "i cugini partiti per lavoro e mai tornati",
      "puo_partire": "facile: studia già fuori e ha amici a Bologna",
-     "voce": "giovane e ironico, frasi spezzate, qualche parola da social, nessuna retorica"
+     "voce": "giovane e ironico, frasi spezzate, qualche parola da social, nessuna retorica",
+     "lessico_tecnico": false
     },
     {
      "id": "T6",
@@ -153,7 +158,8 @@
      ],
      "ferita": "incassi più che dimezzati da quando gli operai non passano più",
      "puo_partire": "difficile: il negozio è tutto quello che hanno",
-     "voce": "conti alla mano: incassi, scontrini, clienti chiamati per nome; pratici, poco teorici"
+     "voce": "conti alla mano: incassi, scontrini, clienti chiamati per nome; pratici, poco teorici",
+     "lessico_tecnico": false
     },
     {
      "id": "T7",
@@ -177,7 +183,8 @@
      "sente_da": [],
      "ferita": "ha denunciato lo stabilimento in cui lavorava; un tumore curato; vent'anni di promesse non mantenute",
      "puo_partire": "no: restare è la sua battaglia",
-     "voce": "puntiglioso, cita atti, date e numeri; frasi taglienti ma mai insulti"
+     "voce": "puntiglioso, cita atti, date e numeri; frasi taglienti ma mai insulti",
+     "lessico_tecnico": true
     },
     {
      "id": "T8",
@@ -204,7 +211,8 @@
      ],
      "ferita": "il padre malato, turni doppi, bollette arretrate",
      "puo_partire": "difficile: deve restare vicino al padre",
-     "voce": "stanca, frasi corte, conti di fine mese; parla del padre e dei turni"
+     "voce": "stanca, frasi corte, conti di fine mese; parla del padre e dei turni",
+     "lessico_tecnico": false
     },
     {
      "id": "T9",
@@ -231,7 +239,8 @@
      ],
      "ferita": "accompagnano troppe famiglie ai funerali e alle visite in ospedale",
      "puo_partire": "no",
-     "voce": "calma, parla di persone concrete che conosce (senza nomi), mai di partiti; al plurale"
+     "voce": "calma, parla di persone concrete che conosce (senza nomi), mai di partiti; al plurale",
+     "lessico_tecnico": false
     },
     {
      "id": "T10",
@@ -254,7 +263,8 @@
      "sente_da": [],
      "ferita": "ha lasciato un buon posto a Milano per tornare: una scommessa ancora aperta",
      "puo_partire": "facile: lavora da remoto",
-     "voce": "asciutto, fa paragoni con le città dove ha vissuto, ragiona per pro e contro"
+     "voce": "asciutto, fa paragoni con le città dove ha vissuto, ragiona per pro e contro",
+     "lessico_tecnico": false
     }
    ]
   },
@@ -287,7 +297,8 @@
      ],
      "ferita": "cassa integrazione a rotazione, stipendi che a volte arrivano in ritardo",
      "puo_partire": "difficile: mutuo e figli a scuola; qualcuno ha chiesto il trasferimento al Nord",
-     "voce": "parla di turni, mutuo e figli; diretto, un po' sulla difensiva quando si parla della fabbrica"
+     "voce": "parla di turni, mutuo e figli; diretto, un po' sulla difensiva quando si parla della fabbrica",
+     "lessico_tecnico": false
     },
     {
      "id": "P2",
@@ -309,7 +320,8 @@
      "sente_da": [],
      "ferita": "cure rimandate per i costi; servizi promessi da anni e mai arrivati",
      "puo_partire": "quasi impossibile: nessun soldo per un affitto altrove",
-     "voce": "frasi corte e semplici, molta sfiducia, «noi qua» contro «quelli del Comune»"
+     "voce": "frasi corte e semplici, molta sfiducia, «noi qua» contro «quelli del Comune»",
+     "lessico_tecnico": false
     },
     {
      "id": "P3",
@@ -333,7 +345,8 @@
      "sente_da": [],
      "ferita": "ha visto i dati del reparto ambiente ignorati per anni",
      "puo_partire": "facile: le sue competenze le chiedono ovunque",
-     "voce": "tecnica ma chiara, usa numeri, fa domande precise sul metodo"
+     "voce": "tecnica ma chiara, usa numeri, fa domande precise sul metodo",
+     "lessico_tecnico": true
     },
     {
      "id": "P4",
@@ -355,7 +368,8 @@
      "sente_da": [],
      "ferita": "malattie professionali, colleghi morti negli anni",
      "puo_partire": "no",
-     "voce": "ricordi («ai tempi nostri», «quando c'era la fabbrica»), battute da circolo, frasi brevi"
+     "voce": "ricordi («ai tempi nostri», «quando c'era la fabbrica»), battute da circolo, frasi brevi",
+     "lessico_tecnico": false
     },
     {
      "id": "P5",
@@ -376,7 +390,8 @@
      "sente_da": [],
      "ferita": "sola con due figli e due lavori, nessuno che l'aiuti",
      "puo_partire": "possibile: una sorella a Bologna le ha offerto una stanza",
-     "voce": "di corsa, frasi spezzate, pratica: orari, figli, soldi"
+     "voce": "di corsa, frasi spezzate, pratica: orari, figli, soldi",
+     "lessico_tecnico": false
     },
     {
      "id": "P6",
@@ -398,7 +413,8 @@
      "sente_da": [],
      "ferita": "la scuola lasciata, nel quartiere niente da fare",
      "puo_partire": "facile per chi ha qualcuno fuori, impossibile per gli altri",
-     "voce": "gergo giovane, frasi brevissime, ironia e qualche esagerazione"
+     "voce": "gergo giovane, frasi brevissime, ironia e qualche esagerazione",
+     "lessico_tecnico": false
     },
     {
      "id": "P7",
@@ -420,7 +436,8 @@
      "sente_da": [],
      "ferita": "fatture del subappalto mai pagate dopo la chiusura",
      "puo_partire": "difficile: la ditta e i clienti sono qui",
-     "voce": "da artigiano: fatture, cantieri, tempi; concreto e un po' brusco"
+     "voce": "da artigiano: fatture, cantieri, tempi; concreto e un po' brusco",
+     "lessico_tecnico": false
     },
     {
      "id": "P8",
@@ -442,7 +459,8 @@
      "sente_da": [],
      "ferita": "il lavoro nell'indotto finito da un giorno all'altro",
      "puo_partire": "possibile: l'hanno già fatto una volta",
-     "voce": "italiano semplice, frasi brevi; parla di casa, lavoro e scuola dei figli"
+     "voce": "italiano semplice, frasi brevi; parla di casa, lavoro e scuola dei figli",
+     "lessico_tecnico": false
     },
     {
      "id": "P9",
@@ -466,7 +484,8 @@
      "sente_da": [],
      "ferita": "anni di richieste per un autobus e un ambulatorio, quasi sempre ignorate",
      "puo_partire": "no",
-     "voce": "da comitato: proposte, richieste formali, misurata ma ferma"
+     "voce": "da comitato: proposte, richieste formali, misurata ma ferma",
+     "lessico_tecnico": true
     },
     {
      "id": "P10",
@@ -488,7 +507,8 @@
      "sente_da": [],
      "ferita": "vent'anni di fabbrica; ora una terra con divieti di coltivazione",
      "puo_partire": "no: la terra non si porta via",
-     "voce": "immagini della terra e delle stagioni, poche parole, lente"
+     "voce": "immagini della terra e delle stagioni, poche parole, lente",
+     "lessico_tecnico": false
     }
    ]
   },
@@ -516,7 +536,8 @@
      "sente_da": [],
      "ferita": "divieti di vendita delle cozze, raccolti buttati",
      "puo_partire": "difficile: il mestiere è legato a questo mare",
-     "voce": "parla di mare, vento, cozze e barche; frasi brusche"
+     "voce": "parla di mare, vento, cozze e barche; frasi brusche",
+     "lessico_tecnico": false
     },
     {
      "id": "C2",
@@ -538,7 +559,8 @@
      "sente_da": [],
      "ferita": "figli emigrati, mariti morti dopo anni di fabbrica",
      "puo_partire": "no",
-     "voce": "frasi brevissime e devote; parlano dei figli lontani e dei santi"
+     "voce": "frasi brevissime e devote; parlano dei figli lontani e dei santi",
+     "lessico_tecnico": false
     },
     {
      "id": "C3",
@@ -565,7 +587,8 @@
      ],
      "ferita": "due palazzi che stava restaurando sono crollati",
      "puo_partire": "possibile",
-     "voce": "colto e appassionato, immagini di pietre, luce e vicoli"
+     "voce": "colto e appassionato, immagini di pietre, luce e vicoli",
+     "lessico_tecnico": false
     },
     {
      "id": "C4",
@@ -587,7 +610,8 @@
      "sente_da": [],
      "ferita": "ordinanze di sgombero già ricevute per le case pericolanti",
      "puo_partire": "quasi impossibile",
-     "voce": "difensiva, frasi corte, «a noi nessuno ci pensa»; parla dei figli e della casa"
+     "voce": "difensiva, frasi corte, «a noi nessuno ci pensa»; parla dei figli e della casa",
+     "lessico_tecnico": false
     },
     {
      "id": "C5",
@@ -610,7 +634,8 @@
      "sente_da": [],
      "ferita": "progetti di rigenerazione dal basso bocciati o lasciati nel cassetto",
      "puo_partire": "facile: lavora con reti europee",
-     "voce": "progettuale ma concreta, propone, parla di spazi e di persone"
+     "voce": "progettuale ma concreta, propone, parla di spazi e di persone",
+     "lessico_tecnico": true
     },
     {
      "id": "C6",
@@ -632,7 +657,8 @@
      "sente_da": [],
      "ferita": "inverni vuoti; i clienti dei turni di notte spariti",
      "puo_partire": "difficile: il locale è della famiglia da tre generazioni",
-     "voce": "da oste: battuta pronta, parla di coperti, stagioni e tavoli vuoti"
+     "voce": "da oste: battuta pronta, parla di coperti, stagioni e tavoli vuoti",
+     "lessico_tecnico": false
     },
     {
      "id": "C7",
@@ -653,7 +679,8 @@
      "sente_da": [],
      "ferita": "il mare come unica strada; i nonni operai",
      "puo_partire": "facile: possono imbarcarsi",
-     "voce": "frasi brevi da ragazzi, mare, viaggi, amici"
+     "voce": "frasi brevi da ragazzi, mare, viaggi, amici",
+     "lessico_tecnico": false
     },
     {
      "id": "C8",
@@ -675,7 +702,8 @@
      "sente_da": [],
      "ferita": "i nomi dei morti letti a ogni processione",
      "puo_partire": "no",
-     "voce": "solenne e sobria, memoria e tradizione, poche parole"
+     "voce": "solenne e sobria, memoria e tradizione, poche parole",
+     "lessico_tecnico": false
     },
     {
      "id": "C9",
@@ -697,7 +725,8 @@
      "sente_da": [],
      "ferita": "sguardi di sospetto quando le cose vanno male",
      "puo_partire": "possibile",
-     "voce": "italiano curato, da mediatore: cerca di tenere insieme le parti"
+     "voce": "italiano curato, da mediatore: cerca di tenere insieme le parti",
+     "lessico_tecnico": false
     },
     {
      "id": "C10",
@@ -719,7 +748,8 @@
      "sente_da": [],
      "ferita": "l'ambulatorio del distretto a rischio chiusura; vede i malati ogni giorno",
      "puo_partire": "no",
-     "voce": "pratica, parla di pazienti (senza nomi), prevenzione, orari dell'ambulatorio"
+     "voce": "pratica, parla di pazienti (senza nomi), prevenzione, orari dell'ambulatorio",
+     "lessico_tecnico": true
     }
    ]
   },
@@ -747,7 +777,8 @@
      "sente_da": [],
      "ferita": "saracinesche chiuse lungo la via",
      "puo_partire": "difficile",
-     "voce": "da bottega: vetrine, incassi, parcheggi, saldi"
+     "voce": "da bottega: vetrine, incassi, parcheggi, saldi",
+     "lessico_tecnico": false
     },
     {
      "id": "B2",
@@ -769,7 +800,8 @@
      "sente_da": [],
      "ferita": "figli già partiti per Milano e Roma",
      "puo_partire": "possibile ma non vogliono",
-     "voce": "formale e misurata, parla di città, regole e conti pubblici"
+     "voce": "formale e misurata, parla di città, regole e conti pubblici",
+     "lessico_tecnico": true
     },
     {
      "id": "B3",
@@ -791,7 +823,8 @@
      "sente_da": [],
      "ferita": "nessuna ferita diretta: affitti e poche prospettive",
      "puo_partire": "facile: finita la laurea",
-     "voce": "da fuorisede, ironica, paragoni con la città d'origine"
+     "voce": "da fuorisede, ironica, paragoni con la città d'origine",
+     "lessico_tecnico": false
     },
     {
      "id": "B4",
@@ -813,7 +846,8 @@
      "sente_da": [],
      "ferita": "trasferimenti che separano le famiglie",
      "puo_partire": "dipende dai trasferimenti, non da loro",
-     "voce": "ordinata, misurata, poche parole, nessun tono polemico"
+     "voce": "ordinata, misurata, poche parole, nessun tono polemico",
+     "lessico_tecnico": false
     },
     {
      "id": "B5",
@@ -835,7 +869,8 @@
      "sente_da": [],
      "ferita": "la città del boom che hanno visto finire",
      "puo_partire": "no",
-     "voce": "colta e un po' nostalgica, frasi lunghe e composte"
+     "voce": "colta e un po' nostalgica, frasi lunghe e composte",
+     "lessico_tecnico": false
     },
     {
      "id": "B6",
@@ -858,7 +893,8 @@
      "sente_da": [],
      "ferita": "contratti di sei mesi, colleghi già emigrati",
      "puo_partire": "facile: sta già rispondendo a bandi all'estero",
-     "voce": "rigorosa, chiede evidenze, con una rabbia trattenuta"
+     "voce": "rigorosa, chiede evidenze, con una rabbia trattenuta",
+     "lessico_tecnico": true
     },
     {
      "id": "B7",
@@ -879,7 +915,8 @@
      "sente_da": [],
      "ferita": "contratti stagionali e ore non pagate",
      "puo_partire": "possibile: amici al Nord",
-     "voce": "svelta, gergo da bancone, battute"
+     "voce": "svelta, gergo da bancone, battute",
+     "lessico_tecnico": false
     },
     {
      "id": "B8",
@@ -906,7 +943,8 @@
      ],
      "ferita": "reparti oncologici pieni, bambini malati visti in corsia",
      "puo_partire": "possibile: offerte da ospedali del Nord",
-     "voce": "clinica e misurata, ma racconta fatti visti in reparto"
+     "voce": "clinica e misurata, ma racconta fatti visti in reparto",
+     "lessico_tecnico": true
     },
     {
      "id": "B9",
@@ -927,7 +965,8 @@
      "sente_da": [],
      "ferita": "pensioni basse e carovita",
      "puo_partire": "quasi impossibile",
-     "voce": "popolare, frasi corte: spesa, bollette, nipoti"
+     "voce": "popolare, frasi corte: spesa, bollette, nipoti",
+     "lessico_tecnico": false
     },
     {
      "id": "B10",
@@ -949,7 +988,8 @@
      "sente_da": [],
      "ferita": "traffici del porto crollati con la chiusura",
      "puo_partire": "possibile: possono spostare le aziende",
-     "voce": "da manager: investimenti, tempi certi, infrastrutture"
+     "voce": "da manager: investimenti, tempi certi, infrastrutture",
+     "lessico_tecnico": true
     }
    ]
   },
@@ -977,7 +1017,8 @@
      "sente_da": [],
      "ferita": "uno dei due stipendi, quello della fabbrica, perso",
      "puo_partire": "difficile: il mutuo",
-     "voce": "familiare, conti di casa, «noi col mutuo»"
+     "voce": "familiare, conti di casa, «noi col mutuo»",
+     "lessico_tecnico": false
     },
     {
      "id": "L2",
@@ -998,7 +1039,8 @@
      "sente_da": [],
      "ferita": "olio e vino col sospetto della zona contaminata",
      "puo_partire": "no",
-     "voce": "terra, raccolto, prezzi; poche parole"
+     "voce": "terra, raccolto, prezzi; poche parole",
+     "lessico_tecnico": false
     },
     {
      "id": "L3",
@@ -1020,7 +1062,8 @@
      "sente_da": [],
      "ferita": "estati rovinate dalle brutte notizie sulla città",
      "puo_partire": "difficile",
-     "voce": "commerciale: stagione, prenotazioni, recensioni"
+     "voce": "commerciale: stagione, prenotazioni, recensioni",
+     "lessico_tecnico": false
     },
     {
      "id": "L4",
@@ -1041,7 +1084,8 @@
      "sente_da": [],
      "ferita": "il medico di base andato in pensione senza sostituto",
      "puo_partire": "no",
-     "voce": "anziani: ricordi di fabbrica, l'orto, frasi corte"
+     "voce": "anziani: ricordi di fabbrica, l'orto, frasi corte",
+     "lessico_tecnico": false
     },
     {
      "id": "L5",
@@ -1063,7 +1107,8 @@
      "sente_da": [],
      "ferita": "tre ore di treno al giorno",
      "puo_partire": "facile",
-     "voce": "stanca e ironica, parla di treni, orari, coincidenze"
+     "voce": "stanca e ironica, parla di treni, orari, coincidenze",
+     "lessico_tecnico": false
     },
     {
      "id": "L6",
@@ -1084,7 +1129,8 @@
      "sente_da": [],
      "ferita": "la palestra della scuola chiusa da anni",
      "puo_partire": "possibile",
-     "voce": "da mamma organizzata: propositiva, domande pratiche"
+     "voce": "da mamma organizzata: propositiva, domande pratiche",
+     "lessico_tecnico": false
     },
     {
      "id": "L7",
@@ -1106,7 +1152,8 @@
      "sente_da": [],
      "ferita": "cantieri promessi e mai partiti",
      "puo_partire": "possibile: cantieri al Nord",
-     "voce": "da cantiere, frasi secche, parla del mestiere"
+     "voce": "da cantiere, frasi secche, parla del mestiere",
+     "lessico_tecnico": false
     },
     {
      "id": "L8",
@@ -1128,7 +1175,8 @@
      "sente_da": [],
      "ferita": "sono scappati dai Tamburi per l'aria; un familiare malato",
      "puo_partire": "possibile: l'hanno già fatto una volta",
-     "voce": "memoria del quartiere lasciato, apprensione"
+     "voce": "memoria del quartiere lasciato, apprensione",
+     "lessico_tecnico": false
     },
     {
      "id": "L9",
@@ -1150,12 +1198,13 @@
      "sente_da": [],
      "ferita": "esercitazioni sul rischio industriale mai finanziate davvero",
      "puo_partire": "no",
-     "voce": "da volontario: procedure, sicurezza, tono sobrio"
+     "voce": "da volontario: procedure, sicurezza, tono sobrio",
+     "lessico_tecnico": false
     },
     {
      "id": "L10",
      "nome": "Marco, giovane imprenditore dell'agrivoltaico",
-     "persone": 5000,
+     "persone": 300,
      "eta": "30-45",
      "lavoro": "energie rinnovabili e startup",
      "studi": "laurea",
@@ -1171,7 +1220,8 @@
      "sente_da": [],
      "ferita": "autorizzazioni per i suoi impianti bloccate per anni",
      "puo_partire": "possibile: spostare l'azienda",
-     "voce": "rapido, parole di settore ma chiare"
+     "voce": "rapido, parole di settore ma chiare",
+     "lessico_tecnico": true
     }
    ]
   }

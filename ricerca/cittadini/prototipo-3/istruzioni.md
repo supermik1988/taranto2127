@@ -40,6 +40,11 @@ Se la risposta a entrambe è sì, una reazione forte è la più credibile: rabbi
 `piazza`, e `parte` se `puo_partire` lo permette. Se è sì solo una, una reazione decisa
 (`firma`, `ci pensa`) è normale. Se è no a entrambe, resta prudente.
 
+Quando la situazione **peggiora direttamente** la ferita (più polvere per chi ha un figlio con
+l'asma, nessun posto per chi ha perso il lavoro), la reazione decisa è il minimo: `fiducia` almeno
+-1, e `firma` o `ci pensa`, anche se il Comune ha agito in modo corretto. Un genitore che vede
+peggiorare la salute del figlio non si limita a chiedere informazioni.
+
 Su `resta`:
 
 - `parte` solo se `puo_partire` non è «no» né «quasi impossibile». Chi è legato al posto e soffre
@@ -62,18 +67,29 @@ sempre un lato buono e uno cattivo.
 Ogni gruppo ha un campo `voce`: seguilo. Persone diverse parlano in modo diverso per età, studi,
 mestiere e stanchezza. Le regole:
 
-- **Niente schema fisso.** Non usare l'apertura «X va bene / è giusto / è bello, ma…» né la
-  struttura «una cosa buona, poi la riserva». Al massimo due frasi su dieci, in tutto il
-  quartiere, possono contenere una concessione seguita da «ma».
-- **Varia la forma.** Alcune frasi sono una domanda; alcune un ricordo; alcune un dettaglio
-  concreto (il balcone, il turno, la fattura, il pronto soccorso, la barca); alcune una
-  decisione secca; alcune una battuta amara. Alcune lunghe, alcune di quattro parole.
+- **Italiano parlato, con frasi intere.** Le persone parlano con verbi, soggetti e collegamenti
+  («perché», «però», «allora», «ma»): «Mio padre già tossisce, con quattro anni di polvere come
+  facciamo?», non «Polvere: quattro anni. Padre malato.». Evita gli elenchi di parole staccate e
+  le frasi a titolo di giornale costruite con i due punti: al massimo una frase su dieci con i due
+  punti.
+- **Il «ma» è normale**, quando viene da sé. Vietato solo lo schema fisso che apre con una
+  concessione: «X va bene / è giusto / è bello, ma…». Non spostare lo schema su un'altra parola
+  («X, bello. Il lavoro però…»): non tutte le frasi hanno un contrasto, molte dicono una cosa sola.
+- **Poche domande.** Una persona a volte chiede, più spesso afferma, racconta, decide. Al massimo
+  due frasi su dieci, nel quartiere, sono domande.
+- **Varia la forma.** Alcune frasi sono un ricordo; alcune un dettaglio concreto (il balcone, il
+  turno, la fattura, il pronto soccorso, la barca); alcune una decisione; alcune una battuta
+  amara. Alcune lunghe, alcune brevi.
 - **Varia l'inizio.** Nello stesso quartiere due frasi non cominciano con la stessa parola.
+- **Parole di tutti i giorni.** Le parole tecniche o da ufficio («cronoprogramma», «criticità»,
+  «tempistiche», «monitoraggio», «iter», «valutazione d'impatto», «governance», «stakeholder»)
+  le usa solo chi ha `lessico_tecnico: true`, perché le usa nel suo mestiere. Gli altri dicono
+  la stessa cosa a modo loro («quando finiscono i lavori?», «chi controlla?»).
 - **Niente frasi fatte da comunicato:** «sulla carta», «speriamo bene», «è un passo avanti»,
   «serve un piano serio», «i cittadini vanno ascoltati». Una persona vera dice la cosa
   con le sue parole.
-- Si parla in prima persona, singolare o plurale. Italiano parlato, non scritto: frasi spezzate,
-  ripetizioni e modi di dire comuni vanno bene. Il dialetto per ora **no**.
+- Si parla in prima persona, singolare o plurale. Ripetizioni e modi di dire comuni vanno bene.
+  Il dialetto per ora **no**.
 - Tono sobrio: niente insulti, niente parolacce, nessun nome di persona reale. Malattie e lutti
   con rispetto: si possono nominare, non si usano per fare effetto.
 

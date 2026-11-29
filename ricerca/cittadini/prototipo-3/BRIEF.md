@@ -52,8 +52,8 @@ e non sa.
 
 ```
 node prepara.mjs     # calcola chi sa cosa e scrive pacchetti/<quartiere>.json
-                     # poi un agente Haiku per quartiere: istruzioni.md + pacchetto → risposte_<quartiere>.json
-node misura.mjs      # confronta prima e dopo, scrive il riepilogo
+                     # poi un agente Haiku per quartiere: istruzioni.md + pacchetto → giro-N/risposte_<quartiere>.json
+node misura.mjs giro-1 giro-2   # confronta due giri e stampa il riepilogo
 ```
 
 ## Che cosa ho visto leggendo le risposte
@@ -66,3 +66,31 @@ node misura.mjs      # confronta prima e dopo, scrive il riepilogo
 - S1 e S4 restano tranquille, com'è giusto per due situazioni senza scorrettezze del Comune.
 - Restano da guardare: T3 in S1 (più polvere con un figlio asmatico) reagisce ancora poco; i medici
   (B8) in piazza in S3 sono forse troppo; qualche frase è tronca o un po' artificiale (T9 S1).
+
+## Giro 2 (dopo la revisione dell'architetto)
+
+Il giro 1 è stato approvato, con tre correzioni chieste prima del dialetto:
+
+1. lingua corretta troppo: il «ma» naturale torna permesso (vietato solo lo schema fisso
+   «X va bene, ma…»); meno frasi telegrafiche con i due punti, meno domande, più italiano parlato
+   con verbi e frasi intere;
+2. niente parole da ufficio per chi non è esperto (Marta diceva «cronoprogramma»): nuovo campo
+   `lessico_tecnico`, vero solo per 10 gruppi che quelle parole le usano nel mestiere; la `voce` di
+   T3 riscritta («maestra: parla chiaro, come ai genitori dei suoi alunni»); nuova regola: quando la
+   situazione peggiora direttamente la ferita, reazione decisa come minimo;
+3. L10 portato da 5.000 a 300 persone.
+
+Risultati del giro 2 contro il giro 1 in `giro-2/RISULTATI.md`; contro il prototipo 2 in
+`giro-2/RISULTATI-dal-prototipo-2.md`. In sintesi:
+
+- frasi con i due punti da 53 a 9; domande da 56 a 17; lunghezza media da 12 a 17 parole;
+  parole da ufficio fuori posto da 1 a 0; schema «X va bene, ma…» sempre 0;
+- T3 in S1 ora firma, con una frase sua: «Due anni di polvere in più, mio figlio tossisce già…»;
+- decisioni simili al giro 1: in S2 7 gruppi in piazza e 3 partenze, in S3 9 in piazza e 2
+  partenze; S1 e S4 restano calme;
+- difetto nuovo: lo schema si è spostato su «però» (27 frasi su 200, spesso «X, bello. Il lavoro
+  però…» in S4). Ho aggiunto una regola contro questo spostamento in `istruzioni.md`; la proverà
+  il prossimo giro.
+
+Ogni giro è in una cartella sua con le istruzioni usate (`giro-1/`, `giro-2/`); `istruzioni.md`
+nella cartella del prototipo è sempre la versione più recente.

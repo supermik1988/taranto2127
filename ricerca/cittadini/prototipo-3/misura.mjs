@@ -1,26 +1,32 @@
-// Confronta le risposte del prototipo 2 (prima) e del prototipo 3 (dopo).
-// Uso: node misura.mjs   → stampa un riepilogo in Markdown.
+// Confronta due giri di risposte.
+// Uso: node misura.mjs [cartella-prima] [cartella-dopo]   → stampa un riepilogo in Markdown.
+// Esempio: node misura.mjs giro-1 giro-2. Senza argomenti: giro-1 contro la cartella del prototipo.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { calcolaSa } from "./prepara.mjs";
 
 const qui = path.dirname(fileURLToPath(import.meta.url));
-const prima = path.join(qui, "..", "prototipo-2");
-const dopo = qui;
+const prima = path.resolve(process.argv[2] ?? path.join(qui, "giro-1"));
+const dopo = path.resolve(process.argv[3] ?? qui);
+const nomeDi = (d) => path.relative(path.join(qui, ".."), d).split(path.sep).join("/") || ".";
 
 const carica = (dir) =>
   fs.readdirSync(dir).filter((f) => /^risposte_.*\.json$/.test(f))
     .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).map((r) => ({ ...r, file: f })));
 
-const dati3 = JSON.parse(fs.readFileSync(path.join(dopo, "gruppi.json"), "utf8"));
+const dati3 = JSON.parse(fs.readFileSync(path.join(qui, "gruppi.json"), "utf8"));
 const gruppi = Object.fromEntries(Object.entries(dati3.quartieri).flatMap(([q, v]) => v.gruppi.map((g) => [g.id, { ...g, quartiere: q }])));
 const situazioni = Object.fromEntries(dati3.situazioni.map((s) => [s.id, s]));
 
 const parole = (t) => t.trim().split(/\s+/).filter(Boolean);
 const primaParola = (t) => parole(t)[0].toLowerCase().replace(/[^a-zàèéìòù']/g, "");
 // concessione seguita da «ma»: «…, ma» oppure una frase che inizia con «Ma» dopo una prima frase
-const concessione = (t) => /,\s*ma\s/i.test(t) || /[.!?]\s+Ma\s/.test(t);
+const concessione = (t) => /(^|\s)ma\s/i.test(t);
+const pero = (t) => /(^|\s)però(\s|,|$)/i.test(t);
+// schema fisso vietato: apertura con una concessione seguita da «ma»
+const schema = (t) => /^[^.?!]{0,40}\b(va bene|è giusto|giusto|è bello|bello|bene|ok)\b[^.?!]{0,25},\s*ma\s/i.test(t);
+const ufficio = /cronoprogramm|criticit|tempistic|monitoragg|\biter\b|valutazione d.impatto|governance|stakeholder|implementa|interlocuzion|sinergi/i;
 const fatte = ["va bene, ma", "è giusto, ma", "è bello, ma", "speriamo bene", "sulla carta", "passo avanti", "piano serio", "vanno ascoltati"];
 const nascostoParole = /autorizzazion|inchiesta|permess|non ho sentito|non so niente|non ne so/i;
 const nonPuo = (g) => /^(no\b|quasi impossibile)/i.test(g.puo_partire);
@@ -43,6 +49,11 @@ function misura(nome, risposte, controllaSa) {
   out.lunghezza = { media: media.toFixed(1), min: Math.min(...lung), max: Math.max(...lung),
     scarto: Math.sqrt(lung.reduce((a, b) => a + (b - media) ** 2, 0) / lung.length).toFixed(1) };
   out.concessione = risposte.filter((x) => concessione(x.frase)).length;
+  out.pero = risposte.filter((x) => pero(x.frase)).length;
+  out.contrasto = risposte.filter((x) => concessione(x.frase) || pero(x.frase)).length;
+  out.schema = risposte.filter((x) => schema(x.frase)).length;
+  out.duepunti = risposte.filter((x) => x.frase.includes(":")).length;
+  out.ufficio = risposte.filter((x) => !gruppi[x.gruppo].lessico_tecnico && ufficio.test(x.frase)).map((x) => `${x.gruppo}/${x.situazione}`);
   out.fatte = risposte.filter((x) => fatte.some((f) => x.frase.toLowerCase().includes(f))).length;
   out.domande = risposte.filter((x) => x.frase.includes("?")).length;
   out.primeParoleDiverse = new Set(risposte.map((x) => primaParola(x.frase))).size;
@@ -75,11 +86,11 @@ function misura(nome, risposte, controllaSa) {
   return out;
 }
 
-const a = misura("Prima (prototipo 2)", carica(prima), false);
-const b = misura("Dopo (prototipo 3)", carica(dopo), true);
+const a = misura(nomeDi(prima), carica(prima), false);
+const b = misura(nomeDi(dopo), carica(dopo), true);
 
 const L = [];
-L.push("## Decisioni per situazione (50 gruppi)", "");
+L.push(`Prima: \`${a.nome}\`. Dopo: \`${b.nome}\`.`, "", "## Decisioni per situazione (50 gruppi)", "");
 L.push("| Situazione | | restano | ci pensano | partono | nessuna protesta | firmano | in piazza | sanno | fiducia media | fiducia -2 |");
 L.push("|---|---|---|---|---|---|---|---|---|---|---|");
 for (const s of ["S1", "S2", "S3", "S4"]) {
@@ -91,7 +102,12 @@ for (const s of ["S1", "S2", "S3", "S4"]) {
 L.push("", "## Lingua e regole (200 risposte)", "");
 L.push("| Misura | Prima | Dopo |", "|---|---|---|");
 const riga = (t, k) => L.push(`| ${t} | ${k(a)} | ${k(b)} |`);
-riga("Frasi con concessione + «ma»", (m) => m.concessione);
+riga("Frasi con «ma» (permesso se naturale)", (m) => m.concessione);
+riga("Frasi con «però»", (m) => m.pero);
+riga("Frasi con un contrasto («ma» o «però»)", (m) => m.contrasto);
+riga("Schema fisso «X va bene / è giusto, ma…» (vietato)", (m) => m.schema);
+riga("Frasi con i due punti", (m) => m.duepunti);
+riga("Parole da ufficio dette da chi non è esperto", (m) => m.ufficio.length ? `${m.ufficio.length} (${m.ufficio.join(", ")})` : 0);
 riga("Frasi fatte vietate («va bene, ma», «speriamo bene», «sulla carta»…)", (m) => m.fatte);
 riga("Frasi che sono una domanda", (m) => m.domande);
 riga("Prime parole diverse", (m) => m.primeParoleDiverse);
