@@ -1,0 +1,1323 @@
+sez21,sez21_id,circoscrizione_cod,circoscrizione,quartiere_coorte,quota_area_coorte,quartiere_proposto,confine_dubbio,tipo_sezione,tipo_localita,localita_id,residenti_2021,residenti_2023,famiglie_2021
+1,730270000001,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,29,1,7302710004,0,0,0
+2,730270000002,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,2,1,7302710004,0,0,0
+3,730270000003,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,18,16,8
+4,730270000004,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,98,55,40
+5,730270000005,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,27,20,15
+6,730270000006,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,36,37,17
+7,730270000007,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.996,Città Vecchia,,1,1,7302710004,2,2,1
+8,730270000008,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,73,64,33
+9,730270000009,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,14,7,5
+10,730270000010,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.902,Città Vecchia,,3,1,7302710004,4,5,2
+11,730270000011,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.97,Città Vecchia,,1,1,7302710004,28,26,16
+12,730270000012,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,5,5,4
+13,730270000013,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,44,39,14
+14,730270000014,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,42,49,18
+15,730270000015,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,6,1,2
+16,730270000016,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,46,48,17
+17,730270000017,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,18,22,6
+18,730270000018,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,28,19,13
+19,730270000019,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.992,Città Vecchia,,37,1,7302710004,0,0,0
+20,730270000020,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.906,Città Vecchia,,1,1,7302710004,5,0,2
+21,730270000021,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,5,1,1
+22,730270000022,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,0,0,0
+23,730270000023,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,44,38,21
+24,730270000024,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,0,0,0
+25,730270000025,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,5,5,1
+26,730270000026,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,61,54,19
+27,730270000027,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,47,57,23
+28,730270000028,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.641,Città Vecchia,solo il 64% dell'area ricade nel quartiere della coorte,1,1,7302710004,0,0,0
+29,730270000029,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.885,Città Vecchia,,1,1,7302710004,9,10,5
+30,730270000030,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,30,25,10
+31,730270000031,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,6,5,4
+32,730270000032,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,7,8,1
+33,730270000033,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,37,1,7302710004,0,0,0
+34,730270000034,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,47,43,18
+35,730270000035,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,7,7,3
+36,730270000036,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,11,9,4
+37,730270000037,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,54,60,17
+38,730270000038,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,90,97,24
+39,730270000039,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,261,269,85
+40,730270000040,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,10,11,4
+41,730270000041,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,84,84,30
+42,730270000042,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,267,242,83
+43,730270000043,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,56,56,14
+44,730270000044,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,10,15,3
+45,730270000045,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,26,21,6
+46,730270000046,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,22,20,9
+47,730270000047,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,26,24,8
+48,730270000048,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,5,5,3
+49,730270000049,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,10,6,3
+50,730270000050,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,1,1,1
+51,730270000051,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,1,1,1
+52,730270000052,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,170,138,75
+53,730270000053,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,12,8,4
+54,730270000054,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,26,25,12
+55,730270000055,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,20,21,10
+56,730270000056,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,0,0,0
+57,730270000057,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,30,33,16
+58,730270000058,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,2,1,7302710004,6,6,4
+59,730270000059,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,34,19,18
+60,730270000060,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,9,5,4
+61,730270000061,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,0,40,0
+62,730270000062,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,0,0,0
+63,730270000063,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,135,133,60
+64,730270000064,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,5,0,5
+65,730270000065,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,283,287,120
+66,730270000066,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,16,1,7302710004,0,0,0
+67,730270000067,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,1,4,1
+68,730270000068,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,52,95,22
+69,730270000069,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,4,3,1
+70,730270000070,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,35,30,11
+71,730270000071,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,10,10,6
+72,730270000072,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,19,18,7
+73,730270000073,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,27,18,11
+74,730270000074,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,37,21,11
+75,730270000075,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,15,14,4
+76,730270000076,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,20,14,7
+77,730270000077,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,14,10,5
+78,730270000078,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,42,54,13
+79,730270000079,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,20,22,12
+80,730270000080,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,58,42,21
+81,730270000081,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,18,29,4
+82,730270000082,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,37,37,13
+83,730270000083,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,46,45,13
+84,730270000084,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,37,37,10
+85,730270000085,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,15,14,4
+86,730270000086,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,27,51,11
+87,730270000087,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,29,25,11
+88,730270000088,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,3,12,1
+89,730270000089,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,13,0,3
+90,730270000090,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.773,Città Vecchia,solo il 77% dell'area ricade nel quartiere della coorte,1,1,7302710004,8,8,6
+91,730270000091,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,1,1,7302710004,38,36,13
+92,730270000092,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.999,Città Vecchia,,1,1,7302710004,6,4,2
+93,730270000093,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.981,Porto,,6,1,7302710004,0,0,0
+94,730270000094,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Porto,,6,1,7302710004,28,21,11
+95,730270000095,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,118,118,42
+96,730270000096,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,5,1,7302710004,0,0,0
+97,730270000097,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,5,1,7302710004,0,0,0
+98,730270000098,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,3,3,1
+99,730270000099,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,30,56,15
+100,730270000100,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,2,7,2
+101,730270000101,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,16,11,4
+102,730270000102,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,43,42,16
+103,730270000103,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.999,Tamburi,,1,1,7302710004,0,0,0
+104,730270000104,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,0,0,0
+105,730270000105,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,3,0,1
+106,730270000106,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,0,0,0
+107,730270000107,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740001,0,0,0
+108,730270000108,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,0,3,0
+109,730270000109,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,136,99,47
+110,730270000110,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,1,7302710004,0,0,0
+111,730270000111,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,188,160,75
+112,730270000112,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,58,50,28
+113,730270000113,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,3,4,2
+114,730270000114,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,8,7,2
+115,730270000115,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,52,87,1
+116,730270000116,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,8,6,6
+117,730270000117,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,15,1,7302710004,0,0,0
+118,730270000118,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,185,170,68
+119,730270000119,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,0,0,0
+120,730270000120,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,175,174,63
+121,730270000121,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,290,336,124
+122,730270000122,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,194,240,67
+123,730270000123,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,264,195,92
+124,730270000124,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,28,14,11
+125,730270000125,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,78,73,30
+126,730270000126,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,183,150,82
+127,730270000127,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,81,86,34
+128,730270000128,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,126,104,52
+129,730270000129,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,377,384,164
+130,730270000130,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,115,124,49
+131,730270000131,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,233,201,94
+132,730270000132,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,177,176,68
+133,730270000133,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,311,308,138
+134,730270000134,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,392,371,168
+135,730270000135,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,2,1,7302710004,0,0,0
+136,730270000136,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,112,83,46
+137,730270000137,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,76,67,34
+138,730270000138,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,224,216,87
+139,730270000139,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,263,256,104
+140,730270000140,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,116,198,48
+141,730270000141,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.999,Tamburi,,55,1,7302710004,0,0,0
+142,730270000142,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,42,45,21
+143,730270000143,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,25,1,7302710004,0,0,0
+144,730270000144,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,320,305,143
+145,730270000145,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,337,320,137
+146,730270000146,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,356,363,149
+147,730270000147,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,278,271,119
+148,730270000148,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,9,1,7302710004,221,183,92
+149,730270000149,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,298,324,124
+150,730270000150,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,139,134,48
+151,730270000151,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,86,68,41
+152,730270000152,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,180,176,75
+153,730270000153,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,226,238,94
+154,730270000154,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,316,363,127
+155,730270000155,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,271,261,124
+156,730270000156,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,239,227,96
+157,730270000157,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,220,220,90
+158,730270000158,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,317,278,121
+159,730270000159,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,273,243,115
+160,730270000160,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,0,4,0
+161,730270000161,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,37,1,7302710004,0,0,0
+162,730270000162,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,0,0,0
+163,730270000163,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,3,1,2
+164,730270000164,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,62,4,7302740002,0,0,0
+165,730270000165,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740001,13,7,6
+166,730270000166,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740001,0,0,0
+167,730270000167,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,304,273,120
+168,730270000168,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,202,208,75
+169,730270000169,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,89,84,39
+170,730270000170,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,214,194,74
+171,730270000171,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,264,261,105
+172,730270000172,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,279,282,104
+173,730270000173,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,60,66,26
+174,730270000174,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,185,231,82
+175,730270000175,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,156,137,70
+176,730270000176,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,16,1,7302710004,0,0,0
+177,730270000177,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,187,205,68
+178,730270000178,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,77,72,31
+179,730270000179,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,263,221,101
+180,730270000180,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,31,30,13
+181,730270000181,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,261,261,104
+182,730270000182,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,62,55,24
+183,730270000183,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,149,187,55
+184,730270000184,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,426,429,167
+185,730270000185,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,904,956,341
+186,730270000186,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,307,301,120
+187,730270000187,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,330,296,134
+188,730270000188,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,153,126,56
+189,730270000189,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,58,52,19
+190,730270000190,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,441,406,197
+191,730270000191,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.968,Porto,,6,3,7302730002,0,0,0
+192,730270000192,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,16,14,9
+193,730270000193,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,20,9,8
+194,730270000194,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,50,48,26
+195,730270000195,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,32,28,13
+196,730270000196,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,40,39,17
+197,730270000197,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.999,Lido Azzurro,,1,1,7302710001,1,0,1
+198,730270000198,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,11,9,5
+199,730270000199,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,21,19,14
+200,730270000200,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,24,23,11
+201,730270000201,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,9,9,5
+202,730270000202,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,7,4,5
+203,730270000203,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,24,16,9
+204,730270000204,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,24,10,10
+205,730270000205,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,22,4,7302740002,0,0,0
+206,730270000206,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,56,4,7302740002,0,0,0
+207,730270000207,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,66,69,26
+208,730270000208,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,0,0,0
+209,730270000209,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,0,0,0
+210,730270000210,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,5,5,3
+211,730270000211,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,16,22,10
+212,730270000212,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,0,0,0
+213,730270000213,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,26,1,7302710001,0,0,0
+214,730270000214,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,8,8,5
+215,730270000215,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,8,4,3
+216,730270000216,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,43,39,14
+217,730270000217,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,25,21,11
+218,730270000218,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,13,14,8
+219,730270000219,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,25,20,12
+220,730270000220,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,50,40,21
+221,730270000221,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,0,2,0
+222,730270000222,1,Paolo VI,Paolo VI,1.0,Paolo VI,,68,4,7302740001,3,4,1
+223,730270000223,1,Paolo VI,Paolo VI,1.0,Paolo VI,,64,4,7302740001,5,0,1
+224,730270000224,1,Paolo VI,Paolo VI,1.0,Paolo VI,,12,3,7302730003,44,34,11
+225,730270000225,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,249,238,81
+226,730270000226,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,130,128,46
+227,730270000227,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,301,269,102
+228,730270000228,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,252,225,73
+229,730270000229,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,194,221,69
+230,730270000230,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,7,7,2
+231,730270000231,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,288,311,106
+232,730270000232,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,334,315,127
+233,730270000233,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,189,169,74
+234,730270000234,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,16,17,6
+235,730270000235,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,433,430,167
+236,730270000236,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,362,390,136
+237,730270000237,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,147,152,62
+238,730270000238,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,0,0,0
+239,730270000239,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,213,199,83
+240,730270000240,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,3,0,1
+241,730270000241,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,117,97,49
+242,730270000242,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,224,295,108
+243,730270000243,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,120,0,45
+244,730270000244,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,127,148,54
+245,730270000245,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,240,241,105
+246,730270000246,1,Paolo VI,Paolo VI,1.0,Paolo VI,,37,1,7302710002,2,3,1
+247,730270000247,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,226,202,92
+248,730270000248,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,351,350,131
+249,730270000249,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,432,572,181
+250,730270000250,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,249,230,100
+251,730270000251,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,191,177,79
+252,730270000252,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,195,186,82
+253,730270000253,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,218,215,89
+254,730270000254,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,269,505,118
+255,730270000255,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,5,0,1
+256,730270000256,1,Paolo VI,Paolo VI,1.0,Paolo VI,,16,1,7302710002,0,0,0
+257,730270000257,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,155,150,62
+258,730270000258,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,320,319,123
+259,730270000259,1,Paolo VI,Paolo VI,0.877,Paolo VI,,62,4,7302740001,6,7,4
+260,730270000260,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,1166,1152,366
+261,730270000261,1,Paolo VI,Paolo VI,1.0,Paolo VI,,10,2,7302726705,1,1,1
+262,730270000262,1,Paolo VI,Paolo VI,1.0,Paolo VI,,8,2,7302724901,0,0,0
+263,730270000263,1,Paolo VI,Paolo VI,1.0,Paolo VI,,79,4,7302740001,0,0,0
+264,730270000264,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,64,65,18
+265,730270000265,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,420,397,156
+266,730270000266,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,215,200,69
+267,730270000267,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,0,2509,0
+268,730270000268,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,2580,58,958
+269,730270000269,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,428,407,168
+270,730270000270,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,52,48,21
+271,730270000271,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,29,28,12
+272,730270000272,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,322,292,118
+273,730270000273,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,1551,1584,544
+274,730270000274,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,76,60,27
+275,730270000275,1,Paolo VI,Paolo VI,1.0,Paolo VI,,37,1,7302710002,0,0,0
+276,730270000276,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,733,730,260
+277,730270000277,1,Paolo VI,Paolo VI,0.951,Paolo VI,,62,4,7302740001,11,9,5
+278,730270000278,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,2,4,1
+279,730270000279,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,107,88,51
+280,730270000280,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,161,163,82
+281,730270000281,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,295,294,161
+282,730270000282,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,90,84,38
+283,730270000283,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,34,32,16
+284,730270000284,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,72,58,39
+285,730270000285,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,5,1,7302710004,0,0,0
+286,730270000286,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,62,51,34
+287,730270000287,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,125,114,57
+288,730270000288,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,150,131,74
+289,730270000289,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,5,6,3
+290,730270000290,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,288,301,153
+291,730270000291,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,24,14,10
+292,730270000292,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,89,87,42
+293,730270000293,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,79,80,41
+294,730270000294,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,37,1,7302710004,0,0,0
+295,730270000295,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,1,0,1
+296,730270000296,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,5,1,7302710004,0,0,0
+297,730270000297,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,272,267,156
+298,730270000298,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,165,173,82
+299,730270000299,3,Città Vecchia-Borgo,Borgo,0.965,Borgo,,5,1,7302710004,0,0,0
+300,730270000300,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,152,143,71
+301,730270000301,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,138,121,73
+302,730270000302,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,122,116,61
+303,730270000303,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,80,76,39
+304,730270000304,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,140,133,67
+305,730270000305,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,94,78,46
+306,730270000306,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,333,317,153
+307,730270000307,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,17,11,7
+308,730270000308,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,24,3,14
+309,730270000309,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,0,0,0
+310,730270000310,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,313,301,149
+311,730270000311,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,182,187,103
+312,730270000312,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,156,150,85
+313,730270000313,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,8,1,7302710004,0,0,0
+314,730270000314,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,37,1,7302710004,0,0,0
+315,730270000315,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,29,24,16
+316,730270000316,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,223,230,105
+317,730270000317,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,6,6,0
+318,730270000318,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,208,210,114
+319,730270000319,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,240,251,121
+320,730270000320,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,369,347,184
+321,730270000321,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,198,204,107
+322,730270000322,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,166,152,79
+323,730270000323,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,309,316,175
+324,730270000324,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,307,321,148
+325,730270000325,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,239,247,132
+326,730270000326,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,118,106,67
+327,730270000327,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,60,72,41
+328,730270000328,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,116,112,71
+329,730270000329,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,145,130,89
+330,730270000330,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,177,178,86
+331,730270000331,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,219,212,116
+332,730270000332,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,230,226,118
+333,730270000333,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,184,178,100
+334,730270000334,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,223,210,106
+335,730270000335,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,288,265,146
+336,730270000336,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,198,189,112
+337,730270000337,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,153,167,70
+338,730270000338,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,151,150,76
+339,730270000339,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,239,231,121
+340,730270000340,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,226,221,120
+341,730270000341,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,161,142,87
+342,730270000342,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,172,180,95
+343,730270000343,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,316,325,130
+344,730270000344,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,170,167,96
+345,730270000345,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,99,71,62
+346,730270000346,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,335,347,170
+347,730270000347,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,340,314,172
+348,730270000348,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,197,203,113
+349,730270000349,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,194,206,105
+350,730270000350,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,307,321,152
+351,730270000351,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,269,251,147
+352,730270000352,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,372,337,199
+353,730270000353,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,152,152,75
+354,730270000354,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,275,279,143
+355,730270000355,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,232,229,124
+356,730270000356,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,301,293,155
+357,730270000357,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,192,188,90
+358,730270000358,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,242,257,113
+359,730270000359,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,283,270,132
+360,730270000360,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,162,156,104
+361,730270000361,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,168,163,87
+362,730270000362,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,265,248,147
+363,730270000363,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,284,259,138
+364,730270000364,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,131,126,80
+365,730270000365,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,2,1,7302710004,1,1,1
+366,730270000366,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,25,27,15
+367,730270000367,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,99,66,53
+368,730270000368,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,37,1,7302710004,0,0,0
+369,730270000369,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,270,255,127
+370,730270000370,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,87,129,43
+371,730270000371,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,318,288,131
+372,730270000372,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,316,319,177
+373,730270000373,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,201,192,100
+374,730270000374,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,264,252,129
+375,730270000375,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,190,184,96
+376,730270000376,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,365,336,194
+377,730270000377,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,344,529,153
+378,730270000378,3,Città Vecchia-Borgo,Borgo,0.887,Borgo,,1,1,7302710004,151,140,65
+379,730270000379,3,Città Vecchia-Borgo,Borgo,0.976,Borgo,,1,1,7302710004,190,184,92
+380,730270000380,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,131,119,57
+381,730270000381,3,Città Vecchia-Borgo,Borgo,0.967,Borgo,,1,1,7302710004,287,259,135
+382,730270000382,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,179,166,92
+383,730270000383,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,289,274,149
+384,730270000384,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,179,183,78
+385,730270000385,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,103,84,53
+386,730270000386,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,262,280,126
+387,730270000387,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,9,1,7302710004,77,132,34
+388,730270000388,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,192,168,95
+389,730270000389,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,339,353,159
+390,730270000390,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,261,270,131
+391,730270000391,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,270,258,141
+392,730270000392,3,Città Vecchia-Borgo,Borgo,0.85,Borgo,,1,1,7302710004,139,127,63
+393,730270000393,3,Città Vecchia-Borgo,Borgo,0.848,Borgo,,1,1,7302710004,318,332,153
+394,730270000394,3,Città Vecchia-Borgo,Borgo,0.852,Borgo,,1,1,7302710004,0,0,0
+395,730270000395,3,Città Vecchia-Borgo,Borgo,0.854,Borgo,,1,1,7302710004,213,227,103
+396,730270000396,3,Città Vecchia-Borgo,Borgo,0.855,Borgo,,1,1,7302710004,311,292,148
+397,730270000397,3,Città Vecchia-Borgo,Borgo,0.856,Borgo,,1,1,7302710004,419,445,208
+398,730270000398,3,Città Vecchia-Borgo,Borgo,0.926,Borgo,,1,1,7302710004,21,17,11
+399,730270000399,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,1,1,7302710004,287,245,139
+400,730270000400,3,Città Vecchia-Borgo,Borgo,0.995,Borgo,,1,1,7302710004,207,226,104
+401,730270000401,3,Città Vecchia-Borgo,Italia Montegranaro,0.974,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,629,568,280
+402,730270000402,3,Città Vecchia-Borgo,Italia Montegranaro,0.943,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,170,156,82
+403,730270000403,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,193,238,87
+404,730270000404,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,460,467,226
+405,730270000405,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,360,338,178
+406,730270000406,3,Città Vecchia-Borgo,Italia Montegranaro,0.951,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,241,240,121
+407,730270000407,3,Città Vecchia-Borgo,Italia Montegranaro,0.968,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,353,325,180
+408,730270000408,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,295,289,138
+409,730270000409,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,323,323,147
+410,730270000410,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,401,402,198
+411,730270000411,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,340,347,160
+412,730270000412,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,358,322,179
+413,730270000413,4,Tre Carrare-Solito,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Tre Carrare-Solito»,1,1,7302710004,211,267,93
+414,730270000414,4,Tre Carrare-Solito,Italia Montegranaro,0.999,Italia-Montegranaro,la circoscrizione ufficiale è «Tre Carrare-Solito»,2,1,7302710004,16,0,7
+415,730270000415,4,Tre Carrare-Solito,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Tre Carrare-Solito»,1,1,7302710004,386,400,175
+416,730270000416,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,2,0,1
+417,730270000417,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,321,326,153
+418,730270000418,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,224,238,105
+419,730270000419,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,267,263,122
+420,730270000420,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,262,251,126
+421,730270000421,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,303,302,140
+422,730270000422,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,0,0,0
+423,730270000423,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,169,179,83
+424,730270000424,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,203,204,90
+425,730270000425,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,165,151,85
+426,730270000426,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,113,134,51
+427,730270000427,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,37,1,7302710004,0,0,0
+428,730270000428,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,171,191,81
+429,730270000429,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,153,154,73
+430,730270000430,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,465,423,225
+431,730270000431,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,203,193,85
+432,730270000432,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,252,213,120
+433,730270000433,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,375,428,179
+434,730270000434,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,266,305,127
+435,730270000435,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,325,306,161
+436,730270000436,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,433,429,204
+437,730270000437,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,243,245,110
+438,730270000438,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,243,204,118
+439,730270000439,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,132,205,60
+440,730270000440,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,148,179,69
+441,730270000441,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,2,1,7302710004,183,212,86
+442,730270000442,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,294,367,144
+443,730270000443,5,Montegranaro-Salinella,Italia Montegranaro,0.983,Italia-Montegranaro,,1,1,7302710004,410,549,189
+444,730270000444,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,202,201,100
+445,730270000445,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,318,326,155
+446,730270000446,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,268,226,127
+447,730270000447,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,37,1,7302710004,14,3,7
+448,730270000448,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,326,305,148
+449,730270000449,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,300,273,155
+450,730270000450,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,317,355,164
+451,730270000451,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,404,425,183
+452,730270000452,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,338,325,157
+453,730270000453,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,216,207,101
+454,730270000454,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,442,392,217
+455,730270000455,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,387,369,187
+456,730270000456,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,289,273,135
+457,730270000457,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,353,358,161
+458,730270000458,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,565,446,281
+459,730270000459,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,314,318,150
+460,730270000460,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,116,118,59
+461,730270000461,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,79,74,36
+462,730270000462,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,260,246,115
+463,730270000463,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,334,292,172
+464,730270000464,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,219,213,109
+465,730270000465,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,133,164,57
+466,730270000466,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,232,205,105
+467,730270000467,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,3,0,2
+468,730270000468,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,189,193,90
+469,730270000469,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,343,350,155
+470,730270000470,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,283,292,130
+471,730270000471,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,301,299,147
+472,730270000472,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,429,403,200
+473,730270000473,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,325,398,166
+474,730270000474,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,2,1,7302710004,518,497,243
+475,730270000475,5,Montegranaro-Salinella,Italia Montegranaro,0.999,Italia-Montegranaro,,1,1,7302710004,319,359,156
+476,730270000476,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,2,1,7302710004,0,0,0
+477,730270000477,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,559,537,257
+478,730270000478,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,512,489,260
+479,730270000479,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,513,460,234
+480,730270000480,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,263,264,131
+481,730270000481,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,0,0,0
+482,730270000482,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,261,248,119
+483,730270000483,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,277,259,120
+484,730270000484,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,509,486,237
+485,730270000485,5,Montegranaro-Salinella,"San Vito, Lama, Carelli",0.912,San Vito-Lama-Carelli,la circoscrizione ufficiale è «Montegranaro-Salinella»,26,4,7302740006,0,0,0
+486,730270000486,5,Montegranaro-Salinella,Italia Montegranaro,0.999,Italia-Montegranaro,,1,1,7302710004,0,0,0
+487,730270000487,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,397,355,185
+488,730270000488,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,301,292,135
+489,730270000489,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,209,164,99
+490,730270000490,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,389,422,178
+491,730270000491,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,161,152,76
+492,730270000492,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,1,1,7302710004,346,304,160
+493,730270000493,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,210,192,102
+494,730270000494,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,284,259,119
+495,730270000495,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,205,197,108
+496,730270000496,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,184,210,100
+497,730270000497,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,207,216,107
+498,730270000498,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,237,248,117
+499,730270000499,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,307,297,141
+500,730270000500,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,300,246,125
+501,730270000501,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,0,0,0
+502,730270000502,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,196,217,97
+503,730270000503,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,251,267,120
+504,730270000504,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,205,227,113
+505,730270000505,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,163,242,75
+506,730270000506,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,341,358,158
+507,730270000507,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,122,118,62
+508,730270000508,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,20,16,8
+509,730270000509,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,60,54,24
+510,730270000510,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,129,121,62
+511,730270000511,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,130,144,58
+512,730270000512,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,588,567,280
+513,730270000513,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,137,125,72
+514,730270000514,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,0,0,0
+515,730270000515,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,86,83,41
+516,730270000516,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,220,251,110
+517,730270000517,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,228,229,95
+518,730270000518,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,385,351,181
+519,730270000519,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,296,298,145
+520,730270000520,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,262,280,136
+521,730270000521,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,165,161,81
+522,730270000522,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,235,251,118
+523,730270000523,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,528,520,257
+524,730270000524,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,37,1,7302710004,0,0,0
+525,730270000525,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,207,178,110
+526,730270000526,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,173,154,92
+527,730270000527,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,80,68,39
+528,730270000528,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",0.914,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,131,127,61
+529,730270000529,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,210,200,103
+530,730270000530,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,2,1,7302710004,66,64,30
+531,730270000531,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,292,256,147
+532,730270000532,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,115,140,60
+533,730270000533,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,183,187,96
+534,730270000534,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,123,114,59
+535,730270000535,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,165,160,80
+536,730270000536,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,312,326,145
+537,730270000537,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,210,200,113
+538,730270000538,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,125,122,53
+539,730270000539,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,153,146,74
+540,730270000540,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,112,176,69
+541,730270000541,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,289,269,144
+542,730270000542,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,154,228,77
+543,730270000543,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,2,1,7302710004,1,1,0
+544,730270000544,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,551,522,269
+545,730270000545,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,179,174,74
+546,730270000546,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,91,80,38
+547,730270000547,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,234,193,118
+548,730270000548,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,273,270,126
+549,730270000549,4,Tre Carrare-Solito,"Tre Carrare, Battisti",0.999,Tre Carrare-Battisti,,1,1,7302710004,43,10,19
+550,730270000550,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,593,599,279
+551,730270000551,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,136,125,66
+552,730270000552,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,86,78,41
+553,730270000553,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,0,0,0
+554,730270000554,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,106,109,54
+555,730270000555,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,156,166,74
+556,730270000556,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,135,137,64
+557,730270000557,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,172,171,82
+558,730270000558,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,483,491,246
+559,730270000559,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,147,145,67
+560,730270000560,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,22,19,9
+561,730270000561,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,3,3,2
+562,730270000562,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,57,49,20
+563,730270000563,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,381,369,175
+564,730270000564,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,326,321,165
+565,730270000565,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,7,6,2
+566,730270000566,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,80,81,38
+567,730270000567,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,269,250,114
+568,730270000568,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,50,47,19
+569,730270000569,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,152,135,68
+570,730270000570,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,393,392,196
+571,730270000571,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,345,315,150
+572,730270000572,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,307,297,152
+573,730270000573,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,0,0,0
+574,730270000574,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,87,75,31
+575,730270000575,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,59,55,29
+576,730270000576,4,Tre Carrare-Solito,"Tre Carrare, Battisti",0.998,Tre Carrare-Battisti,,1,1,7302710004,0,0,0
+577,730270000577,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,139,136,63
+578,730270000578,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,265,270,122
+579,730270000579,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,79,46,42
+580,730270000580,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,286,257,146
+581,730270000581,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,165,167,75
+582,730270000582,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,370,355,178
+583,730270000583,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,328,340,155
+584,730270000584,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,507,500,229
+585,730270000585,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,219,297,97
+586,730270000586,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,350,344,171
+587,730270000587,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,262,225,117
+588,730270000588,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,187,179,90
+589,730270000589,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,496,480,244
+590,730270000590,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,488,477,236
+591,730270000591,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,575,621,280
+592,730270000592,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,154,139,70
+593,730270000593,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,0,0,0
+594,730270000594,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,203,199,86
+595,730270000595,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,245,236,112
+596,730270000596,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,41,33,21
+597,730270000597,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,319,324,152
+598,730270000598,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,296,281,150
+599,730270000599,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,289,294,141
+600,730270000600,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,373,357,130
+601,730270000601,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,37,1,7302710004,0,0,0
+602,730270000602,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,169,136,75
+603,730270000603,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,65,50,33
+604,730270000604,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,37,1,7302710004,0,5,0
+605,730270000605,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,198,183,95
+606,730270000606,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,210,302,87
+607,730270000607,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,241,330,112
+608,730270000608,4,Tre Carrare-Solito,"Tre Carrare, Battisti",0.999,Tre Carrare-Battisti,,1,1,7302710004,358,367,183
+609,730270000609,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,25,23,9
+610,730270000610,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,203,188,96
+611,730270000611,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,438,458,217
+612,730270000612,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,847,810,382
+613,730270000613,4,Tre Carrare-Solito,"Tre Carrare, Battisti",0.999,Tre Carrare-Battisti,,1,1,7302710004,83,82,34
+614,730270000614,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,597,556,271
+615,730270000615,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,1,1,7302710004,344,363,168
+616,730270000616,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",0.916,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,8,1,7302710004,0,0,0
+617,730270000617,4,Tre Carrare-Solito,Solito Corvisea,0.855,Solito-Corvisea,,1,1,7302710004,160,153,70
+618,730270000618,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,76,73,41
+619,730270000619,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,8,1,7302710004,0,0,0
+620,730270000620,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,345,331,149
+621,730270000621,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,356,348,170
+622,730270000622,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,123,129,65
+623,730270000623,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,308,343,142
+624,730270000624,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,558,419,270
+625,730270000625,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,195,395,91
+626,730270000626,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,1,0,1
+627,730270000627,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,37,35,15
+628,730270000628,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,26,17,9
+629,730270000629,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,55,30,28
+630,730270000630,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,171,182,71
+631,730270000631,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,122,110,57
+632,730270000632,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,126,123,54
+633,730270000633,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,77,69,34
+634,730270000634,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,16,1,7302710004,0,0,0
+635,730270000635,4,Tre Carrare-Solito,Solito Corvisea,0.999,Solito-Corvisea,,37,1,7302710004,0,0,0
+636,730270000636,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,189,174,95
+637,730270000637,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,99,108,39
+638,730270000638,4,Tre Carrare-Solito,Solito Corvisea,0.999,Solito-Corvisea,,1,1,7302710004,53,103,30
+639,730270000639,4,Tre Carrare-Solito,Solito Corvisea,0.999,Solito-Corvisea,,1,1,7302710004,124,113,65
+640,730270000640,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,246,227,103
+641,730270000641,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,94,90,47
+642,730270000642,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,334,327,139
+643,730270000643,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,0,0,0
+644,730270000644,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,316,309,142
+645,730270000645,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,454,438,213
+646,730270000646,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,524,625,258
+647,730270000647,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,448,463,195
+648,730270000648,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,230,265,99
+649,730270000649,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,481,461,218
+650,730270000650,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,88,78,42
+651,730270000651,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,62,60,33
+652,730270000652,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,460,439,215
+653,730270000653,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,416,387,195
+654,730270000654,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,128,113,58
+655,730270000655,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,3,3,2
+657,730270000657,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,290,293,149
+658,730270000658,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,235,220,109
+659,730270000659,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,367,338,184
+660,730270000660,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,168,172,75
+661,730270000661,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,145,149,59
+662,730270000662,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,162,147,72
+663,730270000663,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,325,310,156
+664,730270000664,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,199,196,104
+665,730270000665,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,273,259,130
+666,730270000666,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,274,271,126
+667,730270000667,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,0,267,0
+668,730270000668,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,5,1,7302710004,0,0,0
+669,730270000669,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,128,126,65
+670,730270000670,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,451,430,209
+671,730270000671,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,223,229,115
+672,730270000672,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,14,11,5
+673,730270000673,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,66,67,30
+674,730270000674,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,127,119,57
+675,730270000675,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,680,659,323
+676,730270000676,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,199,190,103
+677,730270000677,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,316,288,136
+678,730270000678,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,0,0,0
+679,730270000679,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,78,1,7302710004,0,0,0
+680,730270000680,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,21,16,9
+681,730270000681,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,130,128,54
+682,730270000682,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,53,48,22
+683,730270000683,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,111,115,55
+684,730270000684,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,46,51,18
+685,730270000685,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,21,17,7
+686,730270000686,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,184,174,68
+687,730270000687,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,202,194,87
+688,730270000688,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,429,416,174
+689,730270000689,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,138,150,58
+690,730270000690,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,160,148,68
+691,730270000691,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,437,159,175
+692,730270000692,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,60,60,26
+693,730270000693,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,102,100,44
+694,730270000694,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,259,257,110
+695,730270000695,4,Tre Carrare-Solito,Solito Corvisea,0.987,Solito-Corvisea,,1,1,7302710004,768,722,334
+696,730270000696,4,Tre Carrare-Solito,Solito Corvisea,0.884,Solito-Corvisea,,1,1,7302710004,573,562,260
+697,730270000697,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,580,547,250
+698,730270000698,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,430,419,173
+699,730270000699,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,539,524,243
+700,730270000700,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,608,597,282
+701,730270000701,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,307,290,113
+702,730270000702,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,26,4,7302740001,115,114,3
+703,730270000703,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,65,4,7302740001,0,0,0
+704,730270000704,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,2,7302720003,63,58,27
+705,730270000705,5,Montegranaro-Salinella,Salinella,0.999,Salinella,,1,1,7302710004,385,387,172
+706,730270000706,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,295,253,131
+707,730270000707,5,Montegranaro-Salinella,Salinella,0.961,Salinella,,1,1,7302710004,0,0,0
+708,730270000708,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,472,441,215
+709,730270000709,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,94,102,47
+710,730270000710,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,19,19,9
+711,730270000711,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,155,149,84
+712,730270000712,5,Montegranaro-Salinella,Salinella,0.999,Salinella,,1,1,7302710004,0,0,0
+713,730270000713,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,62,55,25
+714,730270000714,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,132,131,60
+715,730270000715,5,Montegranaro-Salinella,Salinella,0.998,Salinella,,1,1,7302710004,95,97,41
+716,730270000716,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,0,0,0
+717,730270000717,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,36,27,16
+718,730270000718,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,82,89,38
+719,730270000719,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,18,20,10
+720,730270000720,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,17,19,8
+721,730270000721,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,138,134,56
+722,730270000722,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,30,30,18
+723,730270000723,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,23,23,10
+724,730270000724,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,0,0,0
+725,730270000725,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,43,44,18
+726,730270000726,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,2,1,7302710004,0,0,0
+727,730270000727,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,95,96,39
+728,730270000728,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,50,52,25
+729,730270000729,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,61,57,28
+730,730270000730,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,38,35,14
+731,730270000731,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,42,38,19
+732,730270000732,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,28,21,12
+733,730270000733,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,247,288,119
+734,730270000734,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,243,245,113
+735,730270000735,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,187,182,79
+736,730270000736,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,210,187,96
+737,730270000737,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,76,71,40
+738,730270000738,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,89,96,46
+739,730270000739,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,254,251,118
+740,730270000740,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,223,206,111
+741,730270000741,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,84,81,44
+742,730270000742,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,35,41,21
+743,730270000743,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,104,94,47
+744,730270000744,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,37,1,7302710004,0,0,0
+745,730270000745,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,37,1,7302710004,0,0,0
+746,730270000746,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,184,190,80
+747,730270000747,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,97,94,45
+748,730270000748,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,82,71,37
+749,730270000749,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,290,246,129
+750,730270000750,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,225,200,81
+751,730270000751,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,238,221,108
+752,730270000752,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,10,11,6
+753,730270000753,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,16,1,7302710004,0,0,0
+754,730270000754,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,1198,1155,472
+755,730270000755,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,72,77,31
+756,730270000756,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,80,85,32
+757,730270000757,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,13,9,8
+758,730270000758,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,16,14,6
+759,730270000759,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,76,79,31
+760,730270000760,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,55,42,24
+761,730270000761,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,110,193,39
+762,730270000762,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,133,116,41
+763,730270000763,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,407,322,130
+764,730270000764,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,115,63,41
+765,730270000765,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,104,111,52
+766,730270000766,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,255,166,103
+767,730270000767,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,2,1,7302710004,0,0,0
+768,730270000768,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,3,3,1
+769,730270000769,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,233,182,93
+770,730270000770,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,2,2,2
+771,730270000771,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,51,49,24
+772,730270000772,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,114,107,51
+773,730270000773,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,163,147,66
+774,730270000774,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,59,52,28
+775,730270000775,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,152,142,72
+776,730270000776,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,31,33,12
+777,730270000777,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,0,0,0
+778,730270000778,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,117,119,45
+779,730270000779,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,79,81,29
+780,730270000780,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,82,80,37
+781,730270000781,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,561,618,215
+782,730270000782,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,734,707,343
+783,730270000783,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,488,505,220
+784,730270000784,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,363,324,167
+785,730270000785,5,Montegranaro-Salinella,Salinella,0.999,Salinella,,1,1,7302710004,252,248,126
+786,730270000786,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,0,0,0
+787,730270000787,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,37,1,7302710004,0,0,0
+788,730270000788,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,3,2,2
+789,730270000789,5,Montegranaro-Salinella,Salinella,0.999,Salinella,,1,1,7302710004,61,55,24
+790,730270000790,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,141,139,67
+791,730270000791,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,186,185,98
+792,730270000792,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,26,4,7302740006,7,7,3
+793,730270000793,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,446,413,189
+794,730270000794,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,1905,1846,699
+795,730270000795,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,306,147,143
+796,730270000796,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,720,743,303
+797,730270000797,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,561,629,235
+798,730270000798,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,874,879,329
+799,730270000799,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,1070,1026,422
+800,730270000800,5,Montegranaro-Salinella,Salinella,0.625,Salinella,solo il 63% dell'area ricade nel quartiere della coorte,26,4,7302740001,43,47,23
+801,730270000801,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,56,56,22
+802,730270000802,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,4,1,3
+803,730270000803,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,1212,1354,476
+804,730270000804,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,718,710,289
+805,730270000805,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,0,3,0
+806,730270000806,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,61,94,30
+807,730270000807,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,115,98,43
+808,730270000808,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,30,24,18
+809,730270000809,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,30,30,17
+810,730270000810,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,82,74,36
+811,730270000811,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,106,154,44
+812,730270000812,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,88,60,37
+813,730270000813,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,24,36,11
+814,730270000814,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,64,43,27
+815,730270000815,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,72,61,29
+816,730270000816,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,59,66,29
+817,730270000817,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,71,70,35
+818,730270000818,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,267,227,113
+819,730270000819,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,127,151,62
+820,730270000820,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,33,47,19
+821,730270000821,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,192,175,88
+822,730270000822,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,137,156,60
+823,730270000823,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,77,76,34
+824,730270000824,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,70,51,31
+825,730270000825,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,367,378,152
+826,730270000826,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,512,499,197
+827,730270000827,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,316,298,138
+828,730270000828,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,161,158,60
+829,730270000829,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,144,159,60
+830,730270000830,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,179,176,70
+831,730270000831,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,309,281,118
+832,730270000832,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.941,Talsano,,1,1,7302710004,207,187,69
+833,730270000833,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,189,155,74
+834,730270000834,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,189,180,86
+835,730270000835,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,267,275,109
+836,730270000836,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,211,200,86
+837,730270000837,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,209,183,92
+838,730270000838,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,178,153,89
+839,730270000839,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,129,117,57
+840,730270000840,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,161,155,68
+841,730270000841,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,149,133,67
+842,730270000842,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,236,228,108
+843,730270000843,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,261,277,112
+844,730270000844,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,230,230,100
+845,730270000845,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,235,249,88
+846,730270000846,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,210,193,86
+847,730270000847,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,264,270,106
+848,730270000848,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,959,934,365
+849,730270000849,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,386,314,147
+850,730270000850,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,131,139,57
+851,730270000851,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,198,200,81
+852,730270000852,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,222,189,95
+853,730270000853,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,576,398,213
+854,730270000854,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,243,285,100
+855,730270000855,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,256,217,106
+856,730270000856,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,248,183,90
+857,730270000857,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,178,173,77
+858,730270000858,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,148,144,59
+859,730270000859,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,104,96,44
+860,730270000860,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,238,229,101
+861,730270000861,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,177,156,71
+862,730270000862,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,115,123,51
+863,730270000863,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.942,Talsano,,1,1,7302710004,127,139,46
+864,730270000864,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,355,313,137
+865,730270000865,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,343,338,125
+866,730270000866,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,364,374,141
+867,730270000867,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.925,Talsano,,1,1,7302710004,253,162,113
+868,730270000868,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.946,Talsano,,1,1,7302710004,260,264,114
+869,730270000869,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.999,Talsano,,1,1,7302710004,52,47,25
+870,730270000870,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.997,Talsano,,1,1,7302710004,332,317,143
+871,730270000871,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,14,13,4
+872,730270000872,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,190,182,76
+873,730270000873,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,81,71,31
+874,730270000874,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,79,4,7302740001,0,0,0
+875,730270000875,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,1141,1147,447
+876,730270000876,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,395,381,141
+877,730270000877,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,2,0,1
+878,730270000878,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,748,726,280
+879,730270000879,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.998,Talsano,,1,1,7302710004,733,996,301
+880,730270000880,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,775,531,315
+881,730270000881,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,1442,1050,578
+882,730270000882,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,1163,1150,452
+883,730270000883,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,171,166,64
+884,730270000884,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,727,711,309
+885,730270000885,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,0,0,0
+886,730270000886,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,300,289,125
+887,730270000887,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,1470,1555,582
+888,730270000888,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,1223,1210,462
+889,730270000889,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,280,290,112
+890,730270000890,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,113,786,50
+891,730270000891,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,194,183,75
+892,730270000892,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,917,552,385
+893,730270000893,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,699,689,306
+894,730270000894,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",0.989,San Vito-Lama-Carelli,,79,4,7302740001,27,26,15
+895,730270000895,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,26,4,7302740001,16,4,8
+896,730270000896,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,353,384,156
+897,730270000897,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,454,466,188
+898,730270000898,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,211,214,88
+899,730270000899,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,348,336,148
+900,730270000900,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,594,826,266
+901,730270000901,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,197,201,92
+902,730270000902,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,168,148,85
+903,730270000903,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,138,138,64
+904,730270000904,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,723,754,278
+905,730270000905,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,280,286,125
+906,730270000906,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",0.996,San Vito-Lama-Carelli,,1,1,7302710004,344,333,152
+907,730270000907,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,267,296,134
+908,730270000908,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",0.992,San Vito-Lama-Carelli,,1,1,7302710004,382,349,188
+909,730270000909,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,237,241,112
+910,730270000910,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,408,457,172
+911,730270000911,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,282,287,124
+912,730270000912,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,413,398,177
+913,730270000913,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,144,122,75
+914,730270000914,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",0.999,San Vito-Lama-Carelli,,1,1,7302710004,238,240,114
+915,730270000915,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,192,175,83
+916,730270000916,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,250,247,106
+917,730270000917,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,504,522,211
+918,730270000918,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,2194,2114,865
+919,730270000919,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,396,387,167
+920,730270000920,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,304,276,121
+921,730270000921,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,416,441,166
+923,730270000923,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,56,4,7302740006,0,0,0
+924,730270000924,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,1,1,7302715706,13,11,8
+925,730270000925,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,28,0,10
+926,730270000926,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,1,1,7302715706,16,18,8
+927,730270000927,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.978,Isole amministrative,,1,1,7302710007,11,7,9
+928,730270000928,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.995,Isole amministrative,,1,1,7302710007,13,13,8
+929,730270000929,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,1,1,7302710005,17,16,10
+930,730270000930,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740007,13,13,3
+931,730270000931,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,68,4,7302740005,2,2,1
+932,730270000932,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,64,4,7302740003,0,0,0
+933,730270000933,1,Paolo VI,,0.0,Isole amministrative,,26,4,7302740008,0,0,0
+934,730270000934,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740009,0,0,0
+935,730270000935,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,1,1,7302710007,12,11,5
+936,730270000936,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,761,812,278
+937,730270000937,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,1,1,7302710005,12,8,7
+940,730270000940,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,65,4,7302740007,0,0,0
+941,730270000941,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740007,2,2,2
+942,730270000942,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,65,4,7302740007,2,2,1
+943,730270000943,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,65,4,7302740007,4,4,1
+944,730270000944,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740007,2,8,1
+945,730270000945,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740007,0,0,0
+946,730270000946,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,65,4,7302740007,0,0,0
+947,730270000947,1,Paolo VI,Talsano e Isole amministrative,0.978,Isole amministrative,,21,4,7302740007,0,0,0
+948,730270000948,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740007,0,0,0
+949,730270000949,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740007,3,0,2
+950,730270000950,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,26,4,7302740007,0,0,0
+952,730270000952,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,694,673,307
+953,730270000953,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,276,263,120
+954,730270000954,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,211,250,96
+955,730270000955,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,1117,1075,427
+956,730270000956,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,572,532,236
+957,730270000957,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,244,230,94
+983,730270000983,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1108,730270001108,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,80,141,37
+1483,730270001483,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,3,7302730004,0,0,0
+1511,730270001511,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,0,0,0
+1512,730270001512,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,55,3,7302730007,0,0,0
+1514,730270001514,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,26,4,7302740001,0,0,0
+1516,730270001516,5,Montegranaro-Salinella,Talsano e Isole amministrative,0.999,Talsano,la circoscrizione ufficiale è «Montegranaro-Salinella»,1,1,7302710004,496,513,213
+1518,730270001518,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,2,7302720006,111,116,53
+1519,730270001519,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,64,58,29
+1522,730270001522,1,Paolo VI,Paolo VI,1.0,Paolo VI,,55,3,7302730006,0,0,0
+1523,730270001523,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,65,4,7302740001,2,2,2
+1524,730270001524,4,Tre Carrare-Solito,Solito Corvisea,0.998,Solito-Corvisea,,62,4,7302740001,1,1,1
+1526,730270001526,6,Talsano-San Vito-Lama,Solito Corvisea,0.671,Solito-Corvisea,solo il 67% dell'area ricade nel quartiere della coorte; la circoscrizione ufficiale è «Talsano-San Vito-Lama»,62,4,7302740001,8,2,4
+1527,730270001527,1,Paolo VI,Paolo VI,1.0,Paolo VI,,68,4,7302740001,0,11,0
+1528,730270001528,1,Paolo VI,Paolo VI,1.0,Paolo VI,,26,4,7302740001,17,10,8
+1529,730270001529,1,Paolo VI,Paolo VI,1.0,Paolo VI,,16,3,7302730005,0,0,0
+1532,730270001532,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,65,4,7302740001,32,38,14
+1533,730270001533,1,Paolo VI,Paolo VI,1.0,Paolo VI,,65,4,7302740001,12,15,3
+1535,730270001535,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,2,7302720007,42,44,17
+1539,730270001539,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,6,3,2
+1546,730270001546,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,8,8,1
+1547,730270001547,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,63,4,7302740002,9,12,6
+1548,730270001548,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,63,4,7302740002,0,0,0
+1552,730270001552,3,Città Vecchia-Borgo,,0.0,Isole Cheradi,,26,4,7302740004,0,0,0
+1559,730270001559,3,Città Vecchia-Borgo,,0.0,Isole Cheradi,,8,4,7302740010,0,0,0
+1560,730270001560,1,Paolo VI,Talsano e Isole amministrative,0.0,Isole amministrative,,64,4,7302740007,0,0,0
+1561,730270001561,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,1,7302710004,0,0,0
+1569,730270001569,1,Paolo VI,Paolo VI,1.0,Paolo VI,,55,3,7302730006,0,0,0
+1570,730270001570,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,82,78,29
+1575,730270001575,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,1,1,7302710004,210,217,100
+1579,730270001579,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,0,3,0
+1580,730270001580,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,1,1,7302710004,3,0,2
+1581,730270001581,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,68,4,7302740007,0,0,0
+1582,730270001582,1,Paolo VI,Talsano e Isole amministrative,0.946,Isole amministrative,,65,4,7302740007,0,0,0
+1583,730270001583,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,0,0,0
+1584,730270001584,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,26,4,7302740006,39,55,16
+1585,730270001585,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,27,1,7302710004,0,0,0
+1587,730270001587,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,27,1,7302710004,0,0,0
+1588,730270001588,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,5,5,2
+1589,730270001589,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,31,26,12
+1590,730270001590,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,40,38,15
+1591,730270001591,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,36,26,17
+1592,730270001592,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,1,1,7302710001,39,35,19
+1593,730270001593,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Lido Azzurro,,10,1,7302710001,0,0,0
+1594,730270001594,1,Paolo VI,Paolo VI,1.0,Paolo VI,,18,1,7302710002,0,0,0
+1595,730270001595,1,Paolo VI,Paolo VI,1.0,Paolo VI,,5,1,7302710002,0,0,0
+1596,730270001596,1,Paolo VI,Paolo VI,1.0,Paolo VI,,5,1,7302710002,0,0,0
+1598,730270001598,1,Paolo VI,Paolo VI,1.0,Paolo VI,,16,1,7302710002,0,0,0
+1599,730270001599,1,Paolo VI,Paolo VI,1.0,Paolo VI,,5,1,7302710002,0,0,0
+1600,730270001600,1,Paolo VI,Paolo VI,1.0,Paolo VI,,2,1,7302710002,0,0,0
+1601,730270001601,1,Paolo VI,Paolo VI,1.0,Paolo VI,,1,1,7302710002,1,1,1
+1602,730270001602,1,Paolo VI,Paolo VI,1.0,Paolo VI,,16,1,7302710002,0,0,0
+1603,730270001603,1,Paolo VI,Paolo VI,1.0,Paolo VI,,10,1,7302710002,0,0,0
+1604,730270001604,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,53,1,7302710004,0,0,0
+1605,730270001605,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,16,5,8
+1606,730270001606,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,37,1,7302710004,7,4,3
+1607,730270001607,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,1,7302710004,0,0,0
+1608,730270001608,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,16,1,7302710004,0,0,0
+1609,730270001609,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,357,346,134
+1610,730270001610,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,16,1,7302710004,0,0,0
+1611,730270001611,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,1,1,7302710004,95,63,41
+1612,730270001612,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,55,1,7302710004,0,0,0
+1613,730270001613,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,1,7302710004,0,0,0
+1614,730270001614,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,1,7302710004,61,60,28
+1615,730270001615,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,4,1,7302710004,0,0,0
+1616,730270001616,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,2,1,7302710004,0,0,0
+1617,730270001617,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.812,Porto,,6,1,7302710004,0,0,0
+1618,730270001618,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,16,1,7302710004,0,0,0
+1619,730270001619,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,2,1,7302710004,0,0,0
+1620,730270001620,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,2,1,7302710004,0,0,0
+1621,730270001621,3,Città Vecchia-Borgo,Borgo,1.0,Porto,,6,1,7302710004,0,0,0
+1622,730270001622,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,16,1,7302710004,0,3,0
+1623,730270001623,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,0,0,0
+1624,730270001624,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,31,1,7302710004,0,0,0
+1625,730270001625,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,37,1,7302710004,107,106,51
+1626,730270001626,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,2,1,7302710004,0,0,0
+1627,730270001627,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,31,1,7302710004,0,0,0
+1628,730270001628,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",0.999,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,3,1,7302710004,0,0,0
+1629,730270001629,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,2,1,7302710004,2,2,2
+1630,730270001630,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.941,Città Vecchia,,5,1,7302710004,0,0,0
+1631,730270001631,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,5,1,7302710004,0,0,0
+1632,730270001632,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,37,1,7302710004,0,0,0
+1633,730270001633,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,2,1,7302710004,0,0,0
+1634,730270001634,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,4,1,7302710004,0,0,0
+1635,730270001635,4,Tre Carrare-Solito,Solito Corvisea,0.995,Solito-Corvisea,,36,1,7302710004,0,0,0
+1637,730270001637,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,12,1,7302710004,0,0,0
+1638,730270001638,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,5,1,7302710004,9,9,4
+1639,730270001639,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,2,1,7302710004,0,0,0
+1640,730270001640,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,16,1,7302710004,0,0,0
+1642,730270001642,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,0,0,0
+1643,730270001643,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,79,1,7302710004,0,0,0
+1644,730270001644,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,252,234,101
+1645,730270001645,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,5,1,7302710004,0,0,0
+1646,730270001646,4,Tre Carrare-Solito,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,,5,1,7302710004,0,0,0
+1647,730270001647,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,26,1,7302710004,3,0,1
+1648,730270001648,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,121,110,49
+1649,730270001649,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,79,1,7302710004,0,0,0
+1650,730270001650,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,2,1,7302710004,0,0,0
+1651,730270001651,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,2,1,7302710004,0,0,0
+1652,730270001652,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,16,1,7302710004,0,0,0
+1653,730270001653,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,78,1,7302710004,0,0,0
+1654,730270001654,3,Città Vecchia-Borgo,Borgo,0.578,Borgo,solo il 58% dell'area ricade nel quartiere della coorte,2,1,7302710004,0,1,0
+1655,730270001655,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,16,1,7302710004,0,0,0
+1656,730270001656,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,78,1,7302710004,0,0,0
+1657,730270001657,3,Città Vecchia-Borgo,Italia Montegranaro,1.0,Italia-Montegranaro,la circoscrizione ufficiale è «Città Vecchia-Borgo»,5,1,7302710004,0,0,0
+1658,730270001658,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,2,1,7302710004,0,0,0
+1659,730270001659,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,37,1,7302710004,0,0,0
+1660,730270001660,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,37,1,7302710004,1,0,1
+1661,730270001661,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,37,1,7302710004,0,0,0
+1662,730270001662,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,2,1,7302710004,0,0,0
+1663,730270001663,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,37,1,7302710004,0,0,0
+1664,730270001664,5,Montegranaro-Salinella,Italia Montegranaro,1.0,Italia-Montegranaro,,5,1,7302710004,0,0,0
+1665,730270001665,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,18,1,7302710004,2,2,1
+1666,730270001666,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,5,1,7302710004,0,0,0
+1667,730270001667,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,2,1,7302710004,0,0,0
+1668,730270001668,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,16,1,7302710004,0,0,0
+1669,730270001669,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,9,1,7302710004,0,0,0
+1670,730270001670,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,16,1,7302710004,0,0,0
+1671,730270001671,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,37,1,7302710004,16,14,0
+1672,730270001672,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,16,1,7302710004,0,0,0
+1673,730270001673,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,152,142,60
+1674,730270001674,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,172,158,66
+1675,730270001675,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,37,1,7302710004,0,2,0
+1676,730270001676,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,37,1,7302710004,14,14,8
+1677,730270001677,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,5,1,7302710004,0,0,0
+1678,730270001678,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,435,431,184
+1679,730270001679,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,26,21,12
+1680,730270001680,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,55,1,7302710004,0,0,0
+1681,730270001681,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,16,1,7302710004,0,0,0
+1682,730270001682,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,254,247,113
+1683,730270001683,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,16,1,7302710004,0,0,0
+1684,730270001684,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,5,1,7302710004,0,0,0
+1685,730270001685,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,37,1,7302710004,0,0,0
+1686,730270001686,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,5,1,7302710004,0,0,0
+1687,730270001687,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,2,1,7302710004,0,0,0
+1688,730270001688,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,37,1,7302710004,0,0,0
+1689,730270001689,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,519,717,183
+1690,730270001690,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,491,482,219
+1691,730270001691,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,37,1,7302710004,0,0,0
+1692,730270001692,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,37,1,7302710004,2,1,1
+1693,730270001693,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,319,303,145
+1694,730270001694,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,1,7302710004,109,104,47
+1695,730270001695,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,1,1,7302710004,279,267,126
+1696,730270001696,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,36,2,7302720003,0,0,0
+1697,730270001697,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,2,7302720003,6,6,3
+1698,730270001698,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1699,730270001699,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,10,3,7302730001,0,0,0
+1700,730270001700,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,10,3,7302730001,0,0,0
+1701,730270001701,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1702,730270001702,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1703,730270001703,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,36,3,7302730001,0,0,0
+1704,730270001704,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1705,730270001705,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,36,3,7302730001,0,0,0
+1706,730270001706,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,10,3,7302730001,0,0,0
+1707,730270001707,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1708,730270001708,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,36,3,7302730001,0,0,0
+1709,730270001709,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,9,9,4
+1710,730270001710,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1712,730270001712,1,Paolo VI,Paolo VI,1.0,Paolo VI,,10,3,7302730006,0,0,0
+1713,730270001713,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.999,Tamburi,,36,3,7302730008,0,0,0
+1714,730270001714,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,3,7302730008,0,0,0
+1715,730270001715,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,3,7302730008,0,0,0
+1716,730270001716,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1717,730270001717,1,Paolo VI,Paolo VI,1.0,Paolo VI,,12,4,7302740001,3,3,1
+1718,730270001718,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1719,730270001719,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1720,730270001720,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1721,730270001721,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1722,730270001722,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1723,730270001723,1,Paolo VI,Paolo VI,1.0,Paolo VI,,28,4,7302740001,0,0,0
+1724,730270001724,1,Paolo VI,Paolo VI,1.0,Paolo VI,,12,4,7302740001,0,0,0
+1725,730270001725,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1726,730270001726,1,Paolo VI,Paolo VI,1.0,Paolo VI,,26,4,7302740001,0,0,0
+1727,730270001727,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1728,730270001728,1,Paolo VI,Paolo VI,1.0,Paolo VI,,28,4,7302740001,0,0,0
+1729,730270001729,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1730,730270001730,1,Paolo VI,Paolo VI,1.0,Paolo VI,,28,4,7302740001,10,9,4
+1732,730270001732,1,Paolo VI,Paolo VI,1.0,Paolo VI,,10,4,7302740001,0,0,0
+1733,730270001733,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,62,4,7302740001,0,0,0
+1734,730270001734,1,Paolo VI,Paolo VI,1.0,Paolo VI,,68,4,7302740001,0,0,0
+1735,730270001735,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.999,Tamburi,,10,4,7302740001,0,0,0
+1736,730270001736,1,Paolo VI,Paolo VI,1.0,Paolo VI,,28,4,7302740001,0,0,0
+1737,730270001737,1,Paolo VI,Paolo VI,1.0,Paolo VI,,68,4,7302740001,12,16,7
+1738,730270001738,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,33,4,7302740001,0,0,0
+1739,730270001739,1,Paolo VI,Paolo VI,1.0,Paolo VI,,10,4,7302740001,0,0,0
+1740,730270001740,1,Paolo VI,Paolo VI,1.0,Paolo VI,,26,4,7302740001,0,0,0
+1741,730270001741,1,Paolo VI,Paolo VI,1.0,Paolo VI,,64,4,7302740001,0,0,0
+1742,730270001742,1,Paolo VI,Paolo VI,1.0,Paolo VI,,10,4,7302740001,0,0,0
+1743,730270001743,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,33,4,7302740001,0,0,0
+1744,730270001744,1,Paolo VI,Paolo VI,0.972,Paolo VI,,36,4,7302740001,0,0,0
+1745,730270001745,2,Tamburi-Lido Azzurro,Paolo VI,1.0,Paolo VI,la circoscrizione ufficiale è «Tamburi-Lido Azzurro»,21,4,7302740001,0,0,0
+1746,730270001746,2,Tamburi-Lido Azzurro,Paolo VI,1.0,Paolo VI,la circoscrizione ufficiale è «Tamburi-Lido Azzurro»,68,4,7302740001,0,0,0
+1747,730270001747,1,Paolo VI,Paolo VI,1.0,Paolo VI,,68,4,7302740001,0,0,0
+1748,730270001748,1,Paolo VI,Paolo VI,1.0,Paolo VI,,28,4,7302740001,0,0,0
+1749,730270001749,1,Paolo VI,Paolo VI,1.0,Paolo VI,,25,4,7302740001,3,3,1
+1750,730270001750,1,Paolo VI,Paolo VI,1.0,Paolo VI,,62,4,7302740001,0,0,0
+1751,730270001751,1,Paolo VI,Paolo VI,1.0,Paolo VI,,68,4,7302740001,0,0,0
+1752,730270001752,1,Paolo VI,Paolo VI,1.0,Paolo VI,,64,4,7302740001,0,0,0
+1753,730270001753,1,Paolo VI,Paolo VI,1.0,Paolo VI,,50,4,7302740001,0,0,0
+1754,730270001754,1,Paolo VI,Paolo VI,1.0,Paolo VI,,12,4,7302740001,0,0,0
+1755,730270001755,1,Paolo VI,Paolo VI,0.94,Paolo VI,,10,4,7302740001,0,0,0
+1756,730270001756,1,Paolo VI,Paolo VI,1.0,Paolo VI,,30,4,7302740001,0,0,0
+1757,730270001757,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.63,Tamburi,solo il 63% dell'area ricade nel quartiere della coorte,10,4,7302740001,0,0,0
+1758,730270001758,2,Tamburi-Lido Azzurro,Paolo VI,0.542,Paolo VI,solo il 54% dell'area ricade nel quartiere della coorte; la circoscrizione ufficiale è «Tamburi-Lido Azzurro»,62,4,7302740001,0,0,0
+1759,730270001759,1,Paolo VI,Paolo VI,1.0,Paolo VI,,8,4,7302740001,12,12,3
+1760,730270001760,1,Paolo VI,Paolo VI,0.952,Paolo VI,,68,4,7302740001,1,1,0
+1761,730270001761,1,Paolo VI,Paolo VI,1.0,Paolo VI,,12,4,7302740001,0,0,0
+1762,730270001762,1,Paolo VI,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,la circoscrizione ufficiale è «Paolo VI»,62,4,7302740001,0,0,0
+1763,730270001763,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740001,0,0,0
+1764,730270001764,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740001,0,0,0
+1765,730270001765,1,Paolo VI,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,la circoscrizione ufficiale è «Paolo VI»,68,4,7302740001,0,0,0
+1766,730270001766,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,36,4,7302740001,0,0,0
+1767,730270001767,1,Paolo VI,Paolo VI,1.0,Paolo VI,,62,4,7302740001,0,0,0
+1768,730270001768,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,36,4,7302740001,0,0,0
+1769,730270001769,1,Paolo VI,Paolo VI,0.0,Acque (Mar Piccolo e saline),,23,4,7302740001,0,0,0
+1770,730270001770,1,Paolo VI,Paolo VI,1.0,Paolo VI,,56,4,7302740001,0,0,0
+1771,730270001771,1,Paolo VI,Paolo VI,1.0,Paolo VI,,36,4,7302740001,0,0,0
+1772,730270001772,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,36,4,7302740001,0,0,0
+1773,730270001773,1,Paolo VI,Paolo VI,1.0,Paolo VI,,23,4,7302740001,0,0,0
+1774,730270001774,1,Paolo VI,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.001,Acque (Mar Piccolo e saline),,23,4,7302740001,0,0,0
+1775,730270001775,1,Paolo VI,Paolo VI,0.98,Paolo VI,,68,4,7302740001,0,0,0
+1776,730270001776,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,36,4,7302740001,0,0,0
+1777,730270001777,1,Paolo VI,Paolo VI,1.0,Paolo VI,,23,4,7302740001,0,0,0
+1778,730270001778,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,36,4,7302740001,0,0,0
+1779,730270001779,1,Paolo VI,Paolo VI,0.809,Paolo VI,,26,4,7302740001,0,0,0
+1780,730270001780,4,Tre Carrare-Solito,Solito Corvisea,0.996,Solito-Corvisea,,53,4,7302740001,0,0,0
+1781,730270001781,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740001,0,0,0
+1782,730270001782,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740001,0,0,0
+1783,730270001783,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740001,0,0,0
+1784,730270001784,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,5,4,7302740001,0,0,0
+1785,730270001785,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,12,4,7302740001,2,5,1
+1786,730270001786,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,36,4,7302740001,0,0,0
+1787,730270001787,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,12,4,7302740001,0,0,0
+1788,730270001788,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,12,4,7302740001,0,0,0
+1789,730270001789,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,36,4,7302740001,0,0,0
+1790,730270001790,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,12,4,7302740001,0,0,0
+1791,730270001791,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,12,4,7302740001,0,0,0
+1792,730270001792,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,24,2,7302723108,0,2,0
+1793,730270001793,6,Talsano-San Vito-Lama,Solito Corvisea,1.0,Solito-Corvisea,la circoscrizione ufficiale è «Talsano-San Vito-Lama»,12,4,7302740001,7,5,5
+1794,730270001794,6,Talsano-San Vito-Lama,Solito Corvisea,0.195,Solito-Corvisea,solo il 20% dell'area ricade nel quartiere della coorte; la circoscrizione ufficiale è «Talsano-San Vito-Lama»,28,4,7302740001,0,0,0
+1795,730270001795,6,Talsano-San Vito-Lama,Solito Corvisea,1.0,Solito-Corvisea,la circoscrizione ufficiale è «Talsano-San Vito-Lama»,30,4,7302740001,0,0,0
+1796,730270001796,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.999,Talsano,,65,4,7302740001,0,0,0
+1797,730270001797,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,26,4,7302740001,0,0,0
+1798,730270001798,6,Talsano-San Vito-Lama,Solito Corvisea,1.0,Solito-Corvisea,la circoscrizione ufficiale è «Talsano-San Vito-Lama»,12,4,7302740001,17,10,7
+1799,730270001799,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1800,730270001800,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1801,730270001801,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,0,0,0
+1802,730270001802,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,0,0,0
+1803,730270001803,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1804,730270001804,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.0,Talsano,solo il 0% dell'area ricade nel quartiere della coorte,26,4,7302740001,0,0,0
+1805,730270001805,5,Montegranaro-Salinella,Talsano e Isole amministrative,1.0,Talsano,la circoscrizione ufficiale è «Montegranaro-Salinella»,26,4,7302740001,0,0,0
+1806,730270001806,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,65,4,7302740001,0,0,0
+1807,730270001807,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,64,4,7302740001,0,0,0
+1808,730270001808,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,12,4,7302740001,0,0,0
+1809,730270001809,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1810,730270001810,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1811,730270001811,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,64,4,7302740001,0,0,0
+1812,730270001812,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1813,730270001813,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,12,4,7302740001,0,0,0
+1814,730270001814,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1815,730270001815,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,30,4,7302740001,0,0,0
+1816,730270001816,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,65,4,7302740001,0,0,0
+1817,730270001817,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,65,4,7302740001,0,0,0
+1818,730270001818,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,65,4,7302740001,3,0,1
+1819,730270001819,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,65,4,7302740001,0,0,0
+1820,730270001820,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,3,2,1
+1821,730270001821,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,65,4,7302740001,0,0,0
+1822,730270001822,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.923,Talsano,,26,4,7302740001,0,0,0
+1823,730270001823,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",0.928,San Vito-Lama-Carelli,,79,4,7302740001,0,0,0
+1824,730270001824,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.971,Talsano,,53,4,7302740001,0,0,0
+1825,730270001825,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,30,4,7302740002,0,0,0
+1826,730270001826,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.985,Tamburi,,36,4,7302740002,0,0,0
+1827,730270001827,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740002,0,0,0
+1828,730270001828,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,65,4,7302740002,0,0,0
+1829,730270001829,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.995,Tamburi,,36,4,7302740002,0,0,0
+1830,730270001830,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,99,4,7302740002,0,0,0
+1831,730270001831,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.999,Tamburi,,63,4,7302740002,0,0,0
+1832,730270001832,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740002,5,6,2
+1833,730270001833,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740002,0,0,0
+1834,730270001834,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,63,4,7302740002,0,0,0
+1835,730270001835,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,36,4,7302740002,0,1,0
+1836,730270001836,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740002,0,0,0
+1837,730270001837,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740002,0,0,0
+1838,730270001838,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740002,0,0,0
+1839,730270001839,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740002,0,0,0
+1840,730270001840,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,26,4,7302740002,0,0,0
+1841,730270001841,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740002,0,0,0
+1842,730270001842,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740002,0,0,0
+1843,730270001843,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",0.933,Tamburi,,56,4,7302740002,0,0,0
+1844,730270001844,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740002,0,0,0
+1845,730270001845,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740002,0,0,0
+1846,730270001846,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740002,0,0,0
+1847,730270001847,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740002,0,0,0
+1848,730270001848,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,4,7302740002,0,0,0
+1849,730270001849,3,Città Vecchia-Borgo,,0.0,Isole Cheradi,,56,4,7302740004,0,0,0
+1850,730270001850,3,Città Vecchia-Borgo,,0.0,Isole Cheradi,,56,4,7302740004,0,0,0
+1851,730270001851,5,Montegranaro-Salinella,Italia Montegranaro,0.025,Porto,,6,4,7302740006,156,396,61
+1852,730270001852,5,Montegranaro-Salinella,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,la circoscrizione ufficiale è «Montegranaro-Salinella»,56,4,7302740006,0,0,0
+1853,730270001853,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,25,4,7302740006,0,0,0
+1854,730270001854,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",0.949,San Vito-Lama-Carelli,,56,4,7302740006,0,0,0
+1855,730270001855,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,50,4,7302740006,0,0,0
+1856,730270001856,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,25,4,7302740006,33,33,17
+1857,730270001857,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,25,4,7302740006,29,29,17
+1858,730270001858,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",0.972,Porto,,6,4,7302740006,0,0,0
+1859,730270001859,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,22,4,7302740006,0,0,0
+1860,730270001860,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,1,4,7302740006,29,17,14
+1861,730270001861,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,28,4,7302740006,0,0,0
+1862,730270001862,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,79,4,7302740006,14,17,6
+1863,730270001863,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,26,4,7302740006,0,0,0
+1864,730270001864,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1865,730270001865,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1866,730270001866,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,28,4,7302740007,0,0,0
+1867,730270001867,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,23,4,7302740007,0,0,0
+1868,730270001868,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1869,730270001869,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1870,730270001870,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,65,4,7302740007,8,4,2
+1871,730270001871,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,36,4,7302740007,0,0,0
+1872,730270001872,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,21,4,7302740007,0,0,0
+1873,730270001873,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1874,730270001874,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,21,4,7302740007,0,0,0
+1875,730270001875,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,63,4,7302740007,0,1,0
+1876,730270001876,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1877,730270001877,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1878,730270001878,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1879,730270001879,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1880,730270001880,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1881,730270001881,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1882,730270001882,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,30,4,7302740007,0,0,0
+1883,730270001883,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,64,4,7302740007,0,0,0
+1884,730270001884,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,65,4,7302740007,0,0,0
+1885,730270001885,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,65,4,7302740007,0,0,0
+1886,730270001886,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,63,4,7302740007,0,0,0
+1887,730270001887,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Isole amministrative,,68,4,7302740007,0,0,0
+1888,730270001888,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,0.998,Isole amministrative,,68,4,7302740007,1,1,1
+1889,730270001889,1,Paolo VI,,0.0,Isole amministrative,,65,4,7302740008,0,0,0
+1890,730270001890,1,Paolo VI,,0.0,Isole amministrative,,10,4,7302740008,0,0,0
+1891,730270001891,1,Paolo VI,,0.0,Isole amministrative,,26,4,7302740008,0,0,0
+1892,730270001892,1,Paolo VI,,0.0,Isole amministrative,,36,4,7302740008,0,0,0
+1893,730270001893,1,Paolo VI,,0.0,Isole amministrative,,26,4,7302740008,0,0,0
+1894,730270001894,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,12,4,7302740001,0,0,0
+1895,730270001895,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,8,4,7302740001,2,1,1
+1896,730270001896,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,16,1,7302710004,0,0,0
+1897,730270001897,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,16,1,7302710004,0,9,0
+1898,730270001898,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,16,1,7302710004,0,0,0
+1899,730270001899,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,16,1,7302710004,4,3,1
+1900,730270001900,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,8,1,7302710004,3,2,0
+1901,730270001901,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,9,1,7302710004,0,0,0
+1902,730270001902,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,37,1,7302710004,0,0,0
+1903,730270001903,1,Paolo VI,Talsano e Isole amministrative,1.0,Isole amministrative,,21,4,7302740007,0,0,0
+1904,730270001904,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,25,1,7302710004,5,3,3
+1905,730270001905,6,Talsano-San Vito-Lama,"San Vito, Lama, Carelli",1.0,San Vito-Lama-Carelli,,27,1,7302710004,0,0,0
+1907,730270001907,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,30,3,7302730001,0,0,0
+1908,730270001908,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,31,1,7302710004,0,0,0
+1909,730270001909,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,2,1,7302710004,0,0,0
+1910,730270001910,3,Città Vecchia-Borgo,Borgo,1.0,Borgo,,31,1,7302710004,3,3,0
+1912,730270001912,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,50,4,7302740002,0,0,0
+1913,730270001913,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,1,7302710004,0,0,0
+1914,730270001914,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,10,1,7302710004,0,0,0
+1915,730270001915,3,Città Vecchia-Borgo,Borgo,0.99,Borgo,,56,1,7302710004,0,0,0
+1917,730270001917,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Area industriale,,12,3,7302730001,0,0,0
+1918,730270001918,2,Tamburi-Lido Azzurro,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Tamburi,,19,3,7302730002,0,0,0
+1919,730270001919,1,Paolo VI,,0.0,Porto,,6,4,7302740001,0,0,0
+1920,730270001920,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,5,1,7302710004,0,0,0
+1921,730270001921,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,37,1,7302710004,0,0,0
+1922,730270001922,5,Montegranaro-Salinella,Salinella,1.0,Salinella,,16,1,7302710004,72,60,28
+1923,730270001923,4,Tre Carrare-Solito,Solito Corvisea,1.0,Solito-Corvisea,,1,1,7302710004,80,71,39
+1924,730270001924,3,Città Vecchia-Borgo,"Tre Carrare, Battisti",1.0,Tre Carrare-Battisti,la circoscrizione ufficiale è «Città Vecchia-Borgo»,8,1,7302710004,83,63,45
+1925,730270001925,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,0,0,0
+1926,730270001926,6,Talsano-San Vito-Lama,Talsano e Isole amministrative,1.0,Talsano,,26,4,7302740001,0,0,0
+8888888,730278888888,3,Città Vecchia-Borgo,"Tamburi, Isola, Porta Napoli, Lido Azzurro",1.0,Città Vecchia,,100,1,7302710004,80,0,75

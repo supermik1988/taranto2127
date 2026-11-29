@@ -1,0 +1,800 @@
+{
+  "versione": "2026-11-29",
+  "descrizione": "Quartieri e zone del Comune di Taranto proposti per TARANTO2127. Regola e confini dubbi in ricerca/dati/quartieri/README.md.",
+  "fonti": {
+    "istat-basi-2021": {
+      "titolo": "Basi territoriali 2021 (sezioni di censimento, località, aree sub-comunali), Puglia",
+      "ente": "ISTAT",
+      "anno": 2021,
+      "link": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/R16_21.zip",
+      "licenza": "CC BY 4.0 (note legali ISTAT)",
+      "file_originale": "dati-originali/istat/R16_21.zip"
+    },
+    "istat-basi-2001": {
+      "titolo": "Basi territoriali 2001 (sezioni di censimento), Puglia",
+      "ente": "ISTAT",
+      "anno": 2001,
+      "link": "https://www.istat.it/storage/cartografia/basi_territoriali/WGS_84_UTM/2001/R16_01_WGS84.zip",
+      "licenza": "CC BY 4.0 (note legali ISTAT)",
+      "file_originale": "dati-originali/istat/R16_01.zip"
+    },
+    "istat-sezioni-2021": {
+      "titolo": "Censimento permanente: indicatori per sezione di censimento 2021, Puglia (P1 = residenti)",
+      "ente": "ISTAT",
+      "anno": 2021,
+      "link": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip",
+      "licenza": "CC BY 4.0 (note legali ISTAT)",
+      "file_originale": "dati-originali/istat/sezioni_dati/R16_indicatori_2021_sezioni.xlsx"
+    },
+    "istat-sezioni-2023": {
+      "titolo": "Censimento permanente: dati per sezione di censimento 2023, Puglia (P1 = residenti)",
+      "ente": "ISTAT",
+      "anno": 2023,
+      "link": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip",
+      "licenza": "CC BY 4.0 (note legali ISTAT)",
+      "file_originale": "dati-originali/istat/sezioni_dati/R16_Puglia_2023_sezioni.xlsx"
+    },
+    "coorte-2016": {
+      "titolo": "Studio di coorte sugli effetti delle esposizioni ambientali ed occupazionali sulla morbosità e mortalità della popolazione residente a Taranto. Rapporto conclusivo, Appendice C «Aggregazione dei quartieri» (sezioni di censimento 2001)",
+      "ente": "ARPA Puglia, ASL Taranto, AReS Puglia, DEP Lazio",
+      "anno": 2016,
+      "link": "https://www.peacelink.it/ecologia/docs/5078.pdf",
+      "licenza": "documento pubblico; si usa solo l'elenco delle sezioni per quartiere",
+      "file_originale": "dati-originali/studi/coorte_peacelink_5078.pdf"
+    },
+    "calcolo-quartieri": {
+      "titolo": "Assegnazione delle sezioni 2021 ai quartieri (questo repository)",
+      "ente": "TARANTO2127",
+      "anno": 2026,
+      "link": "ricerca/dati/strumenti/quartieri.py",
+      "licenza": "CC BY-SA 4.0 (contenuti del progetto)"
+    }
+  },
+  "totali_comune": {
+    "residenti_2021": {
+      "valore": 189461,
+      "stima": false,
+      "fonte": "ISTAT, popolazione censita al 31/12/2021, Comune di Taranto (serie ripresa da https://www.tuttitalia.it/puglia/64-taranto/statistiche/popolazione-andamento-demografico/)"
+    },
+    "famiglie_2021": {
+      "valore": 83462,
+      "stima": false,
+      "fonte": "ISTAT, famiglie al 31/12/2021, Comune di Taranto (stessa serie)"
+    },
+    "residenti_2023": {
+      "valore": 187025,
+      "stima": false,
+      "fonte": "ISTAT, popolazione censita al 31/12/2023, Comune di Taranto (stessa serie)"
+    },
+    "sezioni_2021": {
+      "valore": 1322,
+      "stima": false,
+      "fonte": "ISTAT, basi territoriali 2021: righe del Comune 73027 nella tabella SEZ_R16_21"
+    }
+  },
+  "quartieri": [
+    {
+      "id": "tre-carrare-battisti",
+      "nome": "Tre Carrare-Battisti",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Città Vecchia-Borgo",
+        "Tre Carrare-Solito"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 129,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 26412,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 12565,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 26235,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 1.801,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 57,
+        "residenti_2021": 10626,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "talsano",
+      "nome": "Talsano",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Montegranaro-Salinella",
+        "Talsano-San Vito-Lama"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 139,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 25693,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 10388,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 24910,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 33.259,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 3,
+        "residenti_2021": 496,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "italia-montegranaro",
+      "nome": "Italia-Montegranaro",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Città Vecchia-Borgo",
+        "Tre Carrare-Solito",
+        "Montegranaro-Salinella"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 97,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 24894,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 11799,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 24670,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 1.442,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 17,
+        "residenti_2021": 4901,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "borgo",
+      "nome": "Borgo",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Città Vecchia-Borgo"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 137,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 21825,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 11050,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 21490,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 1.371,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 1,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "solito-corvisea",
+      "nome": "Solito-Corvisea",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Tre Carrare-Solito",
+        "Talsano-San Vito-Lama"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 129,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 19748,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 8876,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 19355,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 26.481,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 5,
+        "residenti_2021": 32,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "salinella",
+      "nome": "Salinella",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Montegranaro-Salinella"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 114,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 19567,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 8209,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 18782,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 7.819,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 1,
+        "residenti_2021": 43,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "san-vito-lama-carelli",
+      "nome": "San Vito-Lama-Carelli",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Montegranaro-Salinella",
+        "Talsano-San Vito-Lama"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 67,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 18067,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 7615,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 18595,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 14.419,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 2,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "tamburi",
+      "nome": "Tamburi",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Paolo VI",
+        "Tamburi-Lido Azzurro"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 170,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 14765,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 5938,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 14451,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 21.751,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 3,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "paolo-vi",
+      "nome": "Paolo VI",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Paolo VI",
+        "Tamburi-Lido Azzurro"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 120,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 14338,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 5324,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 14431,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 54.924,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 3,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "citta-vecchia",
+      "nome": "Città Vecchia",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Città Vecchia-Borgo"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 102,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 3139,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 1242,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 2959,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 0.293,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 2,
+        "residenti_2021": 8,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "lido-azzurro",
+      "nome": "Lido Azzurro",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Tamburi-Lido Azzurro"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 31,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 689,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 311,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 600,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 0.556,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "porto",
+      "nome": "Porto",
+      "tipo": "zona",
+      "circoscrizioni": [
+        "Paolo VI",
+        "Tamburi-Lido Azzurro",
+        "Città Vecchia-Borgo",
+        "Montegranaro-Salinella",
+        "Talsano-San Vito-Lama"
+      ],
+      "fonte_confini": [
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 8,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 184,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 72,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 417,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 5.13,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "isole-amministrative",
+      "nome": "Isole amministrative",
+      "tipo": "zona",
+      "circoscrizioni": [
+        "Paolo VI",
+        "Talsano-San Vito-Lama"
+      ],
+      "fonte_confini": [
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 57,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 131,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 69,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 121,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 46.059,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "area-industriale",
+      "nome": "Area industriale",
+      "tipo": "zona",
+      "circoscrizioni": [
+        "Tamburi-Lido Azzurro"
+      ],
+      "fonte_confini": [
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 16,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 9,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 4,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 9,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 12.825,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "acque",
+      "nome": "Acque (Mar Piccolo e saline)",
+      "tipo": "zona",
+      "circoscrizioni": [
+        "Paolo VI"
+      ],
+      "fonte_confini": [
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 2,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 0,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 0,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 0,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 20.633,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "isole-cheradi",
+      "nome": "Isole Cheradi",
+      "tipo": "zona",
+      "circoscrizioni": [
+        "Città Vecchia-Borgo"
+      ],
+      "fonte_confini": [
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 4,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 0,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 0,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 0,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 1.222,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    }
+  ]
+}
