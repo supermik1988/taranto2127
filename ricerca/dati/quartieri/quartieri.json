@@ -500,17 +500,17 @@
         "calcolo-quartieri"
       ],
       "sezioni": {
-        "valore": 102,
+        "valore": 101,
         "stima": false,
         "fonte": "istat-basi-2021"
       },
       "residenti_2021": {
-        "valore": 3139,
+        "valore": 3059,
         "stima": false,
         "fonte": "istat-basi-2021"
       },
       "famiglie_2021": {
-        "valore": 1242,
+        "valore": 1167,
         "stima": false,
         "fonte": "istat-basi-2021"
       },
@@ -790,6 +790,44 @@
         "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      }
+    },
+    {
+      "id": "senza-fissa-dimora",
+      "nome": "Senza fissa dimora (sezione fittizia)",
+      "tipo": "senza-luogo",
+      "circoscrizioni": [
+        "Città Vecchia-Borgo"
+      ],
+      "fonte_confini": [
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 1,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 80,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 75,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 0,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": null,
       "confine_dubbio": {
         "sezioni": 0,
         "residenti_2021": 0,

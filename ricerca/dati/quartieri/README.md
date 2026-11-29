@@ -9,7 +9,8 @@ Compito 1 della scheda dell'analista dei dati. Aggiornato al 29 novembre 2026.
 - Lo **studio di coorte** del 2016 divide la città in **9 quartieri**, ciascuno con l'elenco delle
   sezioni di censimento. Sono più vicini ai nomi che si usano davvero, e la salute per quartiere è
   calcolata proprio su questi.
-- **Proposta: 11 quartieri abitati più 5 zone** (area industriale, porto, Mar Piccolo e saline,
+- **Proposta: 11 quartieri abitati più 5 zone** (più la sezione fittizia dei senza fissa dimora,
+  che non è un luogo) (area industriale, porto, Mar Piccolo e saline,
   isole Cheradi, isole amministrative). Sono i 9 quartieri dello studio di coorte, con la Città
   Vecchia e Lido Azzurro separati dai Tamburi. Ogni sezione di censimento sta in un solo quartiere,
   e la somma fa esattamente il totale del Comune: **189.461 residenti nel 2021, 187.025 nel 2023**.
@@ -68,14 +69,21 @@ ISTAT (è una misura approssimata, segnata come stima nel file).
 | San Vito-Lama-Carelli | Talsano-San Vito-Lama, Montegranaro-Salinella (solo sezioni disabitate) | 18.067 | 18.595 | 67 | 0 |
 | Tamburi | Tamburi-Lido Azzurro, Paolo VI (solo sezioni disabitate) | 14.765 | 14.451 | 170 | 0 |
 | Paolo VI | Paolo VI, Tamburi-Lido Azzurro (solo sezioni disabitate) | 14.338 | 14.431 | 120 | 0 |
-| Città Vecchia | Città Vecchia-Borgo | 3.139 | 2.959 | 102 | 8 |
+| Città Vecchia | Città Vecchia-Borgo | 3.059 | 2.959 | 101 | 8 |
 | Lido Azzurro | Tamburi-Lido Azzurro | 689 | 600 | 31 | 0 |
 | *Zona:* Porto | varie | 184 | 417 | 8 | — |
 | *Zona:* Isole amministrative | Paolo VI, Talsano-San Vito-Lama | 131 | 121 | 57 | — |
 | *Zona:* Area industriale | Tamburi-Lido Azzurro | 9 | 9 | 16 | — |
 | *Zona:* Acque (Mar Piccolo e saline) | Paolo VI | 0 | 0 | 2 | — |
 | *Zona:* Isole Cheradi | Città Vecchia-Borgo | 0 | 0 | 4 | — |
+| *Senza luogo:* senza fissa dimora (sezione fittizia ISTAT) | — | 80 | 0 | 1 | — |
 | **Comune** | | **189.461** | **187.025** | **1.322** | |
+
+La riga «senza fissa dimora» è la sezione fittizia 8888888 in cui l'ISTAT registra le persone
+senza tetto o senza fissa dimora iscritte all'anagrafe: non corrisponde a un luogo, quindi non ha un
+confine sulla mappa e non va attribuita a nessun quartiere. Nel 2023 la sezione non compare.
+*Correzione del 29/11/2026:* nella prima versione queste 80 persone erano finite per errore nella
+Città Vecchia (3.139 invece di 3.059).
 
 Il Mar Grande non è territorio comunale (è mare): non ha sezioni di censimento. Il Mar Piccolo sì
 (2 sezioni, circa 20,6 km²).

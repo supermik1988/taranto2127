@@ -9,7 +9,8 @@
 //     una fonte diversa dalla somma delle sezioni;
 //  4. i numeri di quartieri.json siano proprio la somma delle loro sezioni;
 //  5. ogni numero di quartieri.json abbia una fonte e dica se è una stima;
-//  6. i confini (quartieri.geojson) abbiano un poligono per ogni quartiere, e nessuno in più.
+//  6. i confini (quartieri.geojson) abbiano un poligono per ogni quartiere, e nessuno in più
+//     (tranne la sezione fittizia dei senza fissa dimora, che non ha un luogo).
 // Esce con codice 1 se qualcosa non torna.
 
 import { readFileSync } from 'node:fs';
@@ -122,7 +123,8 @@ for (const [k, f] of Object.entries(dati.fonti))
 
 // 6. Confini.
 const nomiConfini = confini.features.map((f) => f.properties.quartiere);
-for (const n of nomi) if (!nomiConfini.includes(n)) errore(`manca il confine di «${n}»`);
+const senzaLuogo = new Set(dati.quartieri.filter((q) => q.tipo === 'senza-luogo').map((q) => q.nome));
+for (const n of nomi) if (!senzaLuogo.has(n) && !nomiConfini.includes(n)) errore(`manca il confine di «${n}»`);
 for (const n of nomiConfini) if (!nomi.has(n)) errore(`confine di «${n}», che non è in quartieri.json`);
 if (new Set(nomiConfini).size !== nomiConfini.length) errore('un quartiere ha più di un confine');
 
@@ -132,8 +134,9 @@ if (errori.length) {
   process.exit(1);
 }
 const abitati = dati.quartieri.filter((q) => q.tipo === 'quartiere');
+const zone = dati.quartieri.filter((q) => q.tipo === 'zona');
 console.log(
   `Controllo dei quartieri: tutto torna. ${sezioni.length} sezioni, ${abitati.length} quartieri abitati e ` +
-    `${dati.quartieri.length - abitati.length} zone; residenti 2021 ${totali.residenti_2021.valore}, ` +
+    `${zone.length} zone (più ${senzaLuogo.size} voce senza luogo); residenti 2021 ${totali.residenti_2021.valore}, ` +
     `2023 ${totali.residenti_2023.valore}.`,
 );

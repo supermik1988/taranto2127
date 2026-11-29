@@ -175,7 +175,9 @@ TOTALI_COMUNE = {
     ),
 }
 
-ZONE = {"Area industriale", "Porto", "Acque (Mar Piccolo e saline)", "Isole Cheradi", "Isole amministrative"}
+SENZA_DIMORA = "Senza fissa dimora (sezione fittizia)"
+TIPO_FITTIZIA = 100  # sezione 8888888: persone senza tetto o senza fissa dimora, nessun luogo reale
+ZONE = {"Area industriale", "Porto", "Acque (Mar Piccolo e saline)", "Isole Cheradi", "Isole amministrative", SENZA_DIMORA}
 
 
 def ident(nome):
@@ -208,6 +210,8 @@ def carica(percorso, chiave):
 
 def zona_speciale(d):
     """Zone che contano nel gioco ma non sono quartieri abitati. None = quartiere normale."""
+    if int(d["COD_TIPO_S"] or 0) == TIPO_FITTIZIA:
+        return SENZA_DIMORA
     if int(d["COD_ISOLE"] or 0):
         return "Isole Cheradi"
     if int(d["COD_ACQUE"] or 0):
@@ -330,6 +334,8 @@ def main(base):
             residenti_confine_dubbio=sum(x["residenti_2021"] for x in xs if x["confine_dubbio"]),
             superficie_km2=round(geom.area / 1e6, 3),
         )
+        if q == SENZA_DIMORA:
+            continue  # nessun luogo reale: niente confine sulla mappa
         features.append(
             dict(
                 type="Feature",
@@ -346,7 +352,7 @@ def main(base):
             dict(
                 id=ident(q),
                 nome=q,
-                tipo="zona" if q in ZONE else "quartiere",
+                tipo="senza-luogo" if q == SENZA_DIMORA else "zona" if q in ZONE else "quartiere",
                 circoscrizioni=[CIRCOSCRIZIONI[c] for c in v["circoscrizioni"]],
                 fonte_confini=["coorte-2016", "istat-basi-2001", "istat-basi-2021", "calcolo-quartieri"]
                 if q not in ZONE
@@ -355,7 +361,9 @@ def main(base):
                 residenti_2021=dato(v["residenti_2021"], "istat-basi-2021"),
                 famiglie_2021=dato(v["famiglie_2021"], "istat-basi-2021"),
                 residenti_2023=dato(v["residenti_2023"], "istat-sezioni-2023"),
-                superficie_km2=dict(
+                superficie_km2=None
+                if q == SENZA_DIMORA
+                else dict(
                     valore=v["superficie_km2"],
                     stima=True,
                     metodo="area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
