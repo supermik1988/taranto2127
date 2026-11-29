@@ -45,8 +45,9 @@ Altri che lavorano al progetto, in altre chat:
 - Lavori sul ramo `ricerca/dati-citta`, in un clone tuo fuori dalla cartella condivisa
   `D:\NEW FILE\TARANTO2127` (lì non cambi ramo). Non unisci in `main` e non fai push su `main`.
   Prima di ogni push: installazione, controllo dei tipi e `pnpm test` verdi su una copia pulita.
-- **I file originali** (quelli che carica Michele e quelli che scarichi) stanno fuori dal
-  repository, in `D:\NEW FILE\dati-taranto\originali\`. Nel repository entrano solo i dati
+- **I file originali** (quelli che carica Michele e quelli che scarichi) stanno sempre in
+  `D:\NEW FILE\TARANTO2127\dati-originali\`, una cartella che Git ignora: non si aggiungono mai al
+  repository e non si copiano nel tuo clone. Nel repository entrano solo i dati
   elaborati e aggregati, con le fonti. Prima di mettere nel repository una tabella presa da una
   fonte, controlla che la licenza lo permetta, e scrivila.
 - **Niente dati di singole persone.** Solo dati aggregati e pubblici. Se un file caricato
