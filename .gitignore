@@ -11,3 +11,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# File locali di Michele: dati originali e voti, mai nel repository
+dati-originali/
+voti-*.xlsx
