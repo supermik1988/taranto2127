@@ -1,0 +1,54 @@
+{
+ "nota": "Glossario minimo del dialetto tarantino per i cittadini del gioco. Solo parole ed espressioni riportate nelle fonti, con la grafia della fonte. Nessuna voce è ancora stata controllata da un madrelingua: tutte hanno stato \"da_controllare\". Le due voci di Wikipedia rimandano a vocabolari e studi (Gigante 2002, De Vincentiis 1872, De Noto 1897, De Cuia 2003) che non ho ancora consultato direttamente: vedi fonti.md.",
+ "versione": "0.1 (29 novembre 2026)",
+ "fonti": {
+  "WIT": {"titolo": "Dialetto tarantino", "ente": "Wikipedia in italiano", "anno": 2026, "link": "https://it.wikipedia.org/wiki/Dialetto_tarantino", "consultata": "2026-11-29"},
+  "WEN": {"titolo": "Tarantino dialect", "ente": "Wikipedia in inglese", "anno": 2026, "link": "https://en.wikipedia.org/wiki/Tarantino_dialect", "consultata": "2026-11-29"}
+ },
+ "regole_d_uso": [
+  "Si usa la forma esatta della voce: niente plurali, femminili o coniugazioni che il glossario non riporta.",
+  "Le parole singole vanno dentro frasi italiane semplici; le espressioni intere (tipo \"intera\") si possono dire da sole.",
+  "Ogni frase che contiene una voce del glossario ha accanto la traduzione nel campo italiano.",
+  "Mai usare il dialetto per far ridere o per far sembrare il gruppo ignorante."
+ ],
+ "voci": [
+  {"forma": "cchiù", "significato": "più", "tipo": "parola", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "aqquà", "significato": "qui, qua", "tipo": "parola", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "addà", "significato": "lì, là", "tipo": "parola", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "iè", "significato": "è (verbo essere)", "tipo": "parola", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "so'", "significato": "sono (verbo essere)", "tipo": "parola", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "'mbra", "significato": "tra, fra", "tipo": "parola", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "'nu picche", "significato": "un po'", "tipo": "parola", "fonte": "WEN, Adjectives (partitivo)", "stato": "da_controllare"},
+  {"forma": "ajere", "significato": "ieri", "tipo": "parola", "fonte": "WEN, Adjectives (esempio «ajere hagghie accattate ddo' muleddere»)", "stato": "da_controllare"},
+  {"forma": "uagnone", "significato": "ragazzo", "tipo": "parola", "fonte": "WEN, Ca/cu (esempio «sacce ca je 'nu bbuene uagnone»)", "stato": "da_controllare"},
+  {"forma": "'a uagnèdde", "significato": "la ragazza", "tipo": "parola", "fonte": "WIT, Articoli", "stato": "da_controllare"},
+  {"forma": "'a cristiane", "significato": "la signora, la persona", "tipo": "parola", "fonte": "WEN, Pronouns (esempio «'a cristiane c'agghie viste aiere»)", "stato": "da_controllare"},
+  {"forma": "'a cáse", "significato": "la casa", "tipo": "parola", "fonte": "WIT, Geminazione e Plurale", "stato": "da_controllare"},
+  {"forma": "a ccáse", "significato": "a casa", "tipo": "parola", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "'u figghie", "significato": "il figlio", "tipo": "parola", "fonte": "WIT, Plurale", "stato": "da_controllare"},
+  {"forma": "le fíle", "significato": "i figli", "tipo": "parola", "fonte": "WIT, Plurale", "stato": "da_controllare"},
+  {"forma": "'u paíse", "significato": "il paese", "tipo": "parola", "fonte": "WIT, Plurale", "stato": "da_controllare"},
+  {"forma": "'u pertúse", "significato": "il buco", "tipo": "parola", "fonte": "WIT, Plurale", "stato": "da_controllare"},
+  {"forma": "'u chiangóne", "significato": "il macigno", "tipo": "parola", "fonte": "WIT, Plurale", "stato": "da_controllare"},
+  {"forma": "le uáie", "significato": "i guai", "tipo": "parola", "fonte": "WIT, Articoli", "stato": "da_controllare"},
+  {"forma": "luènghe", "significato": "lungo", "tipo": "parola", "fonte": "WIT, Femminile", "stato": "da_controllare"},
+  {"forma": "bèdde", "significato": "bello, bella", "tipo": "parola", "fonte": "WIT, Femminile", "stato": "da_controllare"},
+  {"forma": "muntòne", "significato": "mucchio", "tipo": "parola", "fonte": "WIT, Storia (castiglianismi)", "stato": "da_controllare"},
+  {"forma": "'nànghe", "significato": "voglia", "tipo": "parola", "fonte": "WIT, Storia (grecismi)", "stato": "da_controllare"},
+  {"forma": "salamelìcche", "significato": "convenevoli esagerati", "tipo": "parola", "fonte": "WIT, Storia (Dai Normanni)", "stato": "da_controllare"},
+  {"forma": "accattare", "significato": "comprare", "tipo": "parola", "fonte": "WIT, Storia (Dai Normanni)", "stato": "da_controllare"},
+  {"forma": "tremìndere", "significato": "guardare", "tipo": "parola", "fonte": "WIT, Classificazione (calchi lessicali)", "stato": "da_controllare"},
+  {"forma": "voche", "significato": "vado", "tipo": "parola", "fonte": "WEN, Indicative", "stato": "da_controllare"},
+  {"forma": "veche", "significato": "vedo", "tipo": "parola", "fonte": "WEN, Indicative", "stato": "da_controllare"},
+  {"forma": "stoche", "significato": "sto", "tipo": "parola", "fonte": "WEN, Indicative", "stato": "da_controllare"},
+  {"forma": "hé fatte bbuéne", "significato": "hai fatto bene", "tipo": "intera", "fonte": "WIT, Geminazione", "stato": "da_controllare"},
+  {"forma": "Ce amme a ffa'?", "significato": "Che dobbiamo fare?", "tipo": "intera", "fonte": "WEN, Future (necessità)", "stato": "da_controllare"},
+  {"forma": "vogghie cu mange", "significato": "voglio mangiare", "tipo": "intera", "fonte": "WIT e WEN, Storia", "stato": "da_controllare"},
+  {"forma": "cu tutte ca", "significato": "anche se, con tutto che", "tipo": "parola", "fonte": "WEN, Ca/cu", "stato": "da_controllare"}
+ ],
+ "escluse": [
+  {"forma": "muèrte", "motivo": "«morto»: parola che tocca lutti veri; non la mettiamo in bocca ai cittadini finché un madrelingua non dice come si usa con rispetto"},
+  {"forma": "ste cu avene, dille cu avene", "motivo": "riportate dalla fonte, ma servono poco ai temi del gioco"},
+  {"forma": "scè ô cìneme", "motivo": "esempio di pronuncia; il verbo da solo («scè») non è glossato a parte"}
+ ]
+}

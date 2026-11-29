@@ -94,3 +94,16 @@ Risultati del giro 2 contro il giro 1 in `giro-2/RISULTATI.md`; contro il protot
 
 Ogni giro è in una cartella sua con le istruzioni usate (`giro-1/`, `giro-2/`); `istruzioni.md`
 nella cartella del prototipo è sempre la versione più recente.
+
+## Giro 3 (compito 2: il dialetto)
+
+Due cambiamenti rispetto al giro 2:
+
+- i profili hanno il campo `parla` (`dialetto`, `misto`, `italiano`) con `parla_perche`; il
+  pacchetto dato al modello contiene il glossario di `../dialetto/glossario.json`; le risposte hanno
+  il campo `italiano` con la traduzione. Proposta, regole e dubbi in `../dialetto/PROPOSTA.md`;
+- la regola contro lo schema spostato su «però».
+
+Risultati in `giro-3/RISULTATI.md`. In sintesi: «però» da 27 a 13 frasi; 57 frasi su 200 con
+dialetto, tutte tradotte; nessuna parola fuori dal glossario e nessuna voce in bocca a chi parla
+italiano; decisioni stabili rispetto al giro 2.

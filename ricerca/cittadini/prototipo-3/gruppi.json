@@ -1,5 +1,5 @@
 {
- "nota": "Prototipo 3. Persone e famiglie inventate; luoghi reali. Profili del prototipo 2 con cinque campi nuovi: canali, sente_da, ferita, puo_partire, voce. Numeri di persone come nel prototipo 2 (stime). Giro 2: L10 portato a 300 persone; nuovo campo lessico_tecnico (true solo per chi per mestiere usa parole tecniche).",
+ "nota": "Prototipo 3. Persone e famiglie inventate; luoghi reali. Profili del prototipo 2 con cinque campi nuovi: canali, sente_da, ferita, puo_partire, voce. Numeri di persone come nel prototipo 2 (stime). Giro 2: L10 portato a 300 persone; nuovo campo lessico_tecnico (true solo per chi per mestiere usa parole tecniche). Giro 3: campo parla (dialetto, misto, italiano) proposto dall'istruttore, in attesa del sì di Michele.",
  "quartieri": {
   "tamburi": {
    "nome": "Tamburi",
@@ -32,7 +32,9 @@
      "ferita": "due vicine morte di tumore nel palazzo, i mariti ex operai",
      "puo_partire": "quasi impossibile: pensioni minime, case che nessuno compra",
      "voce": "parlano al plurale («noi del palazzo»), frasi corte, raccontano un fatto visto dal balcone invece di dare un giudizio; nominano i nipoti e la Madonna",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "anziane, licenza media, tre generazioni nel quartiere: in casa e al mercato si parla tarantino"
     },
     {
      "id": "T2",
@@ -61,7 +63,9 @@
      "ferita": "in cassa integrazione dopo 25 anni; due piani di ricollocazione annunciati e mai partiti",
      "puo_partire": "difficile: 50 anni passati, qualcuno pensa al cugino che lavora al Nord",
      "voce": "lessico di fabbrica (turno, reparto, colata, capoturno), frasi dirette, ironia amara, parla a nome dei colleghi",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "ex operai: italiano con i sindacati, tarantino tra colleghi e in reparto"
     },
     {
      "id": "T3",
@@ -84,7 +88,9 @@
      "ferita": "il figlio piccolo ha l'asma: notti al pronto soccorso nei giorni di vento",
      "puo_partire": "possibile: due stipendi pubblici, si può chiedere il trasferimento",
      "voce": "maestra: parla chiaro, come parla ai genitori dei suoi alunni; vuole sapere i fatti ma usa parole di tutti i giorni; quando parla del figlio la frase si accorcia e diventa personale",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "maestra laureata, parla come a scuola; qualche parola tarantina solo con il figlio"
     },
     {
      "id": "T4",
@@ -107,7 +113,9 @@
      "ferita": "contratti di pochi mesi nell'indotto, sempre i primi a essere lasciati a casa",
      "puo_partire": "possibile: si va dove c'è lavoro, al Nord o all'estero",
      "voce": "italiano semplice e corretto, frasi brevi, parla di lavoro, di rispetto e dei bambini nati qui",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "comunità arrivata da poco: italiano imparato da adulti; il dialetto in bocca a loro rischia la macchietta"
     },
     {
      "id": "T5",
@@ -130,7 +138,9 @@
      "ferita": "i cugini partiti per lavoro e mai tornati",
      "puo_partire": "facile: studia già fuori e ha amici a Bologna",
      "voce": "giovane e ironico, frasi spezzate, qualche parola da social, nessuna retorica",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "giovane: italiano, con qualche parola tarantina detta per scherzo o per appartenenza"
     },
     {
      "id": "T6",
@@ -159,7 +169,9 @@
      "ferita": "incassi più che dimezzati da quando gli operai non passano più",
      "puo_partire": "difficile: il negozio è tutto quello che hanno",
      "voce": "conti alla mano: incassi, scontrini, clienti chiamati per nome; pratici, poco teorici",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "commercianti di quartiere da tre generazioni: con i clienti si passa dall'italiano al tarantino"
     },
     {
      "id": "T7",
@@ -184,7 +196,9 @@
      "ferita": "ha denunciato lo stabilimento in cui lavorava; un tumore curato; vent'anni di promesse non mantenute",
      "puo_partire": "no: restare è la sua battaglia",
      "voce": "puntiglioso, cita atti, date e numeri; frasi taglienti ma mai insulti",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "attivista che cita atti e dati: in assemblea parla italiano"
     },
     {
      "id": "T8",
@@ -212,7 +226,9 @@
      "ferita": "il padre malato, turni doppi, bollette arretrate",
      "puo_partire": "difficile: deve restare vicino al padre",
      "voce": "stanca, frasi corte, conti di fine mese; parla del padre e dei turni",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "lavori a turni, licenza media o diploma: italiano al lavoro, tarantino in famiglia"
     },
     {
      "id": "T9",
@@ -240,7 +256,9 @@
      "ferita": "accompagnano troppe famiglie ai funerali e alle visite in ospedale",
      "puo_partire": "no",
      "voce": "calma, parla di persone concrete che conosce (senza nomi), mai di partiti; al plurale",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "parrocchia e volontari, età e studi vari: parlano italiano per farsi capire da tutti"
     },
     {
      "id": "T10",
@@ -264,7 +282,9 @@
      "ferita": "ha lasciato un buon posto a Milano per tornare: una scommessa ancora aperta",
      "puo_partire": "facile: lavora da remoto",
      "voce": "asciutto, fa paragoni con le città dove ha vissuto, ragiona per pro e contro",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "tornato da Milano, lavora con aziende del Nord"
     }
    ]
   },
@@ -298,7 +318,9 @@
      "ferita": "cassa integrazione a rotazione, stipendi che a volte arrivano in ritardo",
      "puo_partire": "difficile: mutuo e figli a scuola; qualcuno ha chiesto il trasferimento al Nord",
      "voce": "parla di turni, mutuo e figli; diretto, un po' sulla difensiva quando si parla della fabbrica",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "operai: tra colleghi e sui gruppi WhatsApp si mescola"
     },
     {
      "id": "P2",
@@ -321,7 +343,9 @@
      "ferita": "cure rimandate per i costi; servizi promessi da anni e mai arrivati",
      "puo_partire": "quasi impossibile: nessun soldo per un affitto altrove",
      "voce": "frasi corte e semplici, molta sfiducia, «noi qua» contro «quelli del Comune»",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "case popolari, licenza media, poca scuola e poca città: il tarantino è la lingua di casa"
     },
     {
      "id": "P3",
@@ -346,7 +370,9 @@
      "ferita": "ha visto i dati del reparto ambiente ignorati per anni",
      "puo_partire": "facile: le sue competenze le chiedono ovunque",
      "voce": "tecnica ma chiara, usa numeri, fa domande precise sul metodo",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "ingegnera, arrivata da fuori (prima generazione nel quartiere)"
     },
     {
      "id": "P4",
@@ -369,7 +395,9 @@
      "ferita": "malattie professionali, colleghi morti negli anni",
      "puo_partire": "no",
      "voce": "ricordi («ai tempi nostri», «quando c'era la fabbrica»), battute da circolo, frasi brevi",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "pensionati ex operai, elementari o medie: al circolo si parla tarantino"
     },
     {
      "id": "P5",
@@ -391,7 +419,9 @@
      "ferita": "sola con due figli e due lavori, nessuno che l'aiuti",
      "puo_partire": "possibile: una sorella a Bologna le ha offerto una stanza",
      "voce": "di corsa, frasi spezzate, pratica: orari, figli, soldi",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "diploma, prima generazione nel quartiere, social: italiano con qualche parola"
     },
     {
      "id": "P6",
@@ -414,7 +444,9 @@
      "ferita": "la scuola lasciata, nel quartiere niente da fare",
      "puo_partire": "facile per chi ha qualcuno fuori, impossibile per gli altri",
      "voce": "gergo giovane, frasi brevissime, ironia e qualche esagerazione",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "ragazzi del campetto: italiano giovane con parole tarantine"
     },
     {
      "id": "P7",
@@ -437,7 +469,9 @@
      "ferita": "fatture del subappalto mai pagate dopo la chiusura",
      "puo_partire": "difficile: la ditta e i clienti sono qui",
      "voce": "da artigiano: fatture, cantieri, tempi; concreto e un po' brusco",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "artigiano: italiano con i clienti, tarantino in cantiere"
     },
     {
      "id": "P8",
@@ -460,7 +494,9 @@
      "ferita": "il lavoro nell'indotto finito da un giorno all'altro",
      "puo_partire": "possibile: l'hanno già fatto una volta",
      "voce": "italiano semplice, frasi brevi; parla di casa, lavoro e scuola dei figli",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "famiglie rumene e albanesi: italiano imparato, niente dialetto per non fare la macchietta"
     },
     {
      "id": "P9",
@@ -485,7 +521,9 @@
      "ferita": "anni di richieste per un autobus e un ambulatorio, quasi sempre ignorate",
      "puo_partire": "no",
      "voce": "da comitato: proposte, richieste formali, misurata ma ferma",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "impiegata pubblica, comitato: italiano"
     },
     {
      "id": "P10",
@@ -508,7 +546,9 @@
      "ferita": "vent'anni di fabbrica; ora una terra con divieti di coltivazione",
      "puo_partire": "no: la terra non si porta via",
      "voce": "immagini della terra e delle stagioni, poche parole, lente",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "ex operaio, terza generazione, campagna"
     }
    ]
   },
@@ -537,7 +577,9 @@
      "ferita": "divieti di vendita delle cozze, raccolti buttati",
      "puo_partire": "difficile: il mestiere è legato a questo mare",
      "voce": "parla di mare, vento, cozze e barche; frasi brusche",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "pescatori e mitilicoltori, quattro generazioni sull'isola: il mestiere si parla in tarantino"
     },
     {
      "id": "C2",
@@ -560,7 +602,9 @@
      "ferita": "figli emigrati, mariti morti dopo anni di fabbrica",
      "puo_partire": "no",
      "voce": "frasi brevissime e devote; parlano dei figli lontani e dei santi",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "anziane dei vicoli, elementari, quattro generazioni"
     },
     {
      "id": "C3",
@@ -588,7 +632,9 @@
      "ferita": "due palazzi che stava restaurando sono crollati",
      "puo_partire": "possibile",
      "voce": "colto e appassionato, immagini di pietre, luce e vicoli",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "restauratore laureato, arrivato da fuori, lavora con i turisti"
     },
     {
      "id": "C4",
@@ -611,7 +657,9 @@
      "ferita": "ordinanze di sgombero già ricevute per le case pericolanti",
      "puo_partire": "quasi impossibile",
      "voce": "difensiva, frasi corte, «a noi nessuno ci pensa»; parla dei figli e della casa",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "famiglie numerose di via Duomo, licenza media, tre generazioni"
     },
     {
      "id": "C5",
@@ -635,7 +683,9 @@
      "ferita": "progetti di rigenerazione dal basso bocciati o lasciati nel cassetto",
      "puo_partire": "facile: lavora con reti europee",
      "voce": "progettuale ma concreta, propone, parla di spazi e di persone",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "architetta, prima generazione, reti europee"
     },
     {
      "id": "C6",
@@ -658,7 +708,9 @@
      "ferita": "inverni vuoti; i clienti dei turni di notte spariti",
      "puo_partire": "difficile: il locale è della famiglia da tre generazioni",
      "voce": "da oste: battuta pronta, parla di coperti, stagioni e tavoli vuoti",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "ristoratore, tre generazioni: tarantino in cucina, italiano con i turisti"
     },
     {
      "id": "C7",
@@ -680,7 +732,9 @@
      "ferita": "il mare come unica strada; i nonni operai",
      "puo_partire": "facile: possono imbarcarsi",
      "voce": "frasi brevi da ragazzi, mare, viaggi, amici",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "ragazzi della scuola nautica, nonni operai: italiano con parole dei nonni"
     },
     {
      "id": "C8",
@@ -703,7 +757,9 @@
      "ferita": "i nomi dei morti letti a ogni processione",
      "puo_partire": "no",
      "voce": "solenne e sobria, memoria e tradizione, poche parole",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "confraternita: riti e preghiere in italiano, ma comunità dell'isola da quattro generazioni"
     },
     {
      "id": "C9",
@@ -726,7 +782,9 @@
      "ferita": "sguardi di sospetto quando le cose vanno male",
      "puo_partire": "possibile",
      "voce": "italiano curato, da mediatore: cerca di tenere insieme le parti",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "mediatore culturale: il suo mestiere è l'italiano chiaro"
     },
     {
      "id": "C10",
@@ -749,7 +807,9 @@
      "ferita": "l'ambulatorio del distretto a rischio chiusura; vede i malati ogni giorno",
      "puo_partire": "no",
      "voce": "pratica, parla di pazienti (senza nomi), prevenzione, orari dell'ambulatorio",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "infermiera: italiano; con i pazienti anziani forse dialetto, ma qui parla al Comune"
     }
    ]
   },
@@ -778,7 +838,9 @@
      "ferita": "saracinesche chiuse lungo la via",
      "puo_partire": "difficile",
      "voce": "da bottega: vetrine, incassi, parcheggi, saldi",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "commercianti del centro, diploma, tre generazioni"
     },
     {
      "id": "B2",
@@ -801,7 +863,9 @@
      "ferita": "figli già partiti per Milano e Roma",
      "puo_partire": "possibile ma non vogliono",
      "voce": "formale e misurata, parla di città, regole e conti pubblici",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "impiegati pubblici e professionisti laureati"
     },
     {
      "id": "B3",
@@ -824,7 +888,9 @@
      "ferita": "nessuna ferita diretta: affitti e poche prospettive",
      "puo_partire": "facile: finita la laurea",
      "voce": "da fuorisede, ironica, paragoni con la città d'origine",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "studenti fuori sede: non sono tarantini"
     },
     {
      "id": "B4",
@@ -847,7 +913,9 @@
      "ferita": "trasferimenti che separano le famiglie",
      "puo_partire": "dipende dai trasferimenti, non da loro",
      "voce": "ordinata, misurata, poche parole, nessun tono polemico",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "famiglie della Marina, arrivate da tutta Italia"
     },
     {
      "id": "B5",
@@ -870,7 +938,9 @@
      "ferita": "la città del boom che hanno visto finire",
      "puo_partire": "no",
      "voce": "colta e un po' nostalgica, frasi lunghe e composte",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "anziani benestanti del lungomare, laureati o diplomati: tengono all'italiano"
     },
     {
      "id": "B6",
@@ -894,7 +964,9 @@
      "ferita": "contratti di sei mesi, colleghi già emigrati",
      "puo_partire": "facile: sta già rispondendo a bandi all'estero",
      "voce": "rigorosa, chiede evidenze, con una rabbia trattenuta",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "ricercatrice, prima generazione"
     },
     {
      "id": "B7",
@@ -916,7 +988,9 @@
      "ferita": "contratti stagionali e ore non pagate",
      "puo_partire": "possibile: amici al Nord",
      "voce": "svelta, gergo da bancone, battute",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "baristi e camerieri giovani, diploma: italiano svelto con parole tarantine"
     },
     {
      "id": "B8",
@@ -944,7 +1018,9 @@
      "ferita": "reparti oncologici pieni, bambini malati visti in corsia",
      "puo_partire": "possibile: offerte da ospedali del Nord",
      "voce": "clinica e misurata, ma racconta fatti visti in reparto",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "medici"
     },
     {
      "id": "B9",
@@ -966,7 +1042,9 @@
      "ferita": "pensioni basse e carovita",
      "puo_partire": "quasi impossibile",
      "voce": "popolare, frasi corte: spesa, bollette, nipoti",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "famiglie dei vicoli dietro il mercato, licenza media, tre generazioni"
     },
     {
      "id": "B10",
@@ -989,7 +1067,9 @@
      "ferita": "traffici del porto crollati con la chiusura",
      "puo_partire": "possibile: possono spostare le aziende",
      "voce": "da manager: investimenti, tempi certi, infrastrutture",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "imprenditori, stampa economica"
     }
    ]
   },
@@ -1018,7 +1098,9 @@
      "ferita": "uno dei due stipendi, quello della fabbrica, perso",
      "puo_partire": "difficile: il mutuo",
      "voce": "familiare, conti di casa, «noi col mutuo»",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "famiglie con villetta, diploma, ex operai"
     },
     {
      "id": "L2",
@@ -1040,7 +1122,9 @@
      "ferita": "olio e vino col sospetto della zona contaminata",
      "puo_partire": "no",
      "voce": "terra, raccolto, prezzi; poche parole",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "agricoltori da quattro generazioni: parlano dialetto, ma quello delle borgate può essere diverso dal tarantino di città; per prudenza «misto» finché un madrelingua di Lama o Talsano non controlla"
     },
     {
      "id": "L3",
@@ -1063,7 +1147,9 @@
      "ferita": "estati rovinate dalle brutte notizie sulla città",
      "puo_partire": "difficile",
      "voce": "commerciale: stagione, prenotazioni, recensioni",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "gestori dei lidi: italiano con i clienti, tarantino tra loro"
     },
     {
      "id": "L4",
@@ -1085,7 +1171,9 @@
      "ferita": "il medico di base andato in pensione senza sostituto",
      "puo_partire": "no",
      "voce": "anziani: ricordi di fabbrica, l'orto, frasi corte",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "dialetto",
+     "parla_perche": "pensionati delle case basse, elementari o medie, molti ex operai: vale la stessa prudenza di L2 sulle borgate"
     },
     {
      "id": "L5",
@@ -1108,7 +1196,9 @@
      "ferita": "tre ore di treno al giorno",
      "puo_partire": "facile",
      "voce": "stanca e ironica, parla di treni, orari, coincidenze",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "giovani pendolari laureati o diplomati, lavorano fuori"
     },
     {
      "id": "L6",
@@ -1130,7 +1220,9 @@
      "ferita": "la palestra della scuola chiusa da anni",
      "puo_partire": "possibile",
      "voce": "da mamma organizzata: propositiva, domande pratiche",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "mamme dell'associazione, chat della scuola: italiano"
     },
     {
      "id": "L7",
@@ -1153,7 +1245,9 @@
      "ferita": "cantieri promessi e mai partiti",
      "puo_partire": "possibile: cantieri al Nord",
      "voce": "da cantiere, frasi secche, parla del mestiere",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "artigiani edili: tarantino in cantiere"
     },
     {
      "id": "L8",
@@ -1176,7 +1270,9 @@
      "ferita": "sono scappati dai Tamburi per l'aria; un familiare malato",
      "puo_partire": "possibile: l'hanno già fatto una volta",
      "voce": "memoria del quartiere lasciato, apprensione",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "misto",
+     "parla_perche": "famiglie venute dai Tamburi: si portano il dialetto del quartiere"
     },
     {
      "id": "L9",
@@ -1199,7 +1295,9 @@
      "ferita": "esercitazioni sul rischio industriale mai finanziate davvero",
      "puo_partire": "no",
      "voce": "da volontario: procedure, sicurezza, tono sobrio",
-     "lessico_tecnico": false
+     "lessico_tecnico": false,
+     "parla": "italiano",
+     "parla_perche": "protezione civile: italiano delle procedure"
     },
     {
      "id": "L10",
@@ -1221,7 +1319,9 @@
      "ferita": "autorizzazioni per i suoi impianti bloccate per anni",
      "puo_partire": "possibile: spostare l'azienda",
      "voce": "rapido, parole di settore ma chiare",
-     "lessico_tecnico": true
+     "lessico_tecnico": true,
+     "parla": "italiano",
+     "parla_perche": "imprenditore laureato di settore"
     }
    ]
   }
