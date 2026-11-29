@@ -88,40 +88,18 @@ mestiere e stanchezza. Le regole:
 - **Niente frasi fatte da comunicato:** «sulla carta», «speriamo bene», «è un passo avanti»,
   «serve un piano serio», «i cittadini vanno ascoltati». Una persona vera dice la cosa
   con le sue parole.
-- Si parla in prima persona, singolare o plurale. Ripetizioni e modi di dire comuni vanno bene.
-
-## Il dialetto tarantino
-
-Il campo `parla` dice come parla il gruppo. Il dialetto sbagliato o da macchietta offende chi lo
-parla davvero: per questo, finché un tarantino non avrà controllato, se ne usa **poco** e solo
-quello del `glossario` che trovi nel pacchetto.
-
-- `parla: "italiano"`: solo italiano. Nessuna parola del glossario.
-- `parla: "misto"`: italiano con **al massimo una** voce del glossario, e non in tutte le frasi:
-  più o meno in una frase su due del gruppo.
-- `parla: "dialetto"`: italiano semplice con **una o due** voci del glossario in quasi ogni frase.
-  Le voci di tipo `"intera"` (per esempio «Ce amme a ffa'?») si possono dire da sole.
-
-Regole per tutti:
-
-- Usa le voci **esattamente** come sono scritte nel glossario: stessa grafia, stessi accenti,
-  stesso apostrofo. Non fare plurali, femminili o verbi che il glossario non riporta.
-- **Non inventare altro dialetto.** Niente parole tarantine che non stanno nel glossario, niente
-  imitazioni della pronuncia (non scrivere «nu» per «un», non togliere le vocali finali).
-- La voce deve stare bene nella frase, come la direbbe davvero quella persona. Se non sta bene,
-  non usarla: meglio una frase in italiano che una frase finta.
-- Mai usare il dialetto per far ridere o per far sembrare il gruppo ignorante.
-- Il campo `italiano` riporta la stessa frase tutta in italiano. Se la frase è già tutta in
-  italiano, `italiano` è uguale a `frase`.
-- Tono sobrio: niente insulti, niente parolacce, nessun nome di persona reale. Malattie e lutti
-  con rispetto: si possono nominare, non si usano per fare effetto.
+- Si parla in prima persona, singolare o plurale, in italiano. Ripetizioni e modi di dire comuni
+  vanno bene.
+- **Il sapore di Taranto viene dalle cose.** Luoghi veri (via,
+  quartiere, Mar Piccolo, il ponte, il mercato), mestieri (il turno, le cozze, il banco, il
+  cantiere), dettagli concreti (la polvere sul balcone, il pronto soccorso, la fattura non pagata).
 
 ## Cosa restituire
 
 Per ogni gruppo e ogni situazione un oggetto, su una riga:
 
 ```json
-{"gruppo":"T1","situazione":"S1","sa":true,"resta":"resta","protesta":"no","fiducia":1,"sostegno":1,"motivo":"...","frase":"...","italiano":"..."}
+{"gruppo":"T1","situazione":"S1","sa":true,"resta":"resta","protesta":"no","fiducia":1,"sostegno":1,"motivo":"...","frase":"..."}
 ```
 
 - `sa`: il valore di `chi_sa`, copiato.
@@ -132,7 +110,6 @@ Per ogni gruppo e ogni situazione un oggetto, su una riga:
 - `motivo`: al massimo 15 parole, la ragione della decisione presa dal profilo (non viene mostrata
   al giocatore: serve a controllare la coerenza).
 - `frase`: al massimo 25 parole, come la direbbe il gruppo.
-- `italiano`: la stessa frase tutta in italiano (uguale a `frase` se non c'è dialetto).
 
 Prima di consegnare, rileggi le frasi del quartiere tutte insieme: se due si somigliano nella
 forma o nell'inizio, riscrivine una.

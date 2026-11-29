@@ -29,18 +29,7 @@ const schema = (t) => /^[^.?!]{0,40}\b(va bene|è giusto|giusto|è bello|bello|b
 const ufficio = /cronoprogramm|criticit|tempistic|monitoragg|\biter\b|valutazione d.impatto|governance|stakeholder|implementa|interlocuzion|sinergi/i;
 const fatte = ["va bene, ma", "è giusto, ma", "è bello, ma", "speriamo bene", "sulla carta", "passo avanti", "piano serio", "vanno ascoltati"];
 const nascostoParole = /autorizzazion|inchiesta|permess|non ho sentito|non so niente|non ne so/i;
-// le misure di lingua si fanno sulla versione italiana (uguale alla frase se non c'è dialetto)
-const T = (x) => x.italiano || x.frase;
-const glossarioFile = path.join(qui, "..", "dialetto", "glossario.json");
-const voci = fs.existsSync(glossarioFile) ? JSON.parse(fs.readFileSync(glossarioFile, "utf8")).voci.map((v) => v.forma) : [];
-const norm = (t) => t.replace(/[’‘]/g, "'");
-const vociIn = (t) => voci.filter((v) => norm(t).toLowerCase().includes(v.toLowerCase()));
-// parole che sembrano dialetto ma non vengono dal glossario: accenti acuti su a/i/u, «gghi», articoli con apostrofo iniziale
-const sospette = (t) => {
-  let r = norm(t);
-  for (const v of vociIn(r)) { const i = r.toLowerCase().indexOf(v.toLowerCase()); if (i >= 0) r = r.slice(0, i) + " " + r.slice(i + v.length); }
-  return r.split(/[\s,.;:!?«»"]+/).filter((w) => /[áíú]|gghi|^'(u|a|nu|na|mbr)/i.test(w) && !/^(po'|d'|l'|un'|all'|dell')/i.test(w));
-};
+const T = (x) => x.frase;
 const nonPuo = (g) => /^(no\b|quasi impossibile)/i.test(g.puo_partire);
 
 function misura(nome, risposte, controllaSa) {
@@ -80,22 +69,6 @@ function misura(nome, risposte, controllaSa) {
   out.troppoLunghe = lung.filter((l) => l > 25).length;
   out.parlaNascostoSenzaSaperlo = risposte.filter((x) => x.situazione === "S2" && !x.sa && nascostoParole.test(T(x))).length;
   out.parteSenzaPoterlo = risposte.filter((x) => x.resta === "parte" && nonPuo(gruppi[x.gruppo])).map((x) => `${x.gruppo}/${x.situazione}`);
-
-  // dialetto
-  if (risposte.some((x) => "italiano" in x)) {
-    const d = { italiano: { n: 0, con: 0 }, misto: { n: 0, con: 0 }, dialetto: { n: 0, con: 0 } };
-    out.dialetto = { per: d, fuoriRegola: [], sospette: [], senzaItaliano: [], italianoConDialetto: [], usate: {} };
-    for (const x of risposte) {
-      const p = gruppi[x.gruppo].parla; if (!p) continue;
-      const v = vociIn(x.frase);
-      d[p].n++; if (v.length) d[p].con++;
-      for (const w of v) out.dialetto.usate[w] = (out.dialetto.usate[w] || 0) + 1;
-      if ((p === "italiano" && v.length) || (p === "misto" && v.length > 1)) out.dialetto.fuoriRegola.push(`${x.gruppo}/${x.situazione} (${p}: ${v.join(", ")})`);
-      for (const w of sospette(x.frase)) out.dialetto.sospette.push(`${x.gruppo}/${x.situazione} «${w}»`);
-      if (typeof x.italiano !== "string" || !x.italiano) out.dialetto.senzaItaliano.push(`${x.gruppo}/${x.situazione}`);
-      else if (vociIn(x.italiano).length) out.dialetto.italianoConDialetto.push(`${x.gruppo}/${x.situazione}`);
-    }
-  }
 
   // validità
   const valori = { resta: ["resta", "ci pensa", "parte"], protesta: ["no", "firma", "piazza"] };
@@ -149,15 +122,3 @@ riga("Errori di formato o di `sa`", (m) => m.errori.length);
 console.log(L.join("\n"));
 if (b.errori.length) console.error("\nErrori dopo:\n" + b.errori.join("\n"));
 
-if (b.dialetto) {
-  const D = b.dialetto, P = [];
-  P.push("", "## Dialetto (solo «dopo»)", "", "| Come parla il gruppo | Frasi | Con almeno una voce del glossario |", "|---|---|---|");
-  for (const [p, v] of Object.entries(D.per)) P.push(`| ${p} | ${v.n} | ${v.con} |`);
-  const elenco = (l) => (l.length ? `${l.length}: ${l.join("; ")}` : "0");
-  P.push("", `- Voci usate: ${Object.entries(D.usate).sort((x, y) => y[1] - x[1]).map(([w, c]) => `«${w}» ${c}`).join(", ") || "nessuna"}`);
-  P.push(`- Fuori regola (voci in bocca a chi parla italiano, o più di una per chi parla misto): ${elenco(D.fuoriRegola)}`);
-  P.push(`- Parole che sembrano dialetto e non stanno nel glossario: ${elenco(D.sospette)}`);
-  P.push(`- Frasi senza traduzione: ${elenco(D.senzaItaliano)}`);
-  P.push(`- Traduzioni che contengono ancora dialetto: ${elenco(D.italianoConDialetto)}`);
-  console.log(P.join("\n"));
-}

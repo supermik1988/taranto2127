@@ -107,3 +107,15 @@ Due cambiamenti rispetto al giro 2:
 Risultati in `giro-3/RISULTATI.md`. In sintesi: «però» da 27 a 13 frasi; 57 frasi su 200 con
 dialetto, tutte tradotte; nessuna parola fuori dal glossario e nessuna voce in bocca a chi parla
 italiano; decisioni stabili rispetto al giro 2.
+
+## Giro 4 (dialetto eliminato)
+
+Il 29 novembre 2026 Michele ha deciso di eliminare il dialetto: il gioco deve servire anche a
+ricerche e studi universitari. Tolti dai profili `parla` e `parla_perche`, dal formato il campo
+`italiano`, dalle istruzioni la sezione sul dialetto. Al suo posto una regola: il sapore di
+Taranto viene da luoghi, mestieri e dettagli concreti. Restano ferite, regola di `sa`,
+`lessico_tecnico`, `voce` e regole contro le frasi tutte uguali. La cartella `../dialetto/` resta
+com'è, accantonata.
+
+Giro di controllo in `giro-4/RISULTATI.md`, contro il giro 2: decisioni stabili; frasi con un
+contrasto da 37 a 22; due punti da 9 a 5; domande 19; parole da ufficio 0; nessuna frase fatta.

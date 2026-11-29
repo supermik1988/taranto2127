@@ -46,11 +46,7 @@ if (isMain) {
       nascosto: s.nascosto,
       chi_sa: Object.fromEntries(q.gruppi.map((g) => [g.id, calcolaSa(g, s).sa])),
     }));
-    const glossarioFile = path.join(qui, "..", "dialetto", "glossario.json");
-    const glossario = fs.existsSync(glossarioFile)
-      ? JSON.parse(fs.readFileSync(glossarioFile, "utf8")).voci.map(({ forma, significato, tipo }) => ({ forma, significato, tipo }))
-      : undefined;
-    const pacchetto = { quartiere: q.nome, contesto: q.contesto, gruppi: q.gruppi, situazioni, glossario };
+    const pacchetto = { quartiere: q.nome, contesto: q.contesto, gruppi: q.gruppi, situazioni };
     fs.writeFileSync(path.join(out, qid + ".json"), JSON.stringify(pacchetto, null, 1) + "\n");
     for (const s of dati.situazioni) {
       for (const g of q.gruppi) {

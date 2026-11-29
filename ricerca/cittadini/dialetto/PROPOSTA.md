@@ -1,3 +1,5 @@
+> **Accantonato il 29 novembre 2026 per decisione di Michele.** Il gioco deve servire anche a ricerche e studi universitari, e il dialetto sarebbe un freno. Il foglio di lettura non va dato a nessuno.
+
 # Il dialetto tarantino nei cittadini — proposta (compito 2)
 
 Stato al 29 novembre 2026. **Niente di questo è ancora approvato da Michele, e nessuna frase è
