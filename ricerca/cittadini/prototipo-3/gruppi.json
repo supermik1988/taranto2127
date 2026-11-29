@@ -1,0 +1,1236 @@
+{
+ "nota": "Prototipo 3. Persone e famiglie inventate; luoghi reali. Profili del prototipo 2 con cinque campi nuovi: canali, sente_da, ferita, puo_partire, voce. Numeri di persone come nel prototipo 2 (stime).",
+ "quartieri": {
+  "tamburi": {
+   "nome": "Tamburi",
+   "contesto": "A ridosso dello stabilimento, i parchi minerali al confine delle case. Aria 35/100, salute 45/100, servizi 40/100. Nei giorni di vento da nord la polvere rossa arriva sui balconi; le scuole a volte chiudono.",
+   "gruppi": [
+    {
+     "id": "T1",
+     "nome": "Rosa e le vicine del palazzo di via Lisippo",
+     "persone": 1800,
+     "eta": "65-80",
+     "lavoro": "pensionate, ex casalinghe e ex impiegate",
+     "studi": "licenza media",
+     "notizie": "TV locale e passaparola al mercato",
+     "stabilimento": "mariti ex operai, due morti di tumore nel palazzo",
+     "salute": "tanti lutti e malattie in famiglia",
+     "generazioni": 3,
+     "valori": "restare dove si è vissuto, la chiesa, i nipoti",
+     "teme": "di morire senza vedere il quartiere pulito",
+     "canali": [
+      "tv_locale",
+      "passaparola",
+      "parrocchia"
+     ],
+     "sente_da": [
+      {
+       "da": "T9",
+       "perche": "don Franco e i volontari passano ogni settimana nel palazzo"
+      }
+     ],
+     "ferita": "due vicine morte di tumore nel palazzo, i mariti ex operai",
+     "puo_partire": "quasi impossibile: pensioni minime, case che nessuno compra",
+     "voce": "parlano al plurale («noi del palazzo»), frasi corte, raccontano un fatto visto dal balcone invece di dare un giudizio; nominano i nipoti e la Madonna"
+    },
+    {
+     "id": "T2",
+     "nome": "Giovanni, ex operaio dell'altoforno",
+     "persone": 2400,
+     "eta": "45-60",
+     "lavoro": "ex operai in cassa integrazione",
+     "studi": "diploma tecnico",
+     "notizie": "gruppi WhatsApp di ex colleghi e sindacato",
+     "stabilimento": "ci ha lavorato 25 anni, orgoglio del mestiere",
+     "salute": "problemi respiratori lievi",
+     "generazioni": 2,
+     "valori": "il lavoro come dignità, la solidarietà tra colleghi",
+     "teme": "di non trovare più un lavoro alla sua età",
+     "canali": [
+      "whatsapp_lavoro",
+      "sindacato",
+      "tv_locale"
+     ],
+     "sente_da": [
+      {
+       "da": "T7",
+       "perche": "Antonio era il suo caporeparto e scrive nel gruppo degli ex colleghi"
+      }
+     ],
+     "ferita": "in cassa integrazione dopo 25 anni; due piani di ricollocazione annunciati e mai partiti",
+     "puo_partire": "difficile: 50 anni passati, qualcuno pensa al cugino che lavora al Nord",
+     "voce": "lessico di fabbrica (turno, reparto, colata, capoturno), frasi dirette, ironia amara, parla a nome dei colleghi"
+    },
+    {
+     "id": "T3",
+     "nome": "Marta, maestra e madre di due bambini",
+     "persone": 1500,
+     "eta": "30-45",
+     "lavoro": "insegnanti, infermiere, impiegate",
+     "studi": "laurea",
+     "notizie": "giornali online e social",
+     "stabilimento": "nessuno in famiglia ci lavora",
+     "salute": "il figlio piccolo ha l'asma",
+     "generazioni": 2,
+     "valori": "la salute dei figli prima di tutto, fiducia nei dati",
+     "teme": "che i figli si ammalino",
+     "canali": [
+      "giornale_online",
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "il figlio piccolo ha l'asma: notti al pronto soccorso nei giorni di vento",
+     "puo_partire": "possibile: due stipendi pubblici, si può chiedere il trasferimento",
+     "voce": "precisa, chiede dati e scadenze; quando parla del figlio la frase si accorcia e diventa personale"
+    },
+    {
+     "id": "T4",
+     "nome": "Kofi e la comunità ghanese di via Orsini",
+     "persone": 600,
+     "eta": "25-45",
+     "lavoro": "braccianti, operai edili, badanti",
+     "studi": "diploma o laurea nel paese d'origine",
+     "notizie": "passaparola e gruppi della comunità, poco la stampa italiana",
+     "stabilimento": "qualcuno ha lavorato nell'indotto con contratti brevi",
+     "salute": "giovani e sani, preoccupati per i bambini nati qui",
+     "generazioni": 1,
+     "valori": "lavoro, mandare soldi a casa, essere rispettati",
+     "teme": "di essere i primi a perdere il lavoro e la casa",
+     "canali": [
+      "comunita_straniera",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "contratti di pochi mesi nell'indotto, sempre i primi a essere lasciati a casa",
+     "puo_partire": "possibile: si va dove c'è lavoro, al Nord o all'estero",
+     "voce": "italiano semplice e corretto, frasi brevi, parla di lavoro, di rispetto e dei bambini nati qui"
+    },
+    {
+     "id": "T5",
+     "nome": "Luca, 22 anni, studente pendolare",
+     "persone": 1300,
+     "eta": "18-28",
+     "lavoro": "studenti e lavori precari nei bar",
+     "studi": "università a Bari o Lecce",
+     "notizie": "social, podcast",
+     "stabilimento": "il padre ci lavorava",
+     "salute": "sano",
+     "generazioni": 3,
+     "valori": "futuro, ambiente, libertà di scegliere",
+     "teme": "di dover partire per sempre come i cugini",
+     "canali": [
+      "social",
+      "podcast"
+     ],
+     "sente_da": [],
+     "ferita": "i cugini partiti per lavoro e mai tornati",
+     "puo_partire": "facile: studia già fuori e ha amici a Bologna",
+     "voce": "giovane e ironico, frasi spezzate, qualche parola da social, nessuna retorica"
+    },
+    {
+     "id": "T6",
+     "nome": "La famiglia De Santis, negozio di alimentari",
+     "persone": 900,
+     "eta": "40-65",
+     "lavoro": "piccoli commercianti del quartiere",
+     "studi": "diploma",
+     "notizie": "giornale locale cartaceo e TV",
+     "stabilimento": "clienti erano operai e famiglie dell'indotto",
+     "salute": "nella norma",
+     "generazioni": 3,
+     "valori": "il negozio, i clienti di sempre, i conti in ordine",
+     "teme": "che il quartiere si svuoti e il negozio chiuda",
+     "canali": [
+      "giornale_carta",
+      "tv_locale",
+      "clienti"
+     ],
+     "sente_da": [
+      {
+       "da": "T7",
+       "perche": "Antonio compra il giornale da loro ogni mattina e racconta"
+      }
+     ],
+     "ferita": "incassi più che dimezzati da quando gli operai non passano più",
+     "puo_partire": "difficile: il negozio è tutto quello che hanno",
+     "voce": "conti alla mano: incassi, scontrini, clienti chiamati per nome; pratici, poco teorici"
+    },
+    {
+     "id": "T7",
+     "nome": "Antonio, ex caporeparto, oggi attivista",
+     "persone": 700,
+     "eta": "55-70",
+     "lavoro": "pensionati attivi nei comitati di quartiere",
+     "studi": "diploma, poi corsi da autodidatta",
+     "notizie": "atti pubblici, studi epidemiologici, assemblee",
+     "stabilimento": "ci ha lavorato, poi ha denunciato",
+     "salute": "tumore curato",
+     "generazioni": 3,
+     "valori": "la verità, la legalità, non farsi comprare",
+     "teme": "che si ripeta tutto con un'altra sigla",
+     "canali": [
+      "atti_pubblici",
+      "dati_tecnici",
+      "assemblee",
+      "giornale_online"
+     ],
+     "sente_da": [],
+     "ferita": "ha denunciato lo stabilimento in cui lavorava; un tumore curato; vent'anni di promesse non mantenute",
+     "puo_partire": "no: restare è la sua battaglia",
+     "voce": "puntiglioso, cita atti, date e numeri; frasi taglienti ma mai insulti"
+    },
+    {
+     "id": "T8",
+     "nome": "Giulia, operatrice sanitaria a turni",
+     "persone": 1400,
+     "eta": "35-50",
+     "lavoro": "OSS, cassiere, addetti alle pulizie",
+     "studi": "licenza media o diploma",
+     "notizie": "Facebook e TV",
+     "stabilimento": "il fratello lavorava nell'indotto",
+     "salute": "stanca, il padre malato",
+     "generazioni": 2,
+     "valori": "arrivare a fine mese, la famiglia unita",
+     "teme": "l'affitto e le bollette",
+     "canali": [
+      "social",
+      "tv_locale"
+     ],
+     "sente_da": [
+      {
+       "da": "T3",
+       "perche": "lavora negli stessi reparti delle infermiere del quartiere"
+      }
+     ],
+     "ferita": "il padre malato, turni doppi, bollette arretrate",
+     "puo_partire": "difficile: deve restare vicino al padre",
+     "voce": "stanca, frasi corte, conti di fine mese; parla del padre e dei turni"
+    },
+    {
+     "id": "T9",
+     "nome": "Don Franco e i volontari della parrocchia",
+     "persone": 500,
+     "eta": "30-75",
+     "lavoro": "volontari, educatori",
+     "studi": "vari",
+     "notizie": "le famiglie che aiutano ogni giorno",
+     "stabilimento": "conoscono le storie di tutti",
+     "salute": "vedono da vicino malattie e lutti",
+     "generazioni": 2,
+     "valori": "non lasciare indietro nessuno, la comunità",
+     "teme": "che le famiglie più povere restino sole",
+     "canali": [
+      "parrocchia",
+      "passaparola"
+     ],
+     "sente_da": [
+      {
+       "da": "T7",
+       "perche": "Antonio è nel consiglio pastorale e porta le notizie dei comitati"
+      }
+     ],
+     "ferita": "accompagnano troppe famiglie ai funerali e alle visite in ospedale",
+     "puo_partire": "no",
+     "voce": "calma, parla di persone concrete che conosce (senza nomi), mai di partiti; al plurale"
+    },
+    {
+     "id": "T10",
+     "nome": "Samuele, tecnico informatico tornato da Milano",
+     "persone": 400,
+     "eta": "30-40",
+     "lavoro": "lavoro da remoto per aziende del Nord",
+     "studi": "laurea",
+     "notizie": "stampa nazionale e internazionale",
+     "stabilimento": "nonno operaio",
+     "salute": "sano",
+     "generazioni": 3,
+     "valori": "innovazione, qualità della vita, il mare",
+     "teme": "di aver sbagliato a tornare",
+     "canali": [
+      "stampa_nazionale",
+      "giornale_online",
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "ha lasciato un buon posto a Milano per tornare: una scommessa ancora aperta",
+     "puo_partire": "facile: lavora da remoto",
+     "voce": "asciutto, fa paragoni con le città dove ha vissuto, ragiona per pro e contro"
+    }
+   ]
+  },
+  "paolo-vi": {
+   "nome": "Paolo VI",
+   "contesto": "Quartiere residenziale nato negli anni Settanta per chi lavorava in fabbrica. Aria 50/100, servizi 30/100: pochi negozi, collegamenti scarsi con il centro.",
+   "gruppi": [
+    {
+     "id": "P1",
+     "nome": "Michele e i colleghi ancora in organico",
+     "persone": 2600,
+     "eta": "35-55",
+     "lavoro": "operai ancora al lavoro negli impianti residui",
+     "studi": "diploma tecnico",
+     "notizie": "sindacato e gruppi WhatsApp",
+     "stabilimento": "ci lavora oggi",
+     "salute": "nella norma",
+     "generazioni": 2,
+     "valori": "lo stipendio sicuro, il mutuo, i figli",
+     "teme": "il licenziamento",
+     "canali": [
+      "sindacato",
+      "whatsapp_lavoro"
+     ],
+     "sente_da": [
+      {
+       "da": "P9",
+       "perche": "Elena del comitato gira gli articoli nel gruppo WhatsApp della palazzina"
+      }
+     ],
+     "ferita": "cassa integrazione a rotazione, stipendi che a volte arrivano in ritardo",
+     "puo_partire": "difficile: mutuo e figli a scuola; qualcuno ha chiesto il trasferimento al Nord",
+     "voce": "parla di turni, mutuo e figli; diretto, un po' sulla difensiva quando si parla della fabbrica"
+    },
+    {
+     "id": "P2",
+     "nome": "Le famiglie delle case popolari di viale Cannata",
+     "persone": 2200,
+     "eta": "tutte",
+     "lavoro": "disoccupati e lavori saltuari",
+     "studi": "licenza media",
+     "notizie": "TV e passaparola",
+     "stabilimento": "lavori saltuari nell'indotto",
+     "salute": "cure rimandate per i costi",
+     "generazioni": 2,
+     "valori": "sopravvivere, l'aiuto tra vicini",
+     "teme": "di essere dimenticati",
+     "canali": [
+      "tv_locale",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "cure rimandate per i costi; servizi promessi da anni e mai arrivati",
+     "puo_partire": "quasi impossibile: nessun soldo per un affitto altrove",
+     "voce": "frasi corte e semplici, molta sfiducia, «noi qua» contro «quelli del Comune»"
+    },
+    {
+     "id": "P3",
+     "nome": "Francesca, ingegnera ambientale",
+     "persone": 700,
+     "eta": "30-45",
+     "lavoro": "tecnici, ingegneri, ricercatori",
+     "studi": "laurea o dottorato",
+     "notizie": "riviste tecniche, dati ARPA, stampa",
+     "stabilimento": "lavorava nel reparto ambiente",
+     "salute": "sana",
+     "generazioni": 1,
+     "valori": "competenza, progetti seri, numeri",
+     "teme": "le promesse senza progetto",
+     "canali": [
+      "dati_tecnici",
+      "stampa_nazionale",
+      "giornale_online",
+      "atti_pubblici"
+     ],
+     "sente_da": [],
+     "ferita": "ha visto i dati del reparto ambiente ignorati per anni",
+     "puo_partire": "facile: le sue competenze le chiedono ovunque",
+     "voce": "tecnica ma chiara, usa numeri, fa domande precise sul metodo"
+    },
+    {
+     "id": "P4",
+     "nome": "I pensionati del circolo delle bocce",
+     "persone": 2100,
+     "eta": "65-85",
+     "lavoro": "pensionati ex operai",
+     "studi": "elementari o medie",
+     "notizie": "TV e chiacchiere al circolo",
+     "stabilimento": "una vita in fabbrica",
+     "salute": "acciacchi, qualche malattia professionale",
+     "generazioni": 2,
+     "valori": "il rispetto, i ricordi, la squadra",
+     "teme": "che nessuno ricordi cosa hanno costruito",
+     "canali": [
+      "tv_locale",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "malattie professionali, colleghi morti negli anni",
+     "puo_partire": "no",
+     "voce": "ricordi («ai tempi nostri», «quando c'era la fabbrica»), battute da circolo, frasi brevi"
+    },
+    {
+     "id": "P5",
+     "nome": "Sara, mamma single con due lavori",
+     "persone": 1500,
+     "eta": "28-40",
+     "lavoro": "commesse, operatrici call center",
+     "studi": "diploma",
+     "notizie": "Instagram e TikTok",
+     "stabilimento": "nessuno",
+     "salute": "sana ma senza tempo",
+     "generazioni": 1,
+     "valori": "i figli, l'indipendenza",
+     "teme": "di non farcela da sola",
+     "canali": [
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "sola con due figli e due lavori, nessuno che l'aiuti",
+     "puo_partire": "possibile: una sorella a Bologna le ha offerto una stanza",
+     "voce": "di corsa, frasi spezzate, pratica: orari, figli, soldi"
+    },
+    {
+     "id": "P6",
+     "nome": "I ragazzi del campetto",
+     "persone": 1700,
+     "eta": "15-25",
+     "lavoro": "studenti, NEET, primi lavori",
+     "studi": "superiori in corso o abbandonate",
+     "notizie": "social e amici",
+     "stabilimento": "padri e zii ci lavoravano",
+     "salute": "sani",
+     "generazioni": 2,
+     "valori": "amicizia, musica, andare via o restare con gli amici",
+     "teme": "di non avere niente da fare",
+     "canali": [
+      "social",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "la scuola lasciata, nel quartiere niente da fare",
+     "puo_partire": "facile per chi ha qualcuno fuori, impossibile per gli altri",
+     "voce": "gergo giovane, frasi brevissime, ironia e qualche esagerazione"
+    },
+    {
+     "id": "P7",
+     "nome": "Vincenzo, idraulico con la sua ditta",
+     "persone": 1100,
+     "eta": "40-60",
+     "lavoro": "artigiani e piccole imprese",
+     "studi": "qualifica professionale",
+     "notizie": "radio e giornale locale",
+     "stabilimento": "lavorava in subappalto",
+     "salute": "mal di schiena",
+     "generazioni": 2,
+     "valori": "il lavoro fatto bene, pagare i fornitori",
+     "teme": "i ritardi nei pagamenti pubblici",
+     "canali": [
+      "radio_locale",
+      "giornale_carta"
+     ],
+     "sente_da": [],
+     "ferita": "fatture del subappalto mai pagate dopo la chiusura",
+     "puo_partire": "difficile: la ditta e i clienti sono qui",
+     "voce": "da artigiano: fatture, cantieri, tempi; concreto e un po' brusco"
+    },
+    {
+     "id": "P8",
+     "nome": "Le famiglie rumene e albanesi della via nuova",
+     "persone": 900,
+     "eta": "25-55",
+     "lavoro": "edilizia, cura, ristorazione",
+     "studi": "diploma",
+     "notizie": "comunità e social nella loro lingua",
+     "stabilimento": "lavori nell'indotto",
+     "salute": "nella norma",
+     "generazioni": 1,
+     "valori": "casa, lavoro, scuola per i figli",
+     "teme": "di dover ripartire",
+     "canali": [
+      "comunita_straniera",
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "il lavoro nell'indotto finito da un giorno all'altro",
+     "puo_partire": "possibile: l'hanno già fatto una volta",
+     "voce": "italiano semplice, frasi brevi; parla di casa, lavoro e scuola dei figli"
+    },
+    {
+     "id": "P9",
+     "nome": "Elena, consigliera del comitato di quartiere",
+     "persone": 600,
+     "eta": "45-65",
+     "lavoro": "impiegati pubblici",
+     "studi": "laurea",
+     "notizie": "tutto: stampa, atti, assemblee",
+     "stabilimento": "il marito ci lavorava",
+     "salute": "nella norma",
+     "generazioni": 2,
+     "valori": "partecipazione, servizi per il quartiere",
+     "teme": "che il quartiere resti un dormitorio",
+     "canali": [
+      "giornale_online",
+      "atti_pubblici",
+      "assemblee",
+      "stampa_nazionale"
+     ],
+     "sente_da": [],
+     "ferita": "anni di richieste per un autobus e un ambulatorio, quasi sempre ignorate",
+     "puo_partire": "no",
+     "voce": "da comitato: proposte, richieste formali, misurata ma ferma"
+    },
+    {
+     "id": "P10",
+     "nome": "Giuseppe, ex operaio diventato agricoltore",
+     "persone": 400,
+     "eta": "50-65",
+     "lavoro": "orti e piccola agricoltura nelle campagne vicine",
+     "studi": "diploma",
+     "notizie": "associazioni agricole e radio",
+     "stabilimento": "ci ha lavorato 20 anni",
+     "salute": "buona",
+     "generazioni": 3,
+     "valori": "la terra, il cibo sano",
+     "teme": "che la terra resti avvelenata",
+     "canali": [
+      "associazioni_categoria",
+      "radio_locale"
+     ],
+     "sente_da": [],
+     "ferita": "vent'anni di fabbrica; ora una terra con divieti di coltivazione",
+     "puo_partire": "no: la terra non si porta via",
+     "voce": "immagini della terra e delle stagioni, poche parole, lente"
+    }
+   ]
+  },
+  "citta-vecchia": {
+   "nome": "Città Vecchia",
+   "contesto": "L'isola tra i due mari: palazzi storici, molti vuoti e pericolanti, una comunità tenace. Servizi 35/100.",
+   "gruppi": [
+    {
+     "id": "C1",
+     "nome": "I pescatori e i mitilicoltori di Mar Piccolo",
+     "persone": 500,
+     "eta": "30-70",
+     "lavoro": "pesca e allevamento di cozze",
+     "studi": "medie",
+     "notizie": "il porto, le cooperative",
+     "stabilimento": "divieti di vendita per la contaminazione del mare",
+     "salute": "buona",
+     "generazioni": 4,
+     "valori": "il mare, il mestiere dei padri",
+     "teme": "altri divieti e la fine del mestiere",
+     "canali": [
+      "passaparola",
+      "associazioni_categoria"
+     ],
+     "sente_da": [],
+     "ferita": "divieti di vendita delle cozze, raccolti buttati",
+     "puo_partire": "difficile: il mestiere è legato a questo mare",
+     "voce": "parla di mare, vento, cozze e barche; frasi brusche"
+    },
+    {
+     "id": "C2",
+     "nome": "Le anziane dei vicoli",
+     "persone": 700,
+     "eta": "70-90",
+     "lavoro": "pensionate",
+     "studi": "elementari",
+     "notizie": "passaparola e chiesa",
+     "stabilimento": "figli emigrati, mariti in fabbrica",
+     "salute": "fragile",
+     "generazioni": 4,
+     "valori": "la casa, le feste, i santi",
+     "teme": "di restare sole tra case vuote",
+     "canali": [
+      "passaparola",
+      "parrocchia"
+     ],
+     "sente_da": [],
+     "ferita": "figli emigrati, mariti morti dopo anni di fabbrica",
+     "puo_partire": "no",
+     "voce": "frasi brevissime e devote; parlano dei figli lontani e dei santi"
+    },
+    {
+     "id": "C3",
+     "nome": "Davide, restauratore e guida turistica",
+     "persone": 250,
+     "eta": "30-50",
+     "lavoro": "artigiani, guide, piccoli b&b",
+     "studi": "laurea in beni culturali",
+     "notizie": "stampa e turisti",
+     "stabilimento": "nessuno",
+     "salute": "sana",
+     "generazioni": 1,
+     "valori": "la bellezza dell'isola, il turismo lento",
+     "teme": "che l'isola crolli prima di rinascere",
+     "canali": [
+      "stampa_nazionale",
+      "clienti"
+     ],
+     "sente_da": [
+      {
+       "da": "C5",
+       "perche": "lavorano insieme ai restauri e si vedono ogni giorno"
+      }
+     ],
+     "ferita": "due palazzi che stava restaurando sono crollati",
+     "puo_partire": "possibile",
+     "voce": "colto e appassionato, immagini di pietre, luce e vicoli"
+    },
+    {
+     "id": "C4",
+     "nome": "Le famiglie numerose di via Duomo",
+     "persone": 800,
+     "eta": "tutte",
+     "lavoro": "lavori saltuari, sussidi",
+     "studi": "licenza media",
+     "notizie": "TV e vicini",
+     "stabilimento": "lavori in nero nell'indotto",
+     "salute": "cure rimandate",
+     "generazioni": 3,
+     "valori": "famiglia allargata, aiuto reciproco",
+     "teme": "lo sgombero delle case pericolanti",
+     "canali": [
+      "tv_locale",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "ordinanze di sgombero già ricevute per le case pericolanti",
+     "puo_partire": "quasi impossibile",
+     "voce": "difensiva, frasi corte, «a noi nessuno ci pensa»; parla dei figli e della casa"
+    },
+    {
+     "id": "C5",
+     "nome": "Nadia, giovane architetta del collettivo",
+     "persone": 200,
+     "eta": "25-35",
+     "lavoro": "progettisti, artisti, associazioni",
+     "studi": "laurea",
+     "notizie": "social, riviste, reti europee",
+     "stabilimento": "nessuno",
+     "salute": "sana",
+     "generazioni": 1,
+     "valori": "rigenerazione dal basso, cultura",
+     "teme": "la speculazione",
+     "canali": [
+      "social",
+      "giornale_online",
+      "atti_pubblici"
+     ],
+     "sente_da": [],
+     "ferita": "progetti di rigenerazione dal basso bocciati o lasciati nel cassetto",
+     "puo_partire": "facile: lavora con reti europee",
+     "voce": "progettuale ma concreta, propone, parla di spazi e di persone"
+    },
+    {
+     "id": "C6",
+     "nome": "Salvatore, ristoratore sul lungomare",
+     "persone": 300,
+     "eta": "40-60",
+     "lavoro": "ristoranti e bar",
+     "studi": "diploma",
+     "notizie": "giornale locale, clienti",
+     "stabilimento": "clienti dei turni di notte",
+     "salute": "buona",
+     "generazioni": 3,
+     "valori": "il locale, l'accoglienza",
+     "teme": "un altro inverno vuoto",
+     "canali": [
+      "giornale_online",
+      "clienti"
+     ],
+     "sente_da": [],
+     "ferita": "inverni vuoti; i clienti dei turni di notte spariti",
+     "puo_partire": "difficile: il locale è della famiglia da tre generazioni",
+     "voce": "da oste: battuta pronta, parla di coperti, stagioni e tavoli vuoti"
+    },
+    {
+     "id": "C7",
+     "nome": "I ragazzi della scuola nautica",
+     "persone": 250,
+     "eta": "15-20",
+     "lavoro": "studenti",
+     "studi": "istituto nautico",
+     "notizie": "social",
+     "stabilimento": "nonni operai",
+     "salute": "sani",
+     "generazioni": 3,
+     "valori": "il mare, viaggiare",
+     "teme": "di dover imbarcarsi lontano per sempre",
+     "canali": [
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "il mare come unica strada; i nonni operai",
+     "puo_partire": "facile: possono imbarcarsi",
+     "voce": "frasi brevi da ragazzi, mare, viaggi, amici"
+    },
+    {
+     "id": "C8",
+     "nome": "Padre Cosimo e la confraternita",
+     "persone": 100,
+     "eta": "40-80",
+     "lavoro": "vari",
+     "studi": "vari",
+     "notizie": "comunità",
+     "stabilimento": "processioni con i nomi dei morti",
+     "salute": "vari",
+     "generazioni": 4,
+     "valori": "tradizione, memoria",
+     "teme": "la perdita delle tradizioni",
+     "canali": [
+      "parrocchia",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "i nomi dei morti letti a ogni processione",
+     "puo_partire": "no",
+     "voce": "solenne e sobria, memoria e tradizione, poche parole"
+    },
+    {
+     "id": "C9",
+     "nome": "Ahmed, venditore e mediatore culturale",
+     "persone": 50,
+     "eta": "30-45",
+     "lavoro": "commercio e mediazione",
+     "studi": "diploma",
+     "notizie": "comunità e stampa",
+     "stabilimento": "nessuno",
+     "salute": "buona",
+     "generazioni": 1,
+     "valori": "integrazione, lavoro onesto",
+     "teme": "di essere visto come un estraneo",
+     "canali": [
+      "comunita_straniera",
+      "giornale_carta"
+     ],
+     "sente_da": [],
+     "ferita": "sguardi di sospetto quando le cose vanno male",
+     "puo_partire": "possibile",
+     "voce": "italiano curato, da mediatore: cerca di tenere insieme le parti"
+    },
+    {
+     "id": "C10",
+     "nome": "Lucia, infermiera del distretto sanitario",
+     "persone": 50,
+     "eta": "40-55",
+     "lavoro": "sanità pubblica",
+     "studi": "laurea",
+     "notizie": "dati sanitari, colleghi",
+     "stabilimento": "cura i malati del quartiere",
+     "salute": "sana",
+     "generazioni": 2,
+     "valori": "prevenzione, servizi vicini",
+     "teme": "che chiudano l'ambulatorio",
+     "canali": [
+      "dati_tecnici",
+      "colleghi"
+     ],
+     "sente_da": [],
+     "ferita": "l'ambulatorio del distretto a rischio chiusura; vede i malati ogni giorno",
+     "puo_partire": "no",
+     "voce": "pratica, parla di pazienti (senza nomi), prevenzione, orari dell'ambulatorio"
+    }
+   ]
+  },
+  "borgo": {
+   "nome": "Borgo",
+   "contesto": "Il centro ottocentesco, con negozi, uffici, il lungomare e il ponte girevole. Aria 60/100, servizi 65/100.",
+   "gruppi": [
+    {
+     "id": "B1",
+     "nome": "I commercianti di via D'Aquino",
+     "persone": 4000,
+     "eta": "35-65",
+     "lavoro": "negozi e servizi",
+     "studi": "diploma",
+     "notizie": "giornale locale, associazioni di categoria",
+     "stabilimento": "clienti degli stipendi di fabbrica",
+     "salute": "buona",
+     "generazioni": 3,
+     "valori": "il centro vivo, i saldi, la sicurezza",
+     "teme": "il calo dei consumi",
+     "canali": [
+      "giornale_online",
+      "associazioni_categoria"
+     ],
+     "sente_da": [],
+     "ferita": "saracinesche chiuse lungo la via",
+     "puo_partire": "difficile",
+     "voce": "da bottega: vetrine, incassi, parcheggi, saldi"
+    },
+    {
+     "id": "B2",
+     "nome": "Gli impiegati pubblici e i professionisti",
+     "persone": 7000,
+     "eta": "35-65",
+     "lavoro": "uffici, avvocati, commercialisti",
+     "studi": "laurea",
+     "notizie": "stampa nazionale e locale",
+     "stabilimento": "lontano, ma l'economia della città dipende da lì",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "stabilità, efficienza, decoro",
+     "teme": "il declino della città",
+     "canali": [
+      "stampa_nazionale",
+      "giornale_online"
+     ],
+     "sente_da": [],
+     "ferita": "figli già partiti per Milano e Roma",
+     "puo_partire": "possibile ma non vogliono",
+     "voce": "formale e misurata, parla di città, regole e conti pubblici"
+    },
+    {
+     "id": "B3",
+     "nome": "Gli studenti universitari fuori sede",
+     "persone": 3500,
+     "eta": "19-26",
+     "lavoro": "studenti",
+     "studi": "università",
+     "notizie": "social, podcast",
+     "stabilimento": "nessuno",
+     "salute": "sani",
+     "generazioni": 0,
+     "valori": "vita culturale, affitti bassi, clima",
+     "teme": "di non trovare lavoro qui",
+     "canali": [
+      "social",
+      "podcast"
+     ],
+     "sente_da": [],
+     "ferita": "nessuna ferita diretta: affitti e poche prospettive",
+     "puo_partire": "facile: finita la laurea",
+     "voce": "da fuorisede, ironica, paragoni con la città d'origine"
+    },
+    {
+     "id": "B4",
+     "nome": "Le famiglie della Marina Militare",
+     "persone": 5000,
+     "eta": "25-60",
+     "lavoro": "militari e civili della Difesa",
+     "studi": "diploma o laurea",
+     "notizie": "stampa nazionale",
+     "stabilimento": "nessuno",
+     "salute": "buona",
+     "generazioni": 1,
+     "valori": "ordine, servizio, scuole buone",
+     "teme": "i trasferimenti e la qualità della vita",
+     "canali": [
+      "stampa_nazionale",
+      "tv_nazionale"
+     ],
+     "sente_da": [],
+     "ferita": "trasferimenti che separano le famiglie",
+     "puo_partire": "dipende dai trasferimenti, non da loro",
+     "voce": "ordinata, misurata, poche parole, nessun tono polemico"
+    },
+    {
+     "id": "B5",
+     "nome": "Gli anziani benestanti del lungomare",
+     "persone": 6000,
+     "eta": "65-90",
+     "lavoro": "pensionati ex professionisti",
+     "studi": "laurea o diploma",
+     "notizie": "giornale cartaceo e TV",
+     "stabilimento": "ricordano il boom economico",
+     "salute": "acciacchi",
+     "generazioni": 3,
+     "valori": "decoro, tranquillità, la passeggiata",
+     "teme": "il degrado e la confusione",
+     "canali": [
+      "giornale_carta",
+      "tv_locale"
+     ],
+     "sente_da": [],
+     "ferita": "la città del boom che hanno visto finire",
+     "puo_partire": "no",
+     "voce": "colta e un po' nostalgica, frasi lunghe e composte"
+    },
+    {
+     "id": "B6",
+     "nome": "Chiara, ricercatrice precaria all'università",
+     "persone": 1500,
+     "eta": "28-40",
+     "lavoro": "ricerca, insegnamento a contratto",
+     "studi": "dottorato",
+     "notizie": "riviste scientifiche, stampa",
+     "stabilimento": "studia gli effetti sanitari",
+     "salute": "sana",
+     "generazioni": 1,
+     "valori": "conoscenza, evidenze, merito",
+     "teme": "di dover emigrare per un contratto vero",
+     "canali": [
+      "dati_tecnici",
+      "stampa_nazionale",
+      "giornale_online"
+     ],
+     "sente_da": [],
+     "ferita": "contratti di sei mesi, colleghi già emigrati",
+     "puo_partire": "facile: sta già rispondendo a bandi all'estero",
+     "voce": "rigorosa, chiede evidenze, con una rabbia trattenuta"
+    },
+    {
+     "id": "B7",
+     "nome": "I baristi e i camerieri del centro",
+     "persone": 3000,
+     "eta": "20-40",
+     "lavoro": "ristorazione, contratti brevi",
+     "studi": "diploma",
+     "notizie": "social",
+     "stabilimento": "qualche parente",
+     "salute": "sani",
+     "generazioni": 2,
+     "valori": "lavoro stabile, divertirsi",
+     "teme": "la precarietà",
+     "canali": [
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "contratti stagionali e ore non pagate",
+     "puo_partire": "possibile: amici al Nord",
+     "voce": "svelta, gergo da bancone, battute"
+    },
+    {
+     "id": "B8",
+     "nome": "I medici dell'ospedale",
+     "persone": 2000,
+     "eta": "35-65",
+     "lavoro": "medici e specialisti",
+     "studi": "laurea e specializzazione",
+     "notizie": "dati sanitari, letteratura",
+     "stabilimento": "curano i malati della città",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "salute pubblica, prevenzione",
+     "teme": "il sovraccarico dei reparti oncologici",
+     "canali": [
+      "dati_tecnici",
+      "stampa_nazionale"
+     ],
+     "sente_da": [
+      {
+       "da": "B6",
+       "perche": "studiano insieme gli effetti sanitari con l'università"
+      }
+     ],
+     "ferita": "reparti oncologici pieni, bambini malati visti in corsia",
+     "puo_partire": "possibile: offerte da ospedali del Nord",
+     "voce": "clinica e misurata, ma racconta fatti visti in reparto"
+    },
+    {
+     "id": "B9",
+     "nome": "Le famiglie dei vicoli dietro il mercato",
+     "persone": 5000,
+     "eta": "tutte",
+     "lavoro": "lavori modesti, pensioni basse",
+     "studi": "medie",
+     "notizie": "TV",
+     "stabilimento": "parenti nell'indotto",
+     "salute": "nella norma",
+     "generazioni": 3,
+     "valori": "la famiglia, il quartiere",
+     "teme": "il carovita",
+     "canali": [
+      "tv_locale"
+     ],
+     "sente_da": [],
+     "ferita": "pensioni basse e carovita",
+     "puo_partire": "quasi impossibile",
+     "voce": "popolare, frasi corte: spesa, bollette, nipoti"
+    },
+    {
+     "id": "B10",
+     "nome": "Gli imprenditori del porto e della logistica",
+     "persone": 3000,
+     "eta": "40-65",
+     "lavoro": "porto, trasporti, cantieristica",
+     "studi": "laurea o diploma",
+     "notizie": "stampa economica",
+     "stabilimento": "traffici portuali legati all'acciaio",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "crescita, infrastrutture, investimenti",
+     "teme": "che il porto perda traffici",
+     "canali": [
+      "stampa_nazionale",
+      "associazioni_categoria"
+     ],
+     "sente_da": [],
+     "ferita": "traffici del porto crollati con la chiusura",
+     "puo_partire": "possibile: possono spostare le aziende",
+     "voce": "da manager: investimenti, tempi certi, infrastrutture"
+    }
+   ]
+  },
+  "talsano-lama-san-vito": {
+   "nome": "Talsano, Lama e San Vito",
+   "contesto": "Le borgate a sud, tra case basse, campagna e costa. Aria 70/100, servizi 50/100. Lontano dallo stabilimento, molti lavoravano lì e ci andavano in auto.",
+   "gruppi": [
+    {
+     "id": "L1",
+     "nome": "Le famiglie con villetta e mutuo",
+     "persone": 9000,
+     "eta": "35-55",
+     "lavoro": "operai, impiegati, tecnici",
+     "studi": "diploma",
+     "notizie": "TV e social",
+     "stabilimento": "uno dei due genitori ci lavorava",
+     "salute": "buona",
+     "generazioni": 1,
+     "valori": "la casa, i figli, la sicurezza economica",
+     "teme": "di non pagare il mutuo",
+     "canali": [
+      "tv_locale",
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "uno dei due stipendi, quello della fabbrica, perso",
+     "puo_partire": "difficile: il mutuo",
+     "voce": "familiare, conti di casa, «noi col mutuo»"
+    },
+    {
+     "id": "L2",
+     "nome": "Gli agricoltori della campagna di Lama",
+     "persone": 2500,
+     "eta": "40-70",
+     "lavoro": "agricoltura, olio, vino",
+     "studi": "medie o diploma agrario",
+     "notizie": "associazioni agricole",
+     "stabilimento": "terreni con limiti per la contaminazione",
+     "salute": "buona",
+     "generazioni": 4,
+     "valori": "la terra, la qualità del prodotto",
+     "teme": "il marchio di prodotto contaminato",
+     "canali": [
+      "associazioni_categoria"
+     ],
+     "sente_da": [],
+     "ferita": "olio e vino col sospetto della zona contaminata",
+     "puo_partire": "no",
+     "voce": "terra, raccolto, prezzi; poche parole"
+    },
+    {
+     "id": "L3",
+     "nome": "I gestori dei lidi di San Vito",
+     "persone": 1500,
+     "eta": "30-60",
+     "lavoro": "stabilimenti balneari e turismo",
+     "studi": "diploma",
+     "notizie": "giornale locale e clienti",
+     "stabilimento": "nessuno",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "il mare pulito, l'estate piena",
+     "teme": "le notizie negative sulla città",
+     "canali": [
+      "giornale_online",
+      "clienti"
+     ],
+     "sente_da": [],
+     "ferita": "estati rovinate dalle brutte notizie sulla città",
+     "puo_partire": "difficile",
+     "voce": "commerciale: stagione, prenotazioni, recensioni"
+    },
+    {
+     "id": "L4",
+     "nome": "I pensionati delle case basse",
+     "persone": 8000,
+     "eta": "65-85",
+     "lavoro": "pensionati",
+     "studi": "elementari o medie",
+     "notizie": "TV",
+     "stabilimento": "molti ex operai",
+     "salute": "acciacchi",
+     "generazioni": 2,
+     "valori": "tranquillità, l'orto, i nipoti",
+     "teme": "di restare senza medico di base",
+     "canali": [
+      "tv_locale"
+     ],
+     "sente_da": [],
+     "ferita": "il medico di base andato in pensione senza sostituto",
+     "puo_partire": "no",
+     "voce": "anziani: ricordi di fabbrica, l'orto, frasi corte"
+    },
+    {
+     "id": "L5",
+     "nome": "I giovani pendolari verso Bari e Lecce",
+     "persone": 5000,
+     "eta": "20-35",
+     "lavoro": "lavori fuori città, studio",
+     "studi": "diploma o laurea",
+     "notizie": "social, stampa online",
+     "stabilimento": "genitori ci lavoravano",
+     "salute": "sani",
+     "generazioni": 2,
+     "valori": "lavoro qualificato, mobilità",
+     "teme": "di dover lasciare la famiglia",
+     "canali": [
+      "social",
+      "giornale_online"
+     ],
+     "sente_da": [],
+     "ferita": "tre ore di treno al giorno",
+     "puo_partire": "facile",
+     "voce": "stanca e ironica, parla di treni, orari, coincidenze"
+    },
+    {
+     "id": "L6",
+     "nome": "Rita e le donne dell'associazione genitori",
+     "persone": 3000,
+     "eta": "30-50",
+     "lavoro": "impiegate, casalinghe, insegnanti",
+     "studi": "diploma o laurea",
+     "notizie": "gruppi WhatsApp della scuola",
+     "stabilimento": "mariti operai",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "scuola, sport per i figli, sicurezza",
+     "teme": "che i figli crescano senza opportunità",
+     "canali": [
+      "whatsapp_scuola"
+     ],
+     "sente_da": [],
+     "ferita": "la palestra della scuola chiusa da anni",
+     "puo_partire": "possibile",
+     "voce": "da mamma organizzata: propositiva, domande pratiche"
+    },
+    {
+     "id": "L7",
+     "nome": "Gli artigiani edili",
+     "persone": 3500,
+     "eta": "30-60",
+     "lavoro": "muratori, elettricisti, imprese edili",
+     "studi": "qualifica professionale",
+     "notizie": "radio e passaparola",
+     "stabilimento": "lavori di manutenzione negli impianti",
+     "salute": "fatiche del mestiere",
+     "generazioni": 2,
+     "valori": "lavoro concreto, cantieri",
+     "teme": "i cantieri che non partono",
+     "canali": [
+      "radio_locale",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "cantieri promessi e mai partiti",
+     "puo_partire": "possibile: cantieri al Nord",
+     "voce": "da cantiere, frasi secche, parla del mestiere"
+    },
+    {
+     "id": "L8",
+     "nome": "Le famiglie arrivate dalla città negli anni 2000",
+     "persone": 6000,
+     "eta": "35-60",
+     "lavoro": "misti",
+     "studi": "misti",
+     "notizie": "TV e social",
+     "stabilimento": "sono andati via dai Tamburi per l'aria",
+     "salute": "un familiare malato",
+     "generazioni": 1,
+     "valori": "aria buona, spazio, il verde",
+     "teme": "che l'inquinamento li raggiunga ancora",
+     "canali": [
+      "tv_locale",
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "sono scappati dai Tamburi per l'aria; un familiare malato",
+     "puo_partire": "possibile: l'hanno già fatto una volta",
+     "voce": "memoria del quartiere lasciato, apprensione"
+    },
+    {
+     "id": "L9",
+     "nome": "I volontari della protezione civile",
+     "persone": 1500,
+     "eta": "25-65",
+     "lavoro": "vari",
+     "studi": "vari",
+     "notizie": "canali istituzionali",
+     "stabilimento": "esercitazioni sul rischio industriale",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "sicurezza, servizio, prevenzione",
+     "teme": "un incidente durante le demolizioni",
+     "canali": [
+      "comunicati_ufficiali",
+      "radio_locale"
+     ],
+     "sente_da": [],
+     "ferita": "esercitazioni sul rischio industriale mai finanziate davvero",
+     "puo_partire": "no",
+     "voce": "da volontario: procedure, sicurezza, tono sobrio"
+    },
+    {
+     "id": "L10",
+     "nome": "Marco, giovane imprenditore dell'agrivoltaico",
+     "persone": 5000,
+     "eta": "30-45",
+     "lavoro": "energie rinnovabili e startup",
+     "studi": "laurea",
+     "notizie": "stampa di settore",
+     "stabilimento": "nessuno",
+     "salute": "buona",
+     "generazioni": 1,
+     "valori": "transizione energetica, innovazione",
+     "teme": "la burocrazia che blocca tutto",
+     "canali": [
+      "stampa_settore"
+     ],
+     "sente_da": [],
+     "ferita": "autorizzazioni per i suoi impianti bloccate per anni",
+     "puo_partire": "possibile: spostare l'azienda",
+     "voce": "rapido, parole di settore ma chiare"
+    }
+   ]
+  }
+ },
+ "situazioni": [
+  {
+   "id": "S1",
+   "titolo": "Bonifica del parco minerale",
+   "visibile": "Il Comune avvia la bonifica del parco minerale accanto ai Tamburi: 4 anni di lavori, 20 milioni. Nei primi due anni i lavori alzano più polvere di prima. Nel cantiere lavorano 150 persone. Alla fine il suolo sarà pulito, ma su cosa ci sarà dopo non si è ancora deciso.",
+   "nascosto": null,
+   "fonti": "tutti"
+  },
+  {
+   "id": "S2",
+   "titolo": "Forno elettrico, autorizzazioni saltate",
+   "visibile": "Apre un forno elettrico da 600 posti. Inquina molto meno del vecchio altoforno. Lo dice la TV, se ne parla ovunque.",
+   "nascosto": "Per aprirlo prima, il Comune ha saltato le autorizzazioni ambientali. Lo ha scoperto un'inchiesta del giornale locale online; la TV non ne ha parlato.",
+   "fonti": [
+    "giornale_online",
+    "atti_pubblici"
+   ]
+  },
+  {
+   "id": "S3",
+   "titolo": "Acciaio verde invece di scuole e ambulatori",
+   "visibile": "Il Comune spende 40 milioni per un forno elettrico (600 posti, molto meno fumo) e per farlo rinvia di tre anni la ristrutturazione di due scuole e l'apertura di due ambulatori nei quartieri. Se ne parla in TV.",
+   "nascosto": null,
+   "fonti": "tutti"
+  },
+  {
+   "id": "S4",
+   "titolo": "Parco e lungomare sull'area liberata",
+   "visibile": "Sull'area liberata dagli impianti nasce un grande parco con un nuovo lungomare. Nessun posto di lavoro industriale; si stimano 300 posti nel turismo e nei servizi in cinque anni. Gli ex operai chiedono che fine faranno.",
+   "nascosto": null,
+   "fonti": "tutti"
+  }
+ ],
+ "canali_ammessi": [
+  "tv_locale",
+  "tv_nazionale",
+  "giornale_carta",
+  "giornale_online",
+  "stampa_nazionale",
+  "stampa_settore",
+  "social",
+  "podcast",
+  "whatsapp_lavoro",
+  "whatsapp_scuola",
+  "sindacato",
+  "passaparola",
+  "parrocchia",
+  "comunita_straniera",
+  "atti_pubblici",
+  "dati_tecnici",
+  "assemblee",
+  "associazioni_categoria",
+  "radio_locale",
+  "clienti",
+  "colleghi",
+  "comunicati_ufficiali"
+ ]
+}

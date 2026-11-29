@@ -1,0 +1,106 @@
+// Confronta le risposte del prototipo 2 (prima) e del prototipo 3 (dopo).
+// Uso: node misura.mjs   → stampa un riepilogo in Markdown.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { calcolaSa } from "./prepara.mjs";
+
+const qui = path.dirname(fileURLToPath(import.meta.url));
+const prima = path.join(qui, "..", "prototipo-2");
+const dopo = qui;
+
+const carica = (dir) =>
+  fs.readdirSync(dir).filter((f) => /^risposte_.*\.json$/.test(f))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).map((r) => ({ ...r, file: f })));
+
+const dati3 = JSON.parse(fs.readFileSync(path.join(dopo, "gruppi.json"), "utf8"));
+const gruppi = Object.fromEntries(Object.entries(dati3.quartieri).flatMap(([q, v]) => v.gruppi.map((g) => [g.id, { ...g, quartiere: q }])));
+const situazioni = Object.fromEntries(dati3.situazioni.map((s) => [s.id, s]));
+
+const parole = (t) => t.trim().split(/\s+/).filter(Boolean);
+const primaParola = (t) => parole(t)[0].toLowerCase().replace(/[^a-zàèéìòù']/g, "");
+// concessione seguita da «ma»: «…, ma» oppure una frase che inizia con «Ma» dopo una prima frase
+const concessione = (t) => /,\s*ma\s/i.test(t) || /[.!?]\s+Ma\s/.test(t);
+const fatte = ["va bene, ma", "è giusto, ma", "è bello, ma", "speriamo bene", "sulla carta", "passo avanti", "piano serio", "vanno ascoltati"];
+const nascostoParole = /autorizzazion|inchiesta|permess|non ho sentito|non so niente|non ne so/i;
+const nonPuo = (g) => /^(no\b|quasi impossibile)/i.test(g.puo_partire);
+
+function misura(nome, risposte, controllaSa) {
+  const out = { nome, n: risposte.length, per: {}, errori: [] };
+  for (const s of ["S1", "S2", "S3", "S4"]) {
+    const r = risposte.filter((x) => x.situazione === s);
+    const conta = (k, v) => r.filter((x) => x[k] === v).length;
+    out.per[s] = {
+      resta: conta("resta", "resta"), ci_pensa: conta("resta", "ci pensa"), parte: conta("resta", "parte"),
+      no: conta("protesta", "no"), firma: conta("protesta", "firma"), piazza: conta("protesta", "piazza"),
+      sa: r.filter((x) => x.sa).length,
+      fiducia: (r.reduce((a, x) => a + x.fiducia, 0) / r.length).toFixed(2),
+      fiducia_m2: conta("fiducia", -2),
+    };
+  }
+  const lung = risposte.map((x) => parole(x.frase).length);
+  const media = lung.reduce((a, b) => a + b, 0) / lung.length;
+  out.lunghezza = { media: media.toFixed(1), min: Math.min(...lung), max: Math.max(...lung),
+    scarto: Math.sqrt(lung.reduce((a, b) => a + (b - media) ** 2, 0) / lung.length).toFixed(1) };
+  out.concessione = risposte.filter((x) => concessione(x.frase)).length;
+  out.fatte = risposte.filter((x) => fatte.some((f) => x.frase.toLowerCase().includes(f))).length;
+  out.domande = risposte.filter((x) => x.frase.includes("?")).length;
+  out.primeParoleDiverse = new Set(risposte.map((x) => primaParola(x.frase))).size;
+  // inizi ripetuti dentro lo stesso quartiere
+  let ripetuti = 0;
+  for (const f of new Set(risposte.map((x) => x.file))) {
+    const conta = {};
+    for (const x of risposte.filter((y) => y.file === f)) conta[primaParola(x.frase)] = (conta[primaParola(x.frase)] || 0) + 1;
+    ripetuti += Object.values(conta).filter((c) => c > 1).reduce((a, c) => a + c - 1, 0);
+  }
+  out.iniziRipetuti = ripetuti;
+  out.troppoLunghe = lung.filter((l) => l > 25).length;
+  out.parlaNascostoSenzaSaperlo = risposte.filter((x) => x.situazione === "S2" && !x.sa && nascostoParole.test(x.frase)).length;
+  out.parteSenzaPoterlo = risposte.filter((x) => x.resta === "parte" && nonPuo(gruppi[x.gruppo])).map((x) => `${x.gruppo}/${x.situazione}`);
+
+  // validità
+  const valori = { resta: ["resta", "ci pensa", "parte"], protesta: ["no", "firma", "piazza"] };
+  for (const x of risposte) {
+    if (!gruppi[x.gruppo] || !situazioni[x.situazione]) out.errori.push(`${x.gruppo}/${x.situazione}: gruppo o situazione sconosciuti`);
+    for (const [k, v] of Object.entries(valori)) if (!v.includes(x[k])) out.errori.push(`${x.gruppo}/${x.situazione}: ${k}=${x[k]}`);
+    for (const k of ["fiducia", "sostegno"]) if (!Number.isInteger(x[k]) || x[k] < -2 || x[k] > 2) out.errori.push(`${x.gruppo}/${x.situazione}: ${k}=${x[k]}`);
+    if (typeof x.frase !== "string" || !x.frase) out.errori.push(`${x.gruppo}/${x.situazione}: frase mancante`);
+    if (controllaSa) {
+      if (x.sa !== calcolaSa(gruppi[x.gruppo], situazioni[x.situazione]).sa) out.errori.push(`${x.gruppo}/${x.situazione}: sa diverso dalla regola`);
+      if (typeof x.motivo !== "string" || !x.motivo) out.errori.push(`${x.gruppo}/${x.situazione}: motivo mancante`);
+    }
+  }
+  const coppie = new Set(risposte.map((x) => x.gruppo + x.situazione));
+  if (coppie.size !== 200) out.errori.push(`coppie gruppo/situazione distinte: ${coppie.size} invece di 200`);
+  return out;
+}
+
+const a = misura("Prima (prototipo 2)", carica(prima), false);
+const b = misura("Dopo (prototipo 3)", carica(dopo), true);
+
+const L = [];
+L.push("## Decisioni per situazione (50 gruppi)", "");
+L.push("| Situazione | | restano | ci pensano | partono | nessuna protesta | firmano | in piazza | sanno | fiducia media | fiducia -2 |");
+L.push("|---|---|---|---|---|---|---|---|---|---|---|");
+for (const s of ["S1", "S2", "S3", "S4"]) {
+  for (const [et, m] of [["prima", a], ["dopo", b]]) {
+    const p = m.per[s];
+    L.push(`| ${s} ${situazioni[s].titolo} | ${et} | ${p.resta} | ${p.ci_pensa} | ${p.parte} | ${p.no} | ${p.firma} | ${p.piazza} | ${p.sa} | ${p.fiducia} | ${p.fiducia_m2} |`);
+  }
+}
+L.push("", "## Lingua e regole (200 risposte)", "");
+L.push("| Misura | Prima | Dopo |", "|---|---|---|");
+const riga = (t, k) => L.push(`| ${t} | ${k(a)} | ${k(b)} |`);
+riga("Frasi con concessione + «ma»", (m) => m.concessione);
+riga("Frasi fatte vietate («va bene, ma», «speriamo bene», «sulla carta»…)", (m) => m.fatte);
+riga("Frasi che sono una domanda", (m) => m.domande);
+riga("Prime parole diverse", (m) => m.primeParoleDiverse);
+riga("Inizi ripetuti nello stesso quartiere", (m) => m.iniziRipetuti);
+riga("Lunghezza in parole: media (scarto)", (m) => `${m.lunghezza.media} (${m.lunghezza.scarto})`);
+riga("Lunghezza minima / massima", (m) => `${m.lunghezza.min} / ${m.lunghezza.max}`);
+riga("Frasi oltre 25 parole", (m) => m.troppoLunghe);
+riga("S2: chi non sa parla della parte nascosta", (m) => m.parlaNascostoSenzaSaperlo);
+riga("Partenze di chi non può partire", (m) => m.parteSenzaPoterlo.length ? m.parteSenzaPoterlo.join(", ") : 0);
+riga("Errori di formato o di `sa`", (m) => m.errori.length);
+console.log(L.join("\n"));
+if (b.errori.length) console.error("\nErrori dopo:\n" + b.errori.join("\n"));
