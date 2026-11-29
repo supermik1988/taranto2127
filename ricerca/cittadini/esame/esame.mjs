@@ -75,6 +75,19 @@ const schema = (t) => /^[^.?!]{0,40}\b(va bene|è giusto|giusto|è bello|bello|b
 const ufficio = /cronoprogramm|criticit|tempistic|monitoragg|\biter\b|valutazione d.impatto|governance|stakeholder|implementa|interlocuzion|sinergi/i;
 const fatte = ["va bene, ma", "è giusto, ma", "è bello, ma", "speriamo bene", "sulla carta", "passo avanti", "piano serio", "vanno ascoltati"];
 const nonPuo = (g) => /^(no\b|quasi impossibile)/i.test(g.puo_partire);
+// numeri (da 10 in su) e sequenze di 4 parole riprese dal testo della situazione
+const NUMERI = { dieci: 10, dodici: 12, quindici: 15, venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, sessanta: 60, settanta: 70,
+  ottanta: 80, novanta: 90, cento: 100, centoventi: 120, duecento: 200, trecento: 300, mille: 1000, sessantamila: 60000 };
+const numeriDi = (t) => {
+  const out = new Set();
+  for (const m of t.matchAll(/\d[\d.]*/g)) { const n = +m[0].replace(/\./g, ""); if (n >= 10) out.add(n); }
+  for (const w of t.toLowerCase().split(/[^a-zàèéìòù]+/)) if (NUMERI[w]) out.add(NUMERI[w]);
+  return out;
+};
+const testoSit = (s) => s.visibile + " " + (s.nascosto ?? "");
+const quaterne = (t) => { const p = t.toLowerCase().replace(/[^a-zàèéìòù0-9' ]+/g, " ").split(/\s+/).filter(Boolean), out = new Set(); for (let i = 0; i + 4 <= p.length; i++) out.add(p.slice(i, i + 4).join(" ")); return out; };
+const ripeteNumeri = (x) => { const a = numeriDi(testoSit(situazioni[x.situazione])); return [...numeriDi(x.frase)].some((n) => a.has(n)); };
+const ripeteEspressioni = (x) => { const a = quaterne(testoSit(situazioni[x.situazione])); return [...quaterne(x.frase)].some((q) => a.has(q)); };
 const media = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN);
 const f2 = (x) => (Number.isNaN(x) ? "—" : x.toFixed(2));
 
@@ -110,6 +123,8 @@ function controlli(rr) {
     schema: lista((x) => schema(x.frase)),
     fatte: lista((x) => fatte.some((f) => x.frase.toLowerCase().includes(f))),
     ufficio: lista((x) => !gruppi[x.gruppo].lessico_tecnico && ufficio.test(x.frase)),
+    numeriRipresi: lista(ripeteNumeri),
+    espressioniRiprese: lista(ripeteEspressioni),
     domande: ok.filter((x) => x.frase.includes("?")).length,
     duepunti: ok.filter((x) => x.frase.includes(":")).length,
     iniziRipetuti: ripetuti,
@@ -168,6 +183,25 @@ function foglioPersone(dir, rr) {
   scrivi(f, "﻿" + righe.join("\n") + "\n");
 }
 
+// ---------- giudici e celle di accordo ----------
+function caricaGiudici(dir) {
+  const gdir = path.join(dir, "giudice");
+  if (!fs.existsSync(gdir)) return [];
+  return fs.readdirSync(gdir).filter((d) => /^voti(-.+)?$/.test(d) && fs.statSync(path.join(gdir, d)).isDirectory()).sort().map((d) => {
+    const vdir = path.join(gdir, d), file = fs.readdirSync(vdir).filter((f) => f.endsWith(".json"));
+    return { nome: d === "voti" ? "giudice" : d.slice(5),
+      voti: file.filter((f) => f !== "varieta.json").flatMap((f) => leggi(path.join(vdir, f))),
+      varieta: file.includes("varieta.json") ? leggi(path.join(vdir, "varieta.json")) : [] };
+  }).filter((g) => g.voti.length);
+}
+function cella(va, trova, k) {
+  const pa = [], pb = [];
+  for (const r of va) { const o = trova(r); if (o && /^[123]$/.test(String(r[k])) && /^[123]$/.test(String(o[k]))) { pa.push(+r[k]); pb.push(+o[k]); } }
+  if (!pa.length) return "—";
+  const ug = pa.filter((x, i) => x === pb[i]).length / pa.length;
+  return `κ ${f2(kappa(pa, pb))}, ${Math.round(ug * 100)}%`;
+}
+
 // ---------- riepilogo ----------
 function riepilogo(giro) {
   const dir = path.join(qui, "giri", giro);
@@ -216,6 +250,8 @@ function riepilogo(giro) {
   L.push(`| Schema «X va bene, ma…» | ${el(c.schema)} |`);
   L.push(`| Frasi fatte | ${el(c.fatte)} |`);
   L.push(`| Parole da ufficio in bocca a chi non è esperto | ${el(c.ufficio)} |`);
+  L.push(`| Numeri ripresi dal testo della situazione | ${c.numeriRipresi.length} su ${c.n} |`);
+  L.push(`| Sequenze di 4 parole riprese dal testo della situazione | ${c.espressioniRiprese.length} su ${c.n} |`);
   L.push(`| Domande | ${c.domande} su ${c.n} |`);
   L.push(`| Frasi con i due punti | ${c.duepunti} su ${c.n} |`);
   L.push(`| Inizi ripetuti nella stessa situazione | ${c.iniziRipetuti} |`);
@@ -223,18 +259,29 @@ function riepilogo(giro) {
   L.push(`| Lunghezza media (parole) | ${f2(c.lunghezza)} |`);
   if (c.errori.length) L.push("", "Errori:", "", ...c.errori.map((e) => `- ${e}`));
 
-  // voti del giudice
-  const vdir = path.join(dir, "giudice", "voti");
-  const voti = fs.existsSync(vdir) ? fs.readdirSync(vdir).filter((f) => f.endsWith(".json") && f !== "varieta.json").flatMap((f) => leggi(path.join(vdir, f))) : [];
-  const vv = fs.existsSync(path.join(vdir, "varieta.json")) ? leggi(path.join(vdir, "varieta.json")) : [];
-  L.push("", "## Voti del modello giudice", "");
-  if (!voti.length) L.push("Nessun voto del giudice in questo giro.");
-  else {
-    L.push(`${voti.length} risposte giudicate.`, "", "| Criterio | media | voti 3 | voti 2 | voti 1 |", "|---|---|---|---|---|");
-    for (const k of CRITERI) { const a = voti.map((v) => v[k]).filter(Number.isInteger); L.push(`| ${k} | ${f2(media(a))} | ${a.filter((x) => x === 3).length} | ${a.filter((x) => x === 2).length} | ${a.filter((x) => x === 1).length} |`); }
-    if (vv.length) L.push("", `Varietà per situazione: ${vv.map((v) => `${v.situazione} ${v.varieta}`).join(", ")} (media ${f2(media(vv.map((v) => v.varieta)))}).`);
-    const bassi = voti.filter((v) => CRITERI.some((k) => v[k] === 1));
-    if (bassi.length) L.push("", "Risposte con almeno un voto 1:", "", ...bassi.map((v) => `- ${v.gruppo}/${v.situazione}: ${CRITERI.filter((k) => v[k] === 1).join(", ")} — ${v.nota ?? ""}`));
+  // voti dei giudici: giudice/voti/ (un solo giudice) oppure giudice/voti-<nome>/ (più giudici)
+  const giudici = caricaGiudici(dir);
+  L.push("", "## Voti dei modelli giudici", "");
+  if (!giudici.length) L.push("Nessun voto del giudice in questo giro.");
+  for (const gd of giudici) {
+    L.push(`### Giudice «${gd.nome}»`, "", `${gd.voti.length} risposte giudicate.`, "", "| Criterio | media | voti 3 | voti 2 | voti 1 |", "|---|---|---|---|---|");
+    for (const k of CRITERI) { const a = gd.voti.map((v) => v[k]).filter(Number.isInteger); L.push(`| ${k} | ${f2(media(a))} | ${a.filter((x) => x === 3).length} | ${a.filter((x) => x === 2).length} | ${a.filter((x) => x === 1).length} |`); }
+    if (gd.varieta.length) L.push("", `Varietà per situazione: ${gd.varieta.map((v) => `${v.situazione} ${v.varieta}`).join(", ")} (media ${f2(media(gd.varieta.map((v) => v.varieta)))}).`);
+    const bassi = gd.voti.filter((v) => CRITERI.some((k) => v[k] === 1));
+    if (bassi.length) L.push("", `Risposte con almeno un voto 1 (${bassi.length}):`, "", ...bassi.map((v) => `- ${v.gruppo}/${v.situazione}: ${CRITERI.filter((k) => v[k] === 1).join(", ")} — ${v.nota ?? ""}`));
+    L.push("");
+  }
+  if (giudici.length > 1) {
+    L.push("### I giudici tra loro", "", "Kappa pesata (1 = accordo perfetto, 0 = come a caso, sopra 0,6 buono) e percentuale di voti identici.", "");
+    L.push("| Confronto | Risposte | " + CRITERI.join(" | ") + " | varietà |", "|---|---|" + CRITERI.map(() => "---").join("|") + "|---|");
+    for (let i = 0; i < giudici.length; i++) for (let j = i + 1; j < giudici.length; j++) {
+      const a = giudici[i], b = giudici[j];
+      const trova = (r) => b.voti.find((v) => v.gruppo === r.gruppo && v.situazione === r.situazione);
+      const va = a.voti.filter(trova);
+      const vs = a.varieta.map((v) => [v.varieta, b.varieta.find((w) => w.situazione === v.situazione)?.varieta]).filter(([, y]) => Number.isInteger(y));
+      L.push(`| ${a.nome} contro ${b.nome} | ${va.length} | ${CRITERI.map((k) => cella(va, trova, k)).join(" | ")} | ${vs.length ? `${vs.filter(([x, y]) => x === y).length} su ${vs.length} uguali` : "—"} |`);
+    }
+    L.push("");
   }
 
   // voti delle persone e accordo
@@ -243,25 +290,19 @@ function riepilogo(giro) {
   const persone = fs.readdirSync(pdir).filter((f) => f.endsWith(".csv") && f !== "da-compilare.csv")
     .map((f) => ({ chi: f.replace(/\.csv$/, ""), voti: leggiCsv(path.join(pdir, f)).filter((r) => CRITERI.some((k) => /^[123]$/.test(r[k]))) }))
     .filter((p) => p.voti.length);
-  L.push("", "## Voti delle persone e accordo con il giudice", "");
+  L.push("", "## Voti delle persone e accordo con i giudici", "");
   if (!persone.length) L.push(`Nessun voto di persone ancora. Il foglio da compilare è \`giri/${giro}/persone/da-compilare.csv\`: si copia con un altro nome (per esempio \`michele.csv\`), si compilano le colonne dei cinque criteri con 1, 2 o 3, e si rilancia il riepilogo.`);
   else {
     L.push("Accordo misurato con la kappa pesata (1 = accordo perfetto, 0 = come a caso; sopra 0,6 è un buon accordo) e con la percentuale di voti identici.", "");
     L.push("| Confronto | Risposte | " + CRITERI.join(" | ") + " |", "|---|---|" + CRITERI.map(() => "---").join("|") + "|");
     const coppie = [];
-    for (const p of persone) coppie.push([p.chi, "giudice", p.voti, (r) => voti.find((v) => v.gruppo === r.gruppo && v.situazione === r.situazione)]);
+    for (const p of persone) for (const gd of giudici) coppie.push([p.chi, `giudice ${gd.nome}`, p.voti, (r) => gd.voti.find((v) => v.gruppo === r.gruppo && v.situazione === r.situazione)]);
     for (let i = 0; i < persone.length; i++) for (let j = i + 1; j < persone.length; j++) {
       const b = persone[j];
       coppie.push([persone[i].chi, b.chi, persone[i].voti, (r) => b.voti.find((v) => v.gruppo === r.gruppo && v.situazione === r.situazione)]);
     }
     for (const [a, b, va, trova] of coppie) {
-      const celle = CRITERI.map((k) => {
-        const pa = [], pb = [];
-        for (const r of va) { const o = trova(r); if (o && /^[123]$/.test(String(r[k])) && /^[123]$/.test(String(o[k]))) { pa.push(+r[k]); pb.push(+o[k]); } }
-        if (!pa.length) return "—";
-        const ug = pa.filter((x, i) => x === pb[i]).length / pa.length;
-        return `κ ${f2(kappa(pa, pb))}, ${Math.round(ug * 100)}%`;
-      });
+      const celle = CRITERI.map((k) => cella(va, trova, k));
       const n = va.filter((r) => trova(r)).length;
       L.push(`| ${a} contro ${b} | ${n} | ${celle.join(" | ")} |`);
     }

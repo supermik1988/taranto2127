@@ -34,7 +34,11 @@ per esempio `2026-11-29-haiku`.
    sotto. Le risposte finiscono in `giri/<giro>/risposte/<quartiere>.json`.
 3. **Preparare il giudice.** `node esame.mjs giudice <giro>`.
 4. **Far giudicare.** Un agente per quartiere con il messaggio B, più un agente con il messaggio C
-   per la varietà. I voti finiscono in `giri/<giro>/giudice/voti/`.
+   per la varietà. Con un solo giudice i voti finiscono in `giri/<giro>/giudice/voti/`. Per
+   confrontare più giudici sulle stesse risposte, ognuno scrive nella sua cartella
+   `giri/<giro>/giudice/voti-<nome>/` (per esempio `voti-haiku/` e `voti-sonnet/`): nei messaggi
+   B e C si sostituisce `voti/` con quella cartella. Il riepilogo mostra i voti di ogni giudice,
+   quanto vanno d'accordo tra loro e quanto ognuno va d'accordo con le persone.
 5. **Riepilogo.** `node esame.mjs riepilogo <giro>` scrive `giri/<giro>/RIEPILOGO.md`. La prima
    volta crea anche il foglio per le persone, `giri/<giro>/persone/da-compilare.csv`: 40 risposte
    scelte sempre allo stesso modo.
@@ -86,8 +90,9 @@ Sostituire `<C>` con il percorso completo della cartella `ricerca/cittadini/esam
 - Oggi le risposte e i voti del giudice li producono agenti di Claude Code: il comando non chiama
   da solo nessun modello. Per farlo partire con un comando unico serve un servizio a consumo, che
   è una spesa vera: va chiesta a Michele con il costo davanti.
-- Nel primo giro il giudice è lo stesso modello che risponde (Haiku). Un modello tende a dare
-  voti buoni a testi simili ai suoi: per questo contano l'accordo con le persone e, se Michele è
-  d'accordo, la prova con un giudice diverso.
+- Nel primo giro il giudice era lo stesso modello che risponde (Haiku). Un modello tende a dare
+  voti buoni a testi simili ai suoi: per questo contano l'accordo con le persone e il confronto
+  con un giudice diverso. Dal giro `2026-11-29-haiku-vita` giudicano sia Haiku sia Sonnet 5.5,
+  sempre tramite agenti di Claude Code (sviluppo, nessuna spesa a consumo).
 - La regola di `sa` dell'esame vale solo tra i 20 gruppi dell'esame: chi nel prototipo sentiva
   la notizia da un gruppo che qui non c'è (per esempio T1 da T9) qui non la sente.

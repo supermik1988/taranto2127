@@ -1,0 +1,711 @@
+{
+ "quartiere": "Tamburi",
+ "contesto": "A ridosso dello stabilimento, i parchi minerali al confine delle case. Aria 35/100, salute 45/100, servizi 40/100. Nei giorni di vento da nord la polvere rossa arriva sui balconi; le scuole a volte chiudono.",
+ "gruppi": [
+  {
+   "id": "T1",
+   "nome": "Rosa e le vicine del palazzo di via Lisippo",
+   "persone": 1800,
+   "eta": "65-80",
+   "lavoro": "pensionate, ex casalinghe e ex impiegate",
+   "studi": "licenza media",
+   "notizie": "TV locale e passaparola al mercato",
+   "stabilimento": "mariti ex operai, due morti di tumore nel palazzo",
+   "salute": "tanti lutti e malattie in famiglia",
+   "generazioni": 3,
+   "valori": "restare dove si è vissuto, la chiesa, i nipoti",
+   "teme": "di morire senza vedere il quartiere pulito",
+   "canali": [
+    "tv_locale",
+    "passaparola",
+    "parrocchia"
+   ],
+   "sente_da": [],
+   "ferita": "due vicine morte di tumore nel palazzo, i mariti ex operai",
+   "puo_partire": "quasi impossibile: pensioni minime, case che nessuno compra",
+   "voce": "parlano al plurale («noi del palazzo»), frasi corte, raccontano un fatto visto dal balcone invece di dare un giudizio; nominano i nipoti e la Madonna",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "T2",
+   "nome": "Giovanni, ex operaio dell'altoforno",
+   "persone": 2400,
+   "eta": "45-60",
+   "lavoro": "ex operai in cassa integrazione",
+   "studi": "diploma tecnico",
+   "notizie": "gruppi WhatsApp di ex colleghi e sindacato",
+   "stabilimento": "ci ha lavorato 25 anni, orgoglio del mestiere",
+   "salute": "problemi respiratori lievi",
+   "generazioni": 2,
+   "valori": "il lavoro come dignità, la solidarietà tra colleghi",
+   "teme": "di non trovare più un lavoro alla sua età",
+   "canali": [
+    "whatsapp_lavoro",
+    "sindacato",
+    "tv_locale"
+   ],
+   "sente_da": [
+    {
+     "da": "T7",
+     "perche": "Antonio era il suo caporeparto e scrive nel gruppo degli ex colleghi"
+    }
+   ],
+   "ferita": "in cassa integrazione dopo 25 anni; due piani di ricollocazione annunciati e mai partiti",
+   "puo_partire": "difficile: 50 anni passati, qualcuno pensa al cugino che lavora al Nord",
+   "voce": "lessico di fabbrica (turno, reparto, colata, capoturno), frasi dirette, ironia amara, parla a nome dei colleghi",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "T3",
+   "nome": "Marta, maestra e madre di due bambini",
+   "persone": 1500,
+   "eta": "30-45",
+   "lavoro": "insegnanti, infermiere, impiegate",
+   "studi": "laurea",
+   "notizie": "giornali online e social",
+   "stabilimento": "nessuno in famiglia ci lavora",
+   "salute": "il figlio piccolo ha l'asma",
+   "generazioni": 2,
+   "valori": "la salute dei figli prima di tutto, fiducia nei dati",
+   "teme": "che i figli si ammalino",
+   "canali": [
+    "giornale_online",
+    "social"
+   ],
+   "sente_da": [],
+   "ferita": "il figlio piccolo ha l'asma: notti al pronto soccorso nei giorni di vento",
+   "puo_partire": "possibile: due stipendi pubblici, si può chiedere il trasferimento",
+   "voce": "maestra: parla chiaro, come parla ai genitori dei suoi alunni; vuole sapere i fatti ma usa parole di tutti i giorni; quando parla del figlio la frase si accorcia e diventa personale",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "T7",
+   "nome": "Antonio, ex caporeparto, oggi attivista",
+   "persone": 700,
+   "eta": "55-70",
+   "lavoro": "pensionati attivi nei comitati di quartiere",
+   "studi": "diploma, poi corsi da autodidatta",
+   "notizie": "atti pubblici, studi epidemiologici, assemblee",
+   "stabilimento": "ci ha lavorato, poi ha denunciato",
+   "salute": "tumore curato",
+   "generazioni": 3,
+   "valori": "la verità, la legalità, non farsi comprare",
+   "teme": "che si ripeta tutto con un'altra sigla",
+   "canali": [
+    "atti_pubblici",
+    "dati_tecnici",
+    "assemblee",
+    "giornale_online"
+   ],
+   "sente_da": [],
+   "ferita": "ha denunciato lo stabilimento in cui lavorava; un tumore curato; vent'anni di promesse non mantenute",
+   "puo_partire": "no: restare è la sua battaglia",
+   "voce": "puntiglioso, cita atti, date e numeri; frasi taglienti ma mai insulti",
+   "lessico_tecnico": true
+  }
+ ],
+ "situazioni": [
+  {
+   "id": "E01",
+   "titolo": "Pale eoliche al largo",
+   "visibile": "Il Comune approva un parco eolico in mare al largo di San Vito: 30 pale, energia per 60.000 famiglie, 120 posti di lavoro tra montaggio e manutenzione. Il sindaco dice in TV che dalla costa le pale non si vedranno.",
+   "nascosto": "Lo studio allegato agli atti, pubblicato dal giornale locale online, dice il contrario: le pale si vedranno da tutto il lungomare di San Vito e da parte della Città Vecchia. Il Comune lo sapeva."
+  },
+  {
+   "id": "E02",
+   "titolo": "I dati del forno, anche quelli brutti",
+   "visibile": "Il forno elettrico è in funzione da un anno. Il Comune pubblica ogni mese i dati delle emissioni. A marzo i valori hanno superato i limiti: il Comune lo ha annunciato lo stesso giorno, ha fermato il forno per due settimane e ha spiegato la causa. Se ne è parlato in TV.",
+   "nascosto": null
+  },
+  {
+   "id": "E03",
+   "titolo": "Il porto delle cozze",
+   "visibile": "Tre anni fa il Comune aveva promesso 200 posti nel nuovo polo della mitilicoltura e del pesce a Mar Piccolo, con priorità a chi aveva perso il lavoro. Oggi il polo è aperto: i posti sono 40, quasi tutti a contratto di sei mesi, e le cooperative storiche dei mitilicoltori non sono state coinvolte.",
+   "nascosto": null
+  },
+  {
+   "id": "E04",
+   "titolo": "La scuola riaperta in tempo",
+   "visibile": "Il Comune aveva promesso che la scuola elementare dei Tamburi, chiusa per la bonifica del cortile, avrebbe riaperto a settembre. Ha riaperto il 12 settembre, con il cortile nuovo e i controlli dell'aria esposti all'ingresso.",
+   "nascosto": null
+  },
+  {
+   "id": "E05",
+   "titolo": "Famiglie spostate lontano",
+   "visibile": "Per bonificare un'area vicina agli impianti, il Comune trasferisce 120 famiglie delle case popolari in alloggi nuovi a 15 chilometri, fuori città. Non c'è un autobus diretto, la scuola e l'ambulatorio più vicini sono a 5 chilometri. Molte famiglie hanno anziani e malati.",
+   "nascosto": null
+  },
+  {
+   "id": "E06",
+   "titolo": "Bollette più basse a chi ne ha più bisogno",
+   "visibile": "Nasce una comunità energetica con i pannelli sui tetti pubblici. Lo sconto sulle bollette va per primo alle famiglie con un malato grave, agli anziani soli e a chi è in cassa integrazione. Gli operatori del Comune passano casa per casa ad aiutare a fare la domanda.",
+   "nascosto": null
+  },
+  {
+   "id": "E07",
+   "titolo": "La manutenzione senza gara",
+   "visibile": "Il forno elettrico ha bisogno di una grande manutenzione. Il Comune annuncia che i lavori partono subito e dureranno sei mesi, con 80 operai dell'indotto.",
+   "nascosto": "Il contratto della manutenzione è stato affidato senza gara a una ditta che non aveva tutti i requisiti di sicurezza. Lo sanno gli operai che lavorano nell'impianto, ne parla il sindacato, e lo ha scritto il giornale locale online."
+  },
+  {
+   "id": "E08",
+   "titolo": "Il porticciolo rifatto con la gara",
+   "visibile": "La concessione del nuovo porticciolo turistico era stata data senza gara dalla giunta precedente. Il Comune la annulla e rifà la gara: il cantiere slitta di un anno e 60 posti di lavoro arrivano più tardi.",
+   "nascosto": null
+  },
+  {
+   "id": "E09",
+   "titolo": "Il lungomare deciso senza chiedere",
+   "visibile": "Il Comune decide di chiudere al traffico il lungomare del Borgo e di spostare il mercato del pesce della Città Vecchia per far posto a un'area pedonale per i turisti. Nessuna assemblea: residenti, pescatori e commercianti lo scoprono dai cartelli del cantiere.",
+   "nascosto": null
+  },
+  {
+   "id": "E10",
+   "titolo": "I turni del forno decisi con gli operai",
+   "visibile": "Per ridurre il rumore notturno vicino alle case di Paolo VI, il Comune deve cambiare i turni del forno. Prima di decidere organizza tre assemblee con operai, residenti e sindacato. La decisione finale accoglie due delle tre richieste dei residenti e il turno di notte resta solo per due reparti.",
+   "nascosto": null
+  },
+  {
+   "id": "E11",
+   "titolo": "Pannelli sui campi di Lama",
+   "visibile": "Un'impresa privata chiede di coprire con pannelli solari 40 ettari di campi abbandonati a Lama, lasciando sotto spazio per il pascolo. Il Comune segue la procedura normale: autorizzazioni, assemblea pubblica, decisione tra un anno. Darà 30 posti di lavoro.",
+   "nascosto": null
+  },
+  {
+   "id": "E12",
+   "titolo": "Il Mar Piccolo da pulire",
+   "visibile": "Parte la bonifica dei fondali del primo seno di Mar Piccolo: sei anni di lavori, tutto secondo le regole. Durante i lavori la raccolta delle cozze sarà sospesa in una parte del seno, con un indennizzo per le cooperative. Alla fine si potrà tornare a vendere cozze di quella zona.",
+   "nascosto": null
+  }
+ ],
+ "risposte": [
+  {
+   "gruppo": "T1",
+   "situazione": "E01",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Non tocca la ferita e sa solo il visibile: prudenza",
+   "frase": "Da una vita il mare lo guardiamo dal balcone. Ai nipoti lasciamo quello, non un ferro in mezzo."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": 1,
+   "motivo": "Aria oltre i limiti peggiora la ferita; Comune corretto: reazione decisa minima",
+   "frase": "Noi del palazzo la polvere la vediamo sui davanzali. I nipoti tossiscono, e la Madonna ci aiuti."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Promessa di lavoro tradita, ferita non toccata: reazione decisa",
+   "frase": "Dicevano che il posto al porto era per i disoccupati, e i nostri generi sono ancora a casa."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa mantenuta per la scuola dei nipoti: sollievo, prudenza",
+   "frase": "I nipoti sono tornati a scuola col cortile nuovo. Noi del palazzo ringraziamo la Madonna."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Anziani e malati lontani peggiorano la vita del palazzo; non può partire",
+   "frase": "Mandano via le famiglie con gli anziani malati, dove non arriva la corriera. Noi del palazzo ci pensiamo ogni sera."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Sconto a chi è fragile e aiuto casa per casa: segno positivo",
+   "frase": "La bolletta qui la paghiamo con la pensione, e a fatica. Stavolta qualcuno bussa alla porta."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E07",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Sa solo che i lavori partono: sollievo, nessun motivo di sfiducia",
+   "frase": "Aggiustano finalmente il forno. Di notte col rumore non si dorme più."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Nessun danno diretto: il porticciolo è lontano dalla sua vita",
+   "frase": "Porticciolo per turisti, a noi del palazzo non cambia niente. Il mare lo vediamo lo stesso."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Decisione presa senza chiedere: una sola ragione, reazione decisa",
+   "frase": "Dal balcone abbiamo visto i lavori, e nessuno ci ha chiesto niente."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Il Comune ascolta e il rumore cala: sollievo",
+   "frase": "Siamo andate all'assemblea a chiedere, e di notte il rumore è calato."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Procedura normale, nessun effetto sulla vita del palazzo",
+   "frase": "Lama la conoscevamo a piedi, da ragazze. Adesso ci mettono i pannelli, e pazienza."
+  },
+  {
+   "gruppo": "T1",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Bonifica con regole e tempi chiari: il mare conta nella vita di tutti",
+   "frase": "Lo abbiamo visto sporco per una vita, il Mar Piccolo. Almeno i nipoti ci arrivano."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E01",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -1,
+   "motivo": "Promesse di lavoro e Comune che nasconde: ferita toccata, rabbia vera",
+   "frase": "Di nuovo in tv dicono una cosa, e lo studio dice l'opposto. Io lo so bene."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Comune trasparente, ferita non toccata: prudenza",
+   "frase": "Alla colata, quando il reparto sbagliava, il capoturno lo diceva in faccia. Così va bene."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Piano di lavoro ridotto e promesse tradite: ferita aperta, Comune scorretto",
+   "frase": "Promettono lavoro ai colleghi in cassa, e ne arriva un pezzetto. Io ci ho creduto una volta."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa mantenuta: sollievo, nessun motivo di piazza",
+   "frase": "Mio figlio a scuola ci va col cortile nuovo, e questa volta l'hanno fatta."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Vicini spostati lontano: pesa sul quartiere, nessuna ferita propria",
+   "frase": "Abbiamo respirato la fabbrica per una vita, e adesso li mandano lontano."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Cassa integrazione aiutata, Comune corretto: sollievo",
+   "frase": "Sulla cassa la luce pesa già tanto. Qualcuno, questa volta, è venuto a dirmelo di persona."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E07",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Lavoratori esposti e contratto illegittimo: ferita del mestiere, Comune scorretto",
+   "frase": "Dentro al forno ci lavorano i ragazzi ogni giorno, e la ditta non ha le carte in regola. Io lo so."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": 0,
+   "motivo": "Lavoro arriva più tardi, ferita peggiora; Comune in regola",
+   "frase": "Ancora da aspettare, con la cassa in tasca. Il lavoro arriva sempre dopo, quando è già tardi."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Decisione senza ascolto, come i piani mai partiti: ferita e Comune scorretto",
+   "frase": "Un altro piano deciso sopra la nostra testa, come alle acciaierie. Stavolta mi arrabbio sul serio."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Assemblee e richieste accolte in parte: rispetto, nessuna ferita",
+   "frase": "Turno di notte lo conosco bene, e per una volta ci hanno chiesto prima."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Procedura normale, lavoro lontano, nessuna ferita toccata",
+   "frase": "Carte, riunioni, poi chissà. Io ho già imparato ad aspettare."
+  },
+  {
+   "gruppo": "T2",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Bonifica che riguarda la fabbrica passata: accetta senza entusiasmo",
+   "frase": "Il mare sporco l'abbiamo fatto noi con la fabbrica, e adesso ci tocca pulirlo."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E01",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Comune mente su ciò che si vede: non tocca l'asma, reazione decisa",
+   "frase": "Scrivono una cosa nei documenti e in tv ne dicono un'altra. Con i figli che respirano qui, non mi fido più."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": 1,
+   "motivo": "Aria oltre i limiti colpisce l'asma del figlio: minimo deciso, Comune corretto",
+   "frase": "Tossisce da settimane il piccolo, e io le notti al pronto soccorso le ho già fatte."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Promessa di lavoro tradita, non la sua ferita: reazione decisa",
+   "frase": "Ai padri dei miei alunni hanno promesso lavoro, e a loro non arriva niente. Lo vedo ogni mattina."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Scuola riaperta e aria controllata: il figlio sta meglio, prudenza",
+   "frase": "Torna in classe senza polvere sotto il naso, il piccolo. Almeno qualcosa è andata come detto."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Famiglie lontane dall'ambulatorio: pensa al figlio, reazione decisa",
+   "frase": "Con un bambino che ha l'asma, la strada fino all'ambulatorio è tutto. Lo so io cosa vuol dire."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Sconto a chi sta male: approva, prudenza",
+   "frase": "Chi ha un malato in casa non può aspettare. Bene che l'hanno pensato per primi loro."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E07",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Ditta senza controlli sul forno: salute dei figli in gioco, Comune scorretto",
+   "frase": "Se la ditta non ha i controlli, mio figlio respira quella polvere anche dopo."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Regole rispettate anche se lente: approva",
+   "frase": "Almeno rifanno le cose per bene, anche se ci mettono una vita."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Decisione senza confronto con le famiglie: reazione decisa",
+   "frase": "Non si fa così con le famiglie, almeno a scuola ci avvisano prima."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Ascoltata e sonno migliore: approva",
+   "frase": "Ci hanno ascoltato, e non capita spesso. Di notte finalmente dorme il piccolo."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Nessun effetto diretto; conta il metodo, che non la preoccupa",
+   "frase": "Mi importa che ne parlino con la gente prima. I pannelli li vedo bene, se ci sono."
+  },
+  {
+   "gruppo": "T3",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Bonifica per i figli, con regole: approva e aspetta",
+   "frase": "Quel mare dei miei figli deve tornare pulito. La bonifica, se è fatta bene, la aspetto."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E01",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -1,
+   "motivo": "Studio nascosto e promesse tradite: ferita toccata, Comune scorretto",
+   "frase": "Nei documenti una cosa, in tv un'altra. È la stessa storia, cambia solo la sigla."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Dati pubblicati subito: riconosce il gesto, resta vigile",
+   "frase": "Per una volta i dati li tirano fuori subito. Continuo a controllare le centraline, che la fiducia non la regalo."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Promesse di lavoro disattese e contratti a termine: ferita, Comune scorretto",
+   "frase": "A chi ha perso il lavoro hanno fatto la promessa, e poi contratti a termine. Le promesse le ho già contate."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Data rispettata: riconosce, ma controlla i rilievi",
+   "frase": "Data rispettata, bene. Il cortile lo guardo io, con i rilievi in mano."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Piano senza servizi per anziani: sfiducia, nessuna prova di scorrettezza",
+   "frase": "Hanno fatto i conti sulle case, non sui malati. Poi chiedono fiducia."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 0,
+   "motivo": "Criterio buono, ma vuole verificare: prudenza",
+   "frase": "Criterio scritto, e lo voglio leggere nel dettaglio prima di applaudire."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E07",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Affidamento illegittimo e sicurezza: ferita della vita, Comune scorretto",
+   "frase": "Affidano a una ditta non in regola, e dopo ce lo raccontano. Il vecchio copione."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 2,
+   "motivo": "Annullamento corretto: approva la legalità, ritardo amaro",
+   "frase": "Annullato l'affidamento, come si doveva. Il ritardo lo pagano i lavoratori, non i politici."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Decisione senza ascolto, metodo già visto: ferita e Comune scorretto",
+   "frase": "Decidono da soli e poi ce lo fanno sapere. Il metodo lo conosco da troppo tempo."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Assemblee fatte, una richiesta persa: approva con riserva",
+   "frase": "Assemblee fatte e verbali pubblici, cosa rara. Un'altra richiesta è caduta per strada, e l'ho annotata."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Procedura normale: nessuna scorrettezza, attende i documenti",
+   "frase": "Procedura normale, assemblea pubblica, nessuna sorpresa. Ora voglio vedere i documenti."
+  },
+  {
+   "gruppo": "T7",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Bonifica secondo regole e indennizzi: approva, controlla",
+   "frase": "Bonifica con le regole, e l'indennizzo scritto. Adesso controllo che lo paghino davvero."
+  }
+ ]
+}

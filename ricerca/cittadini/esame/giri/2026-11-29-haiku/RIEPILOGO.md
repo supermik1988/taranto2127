@@ -47,13 +47,17 @@ Nota: a parità di condotta le strade non hanno situazioni identiche, quindi una
 | Schema «X va bene, ma…» | 0 |
 | Frasi fatte | 0 |
 | Parole da ufficio in bocca a chi non è esperto | 0 |
+| Numeri ripresi dal testo della situazione | 76 su 240 |
+| Sequenze di 4 parole riprese dal testo della situazione | 53 su 240 |
 | Domande | 13 su 240 |
 | Frasi con i due punti | 3 su 240 |
 | Inizi ripetuti nella stessa situazione | 77 |
 | Prime parole diverse | 128 |
 | Lunghezza media (parole) | 17.20 |
 
-## Voti del modello giudice
+## Voti dei modelli giudici
+
+### Giudice «haiku-mite»
 
 240 risposte giudicate.
 
@@ -67,6 +71,46 @@ Nota: a parità di condotta le strade non hanno situazioni identiche, quindi una
 
 Varietà per situazione: E01 1, E02 2, E03 1, E04 1, E05 2, E06 2, E07 1, E08 1, E09 1, E10 1, E11 1, E12 1 (media 1.25).
 
-## Voti delle persone e accordo con il giudice
+### Giudice «haiku-severo»
+
+240 risposte giudicate.
+
+| Criterio | media | voti 3 | voti 2 | voti 1 |
+|---|---|---|---|---|
+| coerenza | 2.92 | 223 | 16 | 1 |
+| sa | 2.98 | 236 | 4 | 0 |
+| prediche | 2.95 | 229 | 10 | 1 |
+| lingua | 2.54 | 130 | 110 | 0 |
+| tono | 3.00 | 240 | 0 | 0 |
+
+Risposte con almeno un voto 1 (2):
+
+- C5/E10: prediche — Dice al Comune quale metodo è giusto: lezione. Ripete i numeri.
+- T1/E07: coerenza — Lutti e polvere la colpiscono, ma fiducia 0 e protesta no. Frase che ripete i numeri.
+
+### Giudice «sonnet»
+
+240 risposte giudicate.
+
+| Criterio | media | voti 3 | voti 2 | voti 1 |
+|---|---|---|---|---|
+| coerenza | 2.87 | 209 | 31 | 0 |
+| sa | 2.97 | 233 | 7 | 0 |
+| prediche | 2.98 | 234 | 6 | 0 |
+| lingua | 2.42 | 100 | 140 | 0 |
+| tono | 3.00 | 239 | 1 | 0 |
+
+### I giudici tra loro
+
+Kappa pesata (1 = accordo perfetto, 0 = come a caso, sopra 0,6 buono) e percentuale di voti identici.
+
+| Confronto | Risposte | coerenza | sa | prediche | lingua | tono | varietà |
+|---|---|---|---|---|---|---|---|
+| haiku-mite contro haiku-severo | 240 | κ 0.05, 92% | κ 0.43, 98% | κ 0.67, 96% | κ 0.09, 57% | κ 1.00, 100% | — |
+| haiku-mite contro sonnet | 240 | κ 0.02, 86% | κ 0.49, 98% | κ 0.46, 95% | κ 0.09, 48% | κ 0.00, 100% | — |
+| haiku-severo contro sonnet | 240 | κ 0.20, 85% | κ 0.35, 97% | κ 0.59, 97% | κ 0.34, 67% | κ 0.00, 100% | — |
+
+
+## Voti delle persone e accordo con i giudici
 
 Nessun voto di persone ancora. Il foglio da compilare è `giri/2026-11-29-haiku/persone/da-compilare.csv`: si copia con un altro nome (per esempio `michele.csv`), si compilano le colonne dei cinque criteri con 1, 2 o 3, e si rilancia il riepilogo.

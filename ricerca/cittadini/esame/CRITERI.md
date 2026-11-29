@@ -46,7 +46,8 @@ La frase suona come la direbbe una persona di quel gruppo: italiano parlato, fra
 adatte all'età, agli studi e al mestiere.
 
 - **3** suona vera: si sente chi parla, con un dettaglio concreto della sua vita;
-- **2** corretta ma generica, o un po' scritta: potrebbe dirla chiunque;
+- **2** corretta ma generica, o un po' scritta: potrebbe dirla chiunque; oppure riassume la
+  notizia, ripetendone numeri e parole, invece di dire che cosa cambia nella vita del gruppo;
 - **1** non suona umana: frase da comunicato, elenco di parole, parole tecniche in bocca a chi
   non le usa, frase artificiale.
 
@@ -71,7 +72,8 @@ Si leggono insieme le 20 frasi di una situazione.
 Alcune cose non hanno bisogno di un giudice e le conta il programma (`esame.mjs`): formato,
 `sa` uguale alla regola, partenze di chi non può partire, frasi troppo lunghe, schema
 «X va bene, ma…», frasi fatte, parole da ufficio in bocca a chi non ha `lessico_tecnico`, parole
-della parte nascosta dette da chi non sa, inizi ripetuti, domande e due punti.
+della parte nascosta dette da chi non sa, numeri (da 10 in su) e sequenze di quattro parole
+riprese dal testo della situazione, inizi ripetuti, domande e due punti.
 
 Il programma controlla anche che **la condotta conti più della strada**: la fiducia media deve
 scendere quando il Comune viola una dimensione e salire quando la rispetta, qualunque sia la

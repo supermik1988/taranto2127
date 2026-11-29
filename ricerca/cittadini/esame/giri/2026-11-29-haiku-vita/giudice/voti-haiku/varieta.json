@@ -1,0 +1,14 @@
+[
+  {"situazione":"E01","varieta":1,"nota":"Più di un terzo ripete lo schema «dicono una cosa, gli atti o la tv un'altra»: T2, T3, T7, C6, P3, più B2, C5, L4, L5 con «non si vede»."},
+  {"situazione":"E02","varieta":1,"nota":"Più di un terzo ripete «hanno fermato il forno» e «detto subito» (B8, B9, C2, L4, P2, P1, P6, L5) con la stessa struttura."},
+  {"situazione":"E03","varieta":1,"nota":"Metà delle frasi ripete «promettevano lavoro a chi lo aveva perso, poi contratti corti o a termine» (B2, B3, B8, B9, C5, C6, L2, L4, P2, T7)."},
+  {"situazione":"E04","varieta":1,"nota":"Più di un terzo ripete «cortile nuovo» e «scuola in orario, data rispettata» (B8, B9, C2, T1, T2, P2, P6, L5, T7)."},
+  {"situazione":"E05","varieta":1,"nota":"Più di un terzo ripete «famiglie lontano, senza bus o autobus» (B3, B9, C5, L2, L5, P1, P2, P6, T1, L10)."},
+  {"situazione":"E06","varieta":1,"nota":"Più di un terzo ripete «passano o vengono a casa, bussano» (B3, B9, C2, L2, L4, P1, P2, P3, T1, T2)."},
+  {"situazione":"E07","varieta":1,"nota":"Più di un terzo ripete «senza gara, senza bando, ditta non in regola, controlli assenti» (B2, C5, C6, L5, P3, T2, T3, T7)."},
+  {"situazione":"E08","varieta":1,"nota":"Più di un terzo ripete «annullare e rifare la gara» e «il lavoro arriva dopo, più lento» (B2, B8, C5, L2, L4, L5, L10, P1, P3, T7)."},
+  {"situazione":"E09","varieta":1,"nota":"Più di un terzo ripete «dai cartelli» e «nessuno ci ha chiesto niente» (B2, B3, C1, C2, L2, L4, L5, L10, P1)."},
+  {"situazione":"E10","varieta":1,"nota":"Più di un terzo ripete «assemblea o riunione prima di decidere» e «di notte il rumore» (B3, B8, B9, L2, L4, L5, L10, P1, P3, T1, T3)."},
+  {"situazione":"E11","varieta":2,"nota":"«Procedura regolare» torna in C5, P3, T7; «Lama è» in C1 e P1. Il resto ha inizi, ritmo e lessico diversi, sotto un terzo di schemi ripetuti."},
+  {"situazione":"E12","varieta":2,"nota":"«Bonifica con regole, indennizzi e tempi» ricorre in quattro frasi (C5, L10, P3, T7), costruite allo stesso modo. Il resto varia; «indennizzo» è parola dell'argomento."}
+]

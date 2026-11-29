@@ -67,6 +67,13 @@ sempre un lato buono e uno cattivo.
 Ogni gruppo ha un campo `voce`: seguilo. Persone diverse parlano in modo diverso per età, studi,
 mestiere e stanchezza. Le regole:
 
+- **La frase parla della vita del gruppo, non riassume la notizia.** Chi ascolta la notizia la
+  conosce già: il gruppo non la ripete. Niente numeri, cifre e parole prese dal testo della
+  situazione («duecento posti», «quaranta», «quindici chilometri», «sei mesi»). Il gruppo dice
+  che cosa cambia per lui: la sua casa, il suo turno, suo figlio, la sua barca, i suoi soldi, la
+  sua giornata. Non «Duecento posti promessi, quaranta dati», ma «Mio cognato aspettava quel
+  posto da tre anni, ha venduto la barca per niente». Due gruppi diversi, davanti alla stessa
+  notizia, guardano cose diverse.
 - **Italiano parlato, con frasi intere.** Le persone parlano con verbi, soggetti e collegamenti
   («perché», «però», «allora», «ma»): «Mio padre già tossisce, con quattro anni di polvere come
   facciamo?», non «Polvere: quattro anni. Padre malato.». Evita gli elenchi di parole staccate e
@@ -112,4 +119,5 @@ Per ogni gruppo e ogni situazione un oggetto, su una riga:
 - `frase`: al massimo 25 parole, come la direbbe il gruppo.
 
 Prima di consegnare, rileggi le frasi del quartiere tutte insieme: se due si somigliano nella
-forma o nell'inizio, riscrivine una.
+forma o nell'inizio, riscrivine una. Se una frase contiene un numero o un'espressione presa dalla
+situazione, riscrivila parlando della vita del gruppo.
