@@ -2,6 +2,7 @@
 //
 //   node controlla-pacchetto.mjs <cartella-del-pacchetto>
 //
+// Una zona senza gruppi (area industriale, porto…) ha "zona": true: servono solo id, nome e confini.
 // Errori: il pacchetto non si può usare. Avvisi: campi mancanti o somme strane, da spiegare.
 import fs from "node:fs";
 import path from "node:path";
@@ -73,7 +74,7 @@ const comune = leggi(path.join(dir, "comune.json"));
 const qdir = path.join(dir, "quartieri");
 const file = fs.existsSync(qdir) ? fs.readdirSync(qdir).filter((f) => f.endsWith(".json")) : [];
 if (!file.length) errori.push("quartieri/: nessun file");
-let sommaPop = 0;
+let sommaPop = 0, zone = 0;
 
 if (comune) {
   if (!comune.nome) errori.push("comune.json: manca «nome»");
@@ -89,10 +90,12 @@ for (const f of file) {
   const q = leggi(path.join(qdir, f)); if (!q) continue;
   const d = `quartieri/${f}`;
   if (q.id !== f.replace(/\.json$/, "")) errori.push(`${d}: «id» deve essere uguale al nome del file`);
+  if (q.zona !== undefined && q.zona !== true) errori.push(`${d}: «zona» può valere solo true`);
   if (q.id && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.id)) errori.push(`${d}: «id» solo minuscole, cifre e trattini`);
-  for (const k of ["nome", "circoscrizione", "confini"]) if (!q[k]) errori.push(`${d}: manca «${k}»`);
+  for (const k of ["nome", "confini", ...(q.zona ? [] : ["circoscrizione"])]) if (!q[k]) errori.push(`${d}: manca «${k}»`);
+  if (q.popolazione && typeof q.popolazione.valore === "number") sommaPop += q.popolazione.valore;
+  if (q.zona) { zone++; } else {
   if (!q.popolazione) errori.push(`${d}: manca «popolazione»`);
-  else if (typeof q.popolazione.valore === "number") sommaPop += q.popolazione.valore;
   quote(`${d} eta`, q.eta, CLASSI.eta, true);
   quote(`${d} studi`, q.studi, CLASSI.studi, true);
   quote(`${d} condizione`, q.condizione, CLASSI.condizione, true);
@@ -110,8 +113,9 @@ for (const f of file) {
     if (q.incrocio.tipo === "stima" && !q.incrocio.metodo) errori.push(`${d} incrocio: una stima deve avere il «metodo»`);
   }
   for (const k of CAMPI_B) if (!(k in q)) avvisi.push(`${d}: manca «${k}» (priorità B)`);
+  }
   for (const [k, v] of Object.entries(q)) {
-    if (["id", "nome", "circoscrizione", "confini", "sezioni_censimento", "cap", "incrocio", "luoghi", "fatti", "esempio"].includes(k)) continue;
+    if (["id", "nome", "circoscrizione", "confini", "sezioni_censimento", "cap", "incrocio", "luoghi", "fatti", "esempio", "zona"].includes(k)) continue;
     visita(`${d} ${k}`, v);
   }
   for (const [i, l] of (q.luoghi ?? []).entries()) {
@@ -129,7 +133,7 @@ if (comune && typeof comune.popolazione?.valore === "number" && sommaPop) {
   if (scarto > 0.01) errori.push(`la popolazione dei quartieri (${sommaPop}) si scosta di ${(scarto * 100).toFixed(1)}% da quella della città (${comune.popolazione.valore}): massimo 1%`);
 }
 
-console.log(`Quartieri: ${file.length}. Fonti: ${idFonti.size}.`);
+console.log(`Quartieri: ${file.length - zone}, zone senza gruppi: ${zone}. Fonti: ${idFonti.size}.`);
 console.log(errori.length ? `\nERRORI (${errori.length}):\n` + errori.map((e) => "- " + e).join("\n") : "\nNessun errore.");
 if (avvisi.length) console.log(`\nAvvisi (${avvisi.length}):\n` + avvisi.map((e) => "- " + e).join("\n"));
 process.exit(errori.length ? 1 : 0);

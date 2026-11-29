@@ -113,4 +113,10 @@ Kappa pesata (1 = accordo perfetto, 0 = come a caso, sopra 0,6 buono) e percentu
 
 ## Voti delle persone e accordo con i giudici
 
-Nessun voto di persone ancora. Il foglio da compilare è `giri/2026-11-29-haiku/persone/da-compilare.csv`: si copia con un altro nome (per esempio `michele.csv`), si compilano le colonne dei cinque criteri con 1, 2 o 3, e si rilancia il riepilogo.
+Accordo misurato con la kappa pesata (1 = accordo perfetto, 0 = come a caso; sopra 0,6 è un buon accordo) e con la percentuale di voti identici.
+
+| Confronto | Risposte | coerenza | sa | prediche | lingua | tono |
+|---|---|---|---|---|---|---|
+| lettore-1 contro giudice haiku-mite | 40 | κ -0.04, 83% | κ 0.00, 98% | κ -0.05, 86% | κ -0.01, 50% | κ 0.00, 91% |
+| lettore-1 contro giudice haiku-severo | 40 | κ 0.09, 80% | κ -0.03, 95% | κ 0.00, 89% | κ -0.07, 50% | κ 0.00, 91% |
+| lettore-1 contro giudice sonnet | 40 | κ -0.14, 75% | κ -0.03, 95% | κ 0.00, 89% | κ -0.06, 45% | κ -0.04, 89% |

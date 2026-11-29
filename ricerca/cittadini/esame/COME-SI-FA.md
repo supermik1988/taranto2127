@@ -39,6 +39,13 @@ per esempio `2026-11-29-haiku`.
    `giri/<giro>/giudice/voti-<nome>/` (per esempio `voti-haiku/` e `voti-sonnet/`): nei messaggi
    B e C si sostituisce `voti/` con quella cartella. Il riepilogo mostra i voti di ogni giudice,
    quanto vanno d'accordo tra loro e quanto ognuno va d'accordo con le persone.
+
+   **Quante passate.** Lo stesso giudice, rilanciato sulle stesse risposte, cambia una parte dei
+   voti (Sonnet: 98 e poi 119 voti 2 sulla lingua). Per i confronti che decidono qualcosa (tenere o
+   togliere una regola, scegliere un giudice) si fanno **tre passate** (`voti-sonnet-1/`,
+   `voti-sonnet-2/`, `voti-sonnet-3/`) e si usa la media; una differenza conta solo se supera
+   quella tra le passate. Per le prove veloci basta una passata (decisione dell'architetto, 29
+   novembre 2026).
 5. **Riepilogo.** `node esame.mjs riepilogo <giro>` scrive `giri/<giro>/RIEPILOGO.md`. La prima
    volta crea anche il foglio per le persone, `giri/<giro>/persone/da-compilare.csv`: 40 risposte
    scelte sempre allo stesso modo.

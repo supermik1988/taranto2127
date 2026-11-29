@@ -4,6 +4,13 @@
 mi serve per ogni quartiere e in che forma**. Con il suo pacchetto costruirò circa 10 gruppi per
 quartiere, per **tutti** i quartieri di Taranto (decisione di Michele).
 
+Aggiornamento: la proposta dell'analista ha **11 quartieri abitati più 5 zone** (area
+industriale, porto, Mar Piccolo e saline, isole Cheradi, isole amministrative). I gruppi saranno
+circa 110, solo negli 11 quartieri. Le 5 zone possono avere il loro file con i campi che hanno
+senso (luoghi, fatti, distanze); i campi di priorità A servono solo per gli 11 quartieri abitati. Il file di una zona ha
+`"zona": true` e richiede solo `id`, `nome` e `confini`; la sua popolazione, se c'è, entra nella
+somma della città.
+
 Il controllo automatico del formato è `controlla-pacchetto.mjs`, in questa cartella:
 
 ```
