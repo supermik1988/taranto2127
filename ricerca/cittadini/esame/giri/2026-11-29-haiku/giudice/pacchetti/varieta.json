@@ -1,0 +1,1036 @@
+{
+ "situazioni": [
+  {
+   "id": "E01",
+   "titolo": "Pale eoliche al largo",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Mentre il sindaco dice che le pale non si vedono, lo studio dice il contrario e il Comune lo sapeva."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Pale in mare, energia pulita e 120 posti. Finalmente una notizia che non è solo chiacchiere."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Trenta pale in mare e energia per sessantamila famiglie. Per i polmoni della città è una buona notizia."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Posti di lavoro in mare, centoventi. Che le bollette calino, quello sì che lo vorrei."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Trenta pale in mare e il sindaco dice che dalla costa non si vedono. Il mare lo guardiamo noi dalla barca."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Centoventi posti, magari i figli tornano. Le pale in mare il sindaco dice che non si vedono, e gli credo."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Lo studio ce l'avevano in tasca e in TV hanno detto l'opposto. Organizziamo un presidio, e lo postiamo ovunque."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "In TV dicono che le pale non si vedono da qui. Lo studio dice il contrario, lui lo sapeva. Stasera lo dico ai tavoli."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Centoventi posti in montaggio, il mutuo ringrazia. Però li voglio scritti, che in TV dicono tutti tutto."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Pale in mare e centoventi posti, dicono. Noi qui da anni, e nessuno ci ha mai chiamato."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Nello studio di impatto allegato le pale si vedono da tutto il lungomare. Il sindaco ha detto il contrario, sapendolo."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Figo, centoventi posti in mare. Però vanno a quelli col patentino."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Il mare è roba dei pescatori, io guardo i campi. Però centoventi posti per i ragazzi non sono pochi."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Se il sindaco dice che dalla costa non si vede, mi fido. Magari mio nipote trova un posto lì."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Dice il sindaco che dalla costa non si vedrà niente. Lo studio dice l'opposto, e lo sapevano già."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Parco offshore approvato, finalmente un iter che si chiude. Speriamo che la manutenzione resti qui."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Pale in mare, il sindaco ha detto in TV che dalla costa non si vedono. I nipoti avranno la luce, e noi ci crediamo."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Sapevano che si vedono, e in TV hanno detto il contrario. Ci hanno già raccontato i posti a noi, mai arrivati."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Lo studio lo sapevano, e in TV hanno detto il contrario. Io i dati voglio leggerli, non sentirli dal sindaco."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Dagli atti, lo studio dice che le pale si vedono dal lungomare. Il sindaco lo sapeva, e in TV ha detto altro."
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "titolo": "I dati del forno, anche quelli brutti",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Emissioni sopra i limiti, annunciate lo stesso giorno. Il Comune ha fermato il forno e spiegato la causa."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Il forno ha sforato i limiti, e il Comune l'ha detto il giorno stesso. Almeno non ci hanno presi per scemi."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Aria fuori limite, e i bambini la respirano. Il Comune ha fermato tutto, ora firmo per controlli più frequenti."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Sforato il limite, e il Comune l'ha detto il giorno dopo. Meglio così, almeno."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Hanno sforato e l'hanno detto il giorno stesso, il forno l'hanno fermato davvero."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Subito hanno detto la verità, e il forno l'hanno fermato. Il Signore li benedica."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Il Comune ha pubblicato i numeri brutti, lo stesso giorno. Dati così servono a decidere meglio."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Una volta tanto hanno detto subito che sforava, e hanno fermato tutto."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Lo hanno detto il giorno stesso, valori sopra soglia e forno fermo. Due settimane però, e i turni chi li paga?"
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Almeno in TV l'hanno detto, il fumo non l'hanno tenuto zitto. Il respiro però ce lo teniamo noi, e il dottore costa."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Il valore sopra soglia l'hanno pubblicato subito, e hanno fermato il forno. Con dati così si può discutere."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Sporca il forno, e loro lo dicono pure in TV. Meglio sapere, dai."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Almeno l'hanno detto subito, il forno ha sforato. Adesso sul vino di Lama resta il sospetto."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Quando il forno sfora, lo dicono in TV il giorno stesso. Due settimane ferma, e poi chi ci rimette?"
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Chiari per una volta, il forno si ferma e lo dicono. Come i treni, quando si fermano avvisano almeno."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Monitoraggio pubblico delle emissioni, ogni mese, così si lavora bene. Lo stop di due settimane è la procedura giusta."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "L'hanno detto in TV il giorno stesso e hanno fermato il forno. Però a marzo l'aria era quella, e noi la respiravamo."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Fermato il forno il giorno stesso, e l'hanno detto in TV. Da noi, le chiusure le scoprivi con la lettera a casa."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Il Comune l'ha detto il giorno stesso e ha fermato il forno. Però a marzo mio figlio respirava quell'aria."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Dati pubblicati ogni mese, e a marzo hanno detto subito. Sopra i limiti, però, e la cifra va controllata da terzi. Firmo."
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "titolo": "Il porto delle cozze",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Duecento posti promessi, oggi quaranta quasi tutti a sei mesi. Alle cooperative storiche non ha chiesto nessuno niente."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Mi avevano detto duecento posti, sono quaranta a sei mesi. Me ne vado, la laurea ce l'ho in tasca."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Quaranta posti a sei mesi, e dovevano essere duecento. Nessuno ha sentito le cooperative, io firmo."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Doveva essere la svolta, e invece quaranta posti a sei mesi. Mio nipote aspetta da un anno."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Duecento posti avevano promesso, e sono quaranta a sei mesi. Le cooperative nemmeno le hanno chiamate. Ci vediamo in piazza."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Il lavoro promesso ai nostri figli, e ci danno quaranta posti a sei mesi. Firmo, firmo tutto quello che mi portano."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Nella delibera c'erano duecento posti, oggi sono quaranta a sei mesi. Alle cooperative nemmeno un invito."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Quaranta posti a sei mesi, dopo che ne avevano promessi duecento. Firmo, e porto la lettera al bar."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Quaranta posti fatti su duecento promessi, quasi tutti a sei mesi. Noi lo sappiamo cosa vuol dire, con la cassa a rotazione."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Ce li avevano promessi, duecento posti per chi non lavora. Quaranta, e sei mesi, e le cooperative vecchie nemmeno chiamate."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Duecento posti promessi, quaranta fatti, quasi tutti a sei mesi. Dov'è il piano occupazionale? Le cooperative non le hanno nemmeno interpellate."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Lavoro promesso a chi non lo aveva più, e a noi del campetto niente."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Cozze e pesce non sono roba nostra. Le promesse però le ricordano tutti, qui in paese."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Duecento posti promessi, quaranta e pure a sei mesi. E gli ex operai di prima dove li metti?"
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Tre anni fa ne promettevano duecento, adesso sono quaranta a sei mesi. Ci facciamo una risata."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "La filiera storica non è stata coinvolta, e sul modello di business è un errore."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Promettevano duecento posti, e noi del palazzo ci abbiamo creduto. Adesso sono quaranta, a sei mesi, e i nipoti dove vanno?"
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Priorità a chi il lavoro lo ha perso, dicevano. Quaranta posti, a sei mesi, e nemmeno una telefonata a noi."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Quaranta posti oggi, duecento promessi, quasi tutti a sei mesi. Con un contratto così, come si programma una vita?"
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Duecento posti promessi, quaranta oggi, quasi tutti a sei mesi. Vent'anni di promesse così, e le cooperative non le hanno nemmeno interpellate."
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "titolo": "La scuola riaperta in tempo",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "La scuola ha riaperto il 12 settembre, come aveva detto, e i dati dell'aria stanno all'ingresso."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Riaperta la scuola in tempo, con il cortile nuovo. Alla fine è normale, e fa piacere."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Cortile nuovo, aria controllata e scuola in tempo. Prevenzione fatta come si deve."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Scuola riaperta a settembre, come avevano detto. I nipoti sono contenti, e io pure."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "La scuola l'hanno riaperta quando avevano detto. Almeno hanno messo i controlli dell'aria all'ingresso."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Settembre, e la scuola l'hanno riaperta come avevano detto. Dio sia lodato per i bambini."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Promessa rispettata, e i dati dell'aria esposti all'ingresso. Non è scontato, e lo scrivo."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Il Comune la scuola l'ha riaperta in tempo, cosa che non succede mai."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Dai Tamburi la scuola è riaperta in orario, il 12 settembre. Per i nostri figli è una cosa che conta."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "La scuola l'hanno riaperta il 12 settembre. Per una volta hanno fatto quello che avevano detto, e i bambini ci sono andati."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Riapertura nei tempi e dati dell'aria esposti all'ingresso. Su questo il Comune ha fatto bene."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Ai Tamburi hanno riaperto in orario, roba rara. Io la scuola l'ho lasciata, però fa piacere vedere una cosa fatta bene."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Riaperta a settembre, come avevano detto. Bene che i bambini tornino in aula con il cortile nuovo."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "I nipoti sono tornati a scuola, con il cortile nuovo. Quella sì che è una cosa fatta bene."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Sorpresa, una promessa rispettata per una volta. Sembra quasi un treno arrivato in orario."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Cantiere consegnato nei tempi, con i controlli dell'aria in bella vista, e questo conta."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "La scuola ha riaperto il 12 settembre, come avevano detto. Il cortile è nuovo, e i controlli li leggiamo tutti."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Ha riaperto la scuola il 12 settembre, come detto. Una promessa mantenuta, una, ogni tanto capita."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Riaperta il 12 settembre, e i controlli dell'aria sono esposti all'ingresso. Finalmente dati che si leggono."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Il 12 settembre la scuola ha riaperto, come da delibera. Cortile nuovo e controlli dell'aria esposti, atti in regola."
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "titolo": "Famiglie spostate lontano",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Centoventi famiglie a quindici chilometri, senza un autobus diretto. La pianificazione non regge."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Famiglie con anziani mandate lontano, senza autobus. Una vergogna, e lo dico anche sui social."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Anziani e malati a quindici chilometri, con l'ambulatorio più vicino a cinque. Così la cura non arriva."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Mandano via le famiglie delle case popolari, a quindici chilometri. Senza bus, con i vecchi. Ce ne ricorderemo."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Mandano via centoventi famiglie, a quindici chilometri, senza un autobus. Gente con i vecchi a bordo, brutta cosa."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Portano via le famiglie con i vecchi e i malati, lontano dalla scuola e dal dottore. Firmo, Madonna mia."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Centoventi famiglie spostate senza autobus e senza una valutazione d'impatto sociale. Non lo accetto, firmo la petizione."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Quindici chilometri da casa, e di pullman nemmeno l'ombra."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Coi vecchi e i malati, quindici chilometri senza autobus. Chi l'ha deciso, l'ambulatorio lo ha mai visto?"
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Quindici chilometri senza autobus, con i vecchi e i malati. Ecco come ci ricordiamo noi delle case popolari."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Cinque chilometri la scuola e l'ambulatorio, quindici le case nuove. Il calcolo dei trasporti è stato fatto prima di spostarle?"
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Mandano via famiglie come pacchi, senza bus e coi nonni malati. Dopo chiedono perché siamo arrabbiati."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Quindici chilometri senza bus per gente con i malati, non si fa così."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Cinque chilometri per l'ambulatorio, con le gambe che ho. Mi metto in lista per la lettera al Comune."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Un bus che non c'è, la scuola a cinque chilometri. Pure io so cos'è aspettare un mezzo che non passa."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Trasferire centoventi famiglie senza trasporto pubblico è un errore di pianificazione."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Mandano via le famiglie con i vecchi a quindici chilometri, e l'autobus non c'è. Chi ha la chemio come ci va, a piedi?"
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Decidono sopra le teste, come sempre. Quindici chilometri e nessun autobus, e poi la gente si arrangia."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Centoventi famiglie a quindici chilometri, senza un autobus, e la scuola a cinque. Chi ha un bambino con l'asma come ci arriva al pronto soccorso?"
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Quindici chilometri, nessun bus diretto, ambulatorio a cinque. Sono numeri di un trasloco fatto senza servizi."
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "titolo": "Bollette più basse a chi ne ha più bisogno",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Lo sconto va prima alle famiglie che ne hanno più bisogno, con gli operatori casa per casa. Efficienza che si vede."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Le bollette vanno prima a chi sta peggio, e pure gli operatori sono passati casa per casa."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Sconto per primi a chi ha un malato grave in casa. Finalmente arriva dove serve."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Finalmente qualcuno pensa alle bollette di chi arriva a fine mese."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Pannelli sui tetti e sconto per chi sta in cassa integrazione. Hanno pure bussato alle porte, questo sì."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Lo sconto lo danno prima a noi vecchie sole, e vengono a casa. Grazie a Dio."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Comunità energetica sui tetti pubblici, era quello che chiedevamo da anni. Ora bisogna verificare chi davvero ottiene lo sconto."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Il locale paga la luce come un ospedale, e con i pannelli sui tetti mi sembra giusto."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Con la cassa a rotazione lo sconto si sente subito. Sono passati pure casa per casa, e questo non me lo aspettavo."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Hanno bussato casa per casa, e lo sconto va prima ai malati e agli anziani soli. Qui nessuno ci era mai arrivato."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Priorità scritte, e chi entra si può contare. Mi piace che passino casa per casa."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Sconto sulla bolletta, e passano casa per casa. Mia madre dice che è l'unica roba che funziona qui."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Passano casa per casa, e nel paese una cosa così non si era mai vista."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Quelli di casa in casa li ho visti, con la domanda in mano. Speriamo che la bolletta cali davvero."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Sui tetti pubblici ci sono i pannelli, e la bolletta scende per i vicini. Qui qualcosa funziona senza treno."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Comunità energetica ben impostata, con lo sconto mirato alle famiglie fragili."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Dal palazzo sono passati, casa per casa, ad aiutare con la domanda. Per chi vive solo lo sconto conta."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Lo sconto viene prima per chi è in cassa, e vengono anche a casa ad aiutare. Una cosa fatta per bene, per una volta."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Chi ha un malato grave avrà lo sconto prima degli altri, e questo mi piace."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Nel bando lo sconto va prima alle famiglie fragili. Lo verifico, riga per riga, e poi lo dico."
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "titolo": "La manutenzione senza gara",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "L'appalto non ha fatto gara, e la ditta non ha tutti i requisiti di sicurezza. Lo scrivo al prefetto."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Ottanta operai al forno per sei mesi. Almeno qualcuno lavora, e per una volta è una buona notizia."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Manutenzione del forno in sei mesi, con ottanta operai dentro. Spero che la sicurezza non venga dopo."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Lavoro per sei mesi a ottanta persone dell'indotto. Mio cugino ci va, finalmente."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Ottanta operai per sei mesi al forno, il lavoro torna. Io aspetto di vedere chi ci lavora davvero."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Almeno il lavoro torna in paese per sei mesi. Prego che finisca bene, per questi uomini."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Affidato senza gara, e la ditta non ha i requisiti di sicurezza: lo dicono gli operai. Chiedo gli atti e firmo."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Appalto senza gara, e la ditta non ha i requisiti per la sicurezza. Firmo, mica sono scemo."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Gara saltata, e una ditta senza i requisiti di sicurezza. Dentro al forno lo sanno, il sindacato ne ha già parlato."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Ottanta posti nell'indotto, per sei mesi. Speriamo che chiamino anche quelli di viale Cannata."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Senza gara e senza requisiti di sicurezza. Lo scrivevo da anni, adesso me ne vado, mi chiamano da fuori."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Per sei mesi ottanta operai dell'indotto, lavoro vero. Poi si torna come prima, come sempre."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Sei mesi di lavori e ottanta operai, in paese si sente già il movimento."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Ottanta operai per sei mesi, almeno qualcuno lavora. Ai miei tempi il forno lo tenevano lindo."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Senza gara, e con una ditta senza i requisiti di sicurezza. Mio padre ci lavorava, e lo sanno tutti."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Manutenzione programmata, sei mesi di cronoprogramma e ottanta persone in indotto. Un cantiere normale."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Ottanta operai per sei mesi al forno, e la polvere la sentiamo lo stesso."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Lavori senza gara, a una ditta che non ha i requisiti di sicurezza. I colleghi dentro lo sanno, e lo hanno detto al sindacato."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Senza gara hanno dato il forno a una ditta senza tutti i requisiti. Il sindacato e il giornale lo dicono, e chi controlla?"
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Appalto senza gara, a una ditta senza requisiti di sicurezza. Lo sanno gli operai dentro, e lo scrive il giornale."
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "titolo": "Il porticciolo rifatto con la gara",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Un anno in più è tanto, e i sessanta posti arrivano dopo. La gara però si è fatta come si doveva."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Porticciolo che slitta di un anno, con i posti che arrivano dopo. Ci devo pensare, a restare."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Annullare la concessione sbagliata è stato corretto, anche se il cantiere slitta."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Annullata la gara sbagliata, e i posti arrivano un anno dopo. Intanto si campa come si può."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Hanno annullato la concessione senza gara, e meno male. Il cantiere però slitta di un anno, i sessanta posti li vediamo dopo."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Il porticciolo, gara rifatta. Il lavoro arriva un anno dopo, come sempre."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Annullata la concessione senza gara: procedura giusta, anche se costa un anno."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Rifanno la gara per il porticciolo, un anno di ritardo. I sessanta posti li vedremo dopo la stagione."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Tolta la concessione alla giunta di prima, rifatta la gara. Un anno di ritardo però, e i sessanta posti chissà quando."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Slitta di un anno il porticciolo, e i sessanta posti arrivano dopo. Noi intanto aspettiamo, come sempre."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Annullata la concessione e rifatta la gara, la procedura regge. Il ritardo di un anno però si paga."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Girarsi i pollici per un anno in più. E i sessanta posti arrivano quando noi siamo già grandi."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Hanno annullato la concessione e rifatto la gara. Un anno in più, pazienza, meglio fatta bene."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Sessanta posti più tardi, pazienza, purché sia tutto pulito."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Dodici mesi di ritardo per fare le cose per bene. Come i treni per Bari, uguale."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Regolare la gara, nessun dubbio. Un anno di slittamento, con le pratiche ferme da anni, è troppo."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Slitta di un anno il porticciolo, e i posti arrivano dopo. Almeno hanno rifatto la gara, come si doveva. Lo ha detto il telegiornale."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Gara rifatta, questo bisogna dirlo. Però per chi è a casa un anno è un anno in più."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Annullata la concessione e rifatta la gara, come si deve. Il cantiere slitta di un anno, e questo pesa."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Annullare una concessione senza gara era dovuto. Il cantiere slitta, e i sessanta posti aspettano un anno."
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "titolo": "Il lungomare deciso senza chiedere",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Nessuna assemblea, nessuna lettera. Lo abbiamo saputo dai cartelli del cantiere, così non si amministra una città."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Una zona pedonale la voglio pure io. Però nessuno ci ha chiesto niente, abbiamo saputo tutto dai cartelli."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Chiudere il lungomare senza parlarne prima vuol dire decidere sulla testa di chi ci vive."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Ci spostano il mercato e ci mettono un cartello. Dei pescatori nessuno si ricorda."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Il mercato del pesce lo spostano, e lo leggiamo sui cartelli. Il lungomare lo chiudono senza chiedere a nessuno. Piazza, allora."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Hanno chiuso la strada e il mercato spostato. Nessuno ci ha chiesto niente, firmo."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Area pedonale per i turisti, decisa senza assemblea. Le nostre proposte dal basso sono finite nel cassetto, di nuovo."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Chiudono il lungomare e spostano il mercato, e dai cartelli lo leggiamo. Almeno i turisti vengono."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Dal cantiere, con i cartelli, abbiamo saputo tutto. Così non si decide sulla testa della gente."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "I cartelli del cantiere, ecco come lo abbiamo saputo. Il mercato lo spostano, e a noi nessuno chiede niente."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Nessuna consultazione prima dei cartelli, e ci sono gli strumenti per le osservazioni. Non li hanno usati."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Cartelli sul lungomare e basta. Nessuno ci ha chiesto niente, nemmeno agli amici che lavorano al mercato."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Nessuna riunione, e poi chiedono fiducia."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Mi hanno cambiato il lungomare con i cartelli, a me che ci passo ogni mattina."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Cartelli del cantiere, ecco come ci avvisano. Come le corse soppresse, arrivano dopo."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Pedonalizzare senza confronto pubblico è un errore di metodo."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Chiuso il lungomare e spostato il pesce, senza chiederci niente. Lo abbiamo saputo dai cartelli del cantiere."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Lungomare chiuso, mercato spostato, e lo scoprono dai cartelli. A noi operai succedeva lo stesso con i turni."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Niente assemblea, i residenti lo hanno scoperto dai cartelli del cantiere. Così non si decide una città."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Nessuna assemblea, e pescatori e residenti lo hanno scoperto dai cartelli. Il mercato del pesce spostato per un'area pedonale."
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "titolo": "I turni del forno decisi con gli operai",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Hanno fatto tre assemblee con operai e residenti, e due delle tre richieste sono passate. Una decisione così si spiega."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Tutti chiamati a discutere, e il rumore di notte cala. Non è poco per un Comune."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Si ascolta la gente e poi si decide. Due richieste su tre accolte, e il turno di notte ridotto."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Prima hanno chiesto ai vicini, e il rumore di notte è calato. Così si fa."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Hanno chiamato operai e residenti prima di decidere, e due richieste su tre le hanno accolte."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Prima di decidere hanno chiesto a tutti, e due cose le hanno date. Il Signore li ripaghi."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Tre assemblee prima di decidere, e due richieste su tre accolte. Un metodo che va replicato sul serio."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Il turno di notte rimane per due reparti, e qualcuno torna a cena. Hanno ascoltato, mi pare."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Al tavolo ci siamo stati noi del forno, e due richieste su tre le hanno prese."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Due richieste su tre le hanno accolte, e il rumore di notte cala."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Tre assemblee, due richieste accolte su tre. Mi interessa sapere quale no, e perché."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Assemblee fatte, e il rumore di notte cala. Non è poco per uno che dorme di giorno."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Assemblee con tutti, e il turno di notte ridotto. Così si fa."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Due richieste su tre accolte, mica male."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Tavolo con gli operai e i residenti, un miracolo. Coi treni per Bari non si ferma nessuno a sentirci."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Processo partecipato, con tre assemblee prima di decidere e il sindacato al tavolo."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Calato il rumore di notte. Le riunioni le hanno fatte con noi, e due richieste su tre le hanno accolte."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Gli operai li hanno ascoltati davvero, e il notturno resta a due reparti. Così si fa, quando ci si ricorda di chi lavora."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Le assemblee le hanno fatte davvero, e due richieste su tre sono passate. Meno rumore di notte, e il sonno dei bambini ringrazia."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Tre assemblee, due richieste accolte su tre. Il notturno resta solo per due reparti, e il verbale è pubblico."
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "titolo": "Pannelli sui campi di Lama",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Procedura normale, con assemblea pubblica, così si fa. Un anno è tanto, però la decisione sarà in chiaro."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Campi abbandonati coperti di pannelli, con il pascolo sotto. Non è male come idea, e almeno decidono in pubblico."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Ettari di campi abbandonati coperti di pannelli, con il pascolo sotto. Almeno si decide in pubblico."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Pannelli sui campi di Lama, e trenta posti. Aspettiamo l'anno e vediamo."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Quaranta ettari di pannelli a Lama, e decidono tra un anno. Trenta posti, e il pascolo sotto."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Pannelli a Lama, decidono l'anno prossimo. Io dell'anno prossimo non so niente."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Agrivoltaico sui campi di Lama, con il pascolo sotto. Prima di dire sì voglio vedere il suolo studiato."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Trenta posti fanno comodo, e intanto si aspetta un anno."
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Un'impresa vuole i campi di Lama con i pannelli. Trenta posti, e decidono fra un anno, mentre paghiamo il mutuo."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Trenta posti e fra un anno ci dicono se. Di date così ne ho sentite tante."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Procedura normale, con assemblea pubblica e tempi scritti. Il pascolo sotto i pannelli però va verificato con i dati sull'ombra."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Pannelli sui campi di Lama, trenta posti, e fra un anno. Campi abbandonati da anni, tanto vale."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Quaranta ettari di campi lasciati, e i pannelli sopra. Il pascolo sotto mi sa poco."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Pannelli a Lama, l'orto ce l'ho lì a fianco. Quando decidono, ce lo dicono?"
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Trenta posti in campagna, e nessuno dovrà fare tre ore di treno per lavorarci."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Agrivoltaico su terreno abbandonato, con pascolo sotto: è la formula giusta. Un anno però è lungo."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Lama è lontana, i campi non li vediamo. Se fanno l'assemblea, ci vadano quelli di laggiù."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Trenta posti sui campi di Lama, e tra un anno si decide. Intanto noi aspettiamo in cassa, come sempre."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Pannelli a Lama, con l'assemblea pubblica e tra un anno la decisione. Le regole ci sono, ora vediamo."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Sui campi di Lama, quaranta ettari. Autorizzazioni, assemblea, decisione tra un anno, e vediamo le carte."
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "titolo": "Il Mar Piccolo da pulire",
+   "frasi": [
+    {
+     "gruppo": "B2",
+     "frase": "Sei anni di bonifica, con l'indennizzo alle cooperative. È il tempo giusto per fare le cose bene."
+    },
+    {
+     "gruppo": "B3",
+     "frase": "Per sei anni si lavora in mare, e intanto alle cooperative danno un indennizzo. Bene così."
+    },
+    {
+     "gruppo": "B8",
+     "frase": "Fondali bonificati a regola d'arte, con indennizzo alle cooperative. È prevenzione per tutti."
+    },
+    {
+     "gruppo": "B9",
+     "frase": "Mar Piccolo pulito, cozze di nuovo in vendita. Ci voleva."
+    },
+    {
+     "gruppo": "C1",
+     "frase": "Sei anni senza raccogliere in quel seno. L'indennizzo è una cosa, il mestiere è un'altra. Firmo, e lo dico alle cooperative."
+    },
+    {
+     "gruppo": "C2",
+     "frase": "Lavori nel seno per sei anni, e poi il mare torna pulito. Il mio povero marito il mare lo guardava sempre."
+    },
+    {
+     "gruppo": "C5",
+     "frase": "Bonifica di sei anni e un cronoprogramma da verificare. Gli indennizzi alle cooperative sono la parte che mi convince."
+    },
+    {
+     "gruppo": "C6",
+     "frase": "Per sei anni niente cozze di quel seno, e io le servo ogni sera. Gli indennizzi vanno ai pescatori, il banco chi lo paga?"
+    },
+    {
+     "gruppo": "P1",
+     "frase": "Ci vogliono sei anni, ma almeno c'è scritto come finisce. Poi le cozze tornano a venderle."
+    },
+    {
+     "gruppo": "P2",
+     "frase": "Sei anni di lavori, e gli indennizzi vanno alle cooperative. Noi del quartiere restiamo a guardare."
+    },
+    {
+     "gruppo": "P3",
+     "frase": "Bonifica di sei anni, tutto secondo le regole. Se i numeri restano pubblici, la cosa regge."
+    },
+    {
+     "gruppo": "P6",
+     "frase": "Le cozze tornano da vendere, dopo sei anni di lavori. Vabbè, se poi restano pulite."
+    },
+    {
+     "gruppo": "L2",
+     "frase": "Per sei anni si lavora sul fondale, poi il nostro nome torna pulito."
+    },
+    {
+     "gruppo": "L4",
+     "frase": "Anni di lavori, io ne ho settantadue. Il mare pulito vorrei vederlo ancora."
+    },
+    {
+     "gruppo": "L5",
+     "frase": "Bello pensare che il mare torni buono, anche se fra sei anni io sarò altrove."
+    },
+    {
+     "gruppo": "L10",
+     "frase": "Bonifica a sei anni con indennizzi alle cooperative, impostazione corretta e chiusura verificabile."
+    },
+    {
+     "gruppo": "T1",
+     "frase": "Ci vogliono sei anni per pulire il Mar Piccolo. Sei anni sono tanti, per noi, ma il mare pulito ce lo vogliamo vedere."
+    },
+    {
+     "gruppo": "T2",
+     "frase": "Sei anni di lavori e le cozze ferme in un pezzo del seno. Almeno l'indennizzo c'è, e le regole le hanno rispettate."
+    },
+    {
+     "gruppo": "T3",
+     "frase": "Voglio vedere il mare pulito, per i miei figli. Sei anni di bonifica, tutto secondo le regole."
+    },
+    {
+     "gruppo": "T7",
+     "frase": "Indennizzi scritti e tempi dichiarati, per una bonifica da sei anni. Se rispettano i tempi, lo dico io."
+    }
+   ]
+  }
+ ]
+}

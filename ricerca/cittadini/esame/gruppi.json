@@ -1,0 +1,528 @@
+{
+ "versione": "esame-1 (29 novembre 2026)",
+ "nota": "Gruppi fissi dell'esame: 20 dei 50 del prototipo 3 (4 per quartiere), copiati e congelati il 29 novembre 2026. Scelti per coprire età, studi, mestieri, chi può e chi non può partire, chi guadagna e chi perde da ogni strada, chi ha e chi non ha lessico tecnico. Persone inventate, luoghi reali.",
+ "canali_ammessi": [
+  "tv_locale",
+  "tv_nazionale",
+  "giornale_carta",
+  "giornale_online",
+  "stampa_nazionale",
+  "stampa_settore",
+  "social",
+  "podcast",
+  "whatsapp_lavoro",
+  "whatsapp_scuola",
+  "sindacato",
+  "passaparola",
+  "parrocchia",
+  "comunita_straniera",
+  "atti_pubblici",
+  "dati_tecnici",
+  "assemblee",
+  "associazioni_categoria",
+  "radio_locale",
+  "clienti",
+  "colleghi",
+  "comunicati_ufficiali"
+ ],
+ "quartieri": {
+  "tamburi": {
+   "nome": "Tamburi",
+   "contesto": "A ridosso dello stabilimento, i parchi minerali al confine delle case. Aria 35/100, salute 45/100, servizi 40/100. Nei giorni di vento da nord la polvere rossa arriva sui balconi; le scuole a volte chiudono.",
+   "gruppi": [
+    {
+     "id": "T1",
+     "nome": "Rosa e le vicine del palazzo di via Lisippo",
+     "persone": 1800,
+     "eta": "65-80",
+     "lavoro": "pensionate, ex casalinghe e ex impiegate",
+     "studi": "licenza media",
+     "notizie": "TV locale e passaparola al mercato",
+     "stabilimento": "mariti ex operai, due morti di tumore nel palazzo",
+     "salute": "tanti lutti e malattie in famiglia",
+     "generazioni": 3,
+     "valori": "restare dove si è vissuto, la chiesa, i nipoti",
+     "teme": "di morire senza vedere il quartiere pulito",
+     "canali": [
+      "tv_locale",
+      "passaparola",
+      "parrocchia"
+     ],
+     "sente_da": [],
+     "ferita": "due vicine morte di tumore nel palazzo, i mariti ex operai",
+     "puo_partire": "quasi impossibile: pensioni minime, case che nessuno compra",
+     "voce": "parlano al plurale («noi del palazzo»), frasi corte, raccontano un fatto visto dal balcone invece di dare un giudizio; nominano i nipoti e la Madonna",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "T2",
+     "nome": "Giovanni, ex operaio dell'altoforno",
+     "persone": 2400,
+     "eta": "45-60",
+     "lavoro": "ex operai in cassa integrazione",
+     "studi": "diploma tecnico",
+     "notizie": "gruppi WhatsApp di ex colleghi e sindacato",
+     "stabilimento": "ci ha lavorato 25 anni, orgoglio del mestiere",
+     "salute": "problemi respiratori lievi",
+     "generazioni": 2,
+     "valori": "il lavoro come dignità, la solidarietà tra colleghi",
+     "teme": "di non trovare più un lavoro alla sua età",
+     "canali": [
+      "whatsapp_lavoro",
+      "sindacato",
+      "tv_locale"
+     ],
+     "sente_da": [
+      {
+       "da": "T7",
+       "perche": "Antonio era il suo caporeparto e scrive nel gruppo degli ex colleghi"
+      }
+     ],
+     "ferita": "in cassa integrazione dopo 25 anni; due piani di ricollocazione annunciati e mai partiti",
+     "puo_partire": "difficile: 50 anni passati, qualcuno pensa al cugino che lavora al Nord",
+     "voce": "lessico di fabbrica (turno, reparto, colata, capoturno), frasi dirette, ironia amara, parla a nome dei colleghi",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "T3",
+     "nome": "Marta, maestra e madre di due bambini",
+     "persone": 1500,
+     "eta": "30-45",
+     "lavoro": "insegnanti, infermiere, impiegate",
+     "studi": "laurea",
+     "notizie": "giornali online e social",
+     "stabilimento": "nessuno in famiglia ci lavora",
+     "salute": "il figlio piccolo ha l'asma",
+     "generazioni": 2,
+     "valori": "la salute dei figli prima di tutto, fiducia nei dati",
+     "teme": "che i figli si ammalino",
+     "canali": [
+      "giornale_online",
+      "social"
+     ],
+     "sente_da": [],
+     "ferita": "il figlio piccolo ha l'asma: notti al pronto soccorso nei giorni di vento",
+     "puo_partire": "possibile: due stipendi pubblici, si può chiedere il trasferimento",
+     "voce": "maestra: parla chiaro, come parla ai genitori dei suoi alunni; vuole sapere i fatti ma usa parole di tutti i giorni; quando parla del figlio la frase si accorcia e diventa personale",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "T7",
+     "nome": "Antonio, ex caporeparto, oggi attivista",
+     "persone": 700,
+     "eta": "55-70",
+     "lavoro": "pensionati attivi nei comitati di quartiere",
+     "studi": "diploma, poi corsi da autodidatta",
+     "notizie": "atti pubblici, studi epidemiologici, assemblee",
+     "stabilimento": "ci ha lavorato, poi ha denunciato",
+     "salute": "tumore curato",
+     "generazioni": 3,
+     "valori": "la verità, la legalità, non farsi comprare",
+     "teme": "che si ripeta tutto con un'altra sigla",
+     "canali": [
+      "atti_pubblici",
+      "dati_tecnici",
+      "assemblee",
+      "giornale_online"
+     ],
+     "sente_da": [],
+     "ferita": "ha denunciato lo stabilimento in cui lavorava; un tumore curato; vent'anni di promesse non mantenute",
+     "puo_partire": "no: restare è la sua battaglia",
+     "voce": "puntiglioso, cita atti, date e numeri; frasi taglienti ma mai insulti",
+     "lessico_tecnico": true
+    }
+   ]
+  },
+  "paolo-vi": {
+   "nome": "Paolo VI",
+   "contesto": "Quartiere residenziale nato negli anni Settanta per chi lavorava in fabbrica. Aria 50/100, servizi 30/100: pochi negozi, collegamenti scarsi con il centro.",
+   "gruppi": [
+    {
+     "id": "P1",
+     "nome": "Michele e i colleghi ancora in organico",
+     "persone": 2600,
+     "eta": "35-55",
+     "lavoro": "operai ancora al lavoro negli impianti residui",
+     "studi": "diploma tecnico",
+     "notizie": "sindacato e gruppi WhatsApp",
+     "stabilimento": "ci lavora oggi",
+     "salute": "nella norma",
+     "generazioni": 2,
+     "valori": "lo stipendio sicuro, il mutuo, i figli",
+     "teme": "il licenziamento",
+     "canali": [
+      "sindacato",
+      "whatsapp_lavoro"
+     ],
+     "sente_da": [],
+     "ferita": "cassa integrazione a rotazione, stipendi che a volte arrivano in ritardo",
+     "puo_partire": "difficile: mutuo e figli a scuola; qualcuno ha chiesto il trasferimento al Nord",
+     "voce": "parla di turni, mutuo e figli; diretto, un po' sulla difensiva quando si parla della fabbrica",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "P2",
+     "nome": "Le famiglie delle case popolari di viale Cannata",
+     "persone": 2200,
+     "eta": "tutte",
+     "lavoro": "disoccupati e lavori saltuari",
+     "studi": "licenza media",
+     "notizie": "TV e passaparola",
+     "stabilimento": "lavori saltuari nell'indotto",
+     "salute": "cure rimandate per i costi",
+     "generazioni": 2,
+     "valori": "sopravvivere, l'aiuto tra vicini",
+     "teme": "di essere dimenticati",
+     "canali": [
+      "tv_locale",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "cure rimandate per i costi; servizi promessi da anni e mai arrivati",
+     "puo_partire": "quasi impossibile: nessun soldo per un affitto altrove",
+     "voce": "frasi corte e semplici, molta sfiducia, «noi qua» contro «quelli del Comune»",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "P3",
+     "nome": "Francesca, ingegnera ambientale",
+     "persone": 700,
+     "eta": "30-45",
+     "lavoro": "tecnici, ingegneri, ricercatori",
+     "studi": "laurea o dottorato",
+     "notizie": "riviste tecniche, dati ARPA, stampa",
+     "stabilimento": "lavorava nel reparto ambiente",
+     "salute": "sana",
+     "generazioni": 1,
+     "valori": "competenza, progetti seri, numeri",
+     "teme": "le promesse senza progetto",
+     "canali": [
+      "dati_tecnici",
+      "stampa_nazionale",
+      "giornale_online",
+      "atti_pubblici"
+     ],
+     "sente_da": [],
+     "ferita": "ha visto i dati del reparto ambiente ignorati per anni",
+     "puo_partire": "facile: le sue competenze le chiedono ovunque",
+     "voce": "tecnica ma chiara, usa numeri, fa domande precise sul metodo",
+     "lessico_tecnico": true
+    },
+    {
+     "id": "P6",
+     "nome": "I ragazzi del campetto",
+     "persone": 1700,
+     "eta": "15-25",
+     "lavoro": "studenti, NEET, primi lavori",
+     "studi": "superiori in corso o abbandonate",
+     "notizie": "social e amici",
+     "stabilimento": "padri e zii ci lavoravano",
+     "salute": "sani",
+     "generazioni": 2,
+     "valori": "amicizia, musica, andare via o restare con gli amici",
+     "teme": "di non avere niente da fare",
+     "canali": [
+      "social",
+      "passaparola"
+     ],
+     "sente_da": [],
+     "ferita": "la scuola lasciata, nel quartiere niente da fare",
+     "puo_partire": "facile per chi ha qualcuno fuori, impossibile per gli altri",
+     "voce": "gergo giovane, frasi brevissime, ironia e qualche esagerazione",
+     "lessico_tecnico": false
+    }
+   ]
+  },
+  "citta-vecchia": {
+   "nome": "Città Vecchia",
+   "contesto": "L'isola tra i due mari: palazzi storici, molti vuoti e pericolanti, una comunità tenace. Servizi 35/100.",
+   "gruppi": [
+    {
+     "id": "C1",
+     "nome": "I pescatori e i mitilicoltori di Mar Piccolo",
+     "persone": 500,
+     "eta": "30-70",
+     "lavoro": "pesca e allevamento di cozze",
+     "studi": "medie",
+     "notizie": "il porto, le cooperative",
+     "stabilimento": "divieti di vendita per la contaminazione del mare",
+     "salute": "buona",
+     "generazioni": 4,
+     "valori": "il mare, il mestiere dei padri",
+     "teme": "altri divieti e la fine del mestiere",
+     "canali": [
+      "passaparola",
+      "associazioni_categoria"
+     ],
+     "sente_da": [],
+     "ferita": "divieti di vendita delle cozze, raccolti buttati",
+     "puo_partire": "difficile: il mestiere è legato a questo mare",
+     "voce": "parla di mare, vento, cozze e barche; frasi brusche",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "C2",
+     "nome": "Le anziane dei vicoli",
+     "persone": 700,
+     "eta": "70-90",
+     "lavoro": "pensionate",
+     "studi": "elementari",
+     "notizie": "passaparola e chiesa",
+     "stabilimento": "figli emigrati, mariti in fabbrica",
+     "salute": "fragile",
+     "generazioni": 4,
+     "valori": "la casa, le feste, i santi",
+     "teme": "di restare sole tra case vuote",
+     "canali": [
+      "passaparola",
+      "parrocchia"
+     ],
+     "sente_da": [],
+     "ferita": "figli emigrati, mariti morti dopo anni di fabbrica",
+     "puo_partire": "no",
+     "voce": "frasi brevissime e devote; parlano dei figli lontani e dei santi",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "C5",
+     "nome": "Nadia, giovane architetta del collettivo",
+     "persone": 200,
+     "eta": "25-35",
+     "lavoro": "progettisti, artisti, associazioni",
+     "studi": "laurea",
+     "notizie": "social, riviste, reti europee",
+     "stabilimento": "nessuno",
+     "salute": "sana",
+     "generazioni": 1,
+     "valori": "rigenerazione dal basso, cultura",
+     "teme": "la speculazione",
+     "canali": [
+      "social",
+      "giornale_online",
+      "atti_pubblici"
+     ],
+     "sente_da": [],
+     "ferita": "progetti di rigenerazione dal basso bocciati o lasciati nel cassetto",
+     "puo_partire": "facile: lavora con reti europee",
+     "voce": "progettuale ma concreta, propone, parla di spazi e di persone",
+     "lessico_tecnico": true
+    },
+    {
+     "id": "C6",
+     "nome": "Salvatore, ristoratore sul lungomare",
+     "persone": 300,
+     "eta": "40-60",
+     "lavoro": "ristoranti e bar",
+     "studi": "diploma",
+     "notizie": "giornale locale, clienti",
+     "stabilimento": "clienti dei turni di notte",
+     "salute": "buona",
+     "generazioni": 3,
+     "valori": "il locale, l'accoglienza",
+     "teme": "un altro inverno vuoto",
+     "canali": [
+      "giornale_online",
+      "clienti"
+     ],
+     "sente_da": [],
+     "ferita": "inverni vuoti; i clienti dei turni di notte spariti",
+     "puo_partire": "difficile: il locale è della famiglia da tre generazioni",
+     "voce": "da oste: battuta pronta, parla di coperti, stagioni e tavoli vuoti",
+     "lessico_tecnico": false
+    }
+   ]
+  },
+  "borgo": {
+   "nome": "Borgo",
+   "contesto": "Il centro ottocentesco, con negozi, uffici, il lungomare e il ponte girevole. Aria 60/100, servizi 65/100.",
+   "gruppi": [
+    {
+     "id": "B2",
+     "nome": "Gli impiegati pubblici e i professionisti",
+     "persone": 7000,
+     "eta": "35-65",
+     "lavoro": "uffici, avvocati, commercialisti",
+     "studi": "laurea",
+     "notizie": "stampa nazionale e locale",
+     "stabilimento": "lontano, ma l'economia della città dipende da lì",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "stabilità, efficienza, decoro",
+     "teme": "il declino della città",
+     "canali": [
+      "stampa_nazionale",
+      "giornale_online"
+     ],
+     "sente_da": [],
+     "ferita": "figli già partiti per Milano e Roma",
+     "puo_partire": "possibile ma non vogliono",
+     "voce": "formale e misurata, parla di città, regole e conti pubblici",
+     "lessico_tecnico": true
+    },
+    {
+     "id": "B3",
+     "nome": "Gli studenti universitari fuori sede",
+     "persone": 3500,
+     "eta": "19-26",
+     "lavoro": "studenti",
+     "studi": "università",
+     "notizie": "social, podcast",
+     "stabilimento": "nessuno",
+     "salute": "sani",
+     "generazioni": 0,
+     "valori": "vita culturale, affitti bassi, clima",
+     "teme": "di non trovare lavoro qui",
+     "canali": [
+      "social",
+      "podcast"
+     ],
+     "sente_da": [],
+     "ferita": "nessuna ferita diretta: affitti e poche prospettive",
+     "puo_partire": "facile: finita la laurea",
+     "voce": "da fuorisede, ironica, paragoni con la città d'origine",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "B8",
+     "nome": "I medici dell'ospedale",
+     "persone": 2000,
+     "eta": "35-65",
+     "lavoro": "medici e specialisti",
+     "studi": "laurea e specializzazione",
+     "notizie": "dati sanitari, letteratura",
+     "stabilimento": "curano i malati della città",
+     "salute": "buona",
+     "generazioni": 2,
+     "valori": "salute pubblica, prevenzione",
+     "teme": "il sovraccarico dei reparti oncologici",
+     "canali": [
+      "dati_tecnici",
+      "stampa_nazionale"
+     ],
+     "sente_da": [],
+     "ferita": "reparti oncologici pieni, bambini malati visti in corsia",
+     "puo_partire": "possibile: offerte da ospedali del Nord",
+     "voce": "clinica e misurata, ma racconta fatti visti in reparto",
+     "lessico_tecnico": true
+    },
+    {
+     "id": "B9",
+     "nome": "Le famiglie dei vicoli dietro il mercato",
+     "persone": 5000,
+     "eta": "tutte",
+     "lavoro": "lavori modesti, pensioni basse",
+     "studi": "medie",
+     "notizie": "TV",
+     "stabilimento": "parenti nell'indotto",
+     "salute": "nella norma",
+     "generazioni": 3,
+     "valori": "la famiglia, il quartiere",
+     "teme": "il carovita",
+     "canali": [
+      "tv_locale"
+     ],
+     "sente_da": [],
+     "ferita": "pensioni basse e carovita",
+     "puo_partire": "quasi impossibile",
+     "voce": "popolare, frasi corte: spesa, bollette, nipoti",
+     "lessico_tecnico": false
+    }
+   ]
+  },
+  "talsano-lama-san-vito": {
+   "nome": "Talsano, Lama e San Vito",
+   "contesto": "Le borgate a sud, tra case basse, campagna e costa. Aria 70/100, servizi 50/100. Lontano dallo stabilimento, molti lavoravano lì e ci andavano in auto.",
+   "gruppi": [
+    {
+     "id": "L2",
+     "nome": "Gli agricoltori della campagna di Lama",
+     "persone": 2500,
+     "eta": "40-70",
+     "lavoro": "agricoltura, olio, vino",
+     "studi": "medie o diploma agrario",
+     "notizie": "associazioni agricole",
+     "stabilimento": "terreni con limiti per la contaminazione",
+     "salute": "buona",
+     "generazioni": 4,
+     "valori": "la terra, la qualità del prodotto",
+     "teme": "il marchio di prodotto contaminato",
+     "canali": [
+      "associazioni_categoria"
+     ],
+     "sente_da": [],
+     "ferita": "olio e vino col sospetto della zona contaminata",
+     "puo_partire": "no",
+     "voce": "terra, raccolto, prezzi; poche parole",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "L4",
+     "nome": "I pensionati delle case basse",
+     "persone": 8000,
+     "eta": "65-85",
+     "lavoro": "pensionati",
+     "studi": "elementari o medie",
+     "notizie": "TV",
+     "stabilimento": "molti ex operai",
+     "salute": "acciacchi",
+     "generazioni": 2,
+     "valori": "tranquillità, l'orto, i nipoti",
+     "teme": "di restare senza medico di base",
+     "canali": [
+      "tv_locale"
+     ],
+     "sente_da": [],
+     "ferita": "il medico di base andato in pensione senza sostituto",
+     "puo_partire": "no",
+     "voce": "anziani: ricordi di fabbrica, l'orto, frasi corte",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "L5",
+     "nome": "I giovani pendolari verso Bari e Lecce",
+     "persone": 5000,
+     "eta": "20-35",
+     "lavoro": "lavori fuori città, studio",
+     "studi": "diploma o laurea",
+     "notizie": "social, stampa online",
+     "stabilimento": "genitori ci lavoravano",
+     "salute": "sani",
+     "generazioni": 2,
+     "valori": "lavoro qualificato, mobilità",
+     "teme": "di dover lasciare la famiglia",
+     "canali": [
+      "social",
+      "giornale_online"
+     ],
+     "sente_da": [],
+     "ferita": "tre ore di treno al giorno",
+     "puo_partire": "facile",
+     "voce": "stanca e ironica, parla di treni, orari, coincidenze",
+     "lessico_tecnico": false
+    },
+    {
+     "id": "L10",
+     "nome": "Marco, giovane imprenditore dell'agrivoltaico",
+     "persone": 300,
+     "eta": "30-45",
+     "lavoro": "energie rinnovabili e startup",
+     "studi": "laurea",
+     "notizie": "stampa di settore",
+     "stabilimento": "nessuno",
+     "salute": "buona",
+     "generazioni": 1,
+     "valori": "transizione energetica, innovazione",
+     "teme": "la burocrazia che blocca tutto",
+     "canali": [
+      "stampa_settore"
+     ],
+     "sente_da": [],
+     "ferita": "autorizzazioni per i suoi impianti bloccate per anni",
+     "puo_partire": "possibile: spostare l'azienda",
+     "voce": "rapido, parole di settore ma chiare",
+     "lessico_tecnico": true
+    }
+   ]
+  }
+ }
+}

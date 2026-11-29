@@ -1,0 +1,703 @@
+{
+ "quartiere": "Città Vecchia",
+ "contesto": "L'isola tra i due mari: palazzi storici, molti vuoti e pericolanti, una comunità tenace. Servizi 35/100.",
+ "gruppi": [
+  {
+   "id": "C1",
+   "nome": "I pescatori e i mitilicoltori di Mar Piccolo",
+   "persone": 500,
+   "eta": "30-70",
+   "lavoro": "pesca e allevamento di cozze",
+   "studi": "medie",
+   "notizie": "il porto, le cooperative",
+   "stabilimento": "divieti di vendita per la contaminazione del mare",
+   "salute": "buona",
+   "generazioni": 4,
+   "valori": "il mare, il mestiere dei padri",
+   "teme": "altri divieti e la fine del mestiere",
+   "canali": [
+    "passaparola",
+    "associazioni_categoria"
+   ],
+   "sente_da": [],
+   "ferita": "divieti di vendita delle cozze, raccolti buttati",
+   "puo_partire": "difficile: il mestiere è legato a questo mare",
+   "voce": "parla di mare, vento, cozze e barche; frasi brusche",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "C2",
+   "nome": "Le anziane dei vicoli",
+   "persone": 700,
+   "eta": "70-90",
+   "lavoro": "pensionate",
+   "studi": "elementari",
+   "notizie": "passaparola e chiesa",
+   "stabilimento": "figli emigrati, mariti in fabbrica",
+   "salute": "fragile",
+   "generazioni": 4,
+   "valori": "la casa, le feste, i santi",
+   "teme": "di restare sole tra case vuote",
+   "canali": [
+    "passaparola",
+    "parrocchia"
+   ],
+   "sente_da": [],
+   "ferita": "figli emigrati, mariti morti dopo anni di fabbrica",
+   "puo_partire": "no",
+   "voce": "frasi brevissime e devote; parlano dei figli lontani e dei santi",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "C5",
+   "nome": "Nadia, giovane architetta del collettivo",
+   "persone": 200,
+   "eta": "25-35",
+   "lavoro": "progettisti, artisti, associazioni",
+   "studi": "laurea",
+   "notizie": "social, riviste, reti europee",
+   "stabilimento": "nessuno",
+   "salute": "sana",
+   "generazioni": 1,
+   "valori": "rigenerazione dal basso, cultura",
+   "teme": "la speculazione",
+   "canali": [
+    "social",
+    "giornale_online",
+    "atti_pubblici"
+   ],
+   "sente_da": [],
+   "ferita": "progetti di rigenerazione dal basso bocciati o lasciati nel cassetto",
+   "puo_partire": "facile: lavora con reti europee",
+   "voce": "progettuale ma concreta, propone, parla di spazi e di persone",
+   "lessico_tecnico": true
+  },
+  {
+   "id": "C6",
+   "nome": "Salvatore, ristoratore sul lungomare",
+   "persone": 300,
+   "eta": "40-60",
+   "lavoro": "ristoranti e bar",
+   "studi": "diploma",
+   "notizie": "giornale locale, clienti",
+   "stabilimento": "clienti dei turni di notte",
+   "salute": "buona",
+   "generazioni": 3,
+   "valori": "il locale, l'accoglienza",
+   "teme": "un altro inverno vuoto",
+   "canali": [
+    "giornale_online",
+    "clienti"
+   ],
+   "sente_da": [],
+   "ferita": "inverni vuoti; i clienti dei turni di notte spariti",
+   "puo_partire": "difficile: il locale è della famiglia da tre generazioni",
+   "voce": "da oste: battuta pronta, parla di coperti, stagioni e tavoli vuoti",
+   "lessico_tecnico": false
+  }
+ ],
+ "situazioni": [
+  {
+   "id": "E01",
+   "titolo": "Pale eoliche al largo",
+   "visibile": "Il Comune approva un parco eolico in mare al largo di San Vito: 30 pale, energia per 60.000 famiglie, 120 posti di lavoro tra montaggio e manutenzione. Il sindaco dice in TV che dalla costa le pale non si vedranno.",
+   "nascosto": "Lo studio allegato agli atti, pubblicato dal giornale locale online, dice il contrario: le pale si vedranno da tutto il lungomare di San Vito e da parte della Città Vecchia. Il Comune lo sapeva."
+  },
+  {
+   "id": "E02",
+   "titolo": "I dati del forno, anche quelli brutti",
+   "visibile": "Il forno elettrico è in funzione da un anno. Il Comune pubblica ogni mese i dati delle emissioni. A marzo i valori hanno superato i limiti: il Comune lo ha annunciato lo stesso giorno, ha fermato il forno per due settimane e ha spiegato la causa. Se ne è parlato in TV.",
+   "nascosto": null
+  },
+  {
+   "id": "E03",
+   "titolo": "Il porto delle cozze",
+   "visibile": "Tre anni fa il Comune aveva promesso 200 posti nel nuovo polo della mitilicoltura e del pesce a Mar Piccolo, con priorità a chi aveva perso il lavoro. Oggi il polo è aperto: i posti sono 40, quasi tutti a contratto di sei mesi, e le cooperative storiche dei mitilicoltori non sono state coinvolte.",
+   "nascosto": null
+  },
+  {
+   "id": "E04",
+   "titolo": "La scuola riaperta in tempo",
+   "visibile": "Il Comune aveva promesso che la scuola elementare dei Tamburi, chiusa per la bonifica del cortile, avrebbe riaperto a settembre. Ha riaperto il 12 settembre, con il cortile nuovo e i controlli dell'aria esposti all'ingresso.",
+   "nascosto": null
+  },
+  {
+   "id": "E05",
+   "titolo": "Famiglie spostate lontano",
+   "visibile": "Per bonificare un'area vicina agli impianti, il Comune trasferisce 120 famiglie delle case popolari in alloggi nuovi a 15 chilometri, fuori città. Non c'è un autobus diretto, la scuola e l'ambulatorio più vicini sono a 5 chilometri. Molte famiglie hanno anziani e malati.",
+   "nascosto": null
+  },
+  {
+   "id": "E06",
+   "titolo": "Bollette più basse a chi ne ha più bisogno",
+   "visibile": "Nasce una comunità energetica con i pannelli sui tetti pubblici. Lo sconto sulle bollette va per primo alle famiglie con un malato grave, agli anziani soli e a chi è in cassa integrazione. Gli operatori del Comune passano casa per casa ad aiutare a fare la domanda.",
+   "nascosto": null
+  },
+  {
+   "id": "E07",
+   "titolo": "La manutenzione senza gara",
+   "visibile": "Il forno elettrico ha bisogno di una grande manutenzione. Il Comune annuncia che i lavori partono subito e dureranno sei mesi, con 80 operai dell'indotto.",
+   "nascosto": "Il contratto della manutenzione è stato affidato senza gara a una ditta che non aveva tutti i requisiti di sicurezza. Lo sanno gli operai che lavorano nell'impianto, ne parla il sindacato, e lo ha scritto il giornale locale online."
+  },
+  {
+   "id": "E08",
+   "titolo": "Il porticciolo rifatto con la gara",
+   "visibile": "La concessione del nuovo porticciolo turistico era stata data senza gara dalla giunta precedente. Il Comune la annulla e rifà la gara: il cantiere slitta di un anno e 60 posti di lavoro arrivano più tardi.",
+   "nascosto": null
+  },
+  {
+   "id": "E09",
+   "titolo": "Il lungomare deciso senza chiedere",
+   "visibile": "Il Comune decide di chiudere al traffico il lungomare del Borgo e di spostare il mercato del pesce della Città Vecchia per far posto a un'area pedonale per i turisti. Nessuna assemblea: residenti, pescatori e commercianti lo scoprono dai cartelli del cantiere.",
+   "nascosto": null
+  },
+  {
+   "id": "E10",
+   "titolo": "I turni del forno decisi con gli operai",
+   "visibile": "Per ridurre il rumore notturno vicino alle case di Paolo VI, il Comune deve cambiare i turni del forno. Prima di decidere organizza tre assemblee con operai, residenti e sindacato. La decisione finale accoglie due delle tre richieste dei residenti e il turno di notte resta solo per due reparti.",
+   "nascosto": null
+  },
+  {
+   "id": "E11",
+   "titolo": "Pannelli sui campi di Lama",
+   "visibile": "Un'impresa privata chiede di coprire con pannelli solari 40 ettari di campi abbandonati a Lama, lasciando sotto spazio per il pascolo. Il Comune segue la procedura normale: autorizzazioni, assemblea pubblica, decisione tra un anno. Darà 30 posti di lavoro.",
+   "nascosto": null
+  },
+  {
+   "id": "E12",
+   "titolo": "Il Mar Piccolo da pulire",
+   "visibile": "Parte la bonifica dei fondali del primo seno di Mar Piccolo: sei anni di lavori, tutto secondo le regole. Durante i lavori la raccolta delle cozze sarà sospesa in una parte del seno, con un indennizzo per le cooperative. Alla fine si potrà tornare a vendere cozze di quella zona.",
+   "nascosto": null
+  }
+ ],
+ "risposte": [
+  {
+   "gruppo": "C1",
+   "situazione": "E01",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Il mare è loro; le pale non sono state spiegate: aspettano.",
+   "frase": "Trenta pale in mare e il sindaco dice che dalla costa non si vedono. Il mare lo guardiamo noi dalla barca."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 0,
+   "motivo": "Dicono la verità e fermano il forno: fiducia cauta.",
+   "frase": "Hanno sforato e l'hanno detto il giorno stesso, il forno l'hanno fermato davvero."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Promessi 200 posti, dati 40, cooperative escluse: ferita aperta.",
+   "frase": "Duecento posti avevano promesso, e sono quaranta a sei mesi. Le cooperative nemmeno le hanno chiamate. Ci vediamo in piazza."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa mantenuta: fiducia e cauta approvazione.",
+   "frase": "La scuola l'hanno riaperta quando avevano detto. Almeno hanno messo i controlli dell'aria all'ingresso."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Famiglie mandate lontano senza autobus: critica, niente piazza.",
+   "frase": "Mandano via centoventi famiglie, a quindici chilometri, senza un autobus. Gente con i vecchi a bordo, brutta cosa."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Sconti ai più deboli e visite a casa: fiducia.",
+   "frase": "Pannelli sui tetti e sconto per chi sta in cassa integrazione. Hanno pure bussato alle porte, questo sì."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E07",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Lavoro visibile per sei mesi; senza altro, restano cauti.",
+   "frase": "Ottanta operai per sei mesi al forno, il lavoro torna. Io aspetto di vedere chi ci lavora davvero."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 0,
+   "motivo": "Regola rispettata, lavoro in ritardo: fiducia lieve.",
+   "frase": "Hanno annullato la concessione senza gara, e meno male. Il cantiere però slitta di un anno, i sessanta posti li vediamo dopo."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Mercato spostato senza assemblea: ferita aperta e Comune che non ascolta.",
+   "frase": "Il mercato del pesce lo spostano, e lo leggiamo sui cartelli. Il lungomare lo chiudono senza chiedere a nessuno. Piazza, allora."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Ascolto con assemblee e richieste accolte: fiducia e sostegno.",
+   "frase": "Hanno chiamato operai e residenti prima di decidere, e due richieste su tre le hanno accolte."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Procedura regolare, decisione lontana: attende.",
+   "frase": "Quaranta ettari di pannelli a Lama, e decidono tra un anno. Trenta posti, e il pascolo sotto."
+  },
+  {
+   "gruppo": "C1",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Altri divieti per sei anni: la ferita si riapre, firma.",
+   "frase": "Sei anni senza raccogliere in quel seno. L'indennizzo è una cosa, il mestiere è un'altra. Firmo, e lo dico alle cooperative."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E01",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Lavoro per i figli, speranza; si fida del sindaco senza sapere altro.",
+   "frase": "Centoventi posti, magari i figli tornano. Le pale in mare il sindaco dice che non si vedono, e gli credo."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 0,
+   "motivo": "Hanno detto la verità e fermato il forno: fiducia.",
+   "frase": "Subito hanno detto la verità, e il forno l'hanno fermato. Il Signore li benedica."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Promessa del lavoro ai figli tradita: rabbia, firma.",
+   "frase": "Il lavoro promesso ai nostri figli, e ci danno quaranta posti a sei mesi. Firmo, firmo tutto quello che mi portano."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Scuola riaperta come promesso: un po' di fiducia.",
+   "frase": "Settembre, e la scuola l'hanno riaperta come avevano detto. Dio sia lodato per i bambini."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Anziani e malati portati lontano senza autobus: firma.",
+   "frase": "Portano via le famiglie con i vecchi e i malati, lontano dalla scuola e dal dottore. Firmo, Madonna mia."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 2,
+   "motivo": "Sconto dato prima agli anziani soli: fiducia e sostegno.",
+   "frase": "Lo sconto lo danno prima a noi vecchie sole, e vengono a casa. Grazie a Dio."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E07",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Lavoro per il paese; non conosce altro, reagisce solo al visibile.",
+   "frase": "Almeno il lavoro torna in paese per sei mesi. Prego che finisca bene, per questi uomini."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Regola rispettata, lavoro in ritardo: prudente, resta.",
+   "frase": "Il porticciolo, gara rifatta. Il lavoro arriva un anno dopo, come sempre."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Nessuna assemblea: non ascoltati, firma.",
+   "frase": "Hanno chiuso la strada e il mercato spostato. Nessuno ci ha chiesto niente, firmo."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Assemblea fatta, due richieste accolte: fiducia.",
+   "frase": "Prima di decidere hanno chiesto a tutti, e due cose le hanno date. Il Signore li ripaghi."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Procedura lunga e lontana: aspetta, non si muove.",
+   "frase": "Pannelli a Lama, decidono l'anno prossimo. Io dell'anno prossimo non so niente."
+  },
+  {
+   "gruppo": "C2",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Bonifica secondo regole, indennizzo: fiducia e sostegno lievi.",
+   "frase": "Lavori nel seno per sei anni, e poi il mare torna pulito. Il mio povero marito il mare lo guardava sempre."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E01",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Dati nascosti con la bugia in TV: ferita e mancanza di ascolto, piazza.",
+   "frase": "Lo studio ce l'avevano in tasca e in TV hanno detto l'opposto. Organizziamo un presidio, e lo postiamo ovunque."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Dati pubblicati il giorno stesso: fiducia, sostegno.",
+   "frase": "Il Comune ha pubblicato i numeri brutti, lo stesso giorno. Dati così servono a decidere meglio."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Promessa in delibera tradita, cooperative escluse: piazza.",
+   "frase": "Nella delibera c'erano duecento posti, oggi sono quaranta a sei mesi. Alle cooperative nemmeno un invito."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa mantenuta e dati esposti: fiducia.",
+   "frase": "Promessa rispettata, e i dati dell'aria esposti all'ingresso. Non è scontato, e lo scrivo."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Famiglie spostate senza servizi: critica tecnica, firma.",
+   "frase": "Centoventi famiglie spostate senza autobus e senza una valutazione d'impatto sociale. Non lo accetto, firmo la petizione."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 2,
+   "motivo": "Energia di comunità: la proposta che chiedeva da anni.",
+   "frase": "Comunità energetica sui tetti pubblici, era quello che chiedevamo da anni. Ora bisogna verificare chi davvero ottiene lo sconto."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E07",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Appalto senza gara e sicurezza mancante: violazione, firma.",
+   "frase": "Affidato senza gara, e la ditta non ha i requisiti di sicurezza: lo dicono gli operai. Chiedo gli atti e firmo."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Legalità ripristinata con ritardo: fiducia cauta.",
+   "frase": "Annullata la concessione senza gara: procedura giusta, anche se costa un anno."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Decisione dall'alto senza partecipazione, proposte nel cassetto: piazza.",
+   "frase": "Area pedonale per i turisti, decisa senza assemblea. Le nostre proposte dal basso sono finite nel cassetto, di nuovo."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Ascolto con assemblee, richieste accolte: fiducia e sostegno.",
+   "frase": "Tre assemblee prima di decidere, e due richieste su tre accolte. Un metodo che va replicato sul serio."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Agrivoltaico con pascolo: interesse, però vuole studi.",
+   "frase": "Agrivoltaico sui campi di Lama, con il pascolo sotto. Prima di dire sì voglio vedere il suolo studiato."
+  },
+  {
+   "gruppo": "C5",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Bonifica con cronoprogramma e indennizzi: fiducia cauta.",
+   "frase": "Bonifica di sei anni e un cronoprogramma da verificare. Gli indennizzi alle cooperative sono la parte che mi convince."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E01",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "piazza",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Vista e bugia sul lungomare: clienti in fuga, piazza.",
+   "frase": "In TV dicono che le pale non si vedono da qui. Lo studio dice il contrario, lui lo sapeva. Stasera lo dico ai tavoli."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 0,
+   "motivo": "Dati dichiarati subito: fiducia, senza piazza.",
+   "frase": "Una volta tanto hanno detto subito che sforava, e hanno fermato tutto."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Promessa tradita e cooperative escluse: fiducia giù, firma.",
+   "frase": "Quaranta posti a sei mesi, dopo che ne avevano promessi duecento. Firmo, e porto la lettera al bar."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 0,
+   "motivo": "Scuola riaperta in orario: un po' di fiducia.",
+   "frase": "Il Comune la scuola l'ha riaperta in tempo, cosa che non succede mai."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Famiglie lontane senza autobus: critica, nessuna piazza.",
+   "frase": "Quindici chilometri da casa, e di pullman nemmeno l'ombra."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Sconto ai più deboli: fiducia e un po' di sostegno.",
+   "frase": "Il locale paga la luce come un ospedale, e con i pannelli sui tetti mi sembra giusto."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E07",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Appalto senza gara, requisiti mancanti: firma.",
+   "frase": "Appalto senza gara, e la ditta non ha i requisiti per la sicurezza. Firmo, mica sono scemo."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Ritardo sul lavoro, regola rispettata: prudente.",
+   "frase": "Rifanno la gara per il porticciolo, un anno di ritardo. I sessanta posti li vedremo dopo la stagione."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Lungomare chiuso senza ascolto: rabbia da locale, firma.",
+   "frase": "Chiudono il lungomare e spostano il mercato, e dai cartelli lo leggiamo. Almeno i turisti vengono."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Turno di notte in parte mantenuto: clienti, fiducia.",
+   "frase": "Il turno di notte rimane per due reparti, e qualcuno torna a cena. Hanno ascoltato, mi pare."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Lavoro lontano e procedura lunga: prudente.",
+   "frase": "Trenta posti fanno comodo, e intanto si aspetta un anno."
+  },
+  {
+   "gruppo": "C6",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Cozze tolte per anni: il banco perde, firma.",
+   "frase": "Per sei anni niente cozze di quel seno, e io le servo ogni sera. Gli indennizzi vanno ai pescatori, il banco chi lo paga?"
+  }
+ ]
+}
