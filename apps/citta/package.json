@@ -1,0 +1,30 @@
+{
+  "name": "@taranto2127/citta",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Il nuovo TARANTO2127: la città si trasforma sulla mappa, in orizzontale. Il motore gira nel browser.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@taranto2127/city-map": "workspace:*",
+    "@taranto2127/content": "workspace:*",
+    "@taranto2127/sim": "workspace:*",
+    "@taranto2127/web-compat": "workspace:*",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "playwright-core": "^1.65.0",
+    "vite": "^5.4.21"
+  }
+}
