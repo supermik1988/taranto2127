@@ -54,7 +54,7 @@ describe('scrivere e rileggere', () => {
       throw new Error('pieno');
     };
     expect(writeSave(store, sample(), content)).toBe(false);
-    expect(setAside(store, 'x')).toBe(false);
+    expect(setAside(store, 'x', 'damaged')).toBe(false);
   });
 
   it('se non riesce ad aggiornare la copia precedente salva comunque quella nuova', () => {

@@ -13,7 +13,10 @@ export const SAVE_VERSION = 1;
 export const KEYS = {
   current: `${STORAGE_PREFIX}partita`,
   previous: `${STORAGE_PREFIX}partita:prima`,
+  /** Una partita rovinata, messa da parte. */
   aside: `${STORAGE_PREFIX}partita:da-parte`,
+  /** Una partita più nuova del gioco: ha un posto suo, così una rovinata non la cancella. */
+  asideNewer: `${STORAGE_PREFIX}partita:futura`,
 } as const;
 
 /**
@@ -234,6 +237,6 @@ export function writeSave(store: Storage, save: CitySave, content: LoadedContent
 }
 
 /** Mette da parte una partita che non si può riaprire, così non va persa. */
-export function setAside(store: Storage, text: string): boolean {
-  return write(store, KEYS.aside, text);
+export function setAside(store: Storage, text: string, kind: 'damaged' | 'newer'): boolean {
+  return write(store, kind === 'newer' ? KEYS.asideNewer : KEYS.aside, text);
 }
