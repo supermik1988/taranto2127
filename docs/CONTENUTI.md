@@ -43,6 +43,7 @@ numero ne sia privo; un altro, solo per questa versione, che non ci siano fonti.
 | `parametri.json` | Ritmo dei dilemmi, parametri del contatore morale ed economici |
 | `tutorial.json` | La partita guidata dei primi cinque anni: scelta all'avvio, seme, quindici passi (T16) |
 | `ritmo.json` | Il ritmo del nuovo gioco: secondi per anno a velocità normale (D26). Lo legge solo `apps/citta`, come `content.pace` |
+| `pubblicati.json` | Identificativi già pubblicati (progetti, politiche, lotti, dilemmi e risposte): le partite salvate li usano, quindi **non si tolgono e non si rinominano**. Un contenuto superato resta nei dati e si rende non avviabile |
 
 I testi (`nome`, `descrizione`, `titolo`, `testo`, `etichetta`, `conseguenze`) restano
 in italiano nei file e il caricatore li restituisce a parte, per interfaccia e voci.

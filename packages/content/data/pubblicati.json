@@ -1,0 +1,158 @@
+{
+  "descrizione": "Identificativi già pubblicati. Le partite salvate li usano: non si tolgono e non si rinominano mai. Un contenuto superato resta nei dati e si rende non avviabile. Quando si aggiunge un contenuto, si aggiunge anche qui.",
+  "progetti": [
+    "lotto-acciaio-verde",
+    "lotto-bonifica",
+    "lotto-energia",
+    "lotto-mare-cultura",
+    "risanamento-citta-vecchia",
+    "scuole-paolo-vi",
+    "medicina-territorio",
+    "fascia-verde-tamburi",
+    "banchine-logistica",
+    "difese-costiere",
+    "trasporto-rapido",
+    "riqualificazione-talsano",
+    "centro-ricerca-mare"
+  ],
+  "politiche": [
+    "formazione-riconversione",
+    "dati-aperti-aria",
+    "consulte-quartiere",
+    "integrazione-reddito",
+    "sgravi-indotto",
+    "controlli-appalti",
+    "trasporto-giovani",
+    "piano-caldo"
+  ],
+  "lotti": [
+    "lotto-parchi-minerali",
+    "lotto-cokerie",
+    "lotto-altoforni",
+    "lotto-acciaieria",
+    "lotto-laminatoi",
+    "lotto-banchine"
+  ],
+  "dilemmi": {
+    "polveri-giorni-di-vento": [
+      "pubblica-subito",
+      "pubblica-con-piano",
+      "rinvia"
+    ],
+    "affidamento-bonifica": [
+      "gara-regolare",
+      "affidamento-diretto",
+      "studio-preliminare"
+    ],
+    "posti-nuovo-polo": [
+      "selezione-pubblica",
+      "lista-segnalata",
+      "priorita-ex-lavoratori"
+    ],
+    "presidio-ai-cancelli": [
+      "incontrare",
+      "sgomberare",
+      "lasciar-correre"
+    ],
+    "rendiconto-fondi-europei": [
+      "dichiarare-ritardo",
+      "chiedere-proroga",
+      "spese-anticipate"
+    ],
+    "scuole-giorni-di-vento": [
+      "chiudere",
+      "spazi-sicuri",
+      "lasciare-aperte"
+    ],
+    "cozze-primo-seno": [
+      "vietare-e-dirlo",
+      "spostare-impianti",
+      "aspettare-in-silenzio"
+    ],
+    "ribasso-scuole": [
+      "verificare",
+      "riassegnare",
+      "accettare-subito"
+    ],
+    "cassa-in-rosso": [
+      "dirlo-in-consiglio",
+      "piano-di-rientro",
+      "ritardare-i-fornitori"
+    ],
+    "cassa-che-finisce": [
+      "proroga-con-corsi",
+      "assumere-senza-concorso",
+      "lasciar-scadere"
+    ],
+    "albergo-lungomare": [
+      "rispettare-il-piano",
+      "variante-con-assemblee",
+      "variante-in-giunta"
+    ],
+    "capannone-occupato": [
+      "affidare-con-bando",
+      "sgomberare-e-vendere",
+      "lasciar-stare"
+    ],
+    "case-vuote-isola": [
+      "case-alle-famiglie",
+      "vendere-con-vincoli",
+      "vendere-tutto"
+    ],
+    "subappalto-scogliere": [
+      "fermare-e-verificare",
+      "rescindere",
+      "chiudere-un-occhio"
+    ],
+    "acqua-d-estate": [
+      "turni-per-tutti",
+      "rifare-le-condotte",
+      "chiudere-in-periferia"
+    ],
+    "chi-vuole-partire": [
+      "pubblicare-e-ascoltare",
+      "pubblicare-dopo-la-firma",
+      "chiuderla-in-un-cassetto"
+    ],
+    "stanze-fresche": [
+      "stanze-in-ogni-quartiere",
+      "solo-un-centro",
+      "annunciare-senza-personale"
+    ],
+    "registro-delle-malattie": [
+      "pubblicare-tutto",
+      "pubblicare-con-medici",
+      "solo-il-calo"
+    ],
+    "case-ai-margini": [
+      "trasferimento-volontario",
+      "trasferimento-con-ordinanza",
+      "rinviare"
+    ],
+    "navi-in-mar-grande": [
+      "valutazione-completa",
+      "approdo-limitato",
+      "dragare-subito"
+    ],
+    "fondi-dello-stato-avanzati": [
+      "restituire",
+      "manutenzione-regolare",
+      "somma-urgenza"
+    ],
+    "mareggiata-alle-borgate": [
+      "risarcire-e-arretrare",
+      "solo-chi-ha-titolo",
+      "sanare-e-ricostruire"
+    ],
+    "memoria-della-fabbrica": [
+      "conservare-e-raccontare",
+      "solo-archivio",
+      "demolire-e-dimenticare"
+    ],
+    "mare-caldo": [
+      "indennizzi-con-controlli",
+      "aiutare-a-cambiare",
+      "a-pioggia"
+    ]
+  }
+}

@@ -79,6 +79,34 @@ describe('schema e caricatore', () => {
   });
 });
 
+describe('identificativi pubblicati', () => {
+  const { published } = loadContent();
+  const sorted = (ids: Iterable<string>): string[] => [...ids].sort();
+
+  it('l’elenco e i contenuti coincidono, nei due sensi', () => {
+    expect(sorted(published.projects)).toEqual(sorted(Object.keys(rules.projects)));
+    expect(sorted(published.policies)).toEqual(sorted(Object.keys(rules.policies)));
+    expect(sorted(published.plantLots)).toEqual(sorted(initialContent.plantLots.map((l) => l.id)));
+    expect(sorted(Object.keys(published.dilemmas))).toEqual(sorted(Object.keys(rules.dilemmas)));
+    for (const [id, options] of Object.entries(published.dilemmas)) {
+      expect(sorted(options), id).toEqual(sorted(Object.keys(rules.dilemmas[id]!.options)));
+    }
+  });
+
+  type Published = { progetti: string[]; politiche: string[]; lotti: string[]; dilemmi: Record<string, string[]> };
+  it.each<[string, (p: Published) => void]>([
+    ['un progetto', (p) => void p.progetti.push('fantasma')],
+    ['una politica', (p) => void p.politiche.push('fantasma')],
+    ['un lotto', (p) => void p.lotti.push('fantasma')],
+    ['un dilemma', (p) => void (p.dilemmi['fantasma'] = ['risposta'])],
+    ['una risposta', (p) => void p.dilemmi['polveri-giorni-di-vento']!.push('fantasma')],
+  ])('se manca dai contenuti %s già pubblicato, il caricamento si ferma e lo nomina', (_name, add) => {
+    const files: ContentFiles = structuredClone(CONTENT_FILES);
+    add(files.pubblicati as Published);
+    expect(() => loadContent(files)).toThrow(/fantasma è già pubblicato/);
+  });
+});
+
 describe('ritmo del nuovo gioco', () => {
   const withPace = (valore: number): ContentFiles => {
     const files: ContentFiles = structuredClone(CONTENT_FILES);
