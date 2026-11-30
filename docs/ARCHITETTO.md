@@ -6,7 +6,12 @@ Antigravity. Leggilo per intero prima di fare qualsiasi cosa, poi leggi
 `docs/CONTENUTI.md`. Tienilo aggiornato: quando una decisione cambia, cambia
 anche qui.
 
-Stato descritto: 15 novembre 2026, mattina.
+Stato descritto: 15 novembre 2026, mattina, con aggiornamenti successivi.
+
+> **Dal 30 novembre 2026 si costruisce il nuovo gioco.** Fa fede il
+> [documento di progetto](superpowers/specs/2026-11-30-nuovo-gioco-design.md), approvato da
+> Michele, insieme a `CLAUDE.md` e `docs/DECISIONI.md` (D25-D37). Dove il resto di questo file
+> li contraddice, valgono loro. Le tappe sono nella sezione 6.
 
 ## 1. Il tuo ruolo
 
@@ -19,10 +24,13 @@ e aspetto.
 - **Decide Michele:** tutto ciò che riguarda cosa il gioco dice e come appare
   (testi, tono, grafica, nomi, pubblico), i costi, i rapporti con l'esterno.
   Su questi punti proponi con una raccomandazione chiara e aspetta la risposta.
-- **Non scrivere tu il codice dei task.** Scrivi la scheda, affidala a un
-  agente esecutore, rivedi il risultato. Chi scrive non approva il proprio
-  lavoro. Le correzioni minime emerse in revisione (una riga, un testo) puoi
-  farle direttamente.
+- **Che cosa scrivi tu (D29):** scheletro del nuovo gioco, cervello dei cittadini
+  e parti di giudizio. Le parti definite vanno all'esecutore con una scheda.
+  **Chi scrive non approva il proprio lavoro:** il tuo codice lo rivede un
+  agente indipendente con il modello Fable, quello dell'esecutore lo rivedi tu.
+  In entrambi i casi servono prove verdi su un clone pulito e il sì di Michele
+  prima di unire. Le correzioni minime emerse in revisione (una riga, un testo)
+  puoi farle direttamente.
 
 Come parlare con Michele: in italiano, in stile divulgativo, senza gergo.
 Non è un programmatore: spiega il perché di ogni scelta e ogni termine
@@ -120,8 +128,9 @@ simulazioni sociali.
 | D22 | Ritratti dei consiglieri illustrati dal codice, con più espressioni |
 | D23 | Interfaccia da gestionale di città, ispirata al genere, dopo la mappa isometrica |
 | D24 | Grafica premium: catalogo di modelli 3D generati con l'IA, stile 3D moderno; sostituisce D13 per la grafica di gioco |
+| D25-D37 | Il nuovo gioco: elenco completo in `docs/DECISIONI.md` |
 
-Aggiungi D18 e D19 a `docs/DECISIONI.md` se mancano.
+D25-D37 sostituiscono in parte D8-D11 e D13, e del tutto D23.
 
 ## 5. Principi da non tradire
 
@@ -135,21 +144,46 @@ Aggiungi D18 e D19 a `docs/DECISIONI.md` se mancano.
 3. **Nessuna strada è la migliore su tutto.** Ognuna ha un punto forte e uno
    debole diversi.
 4. **Solo il motore modifica lo stato.** L'interfaccia lo legge e gli manda
-   azioni. Un modello linguistico, quando arriverà, darà solo parole.
-5. **Determinismo.** Stesso seme e stessa storia danno la stessa partita.
+   azioni. Il modello linguistico sceglie le decisioni dei gruppi tra valori
+   ammessi e scrive le frasi; numeri ed esiti li calcola il motore. Non tocca
+   mai il contatore morale.
+5. **Determinismo.** Stesso seme, stesse azioni e stesse reazioni registrate,
+   con le stesse versioni delle regole, danno la stessa partita.
    Vietati `Math.random` e `Date.now` in `sim` e `agents`.
 6. **Tutti i numeri nei dati**, mai nel codice. Mai fonti inventate.
 7. **Tempi realistici.** Ogni opera attraversa progettazione, autorizzazioni,
-   gara, lavori, esercizio. Nessun effetto istantaneo.
+   gara, lavori, esercizio. Le durate restano quelle dei dati e l'orologio corre
+   (36 secondi per anno, valore di partenza). Gli effetti dei progetti arrivano
+   con l'esercizio, tranne i posti di lavoro del cantiere; le persone possono
+   reagire prima.
 8. **Rispetto.** Il tema tocca malattie e lutti veri. Tono sobrio; luoghi
    reali; persone, sigle, aziende e stabilimento inventati; nessuna morte o
    malattia come punteggio.
-9. **Prima il telefono.** Ogni schermata funziona a 360 px, in verticale.
+9. **Prima il telefono, in orizzontale.** Ogni schermata del nuovo gioco
+   funziona da 640 × 300 px. `apps/game` resta anche in verticale.
 10. **Ispirazione, non copia.** Nessun modello, immagine, insegna o elemento
     di interfaccia preso da altri giochi. Materiale originale o con licenza
     libera compatibile, annotata.
 
 ## 6. Stato dei lavori
+
+### Nuovo gioco
+
+| Tappa | Contenuto | Stato |
+| --- | --- | --- |
+| 0 | Regole aggiornate | Fatta il 30 novembre 2026 |
+| 1 | Fondamenta (`apps/citta`) | Piano da scrivere e far approvare a Michele |
+| 2 | Cuore giocabile | Dopo la 1. Se a Michele non viene voglia di continuare, ci si ferma e si corregge |
+| 3 | Tutti i quartieri nel motore | Aspetta il pacchetto dell'analista (ramo `ricerca/dati-citta`) |
+| 4 | Cittadini che ragionano | Aspetta i gruppi dell'istruttore (ramo `ricerca/cervello-cittadini`) |
+| 5 | Tutta la città | Comprende il contenuto utile di T14 |
+| 6 | Finale e cura | Comprende il contenuto utile di T15 |
+| 7 | Lancio | Il nuovo gioco sostituisce `apps/game` |
+
+Ogni tappa ha un piano suo e parte solo con il sì di Michele. Il gioco attuale resta
+online fino alla tappa 7 e riceve solo correzioni urgenti.
+
+### Gioco attuale
 
 | Task | Contenuto | Stato |
 | --- | --- | --- |
@@ -163,9 +197,9 @@ Aggiungi D18 e D19 a `docs/DECISIONI.md` se mancano.
 | T12d | Mai più pagina bianca | In `main` dal 26 novembre (`9694485`): partite di versioni precedenti non bloccano più l'avvio |
 | T12e | Tutta la mappa sul telefono | In `main` dal 26 novembre (`102cff6`). Aperto per T15: sul computer, alla distanza massima, si vedono grandi triangoli verdi e blu finti intorno alla zona |
 | T16 | Partita guidata (tutorial dei primi cinque anni) | In `main` (2f7f942), testi approvati da Michele il 28 novembre 2026, con le correzioni ai passi 12 e 13. Aperto per T13: al passo 14 il fumetto copre in parte «Avvia»; la prova completa del seme (sei lotti per quattro strade) da spostare tra le prove lunghe |
-| T15 | Grafica premium (D24) | Prova: tre edifici generati con Higgsfield, se Michele approva il costo; poi scheda |
-| T13 | Interfaccia gestionale (D23) | Scheda pronta; si decide dopo la prova di T15 se farla prima o dopo |
-| T14 | Consiglieri come personaggi (D21, D22) | Scheda pronta; parte dopo T13; nomi e ritratti li approva Michele |
+| T15 | Grafica premium (D24) | Si riscrive nella tappa 6. Ogni generazione richiede prima il sì di Michele sul costo |
+| T13 | Interfaccia gestionale (D23) | **Annullata**: superata dalla nuova interfaccia (D30) |
+| T14 | Consiglieri come personaggi (D21, D22) | Si riscrive nella tappa 5; nomi e ritratti li approva Michele |
 
 Ultimo `main` verificato: `68289f1` (T12 fase B). Su clone pulito: 476 test in
 `pnpm test` (30 s), 56 in `pnpm test:lungo`; build e verifica nel browser riuscite;
@@ -210,6 +244,9 @@ su venti finisce con la città che si volta. Chi non fa nulla va in dissesto:
 Blu è vicino al limite basso: è il primo numero da ricontrollare.
 
 ## 7. Prossimi passi, in ordine
+
+> Questa sezione riguarda il gioco attuale e resta come storia. I prossimi passi sono le
+> tappe della sezione 6.
 
 ### 7.1 Chiudere T10 — fatto il 15 novembre 2026 (`main` a `d184e08`)
 
@@ -298,9 +335,11 @@ no, e gli è già stato detto. Si procede una zona alla volta.
 
 ## 8. Cose note da tenere d'occhio
 
-- La popolazione è ferma: nessuna nascita, morte o migrazione.
+- La popolazione è ferma: nessuna nascita, morte o migrazione. Si costruisce
+  dalla tappa 2 del nuovo gioco e si completa con i dati veri nella tappa 3.
 - Trattative con le fazioni e risposte alle proteste sono azioni registrate
-  senza effetti. Le promesse a testo libero restano aperte.
+  senza effetti (le proteste si costruiscono nella tappa 4). Le promesse a testo
+  libero restano aperte.
 - Va verificato che livello del mare e caldo abbiano conseguenze sui
   quartieri e non siano solo numeri che salgono.
 - Quando il bot onesto fallisce lo fa presto, quello scorretto tardi. È

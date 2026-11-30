@@ -1,5 +1,10 @@
 # Schede dei task — tappe M0 e M1
 
+> **Dal 30 novembre 2026** si lavora al nuovo gioco, a tappe, secondo il
+> [documento di progetto](superpowers/specs/2026-11-30-nuovo-gioco-design.md). Le schede qui
+> sotto riguardano il gioco attuale: **non si avvia nessuna scheda non conclusa**. Le nuove
+> schede nasceranno dal piano di ogni tappa.
+
 Ogni scheda si passa così com'è a un agente. Un agente lavora solo sui file
 elencati. Ordine: T01, poi T02, poi T03 e T05a in parallelo, poi T04, poi T06.
 
@@ -957,6 +962,8 @@ ciascuna fase.
 
 ## T13 — Interfaccia gestionale
 
+> **Annullata il 30 novembre 2026**: superata dalla nuova interfaccia (D30).
+
 - **Agente:** `sim-engineer` (interfaccia), su decisione di Michele (D23).
 - **Dipende da:** T12c unito in `main`. Non si avvia prima: stessi file.
 - **Ramo:** `task/T13-interfaccia`.
@@ -1012,6 +1019,8 @@ ciascuna fase.
 ---
 
 ## T14 — I consiglieri come personaggi
+
+> **Non si avvia**: si riscrive nella tappa 5 del nuovo gioco.
 
 - **Agenti:** `content-designer` per nomi, biografie e testi; `sim-engineer`
   (interfaccia) per i ritratti. Su decisione di Michele (D21, D22).

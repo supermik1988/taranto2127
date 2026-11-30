@@ -1,7 +1,12 @@
 # Registro delle decisioni
 
-Decisioni prese da Michele il 13 novembre 2026. Dove questo file e il documento
+Decisioni prese da Michele dal 13 novembre 2026 in poi. Dove questo file e il vecchio documento
 di architettura (GDD) non coincidono, vale questo file.
+
+**Il nuovo gioco (D25-D37)** è descritto nel
+[documento di progetto](superpowers/specs/2026-11-30-nuovo-gioco-design.md), approvato da
+Michele il 30 novembre 2026. Dove le parti più vecchie di questo file lo contraddicono, vale il
+documento di progetto.
 
 | #   | Decisione                | Scelta                                                                                   |
 | --- | ------------------------ | ---------------------------------------------------------------------------------------- |
@@ -29,10 +34,25 @@ di architettura (GDD) non coincidono, vale questo file.
 | D22 | Ritratti                 | (24 novembre 2026) Ritratti dei consiglieri illustrati dal codice, nello stile della mappa, con più espressioni. Niente immagini esterne né servizi a pagamento |
 | D23 | Interfaccia              | (24 novembre 2026) Interfaccia da gestionale di città (barra di stato, notizie che scorrono, comandi a icone, minimappa), ispirata al genere senza copiare nessun gioco. Si fa dopo la mappa isometrica (T12) |
 | D24 | Grafica premium          | (25 novembre 2026) Città in 3D moderno, liscio e pulito, a colori vivi, come i gestionali per telefono di oggi: ispirata al genere, nessun elemento copiato. Gli edifici diventano un catalogo di modelli 3D tipici di Taranto, generati con l'intelligenza artificiale (Higgsfield) e controllati uno per uno, collocati sulle piante vere della mappa. Ogni generazione si fa solo dopo che Michele ha approvato il costo in crediti. Le foto di riferimento dei luoghi servono a descriverli a parole e non si caricano nei generatori. Origine, licenza e uso dell'IA di ogni modello registrati e dichiarati nei crediti. Sostituisce, per la grafica di gioco, «Grafica e strumenti creativi» (D13) e lo stile illustrato di T12c |
+| D25 | Piattaforme | (28-30 novembre 2026) Telefono **solo in orizzontale**, dito o mouse con gli stessi gesti. Sostituisce la parte verticale di D8 |
+| D26 | Durata e tempi | (28-30 novembre 2026) Partita intera di **circa un'ora**, che si può riprendere. Le durate dei cantieri restano quelle vere: corre l'orologio, 36 secondi per anno come valore di partenza. Sostituisce D10 e i tempi di gioco di D11 |
+| D27 | Spesa per i cittadini | (28-30 novembre 2026) Al massimo **30 € al mese**, da alzare solo se lo decide Michele, per esempio con uno sponsor; al massimo 300 chiamate per partita, poi riserva a regole. Sostituisce la parte di D9 sul modello linguistico |
+| D28 | Cervello dei cittadini | (28-30 novembre 2026) I gruppi **ragionano e decidono con un modello linguistico**, tra valori ammessi; il motore calcola i numeri; le regole sono la riserva. Si prova con Haiku 5.5 e si valutano modelli aperti. Lo stesso modello per tutti: le differenze vengono dai profili. Sostituisce «Cervello dei cittadini» qui sotto |
+| D29 | Ruoli | (28-30 novembre 2026) L'architetto scrive scheletro, cervello dei cittadini e parti di giudizio; l'esecutore le parti definite. Il codice dell'architetto lo rivede un agente indipendente con il modello Fable. Istruttore e analista lavorano nelle loro cartelle di `ricerca/` |
+| D30 | Meccanica | (28-30 novembre 2026) **Costruttore di città sulla mappa**: si trasformano intere aree, prima di tutto quella dello stabilimento, senza cambiare lo scopo (la riconversione e il dibattito). La nuova interfaccia sostituisce D23 |
+| D31 | Quartieri | (28-30 novembre 2026) **Tutti i quartieri**: 11 abitati e 5 zone. Via Magnaghi sta nel Borgo, via Lupo in Italia-Montegranaro. Circa 10 gruppi per quartiere, costruiti da dati pubblici e aggregati |
+| D32 | Soldi nel gioco | (28-30 novembre 2026) Si può accelerare solo con le casse della città, **mai con soldi veri**. Pagare non pesa sul contatore; saltare fasi o ascolto pesa verso Red |
+| D33 | Lingua | (28-30 novembre 2026) **Niente dialetto**: i cittadini parlano italiano. Il gioco deve servire anche a ricerche e studi universitari |
+| D34 | Notizie | (28-30 novembre 2026) Gli aggiornamenti ispirati alle notizie escono solo dopo l'approvazione di una persona |
+| D35 | Finale | (28-30 novembre 2026) Nel 2127 il ritratto della città da condividere, poi la modalità libera con la riserva a regole. Restano i finali anticipati, con avvisi chiari |
+| D36 | Sblocchi | (28-30 novembre 2026) Per epoche e per traguardi. Ogni traguardo si raggiunge con almeno due strade. Niente tecnologie miracolose |
+| D37 | Generazioni | (28-30 novembre 2026) I gruppi restano e a ogni epoca cambiano le persone. I figli ereditano parte dei ricordi, soprattutto le promesse mantenute o tradite |
 
 ## Cosa ne discende
 
 ### Struttura del tempo (D2, D10, D11)
+
+> Superata da D26 per la durata della partita. Restano i 100 turni da un anno e le 5 epoche.
 
 - **100 turni da 1 anno.** Il turno annuale è la grana minima per rendere
   credibile un cantiere di quattro anni o una bonifica di quindici.
@@ -50,6 +70,9 @@ di architettura (GDD) non coincidono, vale questo file.
   versioni più mature di quelle già note.
 
 ### Tempi realistici (D11)
+
+> Restano fasi e durate documentate. D26 e D32 cambiano il ritmo e aggiungono l'accelerazione
+> con le casse della città. Le persone possono reagire prima dell'esercizio.
 
 - Ogni costruzione, bonifica o riforma è un **progetto a fasi**: progettazione,
   autorizzazioni, gara, lavori, esercizio. Nessun effetto prima dell'esercizio,
@@ -92,6 +115,8 @@ dell'area in 10-15 anni.
 
 ### Desktop e mobile (D8)
 
+> Superata da D25 e D30: telefono in orizzontale, mappa intera.
+
 - Applicazione web installabile, pensata prima per il tocco e per lo schermo verticale.
 - Telefono: un quartiere per volta, pannelli a scorrimento dal basso.
 - Desktop: mappa isometrica intera con pannelli laterali.
@@ -99,12 +124,17 @@ dell'area in 10-15 anni.
 
 ### Costi (D9)
 
+> Superata da D27 per il modello linguistico.
+
 - Base gratuita: frasi pregenerate per voci e consiglieri.
 - Modello linguistico dal vivo solo nei momenti chiave (cambio d'epoca,
   negoziati, proteste), con tetto di spesa per partita e tetto mensile globale.
 - Superato il tetto mensile il gioco passa da solo alla modalità pregenerata.
 
 ### Cervello dei cittadini (D13, scelta dell'architetto)
+
+> Superata da D28: il modello linguistico decide nel gioco pubblico e le regole sono la riserva.
+> Restano la calibrazione sui dati e la registrazione delle decisioni.
 
 - **Di serie: regole calibrate su dati e interviste reali.** Turni istantanei,
   costo zero per partita, funziona senza rete e su telefono, partita ripetibile.
@@ -165,7 +195,8 @@ dell'area in 10-15 anni.
 
 ## Ancora da decidere
 
-- Nomi e volti dei sei consiglieri della prima epoca: deciso il principio (D21, D22); i personaggi li propone T14 e li approva Michele.
-- Soglia del tetto di spesa mensile per le voci AI.
+- Nomi e volti dei sei consiglieri della prima epoca: deciso il principio (D21, D22); i personaggi si propongono nella tappa 5 e li approva Michele, compreso chi guida i primi minuti.
+- Elenco delle aree da trasformare in ogni quartiere: lo approva Michele.
+- Dove sta il server (Vercel o Cloudflare): si sceglie alla tappa 4.
 - Chi ospita le prime prove sul campo.
 - Quale università o gruppo di ricerca coinvolgere.

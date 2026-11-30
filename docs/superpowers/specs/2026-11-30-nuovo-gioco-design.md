@@ -1,13 +1,14 @@
 # Il nuovo TARANTO2127 — documento di progetto
 
-30 novembre 2026. **Bozza da approvare.** Finché Michele non dice sì, non si costruisce niente e
-restano in vigore `CLAUDE.md` e `docs/DECISIONI.md`.
+30 novembre 2026. **Approvato da Michele il 30 novembre 2026**, compreso il ricambio delle
+generazioni. Le regole che cambiano (sezione 12) sono in `CLAUDE.md` e `docs/DECISIONI.md`.
 
 Ogni scelta dice di chi è:
 
 - **[Michele]**: l'ha decisa lui;
 - **[accettata]**: proposta dell'architetto che Michele ha accettato;
-- **[architetto]**: scelta dell'architetto, non ancora discussa. Michele può cambiarla leggendo.
+- **[architetto]**: scelta dell'architetto, approvata con il documento. Si può cambiare come dice
+  la sezione 13.
 
 ## 1. Che cosa costruiamo e perché
 
@@ -212,7 +213,7 @@ la mappa 3D non parte, un messaggio chiaro dice che cosa fare.
   dell'analista. Nomi e storie sono inventati.
 - Tutti usano lo stesso modello. Le differenze vengono da cultura, esperienze, notizie che
   ricevono, ferite, possibilità di partire e modo di parlare. [accettata] Parlano italiano.
-- **In cento anni le persone cambiano, i gruppi restano.** [architetto, **da confermare**] Un gruppo
+- **In cento anni le persone cambiano, i gruppi restano.** [accettata] Un gruppo
   è una posizione sociale: per esempio «chi lavora in officina ai Tamburi». A ogni epoca le persone
   al suo interno si rinnovano:
   - nome e voce vengono da varianti scritte e controllate prima, non inventate dal modello;
@@ -469,7 +470,7 @@ l'elenco dei luoghi. Le tappe 1 e 2 non dipendono da loro.
 
 ## 12. Le regole che cambiano
 
-Se Michele approva, diventano decisioni sue nella tappa 0. I numeri D25 e seguenti sono provvisori.
+Michele le ha approvate con questo documento: sono decisioni sue, registrate nella tappa 0.
 
 | Oggi | Diventa |
 | --- | --- |
@@ -484,7 +485,7 @@ Se Michele approva, diventano decisioni sue nella tappa 0. I numeri D25 e seguen
 | D13, «Cervello dei cittadini»: regole nel gioco pubblico, modello solo per lo studio | Modello linguistico nel gioco pubblico, regole come riserva (D28) |
 | D23 e T13: interfaccia gestionale | Superate dalla nuova interfaccia (sezione 4) |
 | `ARCHITETTO.md`, sezione 1: l'architetto non scrive il codice dei task | Ruoli della sezione 9, con Fable come revisore (D29) |
-| — | Nuove: mappa come meccanica centrale (D30); 11 quartieri e 5 zone (D31); solo casse della città, mai soldi veri (D32); niente dialetto (D33); notizie solo con approvazione (D34); finale e modalità libera (D35); sblocchi per epoche e traguardi (D36) |
+| — | Nuove: mappa come meccanica centrale (D30); 11 quartieri e 5 zone (D31); solo casse della città, mai soldi veri (D32); niente dialetto (D33); notizie solo con approvazione (D34); finale e modalità libera (D35); sblocchi per epoche e traguardi (D36); ricambio delle generazioni (D37) |
 
 **Restano:** Red/Blu e le cinque dimensioni (e nessun peso morale alle strade), i nomi inventati, i
 luoghi veri, i numeri nei dati con una fonte, il tono sobrio, il codice aperto, D21 e D22 per i
