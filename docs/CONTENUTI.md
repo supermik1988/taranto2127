@@ -42,6 +42,7 @@ numero ne sia privo; un altro, solo per questa versione, che non ci siano fonti.
 | `dilemmi.json` | Sei dilemmi, con i testi e le conseguenze di ogni opzione |
 | `parametri.json` | Ritmo dei dilemmi, parametri del contatore morale ed economici |
 | `tutorial.json` | La partita guidata dei primi cinque anni: scelta all'avvio, seme, quindici passi (T16) |
+| `ritmo.json` | Il ritmo del nuovo gioco: secondi per anno a velocità normale (D26). Lo legge solo `apps/citta`, come `content.pace` |
 
 I testi (`nome`, `descrizione`, `titolo`, `testo`, `etichetta`, `conseguenze`) restano
 in italiano nei file e il caricatore li restituisce a parte, per interfaccia e voci.

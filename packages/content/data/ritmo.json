@@ -1,0 +1,8 @@
+{
+  "descrizione": "Ritmo del nuovo gioco: quanto dura un anno a velocità normale. Lo legge solo l'interfaccia; il motore lavora sempre a turni di un anno.",
+  "secondiPerAnno": {
+    "valore": 36,
+    "stima": true,
+    "motivazione": "Partita di circa un'ora (D26): valore di partenza, da tarare con le prove."
+  }
+}

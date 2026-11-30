@@ -79,6 +79,30 @@ describe('schema e caricatore', () => {
   });
 });
 
+describe('ritmo del nuovo gioco', () => {
+  const withPace = (valore: number): ContentFiles => {
+    const files: ContentFiles = structuredClone(CONTENT_FILES);
+    (files.ritmo as { secondiPerAnno: { valore: number } }).secondiPerAnno.valore = valore;
+    return files;
+  };
+
+  it('un anno dura 36 secondi', () => {
+    expect(loadContent().pace.secondsPerYear).toBe(36);
+  });
+
+  it('rifiuta durate fuori dai limiti', () => {
+    expect(() => loadContent(withPace(5))).toThrow(ContentError);
+    expect(() => loadContent(withPace(121))).toThrow(ContentError);
+    expect(loadContent(withPace(30)).pace.secondsPerYear).toBe(30);
+  });
+
+  it('il ritmo non entra nelle regole né nei dati iniziali: le partite online restano leggibili', () => {
+    const slow = loadContent(withPace(60));
+    expect(JSON.stringify(slow.rules)).toBe(JSON.stringify(rules));
+    expect(JSON.stringify(slow.initialContent)).toBe(JSON.stringify(initialContent));
+  });
+});
+
 describe('ogni numero è una stima dichiarata o ha una fonte', () => {
   it('nessun valore numerico è privo di "stima" o "fonte"', () => {
     const missing: string[] = [];

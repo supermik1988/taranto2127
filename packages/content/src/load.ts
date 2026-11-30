@@ -12,6 +12,7 @@ import consiglio from '../data/consiglio.json';
 import cronaca from '../data/cronaca.json';
 import spiegazioni from '../data/spiegazioni.json';
 import guida from '../data/guida.json';
+import ritmo from '../data/ritmo.json';
 import tutorial from '../data/tutorial.json';
 import dilemmi from '../data/dilemmi.json';
 import parametri from '../data/parametri.json';
@@ -25,6 +26,7 @@ import consiglioSchema from '../schema/consiglio.schema.json';
 import cronacaSchema from '../schema/cronaca.schema.json';
 import spiegazioniSchema from '../schema/spiegazioni.schema.json';
 import guidaSchema from '../schema/guida.schema.json';
+import ritmoSchema from '../schema/ritmo.schema.json';
 import tutorialSchema from '../schema/tutorial.schema.json';
 import comuneSchema from '../schema/comune.schema.json';
 import dilemmiSchema from '../schema/dilemmi.schema.json';
@@ -56,6 +58,7 @@ export interface ContentFiles {
   spiegazioni: unknown;
   guida: unknown;
   tutorial: unknown;
+  ritmo: unknown;
 }
 
 export const CONTENT_FILES: ContentFiles = {
@@ -72,6 +75,7 @@ export const CONTENT_FILES: ContentFiles = {
   spiegazioni,
   guida,
   tutorial,
+  ritmo,
 };
 
 const SCHEMAS: Record<keyof ContentFiles, object> = {
@@ -88,6 +92,7 @@ const SCHEMAS: Record<keyof ContentFiles, object> = {
   spiegazioni: spiegazioniSchema,
   guida: guidaSchema,
   tutorial: tutorialSchema,
+  ritmo: ritmoSchema,
 };
 
 // strictRequired spento: quartieri e settori sono chiavi obbligatorie elencate con propertyNames, non con properties.
@@ -268,6 +273,8 @@ export interface LoadedContent {
   explanations: ExplanationTexts;
   guide: GuideTexts;
   tutorial: TutorialTexts;
+  /** Ritmo del nuovo gioco. Sta fuori da rules e initialContent: cambiarlo non tocca le partite del gioco attuale. */
+  pace: { secondsPerYear: number };
 }
 
 /**
@@ -366,5 +373,5 @@ export function loadContent(files: ContentFiles = CONTENT_FILES): LoadedContent 
       attesa: (p.attesa['tipo'] === 'anno' ? { tipo: 'anno', anno: (p.attesa['anno'] as { valore: number }).valore } : p.attesa) as AttesaTutorial,
     })),
   };
-  return { initialContent, rules, texts: allTexts, council, councilLabels, chronicle, explanations, guide, tutorial: tutorialTexts };
+  return { initialContent, rules, texts: allTexts, council, councilLabels, chronicle, explanations, guide, tutorial: tutorialTexts, pace: { secondsPerYear: (files.ritmo as { secondiPerAnno: { valore: number } }).secondiPerAnno.valore } };
 }
