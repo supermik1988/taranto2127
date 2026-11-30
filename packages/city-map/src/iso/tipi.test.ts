@@ -3,7 +3,7 @@
  * sulla zona vera, e varianti che dipendono solo dal tipo e dall'identificativo.
  */
 import { describe, expect, it } from 'vitest';
-import { centroid, districtAt, geo, pointInPolygon } from '../plastico/data.js';
+import { centroid, districtAt, geo, pointInPolygon } from '../data.js';
 import { INTONACI, TIPI, firmaVariante, tipoEdificio, variante, type TipoEdificio } from './tipi.js';
 
 function tipoDi(b: (typeof geo.edifici)[number]): TipoEdificio {

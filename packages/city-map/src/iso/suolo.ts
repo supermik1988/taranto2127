@@ -13,7 +13,7 @@
  * sulla copertura legge le stesse pezze che si disegnano.
  */
 import * as THREE from 'three';
-import { centroid, districtOutline, geo, hash01, hashString, pick, pointInPolygon, polygonArea, type Pt } from '../plastico/data.js';
+import { centroid, districtOutline, geo, hash01, hashString, pick, pointInPolygon, polygonArea, type Pt } from '../data.js';
 import { Alberi, ripetuti, unisci, type Importanza, type Specie } from './edifici.js';
 import { Geo3, colore, meshDa, riquadro } from './geo3.js';
 import { Griglia, MEZZA_X, MEZZA_Y, OCCUPATO, datiSuolo } from './griglia.js';

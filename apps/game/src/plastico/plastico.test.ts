@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { act, closeYear, content, newGame } from '../engine.js';
 import { chooseMapMode } from '../layout.js';
 import { indicatorColor } from '../map.js';
-import { centroid, districtAt, geo, lotOf, pointInPolygon, polygonArea, type Pt } from './data.js';
-import { LOT_LOOKS, layerValues, lotLook } from './looks.js';
+import { centroid, districtAt, geo, lotOf, pointInPolygon, polygonArea, type Pt } from '@taranto2127/city-map/data';
+import { LOT_LOOKS, layerValues, lotLook } from '@taranto2127/city-map/looks';
 
 const lotti = JSON.parse(readFileSync(new URL('../../../../packages/content/geo/lotti.json', import.meta.url), 'utf8')) as {
   lotti: Record<string, { valore: number[][]; stima?: boolean; motivazione?: string }>;

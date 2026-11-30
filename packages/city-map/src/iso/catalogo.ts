@@ -17,7 +17,7 @@
  * facciata «balconi».
  */
 import * as THREE from 'three';
-import { hash01, pick, type GeoBuilding, type Pt } from '../plastico/data.js';
+import { hash01, pick, type GeoBuilding, type Pt } from '../data.js';
 import { TAVOLOZZA } from './aspetto.js';
 import type { CostruttoreEdifici } from './edifici.js';
 import { allarga, colore, obb, type Geo3 } from './geo3.js';

@@ -4,24 +4,27 @@
  * lotto fermo non fuma; con dt = 0 (riduci animazioni) nulla si muove; al livello
  * basso resta solo il fumo.
  */
-import type { GameState } from '@taranto2127/sim';
+import { loadContent } from '@taranto2127/content';
+import { advanceTurn, applyAction, createInitialState, type Action, type GameState } from '@taranto2127/sim';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { act, closeYear, content, newGame } from '../engine.js';
-import { lotLook } from '../plastico/looks.js';
+import { lotLook } from '../looks.js';
 import { ADDETTI_PER_LOTTO, Vita, vitaDaStato } from './vita.js';
+
+const content = loadContent();
+const act = (s: GameState, action: Action) => applyAction(s, action, content.rules);
 
 /** Partita da copione: l'altoforno torna all'acciaio, il resto come in plastico.test.ts. */
 function partita(): GameState[] {
-  let game = newGame(7);
-  game = act(game, { kind: 'convert-lot', lotId: 'lotto-altoforni', path: 'green-steel' });
-  game = act(game, { kind: 'convert-lot', lotId: 'lotto-banchine', path: 'sea-culture' });
-  const states = [game.state];
-  while (game.state.status === 'running' && game.state.turn < 40) {
-    const open = game.state.openDilemmaId;
-    if (open !== null) game = act(game, { kind: 'answer-dilemma', dilemmaId: open, optionId: Object.keys(content.rules.dilemmas[open]!.options)[0]! });
-    game = closeYear(game).game;
-    states.push(game.state);
+  let state = createInitialState(7, content.initialContent);
+  state = act(state, { kind: 'convert-lot', lotId: 'lotto-altoforni', path: 'green-steel' });
+  state = act(state, { kind: 'convert-lot', lotId: 'lotto-banchine', path: 'sea-culture' });
+  const states = [state];
+  while (state.status === 'running' && state.turn < 40) {
+    const open = state.openDilemmaId;
+    if (open !== null) state = act(state, { kind: 'answer-dilemma', dilemmaId: open, optionId: Object.keys(content.rules.dilemmas[open]!.options)[0]! });
+    state = advanceTurn(state, content.rules);
+    states.push(state);
   }
   return states;
 }

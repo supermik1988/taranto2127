@@ -10,5 +10,9 @@
     "tools/*/src",
     "*.ts",
     "eslint.config.js"
+  ],
+  "exclude": [
+    "packages/city-map",
+    "packages/web-compat"
   ]
 }

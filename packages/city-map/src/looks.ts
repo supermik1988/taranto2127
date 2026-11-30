@@ -4,7 +4,7 @@
  * testuale e la mappa schematica, senza caricare il plastico.
  */
 import type { DistrictId, GameState } from '@taranto2127/sim';
-import { indicatorColor, type MapIndicator } from '../map.js';
+import { indicatorColor, type MapIndicator } from './indicator.js';
 
 /** I sei aspetti di un lotto sul plastico. */
 export type LotLook = 'fermo' | 'lavori' | 'acciaio' | 'bosco' | 'energia' | 'mare';

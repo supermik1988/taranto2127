@@ -6,7 +6,7 @@
  * Altezze e colori degli edifici stanno in iso/tipi.ts (T12).
  */
 import type { DistrictId } from '@taranto2127/sim';
-import geoJson from '../../../../packages/content/geo/plastico.json';
+import geoJson from '../../content/geo/plastico.json';
 
 export type Pt = [number, number];
 export interface GeoBuilding {

@@ -1,5 +1,5 @@
 // Prima di tutto: i sostituti delle funzioni recenti (T12d). I moduli si eseguono nell'ordine degli import.
-import './compat.js';
+import '@taranto2127/web-compat/compat';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.js';

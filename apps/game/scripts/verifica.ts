@@ -36,10 +36,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type Page } from 'playwright-core';
 import { transformWithEsbuild } from 'vite';
-import { BERSAGLIO, RECENTI, SOSTITUITE } from '../src/bersaglio.js';
+import { BERSAGLIO, RECENTI, SOSTITUITE } from '@taranto2127/web-compat/targets';
 import { loadContent } from '@taranto2127/content';
-import { TAVOLOZZA } from '../src/iso/aspetto.js';
-import { COPERTURA_MINIMA, copertura } from '../src/iso/vista.js';
+import { TAVOLOZZA } from '@taranto2127/city-map/iso/aspetto';
+import { COPERTURA_MINIMA, copertura } from '@taranto2127/city-map/iso/vista';
 
 // VERIFICA_APP permette di misurare un'altra copia del gioco (per esempio una versione precedente, per confronto).
 const appDir = process.env['VERIFICA_APP'] ?? join(dirname(fileURLToPath(import.meta.url)), '..');

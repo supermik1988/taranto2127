@@ -9,8 +9,8 @@
  */
 import type { DistrictId } from '@taranto2127/sim';
 import * as THREE from 'three';
-import { DISTRICTS_ON_MODEL, centroid, districtOutline, geo, type Pt } from '../plastico/data.js';
-import { LOT_LOOKS, type LayerValue, type LotLook } from '../plastico/looks.js';
+import { DISTRICTS_ON_MODEL, centroid, districtOutline, geo, type Pt } from '../data.js';
+import { LOT_LOOKS, type LayerValue, type LotLook } from '../looks.js';
 import { LUCE, OPACITA_MINIMA_CONTORNI, PPM_BALCONI, opacitaContorni } from './aspetto.js';
 import { CostruttoreEdifici } from './edifici.js';
 import { TIPI, firmaVariante, variante, type TipoEdificio } from './tipi.js';
@@ -22,7 +22,6 @@ import { caminoAcciaio, costruisciAspetto, type Animato } from './lotti.js';
 import { memoriaTexture, textureFacciata } from './texture.js';
 import { Vista, direzioneCamera, impronta, type Area } from './vista.js';
 import { Vita, type StatoVita } from './vita.js';
-import { guastoDiProva } from '../errori.js';
 
 export interface PlasticoApi {
   /** Aspetto di ogni lotto, dallo stato di gioco. */
@@ -102,6 +101,8 @@ export interface CittaOptions {
   /** Rettangolo della tela libero dai comandi che la coprono, in pixel della tela (T12e); null = tutta. */
   areaLibera?: () => Area | null;
   scelta?: Scelta;
+  /** Solo per le prove: il ciclo delle immagini si rompe, e deve scattare onFallback (T12d). */
+  simulateFailure?: boolean;
 }
 
 /** Colore dello sfondo: non dovrebbe vedersi mai (la sonda degli angoli lo cerca). */
@@ -171,7 +172,7 @@ function materialiAFasce(radice: THREE.Object3D, cache: Map<THREE.Material, THRE
 }
 const RIEMPITIVO = new Set(['cespugli', 'alberi-ulivo']);
 
-export function createCitta({ canvas, labels, onSelect, onFallback, onLivello, scelta = 'auto', areaLibera }: CittaOptions): CittaApi {
+export function createCitta({ canvas, labels, onSelect, onFallback, onLivello, scelta = 'auto', areaLibera, simulateFailure = false }: CittaOptions): CittaApi {
   const aFasce = new Map<THREE.Material, THREE.Material>();
   const contorni: THREE.LineSegments[] = [];
   // Stencil: il mare segna i suoi pixel, i fondi del terreno li saltano (suolo.ts).
@@ -453,7 +454,7 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onLivello, s
   let last = performance.now();
   let frame = 0;
   // Un errore nel ciclo delle immagini non deve lasciare una tela ferma: si ripiega sulla mappa schematica (T12d).
-  const guasto = guastoDiProva() === 'citta';
+  const guasto = simulateFailure;
   const loop = () => {
     try {
       passo();

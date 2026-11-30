@@ -13,11 +13,11 @@
  * non si ridisegna). Con «riduci animazioni» nulla si muove; al livello basso
  * resta solo il fumo. Varianti e percorsi solo da hash01: niente Math.random.
  */
-import type { GameState } from '@taranto2127/sim';
+import { loadContent } from '@taranto2127/content';
+import { createInitialState, type GameState } from '@taranto2127/sim';
 import * as THREE from 'three';
-import { newGame } from '../engine.js';
-import { centroid, geo, hash01, pick, pointInPolygon, type Pt } from '../plastico/data.js';
-import { lotLook } from '../plastico/looks.js';
+import { centroid, geo, hash01, pick, pointInPolygon, type Pt } from '../data.js';
+import { lotLook } from '../looks.js';
 import { unisci } from './edifici.js';
 import { datiSuolo } from './griglia.js';
 import { LIVELLO_MARE, QUOTE } from './suolo.js';
@@ -44,7 +44,7 @@ let riferimento: { popolazione: number; mare: number } | null = null;
 /** Popolazione e addetti del mare e della cultura all'avvio della partita (dati del motore). */
 function rif(): { popolazione: number; mare: number } {
   if (riferimento === null) {
-    const s = newGame(0).state;
+    const s = createInitialState(0, loadContent().initialContent);
     riferimento = { popolazione: popolazione(s), mare: s.labor.employed.sea + s.labor.employed['culture-tourism'] };
   }
   return riferimento;

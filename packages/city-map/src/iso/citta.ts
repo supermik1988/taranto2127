@@ -9,7 +9,7 @@
  * migliaia di edifici restano pochi ordini di disegno.
  */
 import * as THREE from 'three';
-import { DISTRICTS_ON_MODEL, centroid, districtAt, geo, pointInPolygon } from '../plastico/data.js';
+import { DISTRICTS_ON_MODEL, centroid, districtAt, geo, pointInPolygon } from '../data.js';
 import { Alberi, CostruttoreEdifici } from './edifici.js';
 import { Griglia, OCCUPATO } from './griglia.js';
 import { costruisciImpianti, type NumeriImpianti } from './impianti.js';

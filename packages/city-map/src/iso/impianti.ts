@@ -6,7 +6,7 @@
  * Tutto unito in poche geometrie; fuori dai lotti, che hanno il loro aspetto.
  */
 import * as THREE from 'three';
-import { geo, hash01, pick, pointInPolygon, type Pt } from '../plastico/data.js';
+import { geo, hash01, pick, pointInPolygon, type Pt } from '../data.js';
 import type { CostruttoreEdifici } from './edifici.js';
 import { TAVOLOZZA } from './aspetto.js';
 import { Geo3, colore, contorniDa, meshDa } from './geo3.js';

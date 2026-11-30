@@ -12,8 +12,8 @@
  * aggiornate in blocco.
  */
 import * as THREE from 'three';
-import { centroid, geo, hash01, hashString, pick, pointInPolygon, type GeoBuilding, type Pt } from '../plastico/data.js';
-import type { LotLook } from '../plastico/looks.js';
+import { centroid, geo, hash01, hashString, pick, pointInPolygon, type GeoBuilding, type Pt } from '../data.js';
+import type { LotLook } from '../looks.js';
 import { Alberi, CostruttoreEdifici, unisci } from './edifici.js';
 import { TAVOLOZZA } from './aspetto.js';
 import { Geo3, Indice, colore, contorniDa, meshDa, nelLotto } from './geo3.js';

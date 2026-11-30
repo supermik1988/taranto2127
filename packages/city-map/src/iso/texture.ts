@@ -12,7 +12,7 @@
  * Il caso è una funzione fissa (hash01): le texture sono uguali a ogni avvio.
  */
 import * as THREE from 'three';
-import { hash01 } from '../plastico/data.js';
+import { hash01 } from '../data.js';
 import type { StileFacciata } from './tipi.js';
 
 export const CAMPATA = 3.6;

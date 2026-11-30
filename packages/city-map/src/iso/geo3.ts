@@ -8,7 +8,7 @@
  * z = −nord, y in alto.
  */
 import * as THREE from 'three';
-import type { Pt } from '../plastico/data.js';
+import type { Pt } from '../data.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const n = new THREE.Vector3();

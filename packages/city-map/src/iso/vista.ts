@@ -17,7 +17,7 @@
  *   dell'area libera cade sopra la zona; sugli schermi larghi la zona entra tutta.
  */
 import * as THREE from 'three';
-import type { Pt } from '../plastico/data.js';
+import type { Pt } from '../data.js';
 
 export const ELEVAZIONE = (30 * Math.PI) / 180;
 /** Primo orientamento: si guarda da sud-est verso nord-ovest (azimut 45°). */

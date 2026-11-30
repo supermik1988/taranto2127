@@ -10,8 +10,8 @@ import { Suspense, lazy, type ReactNode } from 'react';
 import { PATH_NAMES } from './cards.js';
 import { content } from './engine.js';
 import { INDICATOR_LABELS, MapLegend, TarantoMap, type MapIndicator } from './map.js';
-import { NOMI_LIVELLI, type Livello, type Scelta } from './iso/livelli.js';
-import { LOT_LOOK_NAMES, layerValues, lotLook } from './plastico/looks.js';
+import { NOMI_LIVELLI, type Livello, type Scelta } from '@taranto2127/city-map/iso/livelli';
+import { LOT_LOOK_NAMES, layerValues, lotLook } from '@taranto2127/city-map/looks';
 
 /** Il plastico si carica a parte: three.js e i dati geografici non pesano sulla prima schermata. */
 const Plastico = lazy(() => import('./plastico/Plastico.js'));

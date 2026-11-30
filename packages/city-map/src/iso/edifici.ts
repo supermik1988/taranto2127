@@ -5,7 +5,7 @@
  * InstancedMesh. Varianti solo dall'identificativo della sagoma (hash01).
  */
 import * as THREE from 'three';
-import { centroid, hash01, pick, pointInPolygon, type GeoBuilding } from '../plastico/data.js';
+import { centroid, hash01, pick, pointInPolygon, type GeoBuilding } from '../data.js';
 import { Geo3, colore, contorniDa, meshDa, obb } from './geo3.js';
 import { textureFacciata } from './texture.js';
 import { TAVOLOZZA } from './aspetto.js';

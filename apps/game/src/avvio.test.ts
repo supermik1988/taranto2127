@@ -7,8 +7,8 @@
  * lanciava «nessun dilemma aperto» dentro React e la pagina restava bianca.
  */
 import { describe, expect, it } from 'vitest';
-import { RECENTI, SOSTITUITE } from './bersaglio.js';
-import { copiaProfonda, installaSostituti } from './compat.js';
+import { RECENTI, SOSTITUITE } from '@taranto2127/web-compat/targets';
+import { copiaProfonda, installaSostituti } from '@taranto2127/web-compat/compat';
 import {
   AVVISO_PARTITA_VECCHIA,
   PartitaNonApribile,

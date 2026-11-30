@@ -5,7 +5,7 @@
  * sagoma. Niente Math.random.
  */
 import type { DistrictId } from '@taranto2127/sim';
-import { hash01, pick, polygonArea, type GeoBuilding } from '../plastico/data.js';
+import { hash01, pick, polygonArea, type GeoBuilding } from '../data.js';
 import { TAVOLOZZA } from './aspetto.js';
 
 /** I tipi di edificio previsti (almeno sei, scheda T12). */

@@ -27,7 +27,7 @@ elencate in `package.json` e in `pnpm-lock.yaml`, con le loro licenze.
 ## Modelli 3D
 
 Nessun modello esterno: edifici, impianti, gru, pale, pannelli, alberi, barche, auto e
-capannoni della città isometrica sono costruiti dal codice in `apps/game/src/iso/`
+capannoni della città isometrica sono costruiti dal codice in `packages/city-map/src/iso/`
 con forme semplici (prismi estrusi dalle sagome, cilindri, coni, poliedri). Anche le
 texture (facciate, suolo, onde del mare) sono disegnate dal codice su una tela, senza
 immagini esterne. Sono originali e seguono la licenza del codice. Il dettaglio è in

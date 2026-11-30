@@ -4,8 +4,8 @@
  * così alberi, cespugli e auto non finiscono sopra le case o in mare. I poligoni
  * si riempiono riga per riga (scansione), non punto per punto.
  */
-import suoloJson from '../../../../packages/content/geo/suolo.json';
-import { geo, type Pt } from '../plastico/data.js';
+import suoloJson from '../../../content/geo/suolo.json';
+import { geo, type Pt } from '../data.js';
 
 export interface DatiSuolo {
   attribuzione: string;

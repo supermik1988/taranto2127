@@ -190,6 +190,9 @@ importers:
       '@taranto2127/agents':
         specifier: workspace:*
         version: link:../../packages/agents
+      '@taranto2127/city-map':
+        specifier: workspace:*
+        version: link:../../packages/city-map
       '@taranto2127/content':
         specifier: workspace:*
         version: link:../../packages/content
@@ -199,6 +202,9 @@ importers:
       '@taranto2127/sim':
         specifier: workspace:*
         version: link:../../packages/sim
+      '@taranto2127/web-compat':
+        specifier: workspace:*
+        version: link:../../packages/web-compat
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -234,6 +240,22 @@ importers:
         specifier: workspace:*
         version: link:../sim
 
+  packages/city-map:
+    dependencies:
+      '@taranto2127/content':
+        specifier: workspace:*
+        version: link:../content
+      '@taranto2127/sim':
+        specifier: workspace:*
+        version: link:../sim
+      three:
+        specifier: 0.169.0
+        version: 0.169.0
+    devDependencies:
+      '@types/three':
+        specifier: 0.169.0
+        version: 0.169.0
+
   packages/content:
     dependencies:
       '@taranto2127/agents':
@@ -249,6 +271,8 @@ importers:
   packages/sim: {}
 
   packages/voices: {}
+
+  packages/web-compat: {}
 
   tools/balance:
     dependencies:

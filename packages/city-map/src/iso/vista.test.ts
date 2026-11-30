@@ -5,7 +5,7 @@
  */
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { Pt } from '../plastico/data.js';
+import type { Pt } from '../data.js';
 import { AZIMUT_BASE, COPERTURA_MINIMA, ELEVAZIONE, MARGINE_PX, PPM_MAX, PPM_MIN, Vista, copertura, coperturaCentrata, fattore, type Area, type Limiti } from './vista.js';
 
 const LIM: Limiti = { minX: -5000, maxX: 5000, minY: -3200, maxY: 3200 };

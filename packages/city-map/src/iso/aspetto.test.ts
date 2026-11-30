@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { CONTORNO_PIENO, PPM_CONTORNI_A, PPM_CONTORNI_DA, TAVOLOZZA, opacitaContorni } from './aspetto.js';
 import { costruisciCitta, type Citta } from './citta.js';
-import { geo, pointInPolygon } from '../plastico/data.js';
+import { geo, pointInPolygon } from '../data.js';
 import { COLORI } from './suolo.js';
 
 const cerca = (c: Citta, nome: string): THREE.Object3D[] => {

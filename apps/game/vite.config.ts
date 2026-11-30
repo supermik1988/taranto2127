@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { BERSAGLIO } from './src/bersaglio.js';
+import { BERSAGLIO } from '../../packages/web-compat/src/targets.js';
 
 // Percorsi relativi: il gioco funziona sia in locale sia su GitHub Pages sotto /taranto2127/.
 /** Versione del gioco registrata nei salvataggi (T12d): il commit da cui si compila, e il giorno. */

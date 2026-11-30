@@ -6,8 +6,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { centroid, geo, hash01, pointInPolygon, polygonArea, type Pt } from '../plastico/data.js';
-import { LOT_LOOKS } from '../plastico/looks.js';
+import { centroid, geo, hash01, pointInPolygon, polygonArea, type Pt } from '../data.js';
+import { LOT_LOOKS } from '../looks.js';
 import { costruisciCitta, type Citta } from './citta.js';
 import { riquadro } from './geo3.js';
 import { MEZZA_X, MEZZA_Y } from './griglia.js';
@@ -198,7 +198,7 @@ describe('lotti di ILSIDER nello stesso stile', () => {
 
 describe('niente sfocatura, niente lastra, niente bordi', () => {
   it('nessun effetto di sfocatura nel codice della città e della pagina', () => {
-    const files = [...readdirSync(new URL('./', import.meta.url)).map((f) => new URL(`./${f}`, import.meta.url)), new URL('../plastico/Plastico.tsx', import.meta.url)];
+    const files = [...readdirSync(new URL('./', import.meta.url)).map((f) => new URL(`./${f}`, import.meta.url)), new URL('../../../../apps/game/src/plastico/Plastico.tsx', import.meta.url)];
     for (const f of files.filter((u) => /\.tsx?$/.test(u.pathname) && !u.pathname.endsWith('.test.ts'))) {
       const text = readFileSync(f, 'utf8');
       expect(text, f.pathname).not.toMatch(/TiltShift|EffectComposer|BokehPass|postprocessing/);
