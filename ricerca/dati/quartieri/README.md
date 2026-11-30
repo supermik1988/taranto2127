@@ -1,6 +1,7 @@
 # Tutti i quartieri di Taranto
 
-Compito 1 della scheda dell'analista dei dati. Aggiornato al 29 novembre 2026.
+Compito 1 della scheda dell'analista dei dati. Approvato da Michele il 29 novembre 2026, con due
+decisioni sui confini (vedi «Confini decisi da Michele»). Aggiornato al 30 novembre 2026.
 
 ## In breve
 
@@ -9,14 +10,15 @@ Compito 1 della scheda dell'analista dei dati. Aggiornato al 29 novembre 2026.
 - Lo **studio di coorte** del 2016 divide la città in **9 quartieri**, ciascuno con l'elenco delle
   sezioni di censimento. Sono più vicini ai nomi che si usano davvero, e la salute per quartiere è
   calcolata proprio su questi.
-- **Proposta: 11 quartieri abitati più 5 zone** (più la sezione fittizia dei senza fissa dimora,
-  che non è un luogo) (area industriale, porto, Mar Piccolo e saline,
-  isole Cheradi, isole amministrative). Sono i 9 quartieri dello studio di coorte, con la Città
-  Vecchia e Lido Azzurro separati dai Tamburi. Ogni sezione di censimento sta in un solo quartiere,
+- **Suddivisione approvata: 11 quartieri abitati più 5 zone** (area industriale, porto, Mar Piccolo
+  e saline, isole Cheradi, isole amministrative), più la sezione fittizia dei senza fissa dimora, che
+  non è un luogo. Sono i 9 quartieri dello studio di coorte, con la Città Vecchia e Lido Azzurro
+  separati dai Tamburi e con la zona di via Magnaghi nel Borgo, per decisione di Michele. Ogni sezione di censimento sta in un solo quartiere,
   e la somma fa esattamente il totale del Comune: **189.461 residenti nel 2021, 187.025 nel 2023**.
-- **Confini dubbi:** circa 16.100 persone (8,5%) abitano in sezioni dove circoscrizione e studio di
-  coorte non sono d'accordo. Quasi tutte sono tra Borgo, Tre Carrare e Montegranaro. Le elenco sotto
-  perché le controlli qualcuno che conosce la città.
+- **Confini:** i due casi più grandi (via Magnaghi, circa 10.600 persone; via Lupo, circa 4.300) li
+  ha decisi Michele il 29 novembre 2026. Restano segnate come dubbie sezioni con 1.192 residenti
+  (0,6%), più i casi senza numeri (Lido Azzurro, Porta Napoli, Tramontone, campagna), che restano
+  come proposti.
 
 ## Le suddivisioni a confronto
 
@@ -34,9 +36,10 @@ Due cose che saltano fuori dal confronto:
 - La **circoscrizione «Città Vecchia-Borgo»** è molto più ampia del Borgo dello studio: ingloba
   zone che lo studio, e i nomi su OpenStreetMap, assegnano a Tre Carrare e a Italia-Montegranaro.
 
-## La regola della proposta
+## La regola
 
-1. Il quartiere di ogni sezione 2021 è quello dello studio di coorte. Le sezioni del 2001 dello
+1. Il quartiere di ogni sezione 2021 è quello dello studio di coorte, tranne la zona di via
+   Magnaghi (decisione di Michele, punto 5). Le sezioni del 2001 dello
    studio sono state sovrapposte sulla mappa a quelle del 2021: per il **98%** dei residenti la
    sezione 2021 cade per almeno il 95% della sua area in un solo quartiere dello studio, per il
    **99,9%** per almeno l'80%.
@@ -48,24 +51,29 @@ Due cose che saltano fuori dal confronto:
    amministrative (pezzi di territorio comunale staccati, dentro altri comuni).
 4. Ogni sezione porta anche la sua **circoscrizione ufficiale**, così si possono usare anche i dati
    che il Comune pubblica per circoscrizione.
+5. **Confini decisi da Michele** (29 novembre 2026): le sezioni della circoscrizione Città
+   Vecchia-Borgo che lo studio metteva in Tre Carrare-Battisti (zona di via Magnaghi) vanno nel
+   **Borgo**; quelle che lo studio metteva in Italia-Montegranaro (zona di via Lupo) restano in
+   **Italia-Montegranaro**. Nel file `sezioni_2021.csv` queste sezioni hanno la colonna
+   `decisione` compilata e non sono più segnate come dubbie.
 
 Perché questa e non le circoscrizioni: i nomi corrispondono a come la gente chiama i posti, la
 Città Vecchia è separata, e i dati di salute dello studio di coorte si possono attaccare ai
 quartieri senza ricalcoli.
 
-## Quartieri e zone proposti
+## Quartieri e zone
 
 Residenti: censimento permanente ISTAT, dati veri, non stime. Superficie: calcolata dai poligoni
 ISTAT (è una misura approssimata, segnata come stima nel file).
 
 | Quartiere | Circoscrizioni toccate | Residenti 2021 | Residenti 2023 | Sezioni | Residenti in sezioni dubbie |
 |---|---|---:|---:|---:|---:|
-| Tre Carrare-Battisti | Tre Carrare-Solito, Città Vecchia-Borgo | 26.412 | 26.235 | 129 | 10.626 |
+| Borgo | Città Vecchia-Borgo | 32.451 | 32.153 | 194 | 0 (10.626 decisi da Michele) |
 | Talsano | Talsano-San Vito-Lama, Montegranaro-Salinella | 25.693 | 24.910 | 139 | 496 |
-| Italia-Montegranaro | Montegranaro-Salinella, Città Vecchia-Borgo, Tre Carrare-Solito | 24.894 | 24.670 | 97 | 4.901 |
-| Borgo | Città Vecchia-Borgo | 21.825 | 21.490 | 137 | 0 |
+| Italia-Montegranaro | Montegranaro-Salinella, Città Vecchia-Borgo, Tre Carrare-Solito | 24.894 | 24.670 | 97 | 613 (4.288 decisi da Michele) |
 | Solito-Corvisea | Tre Carrare-Solito, Talsano-San Vito-Lama | 19.748 | 19.355 | 129 | 32 |
 | Salinella | Montegranaro-Salinella | 19.567 | 18.782 | 114 | 43 |
+| Tre Carrare-Battisti | Tre Carrare-Solito | 15.786 | 15.572 | 72 | 0 |
 | San Vito-Lama-Carelli | Talsano-San Vito-Lama, Montegranaro-Salinella (solo sezioni disabitate) | 18.067 | 18.595 | 67 | 0 |
 | Tamburi | Tamburi-Lido Azzurro, Paolo VI (solo sezioni disabitate) | 14.765 | 14.451 | 170 | 0 |
 | Paolo VI | Paolo VI, Tamburi-Lido Azzurro (solo sezioni disabitate) | 14.338 | 14.431 | 120 | 0 |
@@ -88,39 +96,44 @@ Città Vecchia (3.139 invece di 3.059).
 Il Mar Grande non è territorio comunale (è mare): non ha sezioni di censimento. Il Mar Piccolo sì
 (2 sezioni, circa 20,6 km²).
 
-## Confini dubbi, da far controllare
+## Confini decisi da Michele il 29 novembre 2026
 
-In ordine di peso. Per ognuno c'è una via di esempio, trovata sulla mappa di OpenStreetMap.
+1. **Zona di via Magnaghi** — 57 sezioni, 10.626 residenti nel 2021. La circoscrizione la metteva nel
+   Borgo, lo studio di coorte in Tre Carrare-Battisti. **Decisione: Borgo.**
+2. **Zona di via Lupo** — 14 sezioni, 4.288 residenti nel 2021. La circoscrizione la metteva nel Borgo,
+   lo studio in Italia-Montegranaro. **Decisione: Italia-Montegranaro.**
 
-1. **Tra Borgo e Tre Carrare** — 51 sezioni, 10.626 residenti (2021), zona di via Magnaghi. La
-   circoscrizione le mette nel Borgo, lo studio di coorte in Tre Carrare-Battisti. Proposta: Tre
-   Carrare-Battisti.
-2. **Tra Borgo e Italia-Montegranaro** — 13 sezioni, 4.288 residenti, zona di via Lupo. Circoscrizione:
-   Borgo; studio: Italia-Montegranaro. Proposta: Italia-Montegranaro.
-3. **Tra Tre Carrare e Montegranaro** — 3 sezioni, 613 residenti, zona di via Tirrenia. Circoscrizione:
-   Tre Carrare-Solito; studio: Italia-Montegranaro. Proposta: Italia-Montegranaro.
-4. **Tra Salinella e Talsano** — 1 sezione, 496 residenti, zona di via Boiardo. Circoscrizione:
-   Montegranaro-Salinella; studio: Talsano. Proposta: Talsano.
-5. **Lido Azzurro come quartiere a sé** (689 residenti): è una località ISTAT staccata dai Tamburi.
-   Va bene da sola o va unita ai Tamburi?
-6. **Porta Napoli** resta dentro Tamburi: nessuna fonte ne dà i confini.
-7. **Tramontone, Carelli e gli altri nomi che non hanno una sezione propria**: ricadono dentro
-   Talsano o San Vito-Lama-Carelli. Chi conosce la città dica se qualcuno merita un quartiere.
-8. **Paolo VI e Tamburi comprendono molta campagna** (circa 55 e 22 km²): il quartiere abitato è
-   una piccola parte. Per la mappa del gioco si può separare una zona «campagna».
-9. **Area industriale**: è solo la località produttiva ISTAT «Agip Petroli-Ilva» (raffineria e
+Nella prima proposta (compito 1, 29 novembre) le due zone seguivano entrambe lo studio di coorte:
+il Borgo aveva 21.825 residenti e Tre Carrare-Battisti 26.412.
+
+## Casi restati come proposti
+
+Michele ha deciso di lasciarli come nella proposta. Per ognuno c'è una via di esempio, trovata
+sulla mappa di OpenStreetMap.
+
+1. **Tra Tre Carrare e Montegranaro** — 3 sezioni, 613 residenti, zona di via Tirrenia. Circoscrizione:
+   Tre Carrare-Solito; studio: Italia-Montegranaro. Assegnate a Italia-Montegranaro.
+2. **Tra Salinella e Talsano** — 1 sezione, 496 residenti, zona di via Boiardo. Circoscrizione:
+   Montegranaro-Salinella; studio: Talsano. Assegnata a Talsano.
+3. **Lido Azzurro** (689 residenti) è un quartiere a sé: è una località ISTAT staccata dai Tamburi.
+4. **Porta Napoli** resta dentro Tamburi: nessuna fonte ne dà i confini.
+5. **Tramontone, Carelli e gli altri nomi senza sezione propria** ricadono dentro Talsano o San
+   Vito-Lama-Carelli.
+6. **Paolo VI e Tamburi comprendono molta campagna** (circa 55 e 22 km²): nessuna zona «campagna»
+   separata.
+7. **Area industriale**: è solo la località produttiva ISTAT «Agip Petroli-Ilva» (raffineria e
    stabilimento siderurgico, circa 12,8 km²). Altre zone produttive (zona PIP, piccole imprese,
    fonderie) restano dentro i quartieri.
-10. **Porto**: comprende la base navale sul Mar Grande vicino alla Salinella, dove risultano 156
-    residenti nel 2021 e 396 nel 2023 (personale in caserma, verosimilmente).
-11. Una decina di sezioni con pochi residenti (in tutto circa 100) cadono a metà tra due quartieri
-    dello studio: sono segnate nel file con la percentuale.
+8. **Porto**: comprende la base navale sul Mar Grande vicino alla Salinella, dove risultano 156
+   residenti nel 2021 e 396 nel 2023 (personale in caserma, verosimilmente).
+9. Una decina di sezioni con pochi residenti (in tutto circa 100) cadono a metà tra due quartieri
+   dello studio: sono segnate nel file con la percentuale.
 
 ## I file
 
 - `sezioni_2021.csv` — una riga per ognuna delle 1.322 sezioni del Comune: circoscrizione,
   quartiere dello studio di coorte, quanto dell'area ci cade, quartiere proposto, motivo del dubbio,
-  tipo di sezione e di località ISTAT, residenti 2021 e 2023, famiglie 2021.
+  decisione presa (se c'è), tipo di sezione e di località ISTAT, residenti 2021 e 2023, famiglie 2021.
 - `quartieri.json` — quartieri e zone con residenti, famiglie, sezioni, superficie; ogni numero ha la
   sua fonte e dice se è una stima.
 - `quartieri.geojson` — i confini, in gradi. Su GitHub si apre come una mappa.

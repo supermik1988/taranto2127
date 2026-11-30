@@ -94,6 +94,19 @@ ATTESI = {
     6: {"Talsano e Isole amministrative", "San Vito, Lama, Carelli"},
 }
 
+# Confini decisi da Michele il 29 novembre 2026 (vedi ricerca/dati/quartieri/README.md).
+# Chiave: (circoscrizione ufficiale, quartiere della coorte) -> quartiere scelto.
+DECISIONI = {
+    (3, "Tre Carrare, Battisti"): (
+        "Borgo",
+        "zona di via Magnaghi: nel Borgo, come la circoscrizione (decisione di Michele, 2026-11-29)",
+    ),
+    (3, "Italia Montegranaro"): (
+        "Italia-Montegranaro",
+        "zona di via Lupo: in Italia-Montegranaro, come lo studio di coorte (decisione di Michele, 2026-11-29)",
+    ),
+}
+
 LOC_LIDO_AZZURRO = 7302710001
 LOC_AREA_INDUSTRIALE = 7302730001  # "Agip Petroli-Ilva" nella tabella località ISTAT 2021
 TIPO_PORTO = 6
@@ -140,6 +153,14 @@ FONTI = {
         link="https://www.peacelink.it/ecologia/docs/5078.pdf",
         licenza="documento pubblico; si usa solo l'elenco delle sezioni per quartiere",
         file_originale="dati-originali/studi/coorte_peacelink_5078.pdf",
+    ),
+    "decisione-michele-2026-11-29": dict(
+        titolo="Decisione sui confini tra Borgo, Tre Carrare e Italia-Montegranaro "
+        "(via Magnaghi nel Borgo, via Lupo in Italia-Montegranaro)",
+        ente="TARANTO2127, direttore del progetto",
+        anno=2026,
+        link="ricerca/dati/quartieri/README.md",
+        licenza="CC BY-SA 4.0 (contenuti del progetto)",
     ),
     "calcolo-quartieri": dict(
         titolo="Assegnazione delle sezioni 2021 ai quartieri (questo repository)",
@@ -265,9 +286,12 @@ def main(base):
             proposto = "Lido Azzurro"
         else:
             proposto = NOMI[q_coorte]
+        decisione = ""
+        if not zona and (circ, q_coorte) in DECISIONI:
+            proposto, decisione = DECISIONI[(circ, q_coorte)]
         if not zona and q_coorte and quota < 0.8:
             dubbi.append(f"solo il {round(quota * 100)}% dell'area ricade nel quartiere della coorte")
-        if not zona and q_coorte and q_coorte not in ATTESI[circ]:
+        if not zona and q_coorte and q_coorte not in ATTESI[circ] and not decisione:
             dubbi.append(f"la circoscrizione ufficiale è «{CIRCOSCRIZIONI[circ]}»")
         dubbio = "; ".join(dubbi)
         righe.append(
@@ -280,6 +304,7 @@ def main(base):
                 quota_area_coorte=round(quota, 3),
                 quartiere_proposto=proposto,
                 confine_dubbio=dubbio,
+                decisione=decisione,
                 tipo_sezione=int(d["COD_TIPO_S"]),
                 tipo_localita=int(d["TIPO_LOC"]),
                 localita_id=int(d["LOC21_ID"]),
@@ -332,6 +357,8 @@ def main(base):
             famiglie_2021=sum(x["famiglie_2021"] for x in xs),
             sezioni_confine_dubbio=sum(1 for x in xs if x["confine_dubbio"]),
             residenti_confine_dubbio=sum(x["residenti_2021"] for x in xs if x["confine_dubbio"]),
+            sezioni_decise=sum(1 for x in xs if x["decisione"]),
+            residenti_decisi=sum(x["residenti_2021"] for x in xs if x["decisione"]),
             superficie_km2=round(geom.area / 1e6, 3),
         )
         if q == SENZA_DIMORA:
@@ -374,6 +401,11 @@ def main(base):
                     residenti_2021=v["residenti_confine_dubbio"],
                     fonte="calcolo-quartieri",
                 ),
+                confine_deciso=dict(
+                    sezioni=v["sezioni_decise"],
+                    residenti_2021=v["residenti_decisi"],
+                    fonte="decisione-michele-2026-11-29",
+                ),
             )
         )
     with open(USCITA / "quartieri.json", "w", encoding="utf-8") as f:
@@ -400,7 +432,7 @@ def main(base):
         print(" ", c, dict(v))
     print("Sezioni 2001 non elencate dalla coorte:", sorted(s for s in s01 if not any(s in l for l in COORTE.values())))
     for q, v in riepilogo.items():
-        print(f"  {q:32s} {v['residenti_2021']:7d} ab21 {v['residenti_2023']:7d} ab23  {v['sezioni']:4d} sez  dubbie {v['sezioni_confine_dubbio']} ({v['residenti_confine_dubbio']} ab)  {v['superficie_km2']} km2")
+        print(f"  {q:32s} {v['residenti_2021']:7d} ab21 {v['residenti_2023']:7d} ab23  {v['sezioni']:4d} sez  dubbie {v['sezioni_confine_dubbio']} ({v['residenti_confine_dubbio']} ab)  decise {v['sezioni_decise']} ({v['residenti_decisi']} ab)  {v['superficie_km2']} km2")
     print("Totale 2021:", sum(v["residenti_2021"] for v in riepilogo.values()), " 2023:", sum(v["residenti_2023"] for v in riepilogo.values()))
 
 

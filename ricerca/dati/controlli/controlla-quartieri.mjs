@@ -96,6 +96,12 @@ for (const q of dati.quartieri) {
   const dubbie = sue.filter((s) => s.confine_dubbio);
   if (dubbie.length !== q.confine_dubbio.sezioni)
     errore(`${q.nome}: ${q.confine_dubbio.sezioni} sezioni dubbie dichiarate, ${dubbie.length} nel file`);
+  const decise = sue.filter((s) => s.decisione);
+  if (decise.length !== q.confine_deciso.sezioni)
+    errore(`${q.nome}: ${q.confine_deciso.sezioni} sezioni decise dichiarate, ${decise.length} nel file`);
+  for (const s of decise)
+    if (s.confine_dubbio.includes('circoscrizione ufficiale'))
+      errore(`sezione ${s.sez21}: è decisa ma resta segnata come confine dubbio`);
 }
 
 // 5. Nessun numero senza fonte.

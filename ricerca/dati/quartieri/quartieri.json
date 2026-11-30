@@ -42,6 +42,13 @@
       "licenza": "documento pubblico; si usa solo l'elenco delle sezioni per quartiere",
       "file_originale": "dati-originali/studi/coorte_peacelink_5078.pdf"
     },
+    "decisione-michele-2026-11-29": {
+      "titolo": "Decisione sui confini tra Borgo, Tre Carrare e Italia-Montegranaro (via Magnaghi nel Borgo, via Lupo in Italia-Montegranaro)",
+      "ente": "TARANTO2127, direttore del progetto",
+      "anno": 2026,
+      "link": "ricerca/dati/quartieri/README.md",
+      "licenza": "CC BY-SA 4.0 (contenuti del progetto)"
+    },
     "calcolo-quartieri": {
       "titolo": "Assegnazione delle sezioni 2021 ai quartieri (questo repository)",
       "ente": "TARANTO2127",
@@ -74,12 +81,11 @@
   },
   "quartieri": [
     {
-      "id": "tre-carrare-battisti",
-      "nome": "Tre Carrare-Battisti",
+      "id": "borgo",
+      "nome": "Borgo",
       "tipo": "quartiere",
       "circoscrizioni": [
-        "Città Vecchia-Borgo",
-        "Tre Carrare-Solito"
+        "Città Vecchia-Borgo"
       ],
       "fonte_confini": [
         "coorte-2016",
@@ -88,35 +94,40 @@
         "calcolo-quartieri"
       ],
       "sezioni": {
-        "valore": 129,
+        "valore": 194,
         "stima": false,
         "fonte": "istat-basi-2021"
       },
       "residenti_2021": {
-        "valore": 26412,
+        "valore": 32451,
         "stima": false,
         "fonte": "istat-basi-2021"
       },
       "famiglie_2021": {
-        "valore": 12565,
+        "valore": 16228,
         "stima": false,
         "fonte": "istat-basi-2021"
       },
       "residenti_2023": {
-        "valore": 26235,
+        "valore": 32153,
         "stima": false,
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 1.801,
+        "valore": 2.577,
         "stima": true,
         "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
+        "sezioni": 1,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
         "sezioni": 57,
         "residenti_2021": 10626,
-        "fonte": "calcolo-quartieri"
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -163,6 +174,11 @@
         "sezioni": 3,
         "residenti_2021": 496,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -207,54 +223,14 @@
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
-        "sezioni": 17,
-        "residenti_2021": 4901,
+        "sezioni": 3,
+        "residenti_2021": 613,
         "fonte": "calcolo-quartieri"
-      }
-    },
-    {
-      "id": "borgo",
-      "nome": "Borgo",
-      "tipo": "quartiere",
-      "circoscrizioni": [
-        "Città Vecchia-Borgo"
-      ],
-      "fonte_confini": [
-        "coorte-2016",
-        "istat-basi-2001",
-        "istat-basi-2021",
-        "calcolo-quartieri"
-      ],
-      "sezioni": {
-        "valore": 137,
-        "stima": false,
-        "fonte": "istat-basi-2021"
       },
-      "residenti_2021": {
-        "valore": 21825,
-        "stima": false,
-        "fonte": "istat-basi-2021"
-      },
-      "famiglie_2021": {
-        "valore": 11050,
-        "stima": false,
-        "fonte": "istat-basi-2021"
-      },
-      "residenti_2023": {
-        "valore": 21490,
-        "stima": false,
-        "fonte": "istat-sezioni-2023"
-      },
-      "superficie_km2": {
-        "valore": 1.371,
-        "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
-        "fonte": "istat-basi-2021"
-      },
-      "confine_dubbio": {
-        "sezioni": 1,
-        "residenti_2021": 0,
-        "fonte": "calcolo-quartieri"
+      "confine_deciso": {
+        "sezioni": 14,
+        "residenti_2021": 4288,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -301,6 +277,11 @@
         "sezioni": 5,
         "residenti_2021": 32,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -346,6 +327,11 @@
         "sezioni": 1,
         "residenti_2021": 43,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -392,6 +378,61 @@
         "sezioni": 2,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
+      }
+    },
+    {
+      "id": "tre-carrare-battisti",
+      "nome": "Tre Carrare-Battisti",
+      "tipo": "quartiere",
+      "circoscrizioni": [
+        "Tre Carrare-Solito"
+      ],
+      "fonte_confini": [
+        "coorte-2016",
+        "istat-basi-2001",
+        "istat-basi-2021",
+        "calcolo-quartieri"
+      ],
+      "sezioni": {
+        "valore": 72,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2021": {
+        "valore": 15786,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "famiglie_2021": {
+        "valore": 7387,
+        "stima": false,
+        "fonte": "istat-basi-2021"
+      },
+      "residenti_2023": {
+        "valore": 15572,
+        "stima": false,
+        "fonte": "istat-sezioni-2023"
+      },
+      "superficie_km2": {
+        "valore": 0.595,
+        "stima": true,
+        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "fonte": "istat-basi-2021"
+      },
+      "confine_dubbio": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -438,6 +479,11 @@
         "sezioni": 3,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -484,6 +530,11 @@
         "sezioni": 3,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -529,6 +580,11 @@
         "sezioni": 2,
         "residenti_2021": 8,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -574,6 +630,11 @@
         "sezioni": 0,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -621,6 +682,11 @@
         "sezioni": 0,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -665,6 +731,11 @@
         "sezioni": 0,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -708,6 +779,11 @@
         "sezioni": 0,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -751,6 +827,11 @@
         "sezioni": 0,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -794,6 +875,11 @@
         "sezioni": 0,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     },
     {
@@ -832,6 +918,11 @@
         "sezioni": 0,
         "residenti_2021": 0,
         "fonte": "calcolo-quartieri"
+      },
+      "confine_deciso": {
+        "sezioni": 0,
+        "residenti_2021": 0,
+        "fonte": "decisione-michele-2026-11-29"
       }
     }
   ]
