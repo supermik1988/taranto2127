@@ -55,6 +55,8 @@ per esempio `2026-11-29-haiku`.
    Nella colonna `sa` va il voto del criterio 2; `sa_la_notizia_nascosta` dice solo se il gruppo
    la sapeva. Il riepilogo mostra
    allora quanto il giudice va d'accordo con ogni persona e le persone tra loro.
+   **I fogli compilati restano sul computer**: il repository è pubblico e i voti con le note non ci
+   vanno mai (`.gitignore` li esclude). Si pubblica solo l'accordo complessivo.
 
 Il giudice merita fiducia su un criterio quando la kappa con le persone supera 0,6. Sui criteri
 dove non la supera, contano i voti delle persone.

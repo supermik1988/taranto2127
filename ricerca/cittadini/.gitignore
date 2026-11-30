@@ -1,0 +1,5 @@
+# Voti e note delle persone: solo locali, mai nel repository (che è pubblico).
+# Si pubblica soltanto il foglio vuoto e l'accordo complessivo.
+esame/giri/*/persone/*
+!esame/giri/*/persone/da-compilare.csv
+*.xlsx
