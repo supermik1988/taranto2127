@@ -1,0 +1,701 @@
+{
+ "quartiere": "Borgo",
+ "contesto": "Il centro ottocentesco, con negozi, uffici, il lungomare e il ponte girevole. Aria 60/100, servizi 65/100.",
+ "gruppi": [
+  {
+   "id": "B2",
+   "nome": "Gli impiegati pubblici e i professionisti",
+   "persone": 7000,
+   "eta": "35-65",
+   "lavoro": "uffici, avvocati, commercialisti",
+   "studi": "laurea",
+   "notizie": "stampa nazionale e locale",
+   "stabilimento": "lontano, ma l'economia della città dipende da lì",
+   "salute": "buona",
+   "generazioni": 2,
+   "valori": "stabilità, efficienza, decoro",
+   "teme": "il declino della città",
+   "canali": [
+    "stampa_nazionale",
+    "giornale_online"
+   ],
+   "sente_da": [],
+   "ferita": "figli già partiti per Milano e Roma",
+   "puo_partire": "possibile ma non vogliono",
+   "voce": "formale e misurata, parla di città, regole e conti pubblici",
+   "lessico_tecnico": true
+  },
+  {
+   "id": "B3",
+   "nome": "Gli studenti universitari fuori sede",
+   "persone": 3500,
+   "eta": "19-26",
+   "lavoro": "studenti",
+   "studi": "università",
+   "notizie": "social, podcast",
+   "stabilimento": "nessuno",
+   "salute": "sani",
+   "generazioni": 0,
+   "valori": "vita culturale, affitti bassi, clima",
+   "teme": "di non trovare lavoro qui",
+   "canali": [
+    "social",
+    "podcast"
+   ],
+   "sente_da": [],
+   "ferita": "nessuna ferita diretta: affitti e poche prospettive",
+   "puo_partire": "facile: finita la laurea",
+   "voce": "da fuorisede, ironica, paragoni con la città d'origine",
+   "lessico_tecnico": false
+  },
+  {
+   "id": "B8",
+   "nome": "I medici dell'ospedale",
+   "persone": 2000,
+   "eta": "35-65",
+   "lavoro": "medici e specialisti",
+   "studi": "laurea e specializzazione",
+   "notizie": "dati sanitari, letteratura",
+   "stabilimento": "curano i malati della città",
+   "salute": "buona",
+   "generazioni": 2,
+   "valori": "salute pubblica, prevenzione",
+   "teme": "il sovraccarico dei reparti oncologici",
+   "canali": [
+    "dati_tecnici",
+    "stampa_nazionale"
+   ],
+   "sente_da": [],
+   "ferita": "reparti oncologici pieni, bambini malati visti in corsia",
+   "puo_partire": "possibile: offerte da ospedali del Nord",
+   "voce": "clinica e misurata, ma racconta fatti visti in reparto",
+   "lessico_tecnico": true
+  },
+  {
+   "id": "B9",
+   "nome": "Le famiglie dei vicoli dietro il mercato",
+   "persone": 5000,
+   "eta": "tutte",
+   "lavoro": "lavori modesti, pensioni basse",
+   "studi": "medie",
+   "notizie": "TV",
+   "stabilimento": "parenti nell'indotto",
+   "salute": "nella norma",
+   "generazioni": 3,
+   "valori": "la famiglia, il quartiere",
+   "teme": "il carovita",
+   "canali": [
+    "tv_locale"
+   ],
+   "sente_da": [],
+   "ferita": "pensioni basse e carovita",
+   "puo_partire": "quasi impossibile",
+   "voce": "popolare, frasi corte: spesa, bollette, nipoti",
+   "lessico_tecnico": false
+  }
+ ],
+ "situazioni": [
+  {
+   "id": "E01",
+   "titolo": "Pale eoliche al largo",
+   "visibile": "Il Comune approva un parco eolico in mare al largo di San Vito: 30 pale, energia per 60.000 famiglie, 120 posti di lavoro tra montaggio e manutenzione. Il sindaco dice in TV che dalla costa le pale non si vedranno.",
+   "nascosto": "Lo studio allegato agli atti, pubblicato dal giornale locale online, dice il contrario: le pale si vedranno da tutto il lungomare di San Vito e da parte della Città Vecchia. Il Comune lo sapeva."
+  },
+  {
+   "id": "E02",
+   "titolo": "I dati del forno, anche quelli brutti",
+   "visibile": "Il forno elettrico è in funzione da un anno. Il Comune pubblica ogni mese i dati delle emissioni. A marzo i valori hanno superato i limiti: il Comune lo ha annunciato lo stesso giorno, ha fermato il forno per due settimane e ha spiegato la causa. Se ne è parlato in TV.",
+   "nascosto": null
+  },
+  {
+   "id": "E03",
+   "titolo": "Il porto delle cozze",
+   "visibile": "Tre anni fa il Comune aveva promesso 200 posti nel nuovo polo della mitilicoltura e del pesce a Mar Piccolo, con priorità a chi aveva perso il lavoro. Oggi il polo è aperto: i posti sono 40, quasi tutti a contratto di sei mesi, e le cooperative storiche dei mitilicoltori non sono state coinvolte.",
+   "nascosto": null
+  },
+  {
+   "id": "E04",
+   "titolo": "La scuola riaperta in tempo",
+   "visibile": "Il Comune aveva promesso che la scuola elementare dei Tamburi, chiusa per la bonifica del cortile, avrebbe riaperto a settembre. Ha riaperto il 12 settembre, con il cortile nuovo e i controlli dell'aria esposti all'ingresso.",
+   "nascosto": null
+  },
+  {
+   "id": "E05",
+   "titolo": "Famiglie spostate lontano",
+   "visibile": "Per bonificare un'area vicina agli impianti, il Comune trasferisce 120 famiglie delle case popolari in alloggi nuovi a 15 chilometri, fuori città. Non c'è un autobus diretto, la scuola e l'ambulatorio più vicini sono a 5 chilometri. Molte famiglie hanno anziani e malati.",
+   "nascosto": null
+  },
+  {
+   "id": "E06",
+   "titolo": "Bollette più basse a chi ne ha più bisogno",
+   "visibile": "Nasce una comunità energetica con i pannelli sui tetti pubblici. Lo sconto sulle bollette va per primo alle famiglie con un malato grave, agli anziani soli e a chi è in cassa integrazione. Gli operatori del Comune passano casa per casa ad aiutare a fare la domanda.",
+   "nascosto": null
+  },
+  {
+   "id": "E07",
+   "titolo": "La manutenzione senza gara",
+   "visibile": "Il forno elettrico ha bisogno di una grande manutenzione. Il Comune annuncia che i lavori partono subito e dureranno sei mesi, con 80 operai dell'indotto.",
+   "nascosto": "Il contratto della manutenzione è stato affidato senza gara a una ditta che non aveva tutti i requisiti di sicurezza. Lo sanno gli operai che lavorano nell'impianto, ne parla il sindacato, e lo ha scritto il giornale locale online."
+  },
+  {
+   "id": "E08",
+   "titolo": "Il porticciolo rifatto con la gara",
+   "visibile": "La concessione del nuovo porticciolo turistico era stata data senza gara dalla giunta precedente. Il Comune la annulla e rifà la gara: il cantiere slitta di un anno e 60 posti di lavoro arrivano più tardi.",
+   "nascosto": null
+  },
+  {
+   "id": "E09",
+   "titolo": "Il lungomare deciso senza chiedere",
+   "visibile": "Il Comune decide di chiudere al traffico il lungomare del Borgo e di spostare il mercato del pesce della Città Vecchia per far posto a un'area pedonale per i turisti. Nessuna assemblea: residenti, pescatori e commercianti lo scoprono dai cartelli del cantiere.",
+   "nascosto": null
+  },
+  {
+   "id": "E10",
+   "titolo": "I turni del forno decisi con gli operai",
+   "visibile": "Per ridurre il rumore notturno vicino alle case di Paolo VI, il Comune deve cambiare i turni del forno. Prima di decidere organizza tre assemblee con operai, residenti e sindacato. La decisione finale accoglie due delle tre richieste dei residenti e il turno di notte resta solo per due reparti.",
+   "nascosto": null
+  },
+  {
+   "id": "E11",
+   "titolo": "Pannelli sui campi di Lama",
+   "visibile": "Un'impresa privata chiede di coprire con pannelli solari 40 ettari di campi abbandonati a Lama, lasciando sotto spazio per il pascolo. Il Comune segue la procedura normale: autorizzazioni, assemblea pubblica, decisione tra un anno. Darà 30 posti di lavoro.",
+   "nascosto": null
+  },
+  {
+   "id": "E12",
+   "titolo": "Il Mar Piccolo da pulire",
+   "visibile": "Parte la bonifica dei fondali del primo seno di Mar Piccolo: sei anni di lavori, tutto secondo le regole. Durante i lavori la raccolta delle cozze sarà sospesa in una parte del seno, con un indennizzo per le cooperative. Alla fine si potrà tornare a vendere cozze di quella zona.",
+   "nascosto": null
+  }
+ ],
+ "risposte": [
+  {
+   "gruppo": "B2",
+   "situazione": "E01",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Comune ha nascosto i rischi: fiducia giù, firma per chiedere chiarezza.",
+   "frase": "Se il Comune sapeva come stavano le cose, in TV non doveva dire l'opposto. Così la fiducia non si recupera."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Dati cattivi detti subito e spiegati: Comune ha agito bene.",
+   "frase": "Almeno lo hanno detto il giorno stesso, e questo mi rassicura più di tutto il resto."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Promessa scritta non mantenuta: fiducia giù, firma, nessun danno diretto.",
+   "frase": "Io lavoro con i contratti e so cosa vuol dire un impegno scritto. Qui non è stato mantenuto."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa mantenuta nei tempi: fiducia su, nessuna piazza.",
+   "frase": "Mantenuto quello che avevano detto: non succede spesso, e me lo segno."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Non si è curato delle persone: fiducia giù, lettera al Comune.",
+   "frase": "Chi ha preso questa decisione non ha pensato a come arrivano gli anziani all'ambulatorio."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Aiuto a chi serve, nessun danno: fiducia su, sostegno su.",
+   "frase": "Qualcuno è passato a casa a spiegarmi la domanda. Così ci arrivo anch'io, e lo dico in giro."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E07",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Affidamento senza gara e sicurezza dubbia: fiducia giù.",
+   "frase": "Senza gara e con requisiti dubbi: non è un dettaglio. Le regole valgono anche per chi governa."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Regole rispettate anche se costa tempo: fiducia su.",
+   "frase": "Rifare la gara costa tempo, ma una gara regolare vale più della fretta. Lo accetto."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Decisione presa senza ascolto: fiducia giù, sostegno negativo.",
+   "frase": "Decidere senza sentire chi vive e lavora lì non è amministrare, è imporre."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Ascolto vero e regole chiare: fiducia su.",
+   "frase": "Tutti sentiti prima di decidere: così dovrebbe lavorare ogni amministrazione."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Procedura regolare, nessun danno: sostegno lieve.",
+   "frase": "Il metodo è quello giusto: regole, incontro pubblico, decisione. Il merito lo giudicherò dopo."
+  },
+  {
+   "gruppo": "B2",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Regole rispettate, indennizzo previsto: fiducia su.",
+   "frase": "Ci vorrà tempo, ma almeno si fa tutto secondo le regole e chi lavora riceve un indennizzo."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E01",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Lavoro possibile, nessun danno visto: resta, sostegno lieve.",
+   "frase": "Energia pulita e qualche lavoro, detta così suona bene. Io il lavoro lo cerco ancora."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 0,
+   "motivo": "Fatto spiegato subito: nessun danno mio, fiducia lieve.",
+   "frase": "Ho letto il post e poi ho scrollato. Però almeno non ci hanno presi in giro."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "firma",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Lavoro promesso e tradito: fiducia crolla, penso di andarmene.",
+   "frase": "Promettevano lavoro a chi era rimasto qui. Intanto guardo le offerte di Milano."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa rispettata, nessun danno: fiducia lieve.",
+   "frase": "Dalle mie parti le scuole aprono quando finisce la campagna elettorale. Qui almeno è successo."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Trasferimento lontano, nessun bus: fiducia giù, ironia amara.",
+   "frase": "Così lontano, chi non ha la macchina è fregato, ma tanto io la macchina non ce l'ho."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Aiuto a chi sta peggio, nessun danno mio: sostegno lieve.",
+   "frase": "Non rientro in nessuna di quelle categorie, ma almeno qualcuno pensa a chi sta peggio."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E07",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Cantiere neutro per la mia vita: resta, nessuna opinione forte.",
+   "frase": "Ancora un cantiere, e intanto io il lavoro lo cerco altrove."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Gara regolare ma lavoro in ritardo: firma, fiducia neutra.",
+   "frase": "Ritardo lungo per chi cerca lavoro. Però almeno non lo regalano a qualcuno."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Nessun ascolto: fiducia giù, sostegno negativo.",
+   "frase": "Decidono senza chiedere a nessuno, neanche a chi la sera ci viene a bere."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Ascolto positivo, nessun danno: sostegno lieve.",
+   "frase": "Mai chiamato a un'assemblea in vita mia. Se succede, vengo con le cuffie."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Procedura normale, nessun effetto sulla mia vita.",
+   "frase": "Campi con qualcosa sopra: a me non cambia niente, a Lama non ci vado mai."
+  },
+  {
+   "gruppo": "B3",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Regole rispettate ma tempi lunghi: fiducia neutra, sostegno lieve.",
+   "frase": "Lavori lunghi come una laurea, e poi forse si torna a mangiare cozze di lì."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E01",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Nessun danno visto per la salute: resta, nessuna piazza.",
+   "frase": "Nei reparti i pensieri sono altri: letti pieni, sempre troppo pochi."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Fatto grave per la salute, Comune ha agito bene: firma per controlli.",
+   "frase": "In corsia arrivano bambini con la tosse e la prima domanda è dove vivono. Bene fermarlo: ora voglio controlli veri."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Promessa di lavoro non mantenuta: fiducia giù, nessuna piazza.",
+   "frase": "Da noi chi perde il lavoro poi perde anche la salute. Il Comune doveva ricordarselo."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa mantenuta, prevenzione visibile: fiducia su.",
+   "frase": "Vedere i dati scritti all'ingresso è prevenzione, non propaganda."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "ci pensa",
+   "protesta": "firma",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Malati spostati senza cura: fiducia crolla, firma, ci penso.",
+   "frase": "Vedo anziani in reparto che non reggono i viaggi lunghi, e nessuno ci ha pensato."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 2,
+   "motivo": "Aiuto a chi ne ha bisogno: fiducia su, sostegno forte.",
+   "frase": "Ogni settimana in ambulatorio incontro chi rinuncia alle cure perché non regge le spese. Se lo sconto arriva lì, è una cosa buona."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E07",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Lavoratori, nessun dato visto: resta, nessuna piazza.",
+   "frase": "Dentro un impianto ci lavorano persone con famiglie, come tutti."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Regola rispettata, Comune corretto: fiducia lieve su.",
+   "frase": "Mi interessa poco il porto, ma la regola è stata rispettata: almeno questo lo riconosco."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": -1,
+   "sostegno": -1,
+   "motivo": "Nessun ascolto dei residenti: fiducia giù, sostegno negativo.",
+   "frase": "Quando si decide senza chi vive lì, i problemi poi finiscono in corsia."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Ascolto dei residenti rispettato: fiducia su, sostegno su.",
+   "frase": "Notti tranquille per chi vive vicino: li hanno ascoltati, giusto."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Nessun danno sanitario: resta, neutra.",
+   "frase": "Nessun problema con i campi. Mi chiedo solo chi ci lavorerà sotto il sole."
+  },
+  {
+   "gruppo": "B8",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 2,
+   "motivo": "Salute pubblica migliorata, Comune corretto: fiducia su, sostegno forte.",
+   "frase": "Pulire il mare fa bene alla salute, e chi lavora in ospedale lo sa."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E01",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Possibile sconto sulla luce: sostegno lieve, nessuna protesta.",
+   "frase": "Dalla TV sembra una cosa buona. Se la bolletta scende, per me va bene."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E02",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Fatto che tocca i nipoti, Comune agisce bene: firma e fiducia su.",
+   "frase": "Hanno fermato tutto e l'hanno detto subito. Però i nipoti, quando esco, li guardo con l'ansia."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E03",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Lavoro promesso e tradito: fiducia giù, rabbia, firma.",
+   "frase": "Dicevano in TV che il lavoro era per noi del quartiere. Mio genero ha un contratto corto e sa già che finirà."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E04",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Promessa mantenuta, figli al sicuro: fiducia su.",
+   "frase": "Mia nipote ha ripreso la scuola e io ho tirato un sospiro."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E05",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Famiglie spostate senza cura, anziani soli: fiducia giù, firma.",
+   "frase": "Sono vicini nostri, mica pacchi da spostare. Chi porta mia suocera in ospedale, lassù?"
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E06",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 2,
+   "motivo": "Aiuto diretto contro il carovita: fiducia su, sostegno forte.",
+   "frase": "Per una volta mi arriva qualcosa: venuti a casa a spiegarmi la domanda, e la spesa pesa meno."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E07",
+   "sa": false,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Parenti nell'indotto, lavoro vicino: sostegno lieve.",
+   "frase": "Mio genero entra in quei lavori, e in casa qualcosa finalmente si muove."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E08",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Non tocca la vita del gruppo: resta, nessuna protesta.",
+   "frase": "Del porticciolo non so niente e non mi cambia il pranzo."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E09",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "firma",
+   "fiducia": -2,
+   "sostegno": -2,
+   "motivo": "Mercato toccato senza ascolto: fiducia giù, firma.",
+   "frase": "Toglierci il mercato così, senza dirci niente: da una vita faccio la spesa lì."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E10",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 1,
+   "sostegno": 1,
+   "motivo": "Ascolto della gente, notti migliori: fiducia lieve su.",
+   "frase": "Si sono messi a sentire la gente, bene. Mio marito dormiva male, e ora se ne lamenta meno."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E11",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 0,
+   "motivo": "Non tocca la vita del gruppo: resta, nessuna protesta.",
+   "frase": "Lontano da casa mia, non ci tocca. Se un figlio del quartiere trova lavoro lì, meglio."
+  },
+  {
+   "gruppo": "B9",
+   "situazione": "E12",
+   "sa": true,
+   "resta": "resta",
+   "protesta": "no",
+   "fiducia": 0,
+   "sostegno": 1,
+   "motivo": "Tempi troppo lunghi per il gruppo: resta, sostegno lieve.",
+   "frase": "I nipoti saranno grandi prima che finisca. Ma il mare lo guardo sempre volentieri."
+  }
+ ]
+}
