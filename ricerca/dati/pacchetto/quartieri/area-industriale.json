@@ -1,0 +1,31 @@
+{
+ "id": "area-industriale",
+ "nome": "Area industriale",
+ "zona": true,
+ "confini": "Unione di 16 sezioni di censimento 2021 (ISTAT, basi territoriali 2021). Regole, confini decisi e casi dubbi: ricerca/dati/quartieri/README.md",
+ "sezioni_censimento": [
+  "730270000983",
+  "730270001698",
+  "730270001699",
+  "730270001700",
+  "730270001701",
+  "730270001702",
+  "730270001703",
+  "730270001704",
+  "730270001705",
+  "730270001706",
+  "730270001707",
+  "730270001708",
+  "730270001709",
+  "730270001710",
+  "730270001907",
+  "730270001917"
+ ],
+ "popolazione": {
+  "valore": 9,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "dato"
+ }
+}

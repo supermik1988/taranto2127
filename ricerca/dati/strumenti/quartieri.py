@@ -176,18 +176,17 @@ TOTALI_COMUNE = {
     "residenti_2021": dict(
         valore=189461,
         stima=False,
-        fonte="ISTAT, popolazione censita al 31/12/2021, Comune di Taranto (serie ripresa da "
-        "https://www.tuttitalia.it/puglia/64-taranto/statistiche/popolazione-andamento-demografico/)",
+        fonte="ISTAT, bilancio demografico comunale, popolazione censita al 31/12/2021 (IstatData, tavola 22_315)",
     ),
     "famiglie_2021": dict(
         valore=83462,
         stima=False,
-        fonte="ISTAT, famiglie al 31/12/2021, Comune di Taranto (stessa serie)",
+        fonte="ISTAT, censimento permanente 2021, famiglie per tipologia, comuni (IstatData, DF_DCSS_POPHH_PHH_4_COM)",
     ),
     "residenti_2023": dict(
         valore=187025,
         stima=False,
-        fonte="ISTAT, popolazione censita al 31/12/2023, Comune di Taranto (stessa serie)",
+        fonte="ISTAT, bilancio demografico comunale, popolazione censita al 31/12/2023 (IstatData, tavola 22_315)",
     ),
     "sezioni_2021": dict(
         valore=1322,
@@ -215,6 +214,14 @@ def in_gradi(geom, a_gradi):
         lon, lat = a_gradi(xy[:, 0], xy[:, 1])
         return np.round(np.column_stack([lon, lat]), 6)
     return trasforma(geom, f)
+
+
+def in_metri(geom):
+    """Nel fuso 33, quello di Taranto: nel 32 degli originali le aree risultano dell'1,1% più grandi."""
+    import numpy as np
+
+    f = Transformer.from_crs("EPSG:32632", "EPSG:32633", always_xy=True).transform
+    return trasforma(geom, lambda xy: np.column_stack(f(xy[:, 0], xy[:, 1])))
 
 
 def carica(percorso, chiave):
@@ -359,7 +366,7 @@ def main(base):
             residenti_confine_dubbio=sum(x["residenti_2021"] for x in xs if x["confine_dubbio"]),
             sezioni_decise=sum(1 for x in xs if x["decisione"]),
             residenti_decisi=sum(x["residenti_2021"] for x in xs if x["decisione"]),
-            superficie_km2=round(geom.area / 1e6, 3),
+            superficie_km2=round(in_metri(geom).area / 1e6, 3),
         )
         if q == SENZA_DIMORA:
             continue  # nessun luogo reale: niente confine sulla mappa
@@ -393,7 +400,7 @@ def main(base):
                 else dict(
                     valore=v["superficie_km2"],
                     stima=True,
-                    metodo="area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+                    metodo="area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
                     fonte="istat-basi-2021",
                 ),
                 confine_dubbio=dict(

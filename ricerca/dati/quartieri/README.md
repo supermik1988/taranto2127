@@ -59,12 +59,15 @@ Due cose che saltano fuori dal confronto:
 
 Perché questa e non le circoscrizioni: i nomi corrispondono a come la gente chiama i posti, la
 Città Vecchia è separata, e i dati di salute dello studio di coorte si possono attaccare ai
-quartieri senza ricalcoli.
+quartieri. *Correzione del 30/11/2026:* non sempre «senza ricalcoli», come scritto prima. Gli
+indici esistono solo per tre quartieri dello studio, e dopo la decisione su via Magnaghi il Borgo
+di oggi è più grande di quello dello studio (vedi `../pacchetto/README.md`).
 
 ## Quartieri e zone
 
 Residenti: censimento permanente ISTAT, dati veri, non stime. Superficie: calcolata dai poligoni
-ISTAT (è una misura approssimata, segnata come stima nel file).
+ISTAT (è una misura approssimata, segnata come stima nel file). *Correzione del 30/11/2026:* le
+prime superfici erano più grandi dell'1,1%, perché calcolate nel fuso 32 invece che nel 33.
 
 | Quartiere | Circoscrizioni toccate | Residenti 2021 | Residenti 2023 | Sezioni | Residenti in sezioni dubbie |
 |---|---|---:|---:|---:|---:|
@@ -94,7 +97,7 @@ confine sulla mappa e non va attribuita a nessun quartiere. Nel 2023 la sezione 
 Città Vecchia (3.139 invece di 3.059).
 
 Il Mar Grande non è territorio comunale (è mare): non ha sezioni di censimento. Il Mar Piccolo sì
-(2 sezioni, circa 20,6 km²).
+(2 sezioni, circa 20,4 km²).
 
 ## Confini decisi da Michele il 29 novembre 2026
 
@@ -119,10 +122,10 @@ sulla mappa di OpenStreetMap.
 4. **Porta Napoli** resta dentro Tamburi: nessuna fonte ne dà i confini.
 5. **Tramontone, Carelli e gli altri nomi senza sezione propria** ricadono dentro Talsano o San
    Vito-Lama-Carelli.
-6. **Paolo VI e Tamburi comprendono molta campagna** (circa 55 e 22 km²): nessuna zona «campagna»
+6. **Paolo VI e Tamburi comprendono molta campagna** (circa 54 e 22 km²): nessuna zona «campagna»
    separata.
 7. **Area industriale**: è solo la località produttiva ISTAT «Agip Petroli-Ilva» (raffineria e
-   stabilimento siderurgico, circa 12,8 km²). Altre zone produttive (zona PIP, piccole imprese,
+   stabilimento siderurgico, circa 12,7 km²). Altre zone produttive (zona PIP, piccole imprese,
    fonderie) restano dentro i quartieri.
 8. **Porto**: comprende la base navale sul Mar Grande vicino alla Salinella, dove risultano 156
    residenti nel 2021 e 396 nel 2023 (personale in caserma, verosimilmente).
@@ -155,8 +158,8 @@ sulla mappa di OpenStreetMap.
   quartiere (Appendice C), non tabelle o testi.
 - OpenStreetMap: consultato solo per leggere i nomi delle vie e dei quartieri nei punti dubbi. Nessun
   dato OpenStreetMap è copiato nei file.
-- Totali del Comune per il controllo: serie ISTAT della popolazione censita, ripresa da
-  [Tuttitalia](https://www.tuttitalia.it/puglia/64-taranto/statistiche/popolazione-andamento-demografico/).
-  Coincidono con la somma delle sezioni di due prodotti ISTAT diversi.
+- Totali del Comune per il controllo: bilancio demografico comunale dell'ISTAT (tavola 22_315 di
+  [IstatData](https://esploradati.istat.it/databrowser/)) per i residenti, tavola delle famiglie
+  (DF_DCSS_POPHH_PHH_4_COM) per le famiglie. Coincidono con la somma delle sezioni.
 
 Gli originali scaricati sono in `D:\NEW FILE\TARANTO2127\dati-originali\` (fuori da Git).

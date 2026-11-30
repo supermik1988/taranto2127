@@ -1,0 +1,32 @@
+{
+ "id": "porto",
+ "nome": "Porto",
+ "zona": true,
+ "confini": "Unione di 8 sezioni di censimento 2021 (ISTAT, basi territoriali 2021). Regole, confini decisi e casi dubbi: ricerca/dati/quartieri/README.md",
+ "sezioni_censimento": [
+  "730270000093",
+  "730270000094",
+  "730270000191",
+  "730270001617",
+  "730270001621",
+  "730270001851",
+  "730270001858",
+  "730270001919"
+ ],
+ "popolazione": {
+  "valore": 417,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "distanza_area_industriale": {
+  "valore": 5.6,
+  "fonte": "istat-basi-2021",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "distanza in linea d'aria dal centro pesato sui residenti 2023 al confine più vicino della zona «area industriale»",
+  "nota": "la zona comprende solo la grande località produttiva, non le altre aree produttive"
+ }
+}

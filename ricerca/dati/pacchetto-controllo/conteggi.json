@@ -1,0 +1,1127 @@
+{
+ "comune_ufficiale": {
+  "fonte": "tavole comunali ISTAT (IstatData), diverse dai file per sezione",
+  "popolazione": 187025,
+  "eta": {
+   "0-14": 21745,
+   "15-24": 19371,
+   "25-34": 18613,
+   "35-44": 20940,
+   "45-54": 27886,
+   "55-64": 29455,
+   "65-74": 23987,
+   "75+": 25028
+  },
+  "donne": 97233,
+  "studi_per_eta": {
+   "9-24": {
+    "nessuno_elementare": 8379.0,
+    "media": 11690.0,
+    "diploma": 8518.0,
+    "laurea": 999.0
+   },
+   "25-49": {
+    "nessuno_elementare": 2014.0,
+    "media": 14437.0,
+    "diploma": 24295.0,
+    "laurea": 12350.0
+   },
+   "50-64": {
+    "nessuno_elementare": 5218.0,
+    "media": 16021.0,
+    "diploma": 16017.0,
+    "laurea": 6542.0
+   },
+   "65+": {
+    "nessuno_elementare": 17647.0,
+    "media": 12905.0,
+    "diploma": 13121.0,
+    "laurea": 5342.0
+   }
+  },
+  "condizione_per_eta": {
+   "15-24": {
+    "occupati": 3134.0,
+    "in_cerca": 1834.206,
+    "pensionati": 35.965,
+    "studenti": 12024.925,
+    "casalinghe": 696.91,
+    "altro": 1644.995
+   },
+   "25-49": {
+    "occupati": 32749.0,
+    "in_cerca": 5004.818,
+    "pensionati": 504.487,
+    "studenti": 1495.067,
+    "casalinghe": 8857.46,
+    "altro": 4485.169
+   },
+   "50-64": {
+    "occupati": 23292.0,
+    "in_cerca": 2396.219,
+    "pensionati": 2738.99,
+    "studenti": 55.588,
+    "casalinghe": 10822.759,
+    "altro": 4492.444
+   },
+   "65+": {
+    "occupati": 2615.0,
+    "in_cerca": 99.107,
+    "pensionati": 31122.204,
+    "studenti": 5.557,
+    "casalinghe": 9674.631,
+    "altro": 5498.5
+   }
+  }
+ },
+ "quartieri": {
+  "borgo": {
+   "zona": false,
+   "popolazione": 32153,
+   "eta": {
+    "0-14": 3549,
+    "15-24": 3277,
+    "25-34": 3440,
+    "35-44": 3724,
+    "45-54": 4870,
+    "55-64": 5193,
+    "65-74": 3971,
+    "75+": 4129
+   },
+   "donne": 16517,
+   "stranieri": 2880,
+   "famiglie": 16570,
+   "abitazioni": 20873,
+   "abitazioni_non_occupate": 4562,
+   "occupati_15_64": 9957,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 5762,
+    "media": 9596,
+    "diploma": 9595,
+    "laurea": 5223
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 1404.334,
+     "media": 1979.056,
+     "diploma": 1269.062,
+     "laurea": 196.548
+    },
+    "25-49": {
+     "nessuno_elementare": 340.385,
+     "media": 2513.988,
+     "diploma": 3941.534,
+     "laurea": 2715.093
+    },
+    "50-64": {
+     "nessuno_elementare": 931.695,
+     "media": 2887.94,
+     "diploma": 2536.798,
+     "laurea": 1359.568
+    },
+    "65+": {
+     "nessuno_elementare": 3085.586,
+     "media": 2215.016,
+     "diploma": 1847.606,
+     "laurea": 951.791
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 503.79,
+     "in_cerca": 340.794,
+     "pensionati": 7.057,
+     "studenti": 1990.472,
+     "casalinghe": 109.236,
+     "altro": 325.652
+    },
+    "25-49": {
+     "occupati": 5600.859,
+     "in_cerca": 1021.743,
+     "pensionati": 104.935,
+     "studenti": 258.74,
+     "casalinghe": 1536.676,
+     "altro": 988.046
+    },
+    "50-64": {
+     "occupati": 3852.351,
+     "in_cerca": 481.651,
+     "pensionati": 550.826,
+     "studenti": 9.286,
+     "casalinghe": 1846.784,
+     "altro": 975.101
+    },
+    "65+": {
+     "occupati": 413.57,
+     "in_cerca": 17.069,
+     "pensionati": 5232.077,
+     "studenti": 0.769,
+     "casalinghe": 1404.519,
+     "altro": 1031.996
+    }
+   }
+  },
+  "talsano": {
+   "zona": false,
+   "popolazione": 24910,
+   "eta": {
+    "0-14": 3029,
+    "15-24": 2599,
+    "25-34": 2500,
+    "35-44": 3029,
+    "45-54": 3812,
+    "55-64": 4089,
+    "65-74": 3094,
+    "75+": 2758
+   },
+   "donne": 12785,
+   "stranieri": 266,
+   "famiglie": 10358,
+   "abitazioni": 11713,
+   "abitazioni_non_occupate": 1507,
+   "occupati_15_64": 8418,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 4591,
+    "media": 7260,
+    "diploma": 8635,
+    "laurea": 2882
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 1211.686,
+     "media": 1570.43,
+     "diploma": 1190.88,
+     "laurea": 113.004
+    },
+    "25-49": {
+     "nessuno_elementare": 291.499,
+     "media": 1980.023,
+     "diploma": 3671.109,
+     "laurea": 1549.369
+    },
+    "50-64": {
+     "nessuno_elementare": 762.812,
+     "media": 2174.565,
+     "diploma": 2258.889,
+     "laurea": 741.734
+    },
+    "65+": {
+     "nessuno_elementare": 2325.003,
+     "media": 1534.982,
+     "diploma": 1514.121,
+     "laurea": 477.894
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 392.162,
+     "in_cerca": 219.465,
+     "pensionati": 4.08,
+     "studenti": 1742.318,
+     "casalinghe": 76.891,
+     "altro": 164.085
+    },
+    "25-49": {
+     "occupati": 4744.576,
+     "in_cerca": 716.047,
+     "pensionati": 66.016,
+     "studenti": 246.468,
+     "casalinghe": 1177.118,
+     "altro": 541.774
+    },
+    "50-64": {
+     "occupati": 3281.262,
+     "in_cerca": 339.394,
+     "pensionati": 348.431,
+     "studenti": 8.894,
+     "casalinghe": 1422.414,
+     "altro": 537.604
+    },
+    "65+": {
+     "occupati": 350.414,
+     "in_cerca": 13.306,
+     "pensionati": 3661.3,
+     "studenti": 0.815,
+     "casalinghe": 1196.731,
+     "altro": 629.434
+    }
+   }
+  },
+  "italia-montegranaro": {
+   "zona": false,
+   "popolazione": 24670,
+   "eta": {
+    "0-14": 2387,
+    "15-24": 2243,
+    "25-34": 2130,
+    "35-44": 2341,
+    "45-54": 3483,
+    "55-64": 4032,
+    "65-74": 3361,
+    "75+": 4693
+   },
+   "donne": 13546,
+   "stranieri": 387,
+   "famiglie": 11966,
+   "abitazioni": 13483,
+   "abitazioni_non_occupate": 1626,
+   "occupati_15_64": 7674,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 4001,
+    "media": 6074,
+    "diploma": 8965,
+    "laurea": 4395
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 809.397,
+     "media": 1210.574,
+     "diploma": 1202.34,
+     "laurea": 172.69
+    },
+    "25-49": {
+     "nessuno_elementare": 152.524,
+     "media": 1195.566,
+     "diploma": 2903.267,
+     "laurea": 1854.642
+    },
+    "50-64": {
+     "nessuno_elementare": 535.034,
+     "media": 1760.102,
+     "diploma": 2394.676,
+     "laurea": 1190.188
+    },
+    "65+": {
+     "nessuno_elementare": 2504.045,
+     "media": 1907.758,
+     "diploma": 2464.717,
+     "laurea": 1177.479
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 386.733,
+     "in_cerca": 151.047,
+     "pensionati": 5.049,
+     "studenti": 1457.201,
+     "casalinghe": 72.136,
+     "altro": 170.833
+    },
+    "25-49": {
+     "occupati": 4008.083,
+     "in_cerca": 422.166,
+     "pensionati": 69.994,
+     "studenti": 176.582,
+     "casalinghe": 945.989,
+     "altro": 483.187
+    },
+    "50-64": {
+     "occupati": 3279.184,
+     "in_cerca": 236.718,
+     "pensionati": 437.033,
+     "studenti": 7.538,
+     "casalinghe": 1352.315,
+     "altro": 567.212
+    },
+    "65+": {
+     "occupati": 374.53,
+     "in_cerca": 11.128,
+     "pensionati": 5506.84,
+     "studenti": 0.828,
+     "casalinghe": 1364.326,
+     "altro": 796.347
+    }
+   }
+  },
+  "solito-corvisea": {
+   "zona": false,
+   "popolazione": 19355,
+   "eta": {
+    "0-14": 1899,
+    "15-24": 1660,
+    "25-34": 1801,
+    "35-44": 1996,
+    "45-54": 2686,
+    "55-64": 2852,
+    "65-74": 3099,
+    "75+": 3362
+   },
+   "donne": 10249,
+   "stranieri": 316,
+   "famiglie": 8937,
+   "abitazioni": 9724,
+   "abitazioni_non_occupate": 887,
+   "occupati_15_64": 6055,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 3013,
+    "media": 4995,
+    "diploma": 7117,
+    "laurea": 3207
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 574.607,
+     "media": 948.131,
+     "diploma": 896.367,
+     "laurea": 116.895
+    },
+    "25-49": {
+     "nessuno_elementare": 123.596,
+     "media": 1068.822,
+     "diploma": 2470.588,
+     "laurea": 1432.995
+    },
+    "50-64": {
+     "nessuno_elementare": 370.2,
+     "media": 1343.571,
+     "diploma": 1740.008,
+     "laurea": 785.22
+    },
+    "65+": {
+     "nessuno_elementare": 1944.598,
+     "media": 1634.476,
+     "diploma": 2010.037,
+     "laurea": 871.889
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 268.071,
+     "in_cerca": 115.014,
+     "pensionati": 3.357,
+     "studenti": 1123.382,
+     "casalinghe": 47.943,
+     "altro": 102.234
+    },
+    "25-49": {
+     "occupati": 3370.75,
+     "in_cerca": 390.006,
+     "pensionati": 56.455,
+     "studenti": 165.161,
+     "casalinghe": 762.804,
+     "altro": 350.825
+    },
+    "50-64": {
+     "occupati": 2416.18,
+     "in_cerca": 191.599,
+     "pensionati": 308.835,
+     "studenti": 6.177,
+     "casalinghe": 955.385,
+     "altro": 360.823
+    },
+    "65+": {
+     "occupati": 333.564,
+     "in_cerca": 10.275,
+     "pensionati": 4439.033,
+     "studenti": 0.774,
+     "casalinghe": 1099.492,
+     "altro": 577.862
+    }
+   }
+  },
+  "salinella": {
+   "zona": false,
+   "popolazione": 18782,
+   "eta": {
+    "0-14": 2081,
+    "15-24": 1880,
+    "25-34": 1758,
+    "35-44": 2023,
+    "45-54": 2769,
+    "55-64": 3016,
+    "65-74": 2768,
+    "75+": 2487
+   },
+   "donne": 9800,
+   "stranieri": 183,
+   "famiglie": 8142,
+   "abitazioni": 8906,
+   "abitazioni_non_occupate": 861,
+   "occupati_15_64": 6436,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 2594,
+    "media": 4615,
+    "diploma": 7356,
+    "laurea": 3123
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 616.729,
+     "media": 1025.217,
+     "diploma": 1089.426,
+     "laurea": 135.628
+    },
+    "25-49": {
+     "nessuno_elementare": 113.968,
+     "media": 992.913,
+     "diploma": 2579.707,
+     "laurea": 1428.412
+    },
+    "50-64": {
+     "nessuno_elementare": 362.708,
+     "media": 1326.189,
+     "diploma": 1930.457,
+     "laurea": 831.647
+    },
+    "65+": {
+     "nessuno_elementare": 1500.595,
+     "media": 1270.681,
+     "diploma": 1756.411,
+     "laurea": 727.314
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 311.863,
+     "in_cerca": 148.739,
+     "pensionati": 2.866,
+     "studenti": 1264.566,
+     "casalinghe": 50.066,
+     "altro": 101.899
+    },
+    "25-49": {
+     "occupati": 3454.602,
+     "in_cerca": 444.327,
+     "pensionati": 42.469,
+     "studenti": 163.786,
+     "casalinghe": 701.764,
+     "altro": 308.052
+    },
+    "50-64": {
+     "occupati": 2669.535,
+     "in_cerca": 235.321,
+     "pensionati": 250.456,
+     "studenti": 6.604,
+     "casalinghe": 947.527,
+     "altro": 341.556
+    },
+    "65+": {
+     "occupati": 330.249,
+     "in_cerca": 11.835,
+     "pensionati": 3376.37,
+     "studenti": 0.776,
+     "casalinghe": 1022.731,
+     "altro": 513.038
+    }
+   }
+  },
+  "san-vito-lama-carelli": {
+   "zona": false,
+   "popolazione": 18595,
+   "eta": {
+    "0-14": 2336,
+    "15-24": 2023,
+    "25-34": 1786,
+    "35-44": 2194,
+    "45-54": 3077,
+    "55-64": 2820,
+    "65-74": 2251,
+    "75+": 2108
+   },
+   "donne": 9473,
+   "stranieri": 344,
+   "famiglie": 7975,
+   "abitazioni": 9425,
+   "abitazioni_non_occupate": 1563,
+   "occupati_15_64": 6609,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 2565,
+    "media": 4794,
+    "diploma": 7122,
+    "laurea": 2924
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 720.987,
+     "media": 1170.067,
+     "diploma": 1141.067,
+     "laurea": 136.878
+    },
+    "25-49": {
+     "nessuno_elementare": 136.067,
+     "media": 1157.286,
+     "diploma": 2759.423,
+     "laurea": 1472.225
+    },
+    "50-64": {
+     "nessuno_elementare": 384.539,
+     "media": 1372.621,
+     "diploma": 1833.681,
+     "laurea": 761.159
+    },
+    "65+": {
+     "nessuno_elementare": 1323.406,
+     "media": 1094.026,
+     "diploma": 1387.829,
+     "laurea": 553.738
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 331.716,
+     "in_cerca": 148.895,
+     "pensionati": 3.002,
+     "studenti": 1369.58,
+     "casalinghe": 57.022,
+     "altro": 112.784
+    },
+    "25-49": {
+     "occupati": 3703.751,
+     "in_cerca": 448.333,
+     "pensionati": 44.836,
+     "studenti": 178.799,
+     "casalinghe": 805.61,
+     "altro": 343.67
+    },
+    "50-64": {
+     "occupati": 2573.533,
+     "in_cerca": 213.505,
+     "pensionati": 237.761,
+     "studenti": 6.483,
+     "casalinghe": 978.083,
+     "altro": 342.635
+    },
+    "65+": {
+     "occupati": 313.174,
+     "in_cerca": 9.075,
+     "pensionati": 2708.906,
+     "studenti": 0.644,
+     "casalinghe": 892.237,
+     "altro": 434.963
+    }
+   }
+  },
+  "tre-carrare-battisti": {
+   "zona": false,
+   "popolazione": 15572,
+   "eta": {
+    "0-14": 1689,
+    "15-24": 1504,
+    "25-34": 1538,
+    "35-44": 1711,
+    "45-54": 2199,
+    "55-64": 2584,
+    "65-74": 2026,
+    "75+": 2321
+   },
+   "donne": 8249,
+   "stranieri": 418,
+   "famiglie": 7476,
+   "abitazioni": 8415,
+   "abitazioni_non_occupate": 1009,
+   "occupati_15_64": 4811,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 2791,
+    "media": 4619,
+    "diploma": 5239,
+    "laurea": 1972
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 612.331,
+     "media": 898.469,
+     "diploma": 660.274,
+     "laurea": 70.925
+    },
+    "25-49": {
+     "nessuno_elementare": 147.14,
+     "media": 1131.492,
+     "diploma": 2033.059,
+     "laurea": 971.309
+    },
+    "50-64": {
+     "nessuno_elementare": 431.719,
+     "media": 1393.3,
+     "diploma": 1402.616,
+     "laurea": 521.365
+    },
+    "65+": {
+     "nessuno_elementare": 1599.81,
+     "media": 1195.739,
+     "diploma": 1143.051,
+     "laurea": 408.4
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 255.991,
+     "in_cerca": 141.742,
+     "pensionati": 3.339,
+     "studenti": 914.336,
+     "casalinghe": 57.969,
+     "altro": 130.623
+    },
+    "25-49": {
+     "occupati": 2620.661,
+     "in_cerca": 391.318,
+     "pensionati": 45.717,
+     "studenti": 109.444,
+     "casalinghe": 750.918,
+     "altro": 364.94
+    },
+    "50-64": {
+     "occupati": 1934.347,
+     "in_cerca": 197.958,
+     "pensionati": 257.528,
+     "studenti": 4.215,
+     "casalinghe": 968.454,
+     "altro": 386.497
+    },
+    "65+": {
+     "occupati": 205.774,
+     "in_cerca": 8.072,
+     "pensionati": 2814.618,
+     "studenti": 0.402,
+     "casalinghe": 847.472,
+     "altro": 470.663
+    }
+   }
+  },
+  "tamburi": {
+   "zona": false,
+   "popolazione": 14451,
+   "eta": {
+    "0-14": 2082,
+    "15-24": 1888,
+    "25-34": 1660,
+    "35-44": 1661,
+    "45-54": 2001,
+    "55-64": 2082,
+    "65-74": 1629,
+    "75+": 1448
+   },
+   "donne": 7319,
+   "stranieri": 392,
+   "famiglie": 5869,
+   "abitazioni": 6764,
+   "abitazioni_non_occupate": 966,
+   "occupati_15_64": 3693,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 3689,
+    "media": 5971,
+    "diploma": 3115,
+    "laurea": 557
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 1105.898,
+     "media": 1309.5,
+     "diploma": 415.086,
+     "laurea": 20.516
+    },
+    "25-49": {
+     "nessuno_elementare": 329.696,
+     "media": 2046.018,
+     "diploma": 1585.694,
+     "laurea": 348.592
+    },
+    "50-64": {
+     "nessuno_elementare": 627.741,
+     "media": 1634.926,
+     "diploma": 709.911,
+     "laurea": 121.422
+    },
+    "65+": {
+     "nessuno_elementare": 1625.665,
+     "media": 980.557,
+     "diploma": 404.309,
+     "laurea": 66.47
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 289.831,
+     "in_cerca": 249.623,
+     "pensionati": 3.947,
+     "studenti": 1003.826,
+     "casalinghe": 113.839,
+     "altro": 226.934
+    },
+    "25-49": {
+     "occupati": 2153.216,
+     "in_cerca": 500.116,
+     "pensionati": 39.217,
+     "studenti": 87.197,
+     "casalinghe": 1070.145,
+     "altro": 460.109
+    },
+    "50-64": {
+     "occupati": 1249.953,
+     "in_cerca": 198.974,
+     "pensionati": 173.741,
+     "studenti": 2.641,
+     "casalinghe": 1085.453,
+     "altro": 383.237
+    },
+    "65+": {
+     "occupati": 117.712,
+     "in_cerca": 7.224,
+     "pensionati": 1690.639,
+     "studenti": 0.224,
+     "casalinghe": 845.689,
+     "altro": 415.513
+    }
+   }
+  },
+  "paolo-vi": {
+   "zona": false,
+   "popolazione": 14431,
+   "eta": {
+    "0-14": 2008,
+    "15-24": 1783,
+    "25-34": 1534,
+    "35-44": 1743,
+    "45-54": 2396,
+    "55-64": 2141,
+    "65-74": 1400,
+    "75+": 1426
+   },
+   "donne": 7281,
+   "stranieri": 86,
+   "famiglie": 5605,
+   "abitazioni": 5894,
+   "abitazioni_non_occupate": 326,
+   "occupati_15_64": 4536,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 3167,
+    "media": 5457,
+    "diploma": 4019,
+    "laurea": 765
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 965.633,
+     "media": 1218.692,
+     "diploma": 554.207,
+     "laurea": 29.468
+    },
+    "25-49": {
+     "nessuno_elementare": 263.409,
+     "media": 1742.274,
+     "diploma": 1937.189,
+     "laurea": 458.127
+    },
+    "50-64": {
+     "nessuno_elementare": 586.087,
+     "media": 1626.937,
+     "diploma": 1013.496,
+     "laurea": 186.48
+    },
+    "65+": {
+     "nessuno_elementare": 1351.871,
+     "media": 869.097,
+     "diploma": 514.108,
+     "laurea": 90.925
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 321.48,
+     "in_cerca": 242.567,
+     "pensionati": 2.381,
+     "studenti": 943.352,
+     "casalinghe": 84.187,
+     "altro": 189.033
+    },
+    "25-49": {
+     "occupati": 2529.992,
+     "in_cerca": 514.804,
+     "pensionati": 25.065,
+     "studenti": 86.804,
+     "casalinghe": 838.341,
+     "altro": 405.994
+    },
+    "50-64": {
+     "occupati": 1684.528,
+     "in_cerca": 234.92,
+     "pensionati": 127.362,
+     "studenti": 3.016,
+     "casalinghe": 975.309,
+     "altro": 387.865
+    },
+    "65+": {
+     "occupati": 150.923,
+     "in_cerca": 9.394,
+     "pensionati": 1365.157,
+     "studenti": 0.282,
+     "casalinghe": 837.02,
+     "altro": 463.223
+    }
+   }
+  },
+  "citta-vecchia": {
+   "zona": false,
+   "popolazione": 2959,
+   "eta": {
+    "0-14": 520,
+    "15-24": 396,
+    "25-34": 341,
+    "35-44": 370,
+    "45-54": 424,
+    "55-64": 450,
+    "65-74": 268,
+    "75+": 190
+   },
+   "donne": 1447,
+   "stranieri": 24,
+   "famiglie": 1159,
+   "abitazioni": 3952,
+   "abitazioni_non_occupate": 2823,
+   "occupati_15_64": 658,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 827,
+    "media": 1244,
+    "diploma": 476,
+    "laurea": 130
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 288.361,
+     "media": 277.785,
+     "diploma": 63.143,
+     "laurea": 4.71
+    },
+    "25-49": {
+     "nessuno_elementare": 92.484,
+     "media": 466.919,
+     "diploma": 259.498,
+     "laurea": 86.099
+    },
+    "50-64": {
+     "nessuno_elementare": 172.199,
+     "media": 364.863,
+     "diploma": 113.61,
+     "laurea": 29.328
+    },
+    "65+": {
+     "nessuno_elementare": 273.956,
+     "media": 134.432,
+     "diploma": 39.749,
+     "laurea": 9.863
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 55.753,
+     "in_cerca": 64.896,
+     "pensionati": 0.644,
+     "studenti": 142.566,
+     "casalinghe": 22.633,
+     "altro": 109.509
+    },
+    "25-49": {
+     "occupati": 375.679,
+     "in_cerca": 117.927,
+     "pensionati": 5.806,
+     "studenti": 11.232,
+     "casalinghe": 192.975,
+     "altro": 201.381
+    },
+    "50-64": {
+     "occupati": 226.568,
+     "in_cerca": 48.743,
+     "pensionati": 26.723,
+     "studenti": 0.353,
+     "casalinghe": 203.351,
+     "altro": 174.262
+    },
+    "65+": {
+     "occupati": 13.038,
+     "in_cerca": 1.292,
+     "pensionati": 189.928,
+     "studenti": 0.022,
+     "casalinghe": 115.719,
+     "altro": 138.0
+    }
+   }
+  },
+  "lido-azzurro": {
+   "zona": false,
+   "popolazione": 600,
+   "eta": {
+    "0-14": 78,
+    "15-24": 68,
+    "25-34": 54,
+    "35-44": 83,
+    "45-54": 84,
+    "55-64": 102,
+    "65-74": 68,
+    "75+": 63
+   },
+   "donne": 300,
+   "stranieri": 7,
+   "famiglie": 281,
+   "abitazioni": 388,
+   "abitazioni_non_occupate": 110,
+   "occupati_15_64": 187,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 135,
+    "media": 239,
+    "diploma": 163,
+    "laurea": 27
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 37.7,
+     "media": 50.191,
+     "diploma": 21.135,
+     "laurea": 0.974
+    },
+    "25-49": {
+     "nessuno_elementare": 10.822,
+     "media": 75.505,
+     "diploma": 77.735,
+     "laurea": 15.938
+    },
+    "50-64": {
+     "nessuno_elementare": 24.292,
+     "media": 71.132,
+     "diploma": 41.031,
+     "laurea": 6.545
+    },
+    "65+": {
+     "nessuno_elementare": 62.186,
+     "media": 42.172,
+     "diploma": 23.099,
+     "laurea": 3.542
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 11.81,
+     "in_cerca": 6.561,
+     "pensionati": 0.143,
+     "studenti": 39.226,
+     "casalinghe": 3.141,
+     "altro": 7.119
+    },
+    "25-49": {
+     "occupati": 105.515,
+     "in_cerca": 15.807,
+     "pensionati": 1.708,
+     "studenti": 4.098,
+     "casalinghe": 35.513,
+     "altro": 17.359
+    },
+    "50-64": {
+     "occupati": 69.675,
+     "in_cerca": 7.154,
+     "pensionati": 8.609,
+     "studenti": 0.141,
+     "casalinghe": 40.974,
+     "altro": 16.447
+    },
+    "65+": {
+     "occupati": 7.033,
+     "in_cerca": 0.241,
+     "pensionati": 77.616,
+     "studenti": 0.011,
+     "casalinghe": 29.577,
+     "altro": 16.522
+    }
+   }
+  },
+  "porto": {
+   "zona": true,
+   "popolazione": 417
+  },
+  "isole-amministrative": {
+   "zona": true,
+   "popolazione": 121
+  },
+  "area-industriale": {
+   "zona": true,
+   "popolazione": 9
+  },
+  "acque": {
+   "zona": true,
+   "popolazione": 0
+  },
+  "isole-cheradi": {
+   "zona": true,
+   "popolazione": 0
+  },
+  "zone": {
+   "eta": {
+    "0-14": 87,
+    "15-24": 50,
+    "25-34": 71,
+    "35-44": 65,
+    "45-54": 85,
+    "55-64": 94,
+    "65-74": 52,
+    "75+": 43
+   },
+   "donne": 267,
+   "stranieri": 20,
+   "famiglie": 285,
+   "occupati_15_64": 141,
+   "studi_9_e_piu": {
+    "nessuno_elementare": 123,
+    "media": 189,
+    "diploma": 149,
+    "laurea": 28
+   },
+   "studi_per_eta": {
+    "9-24": {
+     "nessuno_elementare": 31.336,
+     "media": 31.889,
+     "diploma": 15.014,
+     "laurea": 0.762
+    },
+    "25-49": {
+     "nessuno_elementare": 12.411,
+     "media": 66.193,
+     "diploma": 76.197,
+     "laurea": 17.198
+    },
+    "50-64": {
+     "nessuno_elementare": 28.974,
+     "media": 64.854,
+     "diploma": 41.827,
+     "laurea": 7.345
+    },
+    "65+": {
+     "nessuno_elementare": 50.279,
+     "media": 26.064,
+     "diploma": 15.962,
+     "laurea": 2.694
+    }
+   },
+   "condizione_per_eta": {
+    "15-24": {
+     "occupati": 4.799,
+     "in_cerca": 4.864,
+     "pensionati": 0.1,
+     "studenti": 34.1,
+     "casalinghe": 1.847,
+     "altro": 4.289
+    },
+    "25-49": {
+     "occupati": 81.316,
+     "in_cerca": 22.223,
+     "pensionati": 2.268,
+     "studenti": 6.755,
+     "casalinghe": 39.606,
+     "altro": 19.831
+    },
+    "50-64": {
+     "occupati": 54.885,
+     "in_cerca": 10.28,
+     "pensionati": 11.683,
+     "studenti": 0.238,
+     "casalinghe": 46.709,
+     "altro": 19.205
+    },
+    "65+": {
+     "occupati": 5.017,
+     "in_cerca": 0.196,
+     "pensionati": 59.721,
+     "studenti": 0.011,
+     "casalinghe": 19.117,
+     "altro": 10.939
+    }
+   }
+  }
+ }
+}

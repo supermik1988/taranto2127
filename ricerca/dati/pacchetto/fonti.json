@@ -1,0 +1,110 @@
+[
+ {
+  "id": "istat-sezioni-2023",
+  "titolo": "Censimento permanente, dati per sezione di censimento, 31/12/2023",
+  "ente": "ISTAT",
+  "anno": 2023,
+  "link": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "istat-sezioni-2011",
+  "titolo": "Censimento della popolazione 2011, dati per sezione di censimento",
+  "ente": "ISTAT",
+  "anno": 2011,
+  "link": "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "istat-basi-2021",
+  "titolo": "Basi territoriali 2021, confini delle sezioni di censimento",
+  "ente": "ISTAT",
+  "anno": 2021,
+  "link": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/R16_21.zip",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "istat-studi-lavoro",
+  "titolo": "Censimento permanente, tavole comunali: grado di istruzione per età e condizione professionale per età (DF_DCSS_ISTR_LAV_PEN_2_TV_1 e _3)",
+  "ente": "ISTAT",
+  "anno": 2023,
+  "link": "https://esploradati.istat.it/databrowser/",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "istat-settori",
+  "titolo": "Censimento permanente, occupati per settore di attività economica, comuni (DF_DCSS_EMPLP_2_COM)",
+  "ente": "ISTAT",
+  "anno": 2021,
+  "link": "https://esploradati.istat.it/databrowser/",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "istat-anziani",
+  "titolo": "Censimento permanente, popolazione in famiglia per età e posizione nella famiglia (DF_DCSS_POPHH_PHH_1_GC)",
+  "ente": "ISTAT",
+  "anno": 2021,
+  "link": "https://esploradati.istat.it/databrowser/",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "istat-bilancio",
+  "titolo": "Popolazione residente, bilancio demografico comunale (22_315)",
+  "ente": "ISTAT",
+  "anno": 2023,
+  "link": "https://esploradati.istat.it/databrowser/",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "istat-ict-2024",
+  "titolo": "Cittadini e ICT, anno 2024, prospetto per regione (p. 2)",
+  "ente": "ISTAT",
+  "anno": 2025,
+  "link": "https://www.istat.it/wp-content/uploads/2025/04/REPORT_CITTADINI-E-ICT_2024.pdf",
+  "licenza": "CC BY 4.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "mef-cap-2024",
+  "titolo": "Redditi e principali variabili IRPEF su base sub-comunale, anno d'imposta 2024",
+  "ente": "MEF - Dipartimento delle Finanze",
+  "anno": 2024,
+  "link": "https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes",
+  "licenza": "CC BY 3.0 IT",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "osm-cap",
+  "titolo": "OpenStreetMap: codice postale degli indirizzi (usati solo i conteggi per quartiere). © OpenStreetMap contributors",
+  "ente": "OpenStreetMap",
+  "anno": 2026,
+  "link": "https://www.openstreetmap.org/copyright",
+  "licenza": "ODbL 1.0",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "coorte-2016",
+  "titolo": "Studio di coorte sui residenti di Taranto, Massafra e Statte, rapporto conclusivo, tabelle 5 e 7",
+  "ente": "ARPA Puglia, ASL Taranto, AReS Puglia, DEP Lazio",
+  "anno": 2016,
+  "link": "https://www.peacelink.it/ecologia/docs/5078.pdf",
+  "licenza": "documento pubblico, si citano solo gli indici",
+  "consultato": "2026-11-30"
+ },
+ {
+  "id": "agcom-2025",
+  "titolo": "Il consumo di informazione, par. 1.3, consumo informativo per fasce di età, 2023",
+  "ente": "AGCOM",
+  "anno": 2025,
+  "link": "https://www.agcom.it/sites/default/files/media/allegato/2025/1.%20IL%20CONSUMO%20DI%20INFORMAZIONE.pdf",
+  "licenza": "da verificare, si citano poche percentuali",
+  "consultato": "2026-11-30"
+ }
+]

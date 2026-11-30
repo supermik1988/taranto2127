@@ -61,17 +61,17 @@
     "residenti_2021": {
       "valore": 189461,
       "stima": false,
-      "fonte": "ISTAT, popolazione censita al 31/12/2021, Comune di Taranto (serie ripresa da https://www.tuttitalia.it/puglia/64-taranto/statistiche/popolazione-andamento-demografico/)"
+      "fonte": "ISTAT, bilancio demografico comunale, popolazione censita al 31/12/2021 (IstatData, tavola 22_315)"
     },
     "famiglie_2021": {
       "valore": 83462,
       "stima": false,
-      "fonte": "ISTAT, famiglie al 31/12/2021, Comune di Taranto (stessa serie)"
+      "fonte": "ISTAT, censimento permanente 2021, famiglie per tipologia, comuni (IstatData, DF_DCSS_POPHH_PHH_4_COM)"
     },
     "residenti_2023": {
       "valore": 187025,
       "stima": false,
-      "fonte": "ISTAT, popolazione censita al 31/12/2023, Comune di Taranto (stessa serie)"
+      "fonte": "ISTAT, bilancio demografico comunale, popolazione censita al 31/12/2023 (IstatData, tavola 22_315)"
     },
     "sezioni_2021": {
       "valore": 1322,
@@ -114,9 +114,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 2.577,
+        "valore": 2.548,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -165,9 +165,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 33.259,
+        "valore": 32.886,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -217,9 +217,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 1.442,
+        "valore": 1.426,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -268,9 +268,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 26.481,
+        "valore": 26.185,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -318,9 +318,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 7.819,
+        "valore": 7.732,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -369,9 +369,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 14.419,
+        "valore": 14.259,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -419,9 +419,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 0.595,
+        "valore": 0.588,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -470,9 +470,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 21.751,
+        "valore": 21.514,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -521,9 +521,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 54.924,
+        "valore": 54.31,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -571,9 +571,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 0.293,
+        "valore": 0.289,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -621,9 +621,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 0.556,
+        "valore": 0.55,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -673,9 +673,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 5.13,
+        "valore": 5.074,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -722,9 +722,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 46.059,
+        "valore": 45.531,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -770,9 +770,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 12.825,
+        "valore": 12.684,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -818,9 +818,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 20.633,
+        "valore": 20.404,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {
@@ -866,9 +866,9 @@
         "fonte": "istat-sezioni-2023"
       },
       "superficie_km2": {
-        "valore": 1.222,
+        "valore": 1.208,
         "stima": true,
-        "metodo": "area dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
+        "metodo": "area, nel fuso 33, dei poligoni ISTAT 2021 uniti e semplificati a 5 m; esclude il mare aperto",
         "fonte": "istat-basi-2021"
       },
       "confine_dubbio": {

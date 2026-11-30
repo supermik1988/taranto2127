@@ -1,0 +1,19 @@
+{
+ "id": "acque",
+ "nome": "Acque (Mar Piccolo e saline)",
+ "zona": true,
+ "confini": "Unione di 2 sezioni di censimento 2021 (ISTAT, basi territoriali 2021). Regole, confini decisi e casi dubbi: ricerca/dati/quartieri/README.md",
+ "sezioni_censimento": [
+  "730270001769",
+  "730270001774"
+ ],
+ "distanza_area_industriale": {
+  "valore": 4.8,
+  "fonte": "istat-basi-2021",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "distanza in linea d'aria dal centro geometrico della zona al confine più vicino della zona «area industriale»",
+  "nota": "la zona comprende solo la grande località produttiva, non le altre aree produttive"
+ }
+}

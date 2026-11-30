@@ -1,0 +1,28 @@
+{
+ "nome": "Taranto",
+ "popolazione": {
+  "valore": 187025,
+  "fonte": "istat-bilancio",
+  "anno": 2023,
+  "livello": "comune",
+  "tipo": "dato"
+ },
+ "quartieri": [
+  "borgo",
+  "talsano",
+  "italia-montegranaro",
+  "solito-corvisea",
+  "salinella",
+  "san-vito-lama-carelli",
+  "tre-carrare-battisti",
+  "tamburi",
+  "paolo-vi",
+  "citta-vecchia",
+  "lido-azzurro",
+  "porto",
+  "isole-amministrative",
+  "area-industriale",
+  "acque",
+  "isole-cheradi"
+ ]
+}

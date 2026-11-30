@@ -1,0 +1,990 @@
+{
+ "id": "solito-corvisea",
+ "nome": "Solito-Corvisea",
+ "circoscrizione": "Talsano-San Vito-Lama, Tre Carrare-Solito",
+ "confini": "Unione di 129 sezioni di censimento 2021 (ISTAT, basi territoriali 2021). Regole, confini decisi e casi dubbi: ricerca/dati/quartieri/README.md",
+ "sezioni_censimento": [
+  "730270000617",
+  "730270000618",
+  "730270000619",
+  "730270000620",
+  "730270000621",
+  "730270000622",
+  "730270000623",
+  "730270000624",
+  "730270000625",
+  "730270000626",
+  "730270000627",
+  "730270000628",
+  "730270000629",
+  "730270000630",
+  "730270000631",
+  "730270000632",
+  "730270000633",
+  "730270000634",
+  "730270000635",
+  "730270000636",
+  "730270000637",
+  "730270000638",
+  "730270000639",
+  "730270000640",
+  "730270000641",
+  "730270000642",
+  "730270000643",
+  "730270000644",
+  "730270000645",
+  "730270000646",
+  "730270000647",
+  "730270000648",
+  "730270000649",
+  "730270000650",
+  "730270000651",
+  "730270000652",
+  "730270000653",
+  "730270000654",
+  "730270000655",
+  "730270000657",
+  "730270000658",
+  "730270000659",
+  "730270000660",
+  "730270000661",
+  "730270000662",
+  "730270000663",
+  "730270000664",
+  "730270000665",
+  "730270000666",
+  "730270000667",
+  "730270000668",
+  "730270000669",
+  "730270000670",
+  "730270000671",
+  "730270000672",
+  "730270000673",
+  "730270000674",
+  "730270000675",
+  "730270000676",
+  "730270000677",
+  "730270000678",
+  "730270000679",
+  "730270000680",
+  "730270000681",
+  "730270000682",
+  "730270000683",
+  "730270000684",
+  "730270000685",
+  "730270000686",
+  "730270000687",
+  "730270000688",
+  "730270000689",
+  "730270000690",
+  "730270000691",
+  "730270000692",
+  "730270000693",
+  "730270000694",
+  "730270000695",
+  "730270000696",
+  "730270000697",
+  "730270000698",
+  "730270000699",
+  "730270000700",
+  "730270000701",
+  "730270000702",
+  "730270000703",
+  "730270000704",
+  "730270000952",
+  "730270001512",
+  "730270001514",
+  "730270001523",
+  "730270001524",
+  "730270001526",
+  "730270001570",
+  "730270001623",
+  "730270001635",
+  "730270001637",
+  "730270001638",
+  "730270001642",
+  "730270001643",
+  "730270001644",
+  "730270001647",
+  "730270001648",
+  "730270001649",
+  "730270001650",
+  "730270001651",
+  "730270001653",
+  "730270001655",
+  "730270001656",
+  "730270001658",
+  "730270001660",
+  "730270001696",
+  "730270001697",
+  "730270001780",
+  "730270001784",
+  "730270001785",
+  "730270001786",
+  "730270001787",
+  "730270001788",
+  "730270001789",
+  "730270001790",
+  "730270001791",
+  "730270001792",
+  "730270001793",
+  "730270001794",
+  "730270001795",
+  "730270001798",
+  "730270001896",
+  "730270001923"
+ ],
+ "popolazione": {
+  "valore": 19355,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "distanza_area_industriale": {
+  "valore": 5.6,
+  "fonte": "istat-basi-2021",
+  "anno": 2021,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "distanza in linea d'aria dal centro pesato sui residenti 2023 al confine più vicino della zona «area industriale»",
+  "nota": "la zona comprende solo la grande località produttiva, non le altre aree produttive"
+ },
+ "eta": {
+  "0-14": {
+   "valore": 9.8,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "15-24": {
+   "valore": 8.6,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "25-34": {
+   "valore": 9.3,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "35-44": {
+   "valore": 10.3,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "45-54": {
+   "valore": 13.9,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "55-64": {
+   "valore": 14.7,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "65-74": {
+   "valore": 16.0,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  },
+  "75+": {
+   "valore": 17.4,
+   "fonte": "istat-sezioni-2023",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "dato"
+  }
+ },
+ "donne": {
+  "valore": 53.0,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "stranieri": {
+  "valore": 1.6,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "dato",
+  "nota": "stranieri e apolidi"
+ },
+ "studi": {
+  "nessuno_elementare": {
+   "valore": 15.4,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+  },
+  "media": {
+   "valore": 25.6,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+  },
+  "diploma": {
+   "valore": 39.4,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+  },
+  "laurea": {
+   "valore": 19.6,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+  }
+ },
+ "studi_per_eta_istat": {
+  "25-49": {
+   "nessuno_elementare": {
+    "valore": 2.4,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "media": {
+    "valore": 21.0,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "diploma": {
+    "valore": 48.5,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "laurea": {
+    "valore": 28.1,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   }
+  },
+  "50-64": {
+   "nessuno_elementare": {
+    "valore": 8.7,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "media": {
+    "valore": 31.7,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "diploma": {
+    "valore": 41.0,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "laurea": {
+    "valore": 18.5,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   }
+  },
+  "65+": {
+   "nessuno_elementare": {
+    "valore": 30.1,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "media": {
+    "valore": 25.3,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "diploma": {
+    "valore": 31.1,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   },
+   "laurea": {
+    "valore": 13.5,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e titoli di studio del quartiere (dai 9 anni, sezioni 2023) e incrocio età per titolo del Comune (2023); si tengono le persone dai 25 anni"
+   }
+  }
+ },
+ "condizione": {
+  "occupati": {
+   "valore": 36.6,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+  },
+  "in_cerca": {
+   "valore": 4.0,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+  },
+  "pensionati": {
+   "valore": 27.5,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011",
+   "nota": "chi ha una pensione da lavoro o redditi da capitale (definizione ISTAT)"
+  },
+  "studenti": {
+   "valore": 7.4,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+  },
+  "casalinghe": {
+   "valore": 16.4,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+  },
+  "altro": {
+   "valore": 8.0,
+   "fonte": "istat-studi-lavoro",
+   "anno": 2023,
+   "livello": "quartiere",
+   "tipo": "stima",
+   "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+  }
+ },
+ "condizione_per_eta_istat": {
+  "15-24": {
+   "occupati": {
+    "valore": 16.1,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "in_cerca": {
+    "valore": 6.9,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "pensionati": {
+    "valore": 0.2,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "studenti": {
+    "valore": 67.7,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "casalinghe": {
+    "valore": 2.9,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "altro": {
+    "valore": 6.2,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   }
+  },
+  "25-49": {
+   "occupati": {
+    "valore": 66.1,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "in_cerca": {
+    "valore": 7.7,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "pensionati": {
+    "valore": 1.1,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "studenti": {
+    "valore": 3.2,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "casalinghe": {
+    "valore": 15.0,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "altro": {
+    "valore": 6.9,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   }
+  },
+  "50-64": {
+   "occupati": {
+    "valore": 57.0,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "in_cerca": {
+    "valore": 4.5,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "pensionati": {
+    "valore": 7.3,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "studenti": {
+    "valore": 0.1,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "casalinghe": {
+    "valore": 22.5,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "altro": {
+    "valore": 8.5,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   }
+  },
+  "65+": {
+   "occupati": {
+    "valore": 5.2,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "in_cerca": {
+    "valore": 0.2,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "pensionati": {
+    "valore": 68.7,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "studenti": {
+    "valore": 0.0,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "casalinghe": {
+    "valore": 17.0,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   },
+   "altro": {
+    "valore": 8.9,
+    "fonte": "istat-studi-lavoro",
+    "anno": 2023,
+    "livello": "quartiere",
+    "tipo": "stima",
+    "metodo": "riadattamento iterativo dei totali: età e occupati 15-64 del quartiere (sezioni 2023), incrocio età per condizione del Comune (2023); la differenza tra quartieri parte dal censimento 2011"
+   }
+  }
+ },
+ "settori": {
+  "industria": {
+   "valore": null,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "non separabile: l'ISTAT la dà insieme alle costruzioni (vedi industria_e_costruzioni)"
+  },
+  "costruzioni": {
+   "valore": null,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "non separabile: l'ISTAT le dà insieme all'industria (vedi industria_e_costruzioni)"
+  },
+  "commercio": {
+   "valore": null,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "non separabile da alberghi e ristoranti (vedi commercio_alberghi_ristoranti)"
+  },
+  "servizi_pubblici": {
+   "valore": null,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "non separabili dalle altre attività (vedi altre_attivita_o_u)"
+  },
+  "altri_servizi": {
+   "valore": null,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "non separabili con le classi ISTAT disponibili per il comune"
+  },
+  "agricoltura_pesca": {
+   "valore": 1.3,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato"
+  },
+  "industria_e_costruzioni": {
+   "valore": 17.1,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "sezioni ATECO B-F"
+  },
+  "commercio_alberghi_ristoranti": {
+   "valore": 21.5,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "sezioni ATECO G e I"
+  },
+  "trasporti_informazione": {
+   "valore": 6.8,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "sezioni ATECO H e J"
+  },
+  "finanza_professioni_servizi_imprese": {
+   "valore": 17.2,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "sezioni ATECO K-N"
+  },
+  "altre_attivita_o_u": {
+   "valore": 36.0,
+   "fonte": "istat-settori",
+   "anno": 2021,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "sezioni ATECO O-U: amministrazione, scuola, sanità, ma anche cultura e servizi alle persone"
+  }
+ },
+ "famiglie": {
+  "valore": 8937,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "dato"
+ },
+ "componenti_medi": {
+  "valore": 2.17,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "residenti divisi per famiglie; comprende le poche persone che vivono in convivenza, quindi è appena più alto del vero"
+ },
+ "anziani_soli": {
+  "valore": 29.0,
+  "fonte": "istat-anziani",
+  "anno": 2021,
+  "livello": "comune",
+  "tipo": "dato",
+  "nota": "persone di 65 anni e più in famiglie di una sola persona, su quelle che vivono in famiglia"
+ },
+ "case_proprieta": {
+  "valore": 78.7,
+  "fonte": "istat-sezioni-2011",
+  "anno": 2011,
+  "livello": "quartiere",
+  "tipo": "dato",
+  "nota": "censimento 2011: il dato per sezione non è stato aggiornato; sezioni 2011 attribuite al quartiere con la sovrapposizione più grande"
+ },
+ "case_vuote": {
+  "valore": 9.1,
+  "fonte": "istat-sezioni-2023",
+  "anno": 2023,
+  "livello": "quartiere",
+  "tipo": "dato",
+  "nota": "abitazioni vuote o occupate solo da persone non residenti (comprende le seconde case), dal catasto 2023. Nel 2011, contate porta a porta, erano il 6,9%: il metodo è diverso, quindi la differenza non misura uno svuotamento"
+ },
+ "reddito_medio": {
+  "valore": 23950,
+  "fonte": "mef-cap-2024",
+  "anno": 2024,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "media dei codici postali pesata con gli indirizzi di OpenStreetMap nel quartiere (74121: 88; esclusi i codici sotto il 5%)",
+  "nota": "i tre codici postali sono molto più grandi dei quartieri: il valore appiattisce le differenze vere"
+ },
+ "redditi_bassi": {
+  "valore": 24.5,
+  "fonte": "mef-cap-2024",
+  "anno": 2024,
+  "livello": "quartiere",
+  "tipo": "stima",
+  "metodo": "media dei codici postali pesata con gli indirizzi di OpenStreetMap nel quartiere (74121: 88; esclusi i codici sotto il 5%)",
+  "nota": "i tre codici postali sono molto più grandi dei quartieri: il valore appiattisce le differenze vere; classe da 0 a 10.000 euro"
+ },
+ "cap": [
+  "74121"
+ ],
+ "salute": {
+  "mortalita_generale": {
+   "valore": null,
+   "fonte": "coorte-2016",
+   "anno": 2013,
+   "livello": "quartiere",
+   "tipo": "dato",
+   "nota": "Nessun indice proprio per mortalità per cause naturali, 1998-2013: il quartiere fa parte del gruppo di confronto dello studio. Non vuol dire 1. Il confronto NON è con la media della città: è con gli altri quartieri di Taranto e il comune di Massafra insieme, a parità di età, sesso e condizione sociale."
+  },
+  "tumori": {
+   "valore": null,
+   "fonte": "coorte-2016",
+   "anno": 2013,
+   "livello": "quartiere",
+   "tipo": "dato",
+   "nota": "Nessun indice proprio per mortalità per tumori maligni, 1998-2013: il quartiere fa parte del gruppo di confronto dello studio. Non vuol dire 1. Il confronto NON è con la media della città: è con gli altri quartieri di Taranto e il comune di Massafra insieme, a parità di età, sesso e condizione sociale."
+  },
+  "malattie_respiratorie": {
+   "valore": null,
+   "fonte": "coorte-2016",
+   "anno": 2013,
+   "livello": "quartiere",
+   "tipo": "dato",
+   "nota": "Nessun indice proprio per mortalità per malattie dell'apparato respiratorio, 1998-2013: il quartiere fa parte del gruppo di confronto dello studio. Non vuol dire 1. Il confronto NON è con la media della città: è con gli altri quartieri di Taranto e il comune di Massafra insieme, a parità di età, sesso e condizione sociale."
+  },
+  "ricoveri_bambini_respiratori": {
+   "valore": null,
+   "fonte": "coorte-2016",
+   "anno": 2014,
+   "livello": "quartiere",
+   "tipo": "dato",
+   "nota": "Nessun indice proprio per ricoveri per malattie respiratorie tra 0 e 14 anni, 1998-2014: il quartiere fa parte del gruppo di confronto dello studio. Non vuol dire 1. Il confronto NON è con la media della città: è con gli altri quartieri di Taranto e il comune di Massafra insieme, a parità di età, sesso e condizione sociale."
+  }
+ },
+ "partenze": {
+  "tasso": {
+   "valore": 16.0,
+   "fonte": "istat-bilancio",
+   "anno": 2023,
+   "livello": "comune",
+   "tipo": "dato",
+   "nota": "emigrati per altro comune e per l'estero ogni 1.000 residenti (media tra inizio e fine 2023)"
+  }
+ },
+ "informazione_uso": {
+  "14-24": {
+   "tv": {
+    "valore": 24.5,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "radio": {
+    "valore": 6.1,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "quotidiani": {
+    "valore": 10.3,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "internet": {
+    "valore": 52.7,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   }
+  },
+  "25-34": {
+   "tv": {
+    "valore": 32.9,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "radio": {
+    "valore": 11.4,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "quotidiani": {
+    "valore": 13.5,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "internet": {
+    "valore": 61.8,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   }
+  },
+  "35-49": {
+   "tv": {
+    "valore": 41.1,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "radio": {
+    "valore": 13.3,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "quotidiani": {
+    "valore": 12.9,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "internet": {
+    "valore": 64.2,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   }
+  },
+  "50-64": {
+   "tv": {
+    "valore": 51.2,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "radio": {
+    "valore": 18.0,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "quotidiani": {
+    "valore": 18.1,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "internet": {
+    "valore": 58.6,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   }
+  },
+  "65+": {
+   "tv": {
+    "valore": 62.5,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "radio": {
+    "valore": 12.9,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "quotidiani": {
+    "valore": 24.9,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   },
+   "internet": {
+    "valore": 32.1,
+    "fonte": "agcom-2025",
+    "anno": 2023,
+    "livello": "italia",
+    "tipo": "dato",
+    "nota": "chi usa questo mezzo per informarsi nel giorno medio; si possono usare più mezzi, quindi NON è la fonte principale e le quote non sommano a 100"
+   }
+  }
+ },
+ "internet_famiglie": {
+  "valore": 82.6,
+  "fonte": "istat-ict-2024",
+  "anno": 2024,
+  "livello": "regione",
+  "tipo": "dato",
+  "nota": "Puglia; Italia 86,2"
+ }
+}
