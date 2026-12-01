@@ -1,7 +1,16 @@
+/* Orizzontale, da 640 × 300 px. Gli sfondi dei comandi sono opachi: il contrasto non dipende dalla mappa. */
 :root {
   --ink: #17242b;
   --paper: #f7f3ea;
+  --white: #ffffff;
+  --line: #66747c;
   --action: #14508f;
+  --warn: #9a3412;
+  --edge: 8px;
+  --left: max(var(--edge), env(safe-area-inset-left));
+  --right: max(var(--edge), env(safe-area-inset-right));
+  --top: max(var(--edge), env(safe-area-inset-top));
+  --bottom: max(var(--edge), env(safe-area-inset-bottom));
 }
 
 * {
@@ -14,6 +23,7 @@ body,
   height: 100%;
   margin: 0;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {
@@ -22,46 +32,356 @@ body {
   font: 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
+h2,
+p {
+  margin: 0;
+}
+
 button {
-  font: inherit;
   min-width: 44px;
   min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--action);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--action);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button.primary {
+  background: var(--action);
+  color: var(--white);
+}
+
+button:disabled {
+  border-color: var(--line);
+  background: #e6e6e1;
+  color: #4a565d;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.filled svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Comandi sopra la mappa ---------- */
+
+.layer-base,
+.stage {
+  height: 100%;
 }
 
 .stage {
-  height: 100%;
   display: grid;
   place-content: center;
   text-align: center;
 }
 
-.stage h1 {
-  margin: 0;
-  letter-spacing: 0.04em;
+.hud {
+  position: fixed;
+  z-index: 2;
+}
+
+.hud-status {
+  top: var(--top);
+  left: var(--left);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-year {
+  display: grid;
+  gap: 3px;
+  line-height: 1.1;
+}
+
+.year-track {
+  width: 48px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #cfd6da;
+}
+
+.year-track span {
+  display: block;
+  height: 100%;
+  background: var(--action);
+}
+
+.hud-save {
+  display: grid;
+}
+
+.hud-save.failed,
+.hud-save.off {
+  color: var(--warn);
+}
+
+.hud-menu {
+  top: var(--top);
+  right: var(--right);
+  border: 0;
+  color: var(--ink);
+}
+
+.hud-speed {
+  right: var(--right);
+  bottom: var(--bottom);
+  display: flex;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.hud-speed button {
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.hud-speed button[aria-pressed='true'] {
+  background: var(--action);
+  color: var(--white);
+}
+
+.hud-speed button:focus-visible {
+  outline-offset: -4px;
+}
+
+.hud-speed button[aria-pressed='true']:focus-visible {
+  outline-color: var(--white);
 }
 
 .preview-badge {
   position: fixed;
-  left: max(8px, env(safe-area-inset-left));
-  bottom: max(8px, env(safe-area-inset-bottom));
-  margin: 0;
+  z-index: 1;
+  bottom: var(--bottom);
+  left: var(--left);
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
   font-size: 14px;
   pointer-events: none;
 }
 
+.notice-bar {
+  position: fixed;
+  z-index: 3;
+  top: calc(var(--top) + 52px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(560px, calc(100% - var(--left) - var(--right)));
+  padding: 6px 6px 6px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  transform: translateX(-50%);
+}
+
+.notice-bar p {
+  flex: 1;
+}
+
+.notice-bar button {
+  flex: none;
+  border: 0;
+  color: var(--ink);
+}
+
+/* ---------- Finestre ---------- */
+
+.layer {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+  background: rgb(23 36 43 / 60%);
+}
+
+.layer-panel {
+  width: min(600px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px 16px;
+  border-radius: 14px;
+  background: var(--paper);
+  outline: none;
+}
+
+.layer-panel p {
+  margin-block: 6px;
+}
+
+.layer-title {
+  position: sticky;
+  z-index: 1;
+  top: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 6px;
+  background: var(--paper);
+}
+
+.layer-title h2 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.layer-title button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.layer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.kicker {
+  font-size: 14px;
+}
+
+.menu-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.credits a {
+  display: inline-block;
+  min-height: 44px;
+  padding-top: 12px;
+  color: var(--action);
+  font-size: 14px;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.option {
+  display: flex;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: var(--action);
+}
+
+.option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--action);
+}
+
+.option-line {
+  display: block;
+  font-size: 15px;
+}
+
+/* ---------- Telefono in verticale ---------- */
+
+.portrait-notice {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+}
+
+.portrait-notice svg {
+  width: 96px;
+  height: 96px;
+}
+
+/* ---------- Guasto ---------- */
+
 .failure {
   height: 100%;
   overflow: auto;
-  padding: 16px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left));
+  padding: 16px var(--right) 16px var(--left);
 }
 
 .failure h1 {
   margin: 0 0 8px;
   font-size: 20px;
+}
+
+.failure p {
+  margin-block: 8px;
 }
 
 .failure code {
@@ -74,10 +394,8 @@ button {
   gap: 8px;
 }
 
-.failure-buttons button {
-  padding: 8px 16px;
-  border: 1px solid var(--action);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--action);
+@media (prefers-reduced-motion: no-preference) {
+  .year-track span {
+    transition: width 250ms linear;
+  }
 }

@@ -193,6 +193,9 @@ importers:
       '@taranto2127/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@taranto2127/play':
+        specifier: workspace:*
+        version: link:../../tools/play
       '@taranto2127/sim':
         specifier: workspace:*
         version: link:../../packages/sim

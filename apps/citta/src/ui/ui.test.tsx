@@ -1,0 +1,122 @@
+/** Le schermate, rese in testo senza browser. */
+import { loadContent } from '@taranto2127/content';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { Session, type Notice } from '../session.js';
+import { memoryStorage, sampleSave } from '../test-support.js';
+import { T } from '../texts.js';
+import { DilemmaWindow } from './DilemmaWindow.js';
+import { EndWindow } from './EndWindow.js';
+import { Menu } from './Menu.js';
+import { NoticeBar } from './NoticeBar.js';
+import { SpeedControls } from './SpeedControls.js';
+import { TopBar } from './TopBar.js';
+
+const content = loadContent();
+const noop = () => undefined;
+const newSession = () => new Session({ content, store: memoryStorage(), gameVersion: 'a', now: () => new Date(0), newSeed: () => 7 });
+
+describe('barra in alto', () => {
+  it('mostra l’anno, quanto ne è passato, i fondi e lo stato del salvataggio', () => {
+    const view = newSession().getView();
+    const out = renderToStaticMarkup(
+      <TopBar view={{ ...view, clock: { ...view.clock, elapsedMs: 9000 } }} secondsPerYear={36} onMenu={noop} />,
+    );
+    expect(out).toContain('2027');
+    expect(out).toContain('aria-valuenow="25"');
+    expect(out).toContain(`${Math.round(view.state.economy.funds.own).toLocaleString('it-IT')} ${T.top.millions}`);
+    expect(out).toContain(T.top.save.saved);
+    expect(out).toContain('data-hud');
+  });
+
+  it('un disavanzo si capisce anche senza il colore', () => {
+    const view = newSession().getView();
+    const state = structuredClone(view.state);
+    state.economy.funds.own = -12.4;
+    expect(renderToStaticMarkup(<TopBar view={{ ...view, state }} secondsPerYear={36} onMenu={noop} />)).toMatch(/[-−]12/);
+  });
+
+  it('ogni stato del salvataggio ha un testo diverso', () => {
+    expect(new Set(Object.values(T.top.save)).size).toBe(3);
+  });
+});
+
+describe('comandi del tempo', () => {
+  it('è premuto solo il comando della velocità in uso', () => {
+    for (const speed of [0, 1, 2] as const) {
+      const out = renderToStaticMarkup(<SpeedControls speed={speed} onChange={noop} />);
+      const buttons = out.match(/<button[^>]*>/g) ?? [];
+      expect(buttons).toHaveLength(3);
+      expect(buttons.map((b) => b.includes('aria-pressed="true"'))).toEqual([0, 1, 2].map((s) => s === speed));
+      expect(buttons[0]).toContain(`aria-label="${T.speed[0]}"`);
+    }
+  });
+});
+
+describe('dilemma', () => {
+  it('contiene tutte le opzioni, nessun modo per chiuderlo, e non si conferma senza scegliere', () => {
+    for (const id of Object.keys(content.rules.dilemmas)) {
+      const save = sampleSave(content);
+      save.state.openDilemmaId = id;
+      const out = renderToStaticMarkup(<DilemmaWindow state={save.state} content={content} titleId="t" onAnswer={noop} onMenu={noop} />);
+      const options = Object.keys(content.rules.dilemmas[id]!.options);
+      expect(out.match(/type="radio"/g), id).toHaveLength(options.length);
+      for (const option of options) expect(out, id).toContain(`value="${option}"`);
+      expect(out, id).not.toContain(T.close);
+      expect(out, id).toMatch(/disabled=""[^>]*data-testid="conferma-scelta"|data-testid="conferma-scelta"[^>]*disabled=""/);
+    }
+  });
+
+  it('non dice quali opzioni sono nascoste', () => {
+    const [id, dilemma] = Object.entries(content.rules.dilemmas).find(([, d]) => Object.values(d.options).some((o) => o.hidden))!;
+    const save = sampleSave(content);
+    save.state.openDilemmaId = id;
+    const rules = structuredClone(content.rules);
+    for (const option of Object.values(rules.dilemmas[id]!.options)) option.hidden = !option.hidden;
+    const draw = (c: typeof content) =>
+      renderToStaticMarkup(<DilemmaWindow state={save.state} content={c} titleId="t" onAnswer={noop} onMenu={noop} />);
+    expect(Object.values(dilemma.options).some((o) => o.hidden)).toBe(true);
+    expect(draw({ ...content, rules })).toBe(draw(content));
+  });
+});
+
+describe('fine e avvisi', () => {
+  it('ogni finale dice l’anno e un motivo diverso', () => {
+    const reasons = (['ended-2127', 'ended-bankrupt', 'ended-abandoned'] as const).map((status) => {
+      const state = { ...newSession().getView().state, status, turn: 41 };
+      const out = renderToStaticMarkup(<EndWindow state={state} titleId="t" onNewGame={noop} onMenu={noop} />);
+      expect(out).toContain('2068');
+      return T.end.reasons[status];
+    });
+    expect(new Set(reasons).size).toBe(3);
+  });
+
+  it('ogni avviso ha il suo testo e si può chiudere', () => {
+    const all: Record<Notice, true> = { 'save-failed': true, 'recovered-previous': true, 'damaged-aside': true, 'turn-failed': true };
+    for (const notice of Object.keys(all) as Notice[]) {
+      expect(T.notices[notice].length).toBeGreaterThan(20);
+      const out = renderToStaticMarkup(<NoticeBar notice={notice} onClose={noop} />);
+      expect(out).toContain(`aria-label="${T.close}"`);
+    }
+    expect(renderToStaticMarkup(<NoticeBar notice={null} onClose={noop} />)).toBe('');
+  });
+});
+
+describe('menu', () => {
+  const props = { titleId: 't', onClose: noop, onExport: noop, onImportFile: noop, onDownloadAside: noop, onNewGame: noop, message: null };
+
+  it('offre le partite messe da parte e lo schermo intero solo quando ci sono', () => {
+    const without = renderToStaticMarkup(<Menu {...props} hasAside={false} onFullscreen={null} />);
+    expect(without).not.toContain(T.menu.aside);
+    expect(without).not.toContain(T.menu.fullscreen);
+    const all = renderToStaticMarkup(<Menu {...props} hasAside onFullscreen={noop} />);
+    expect(all).toContain(T.menu.aside);
+    expect(all).toContain(T.menu.fullscreen);
+  });
+
+  it('contiene l’attribuzione di OpenStreetMap', () => {
+    const out = renderToStaticMarkup(<Menu {...props} hasAside={false} onFullscreen={null} />);
+    expect(out).toContain('OpenStreetMap');
+    expect(out).toContain('https://www.openstreetmap.org/copyright');
+  });
+});
