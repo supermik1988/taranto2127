@@ -1,15 +1,19 @@
 import type { LoadedContent } from '@taranto2127/content';
 import { yearOfTurn } from '@taranto2127/sim';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { markStarted } from '../boot.js';
+import { progressOf, type LoadStep } from '../loading.js';
 import type { Session } from '../session.js';
 import { T } from '../texts.js';
+import { CityMap, type MapControls } from './CityMap.js';
 import { DilemmaWindow } from './DilemmaWindow.js';
 import { downloadText, fullscreenAction } from './device.js';
 import { EndWindow } from './EndWindow.js';
 import { LayerHost, LayerTitle, closeTop, openLayer, requiredLayer, titleIdOf, type Layer } from './layers.js';
+import { LoadingScreen, MapFailure } from './LoadingScreen.js';
 import { Menu } from './Menu.js';
 import { NoticeBar } from './NoticeBar.js';
+import { PlaceCard, PlaceList, placesOf } from './Places.js';
 import { PortraitNotice } from './PortraitNotice.js';
 import { SpeedControls } from './SpeedControls.js';
 import { TopBar } from './TopBar.js';
@@ -18,7 +22,7 @@ import { useSession } from './useSession.js';
 /** Oltre questa misura un file non è una partita: non si legge nemmeno. */
 const MAX_FILE_BYTES = 5_000_000;
 
-type OpenId = 'menu' | 'confirm-new' | 'confirm-import';
+type OpenId = 'menu' | 'confirm-new' | 'confirm-import' | 'places' | 'place';
 
 /** Una finestra con un testo e due scelte. */
 function Confirm({ id, title, children, yes, onYes, onNo }: { id: string; title: string; children: ReactNode; yes: string; onYes: () => void; onNo: () => void }) {
@@ -47,12 +51,34 @@ export function App({ session, content }: { session: Session; content: LoadedCon
   const [newerFailed, setNewerFailed] = useState(false);
 
   useEffect(markStarted, []);
-  // Finché non c'è la mappa (Task 7) non c'è niente da caricare.
-  useEffect(() => session.release('loading'), [session]);
+
+  // ---------- Caricamento e mappa ----------
+  const [steps, setSteps] = useState<ReadonlySet<LoadStep>>(() => new Set<LoadStep>(['code']));
+  const [failure, setFailure] = useState<string | null>(null);
+  const map = useRef<MapControls | null>(null);
+  const onStep = useCallback((step: LoadStep) => setSteps((s) => (s.has(step) ? s : new Set([...s, step]))), []);
+  const onFailure = useCallback(
+    (reason: string) => {
+      // Può succedere anche durante la partita: si salva e si ferma il tempo.
+      session.saveNow();
+      session.hold('loading');
+      setFailure(reason);
+    },
+    [session],
+  );
+  const loading = clock.holds.includes('loading');
+  // Sotto la schermata di caricamento la mappa e i comandi non ricevono tocchi né fuoco.
+  const covered = useRef<HTMLDivElement>(null);
+  useEffect(() => void covered.current?.toggleAttribute('inert', loading), [loading]);
+  const places = useMemo(() => placesOf(content), [content]);
+  const [placeId, setPlaceId] = useState<string | null>(null);
+  const place = places.find((p) => p.id === placeId);
 
   // La finestra obbligatoria sta sotto a quelle aperte dal giocatore, così il menu si
   // può aprire anche da lì. Quando ne arriva una nuova, le altre si chiudono.
-  const required = requiredLayer(clock.holds);
+  const first = requiredLayer(clock.holds);
+  // Durante il caricamento compaiono solo le finestre che proteggono la partita.
+  const required = loading && (first === 'ended' || first === 'dilemma') ? null : first;
   const requiredKey = required === 'dilemma' ? `dilemma:${state.openDilemmaId ?? ''}:${state.turn}` : required;
   const base = useMemo<Layer[]>(
     () => (required === null ? [] : [{ id: required, dismissible: false, openedAt: performance.now() }]),
@@ -62,7 +88,8 @@ export function App({ session, content }: { session: Session; content: LoadedCon
   useEffect(() => setStack([]), [requiredKey]);
   const layers = [...base, ...stack];
 
-  const menuOpen = stack.length > 0;
+  // La scheda di un luogo si legge con il tempo che scorre; tutto il resto lo ferma.
+  const menuOpen = stack.some((l) => l.id !== 'place');
   useEffect(() => {
     if (!menuOpen) return;
     session.hold('menu');
@@ -74,6 +101,17 @@ export function App({ session, content }: { session: Session; content: LoadedCon
   const openMenu = () => {
     setMenuMessage(null);
     open('menu');
+  };
+
+  const onSelect = useCallback((id: string) => {
+    setPlaceId(id);
+    setStack((s) => openLayer(s, { id: 'place', dismissible: true, openedAt: performance.now() }));
+  }, []);
+  /** Dall'elenco: si chiude il menu e, se il luogo è sulla mappa, la mappa lo inquadra. */
+  const showPlace = (id: string) => {
+    setPlaceId(id);
+    setStack([{ id: 'place', dismissible: true, openedAt: performance.now() }]);
+    map.current?.focus(id);
   };
 
   const readFile = async (file: File) => {
@@ -112,9 +150,14 @@ export function App({ session, content }: { session: Session; content: LoadedCon
             onImportFile={(file) => void readFile(file)}
             onDownloadAside={() => session.asideTexts().forEach((text, i) => downloadText(`taranto2127-da-parte-${i + 1}.json`, text))}
             onNewGame={() => open('confirm-new')}
+            onPlaces={() => open('places')}
             onFullscreen={fullscreenAction()}
           />
         );
+      case 'places':
+        return <PlaceList places={places} titleId={titleId} onSelect={showPlace} onClose={close} />;
+      case 'place':
+        return place === undefined ? null : <PlaceCard place={place} titleId={titleId} onClose={close} />;
       case 'confirm-new':
         return (
           <Confirm id={layer.id} title={T.confirmNew.title} yes={T.confirmNew.yes} onYes={startNewGame} onNo={close}>
@@ -173,19 +216,32 @@ export function App({ session, content }: { session: Session; content: LoadedCon
     }
   };
 
+  useEffect(() => {
+    map.current?.select(stack.some((l) => l.id === 'place') ? placeId : null);
+  }, [stack, placeId]);
+
   const portrait = clock.holds.includes('portrait');
+  if (failure !== null) return <MapFailure reason={failure} />;
   return (
     <>
       <LayerHost layers={layers} blocked={portrait} onDismiss={close} render={render}>
-        <main className="stage">
-          <h1>{T.title}</h1>
-        </main>
-        <TopBar view={view} secondsPerYear={content.pace.secondsPerYear} onMenu={openMenu} />
-        <SpeedControls speed={clock.speed} onChange={(speed) => session.setSpeed(speed)} />
-        <NoticeBar notice={view.notice} onClose={() => session.dismissNotice()} />
-        <p className="preview-badge" data-hud>
-          {T.preview}
-        </p>
+        <div ref={covered} className="layer-base">
+          <main className="stage">
+            <CityMap state={state} controls={map} onStep={onStep} onFailure={onFailure} onSelect={onSelect} />
+          </main>
+          <TopBar view={view} secondsPerYear={content.pace.secondsPerYear} onMenu={openMenu} />
+          <SpeedControls speed={clock.speed} onChange={(speed) => session.setSpeed(speed)} />
+          <NoticeBar notice={view.notice} onClose={() => session.dismissNotice()} />
+          <p className="map-footer" data-hud>
+            <span className="preview-badge">{T.preview}</span>
+            <span className="attribution" data-testid="attribuzione">
+              {T.attribution}
+            </span>
+          </p>
+        </div>
+        {loading && (
+          <LoadingScreen progress={progressOf(steps)} resumeYear={view.resumed ? yearOfTurn(state.turn) : null} onStart={() => session.release('loading')} />
+        )}
       </LayerHost>
       {portrait && <PortraitNotice />}
     </>

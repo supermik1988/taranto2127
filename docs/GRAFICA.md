@@ -24,6 +24,22 @@ porto, della Città Vecchia e del Borgo.
   misure: sezione «Aspetto illustrato (T12c): sistema visivo». Vale sopra le sezioni di
   T12 dove dicono cose diverse (tavolozza, luce, mare, livelli).
 
+## Nuovo gioco (`apps/citta`, tappa 1)
+
+- **Mappa:** la stessa del gioco attuale, dal pacchetto comune `packages/city-map`. Si scarica a
+  parte. Se il disegno è troppo lento anche al livello basso, la partita continua (`onSlow`).
+- **Grafica sospesa dal browser:** quando riparte, la mappa ridisegna le ombre, altrimenti la città
+  resterebbe scura. Se non riparte entro 5 secondi con la pagina visibile, la partita si salva e
+  appare un messaggio con «Riprova».
+- **Immagine di caricamento:** `apps/citta/public/caricamento.webp` (1600 × 720, al massimo
+  200 kB). È una fotografia della nostra mappa, fatta con `pnpm --filter @taranto2127/citta
+  immagini` sul gioco già costruito: lo stabilimento, i parchi minerali, i Tamburi, i due mari e
+  la Città Vecchia. Il riquadro con il nome sta in basso a sinistra, sul mare. Da approvare da
+  Michele.
+- **Limite noto:** i contorni dei quartieri sono approssimativi (i Tamburi hanno 6 punti), quindi
+  toccare alcune zone non apre nessuna scheda. Tutti i luoghi si raggiungono da «Luoghi» nel
+  menu. I contorni veri arrivano nella tappa 3.
+
 ## Disposizione
 
 - In alto: anno ed epoca, le tre casse (un tocco apre il bilancio), capacità degli

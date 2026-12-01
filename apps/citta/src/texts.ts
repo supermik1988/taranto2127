@@ -27,6 +27,25 @@ export const T = {
   close: 'Chiudi',
   cancel: 'Annulla',
   openMenu: 'Apri il menu',
+  mapLabel: 'Mappa di Taranto: la zona dei Tamburi e dello stabilimento',
+  attribution: '© OpenStreetMap contributors',
+  loading: {
+    bar: 'Caricamento',
+    start: 'Inizia',
+    resume: (year: number) => `Continua dal ${year}`,
+  },
+  mapFailure: {
+    title: 'Non riesco a mostrare la mappa',
+    body: 'Controlla la connessione e riprova. Se hai già una partita salvata, la ritrovi.',
+    reason: 'Motivo:',
+    retry: 'Riprova',
+    lost: 'il browser ha sospeso la grafica e non l’ha riattivata',
+  },
+  places: {
+    title: 'Luoghi',
+    lots: 'Lo stabilimento',
+    districts: 'I quartieri',
+  },
   failure: {
     title: 'Il gioco non è riuscito a partire',
     body: 'Qualcosa si è rotto in questo browser. Non è colpa tua: puoi riprovare, oppure ripartire da zero cancellando la partita salvata in questo browser.',

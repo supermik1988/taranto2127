@@ -7,8 +7,10 @@ import { memoryStorage, sampleSave } from '../test-support.js';
 import { T } from '../texts.js';
 import { DilemmaWindow } from './DilemmaWindow.js';
 import { EndWindow } from './EndWindow.js';
+import { LoadingScreen, MapFailure } from './LoadingScreen.js';
 import { Menu } from './Menu.js';
 import { NoticeBar } from './NoticeBar.js';
+import { PlaceCard, PlaceList, placesOf } from './Places.js';
 import { SpeedControls } from './SpeedControls.js';
 import { TopBar } from './TopBar.js';
 
@@ -103,7 +105,7 @@ describe('fine e avvisi', () => {
 });
 
 describe('menu', () => {
-  const props = { titleId: 't', onClose: noop, onExport: noop, onImportFile: noop, onDownloadAside: noop, onNewGame: noop, message: null };
+  const props = { titleId: 't', onClose: noop, onExport: noop, onImportFile: noop, onDownloadAside: noop, onNewGame: noop, onPlaces: noop, message: null };
 
   it('offre le partite messe da parte e lo schermo intero solo quando ci sono', () => {
     const without = renderToStaticMarkup(<Menu {...props} hasAside={false} onFullscreen={null} />);
@@ -118,5 +120,44 @@ describe('menu', () => {
     const out = renderToStaticMarkup(<Menu {...props} hasAside={false} onFullscreen={null} />);
     expect(out).toContain('OpenStreetMap');
     expect(out).toContain('https://www.openstreetmap.org/copyright');
+  });
+});
+
+describe('caricamento', () => {
+  it('mentre carica mostra la barra e nessun pulsante', () => {
+    const out = renderToStaticMarkup(<LoadingScreen progress={45} resumeYear={null} onStart={noop} />);
+    expect(out).toContain('role="progressbar"');
+    expect(out).toContain('aria-valuenow="45"');
+    expect(out).toContain(T.title);
+    expect(out).not.toContain('<button');
+  });
+
+  it('alla fine offre di iniziare o di continuare dall’anno giusto', () => {
+    expect(renderToStaticMarkup(<LoadingScreen progress={100} resumeYear={null} onStart={noop} />)).toContain('Inizia');
+    expect(renderToStaticMarkup(<LoadingScreen progress={100} resumeYear={2041} onStart={noop} />)).toContain('Continua dal 2041');
+  });
+
+  it('se la mappa non si può mostrare dice perché e fa riprovare', () => {
+    const out = renderToStaticMarkup(<MapFailure reason="motivo di prova" />);
+    expect(out).toContain(T.mapFailure.title);
+    expect(out).toContain('motivo di prova');
+    expect(out).toContain(T.mapFailure.retry);
+  });
+});
+
+describe('luoghi', () => {
+  it('l’elenco contiene tutti i lotti e tutti i quartieri', () => {
+    const places = placesOf(content);
+    expect(places.map((p) => p.id).sort()).toEqual([...Object.keys(content.texts.plantLots), ...Object.keys(content.texts.districts)].sort());
+    const out = renderToStaticMarkup(<PlaceList places={places} titleId="t" onSelect={noop} onClose={noop} />);
+    for (const place of places) expect(out).toContain(place.name);
+  });
+
+  it('la scheda mostra nome e descrizione e si può chiudere', () => {
+    const place = placesOf(content)[0]!;
+    const out = renderToStaticMarkup(<PlaceCard place={place} titleId="t" onClose={noop} />);
+    expect(out).toContain(place.name);
+    expect(out).toContain(place.description.slice(0, 20));
+    expect(out).toContain(`aria-label="${T.close}"`);
   });
 });

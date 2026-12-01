@@ -97,6 +97,8 @@ export interface CittaOptions {
   labels: HTMLElement;
   onSelect: (kind: 'district' | 'lot', id: string) => void;
   onFallback?: (motivo: string) => void;
+  /** Il disegno è troppo lento anche al livello basso, ma continua. Se manca, si chiama onFallback. */
+  onSlow?: (motivo: string) => void;
   onLivello?: (livello: Livello, scelta: Scelta, motivo: string) => void;
   /** Rettangolo della tela libero dai comandi che la coprono, in pixel della tela (T12e); null = tutta. */
   areaLibera?: () => Area | null;
@@ -172,7 +174,7 @@ function materialiAFasce(radice: THREE.Object3D, cache: Map<THREE.Material, THRE
 }
 const RIEMPITIVO = new Set(['cespugli', 'alberi-ulivo']);
 
-export function createCitta({ canvas, labels, onSelect, onFallback, onLivello, scelta = 'auto', areaLibera, simulateFailure = false }: CittaOptions): CittaApi {
+export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onLivello, scelta = 'auto', areaLibera, simulateFailure = false }: CittaOptions): CittaApi {
   const aFasce = new Map<THREE.Material, THREE.Material>();
   const contorni: THREE.LineSegments[] = [];
   // Stencil: il mare segna i suoi pixel, i fondi del terreno li saltano (suolo.ts).
@@ -439,6 +441,13 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onLivello, s
   canvas.addEventListener('wheel', onWheel, { passive: false });
   const onVisibility = () => regolatore.ricomincia();
   document.addEventListener('visibilitychange', onVisibility);
+  // Quando il browser sospende e riattiva la grafica (telefono in secondo piano), la mappa
+  // d'ombra è vuota: senza ridisegnarla, tutta la città resterebbe in ombra.
+  const onRestored = () => {
+    renderer.shadowMap.needsUpdate = true;
+    regolatore.ricomincia();
+  };
+  canvas.addEventListener('webglcontextrestored', onRestored);
 
   // ---------- Etichette dello strato ----------
   let layerLabels: { el: HTMLElement; point: THREE.Vector3 }[] = [];
@@ -516,7 +525,7 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onLivello, s
       if (evento?.tipo === 'livello') {
         applicaLivello(evento.livello);
         onLivello?.(evento.livello, regolatore.sceltaOra, evento.motivo);
-      } else if (evento?.tipo === 'riserva') onFallback?.(evento.motivo);
+      } else if (evento?.tipo === 'riserva') (onSlow ?? onFallback)?.(evento.motivo);
     }
   };
   raf = requestAnimationFrame(loop);
@@ -851,6 +860,7 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onLivello, s
       canvas.removeEventListener('pointercancel', onUp);
       canvas.removeEventListener('wheel', onWheel);
       document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         m.geometry?.dispose();

@@ -111,7 +111,7 @@ function LayerFrame({ layer, isTop, onDismiss, children }: { layer: Layer; isTop
   return (
     <div
       ref={frame}
-      className="layer"
+      className={`layer layer-${layer.id}`}
       onClickCapture={guard}
       onClick={(e) => {
         if (layer.dismissible && e.target === e.currentTarget) onDismiss();

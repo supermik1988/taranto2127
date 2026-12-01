@@ -11,6 +11,7 @@ export function Menu({
   onImportFile,
   onDownloadAside,
   onNewGame,
+  onPlaces,
   onFullscreen,
 }: {
   titleId: string;
@@ -22,6 +23,7 @@ export function Menu({
   onImportFile: (file: File) => void;
   onDownloadAside: () => void;
   onNewGame: () => void;
+  onPlaces: () => void;
   /** null dove il browser non permette lo schermo intero. */
   onFullscreen: (() => void) | null;
 }) {
@@ -35,6 +37,9 @@ export function Menu({
         </p>
       )}
       <div className="menu-actions">
+        <button type="button" onClick={onPlaces} data-testid="luoghi">
+          {T.places.title}
+        </button>
         <button type="button" onClick={onExport} data-testid="esporta">
           {T.menu.export}
         </button>

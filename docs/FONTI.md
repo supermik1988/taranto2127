@@ -14,6 +14,12 @@ ciò che sta qui deve essere compatibile.
 
 Il gioco non scarica nulla da OpenStreetMap durante la partita.
 
+## Immagini
+
+| Che cosa | Dove | Origine | Licenza | Note |
+| --- | --- | --- | --- | --- |
+| Immagine di caricamento del nuovo gioco | `apps/citta/public/caricamento.webp` | Fotografia della nostra mappa, fatta da `apps/citta/scripts/immagini.ts`; nessun servizio esterno e nessuna immagine generata con l'intelligenza artificiale | Come i contenuti (CC BY-SA 4.0) | Mostra dati © OpenStreetMap contributors (ODbL 1.0); l'attribuzione è sulla mappa e nel menu |
+
 ## Librerie
 
 | Libreria | Versione | Uso | Licenza |
