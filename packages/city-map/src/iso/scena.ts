@@ -98,6 +98,8 @@ export interface CittaOptions {
   onSelect: (kind: 'district' | 'lot', id: string) => void;
   onFallback?: (motivo: string) => void;
   /** Il disegno è troppo lento anche al livello basso, ma continua. Se manca, si chiama onFallback. */
+  /** Un tocco sulla mappa che non ha preso nessun luogo. */
+  onTapEmpty?: () => void;
   onSlow?: (motivo: string) => void;
   onLivello?: (livello: Livello, scelta: Scelta, motivo: string) => void;
   /** Rettangolo della tela libero dai comandi che la coprono, in pixel della tela (T12e); null = tutta. */
@@ -174,7 +176,7 @@ function materialiAFasce(radice: THREE.Object3D, cache: Map<THREE.Material, THRE
 }
 const RIEMPITIVO = new Set(['cespugli', 'alberi-ulivo']);
 
-export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onLivello, scelta = 'auto', areaLibera, simulateFailure = false }: CittaOptions): CittaApi {
+export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTapEmpty, onLivello, scelta = 'auto', areaLibera, simulateFailure = false }: CittaOptions): CittaApi {
   const aFasce = new Map<THREE.Material, THREE.Material>();
   const contorni: THREE.LineSegments[] = [];
   // Stencil: il mare segna i suoi pixel, i fondi del terreno li saltano (suolo.ts).
@@ -428,6 +430,7 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onLi
     raycaster.setFromCamera(ndc, camera);
     const hit = raycaster.intersectObjects(lotHits, false)[0] ?? raycaster.intersectObjects(districtHits, false)[0];
     if (hit !== undefined) onSelect(hit.object.userData['kind'] as 'district' | 'lot', hit.object.userData['id'] as string);
+    else onTapEmpty?.();
   };
   const onWheel = (e: WheelEvent) => {
     e.preventDefault();

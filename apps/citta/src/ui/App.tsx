@@ -52,7 +52,7 @@ export function App({ session, content }: { session: Session; content: LoadedCon
   const [menuMessage, setMenuMessage] = useState<string | null>(null);
   const [newerFailed, setNewerFailed] = useState(false);
 
-  useEffect(markStarted, []);
+  useEffect(() => markStarted(), []);
 
   // ---------- Caricamento e mappa ----------
   const [steps, setSteps] = useState<ReadonlySet<LoadStep>>(() => new Set<LoadStep>(['code']));
@@ -114,12 +114,14 @@ export function App({ session, content }: { session: Session; content: LoadedCon
 
   const onSelect = useCallback((id: string) => {
     setPlaceId(id);
-    setStack((s) => openLayer(s, { id: 'place', dismissible: true, openedAt: performance.now() }));
+    setStack((s) => openLayer(s, { id: 'place', dismissible: true, openedAt: performance.now(), modal: false }));
   }, []);
+  /** Toccare la mappa fuori dai luoghi chiude la scheda, come toccare fuori da una finestra. */
+  const onTapEmpty = useCallback(() => setStack((s) => s.filter((l) => l.id !== 'place')), []);
   /** Dall'elenco: si chiude il menu e, se il luogo è sulla mappa, la mappa lo inquadra. */
   const showPlace = (id: string) => {
     setPlaceId(id);
-    setStack([{ id: 'place', dismissible: true, openedAt: performance.now() }]);
+    setStack([{ id: 'place', dismissible: true, openedAt: performance.now(), modal: false }]);
     map.current?.focus(id);
   };
 
@@ -152,12 +154,15 @@ export function App({ session, content }: { session: Session; content: LoadedCon
         return (
           <Menu
             titleId={titleId}
-            hasAside={view.hasAside}
+            asides={view.asides}
             message={menuMessage}
             onClose={close}
             onExport={() => downloadText(`taranto2127-${yearOfTurn(state.turn)}.json`, session.exportText())}
             onImportFile={(file) => void readFile(file)}
-            onDownloadAside={() => session.asideTexts().forEach((text, i) => downloadText(`taranto2127-da-parte-${i + 1}.json`, text))}
+            onDownloadAside={(kind) => {
+              const text = session.asideText(kind);
+              if (text !== null) downloadText(kind === 'newer' ? 'taranto2127-partita-piu-nuova.json' : 'taranto2127-partita-rovinata.json', text);
+            }}
             onNewGame={() => open('confirm-new')}
             onPlaces={() => open('places')}
             onFullscreen={fullscreenAction()}
@@ -236,7 +241,7 @@ export function App({ session, content }: { session: Session; content: LoadedCon
       <LayerHost layers={layers} blocked={portrait} onDismiss={close} render={render}>
         <div ref={covered} className="layer-base">
           <main className="stage">
-            <CityMap state={state} controls={map} onStep={onStep} onFailure={onFailure} onSelect={onSelect} />
+            <CityMap state={state} controls={map} onStep={onStep} onFailure={onFailure} onSelect={onSelect} onTapEmpty={onTapEmpty} />
           </main>
           <TopBar view={view} secondsPerYear={content.pace.secondsPerYear} onMenu={openMenu} />
           <SpeedControls speed={clock.speed} onChange={(speed) => session.setSpeed(speed)} />

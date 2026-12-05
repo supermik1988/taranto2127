@@ -49,5 +49,6 @@ export function tick(clock: Clock, deltaMs: number, yearMs: number): { clock: Cl
   if (!isRunning(clock) || !(deltaMs > 0)) return { clock, yearClosed: false };
   const elapsedMs = clock.elapsedMs + Math.min(deltaMs, MAX_STEP_MS) * clock.speed;
   const yearClosed = elapsedMs >= yearMs;
-  return { clock: { ...clock, elapsedMs: yearClosed ? elapsedMs - yearMs : elapsedMs }, yearClosed };
+  // Il resto non arriva mai a un anno: anche con un valore fuori misura si chiude un anno alla volta.
+  return { clock: { ...clock, elapsedMs: yearClosed ? Math.min(elapsedMs - yearMs, yearMs - 1) : elapsedMs }, yearClosed };
 }

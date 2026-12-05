@@ -116,6 +116,13 @@ function shapeProblem(model: unknown, value: unknown, path: string): string | nu
   return typeof value === typeof model ? null : path;
 }
 
+/**
+ * Inizio dei problemi dovuti a contenuti che questo gioco non conosce. Gli identificativi
+ * pubblicati non si tolgono mai: se la partita è stata fatta con dati diversi dai nostri,
+ * vengono da una versione più nuova (vedi decodeSave).
+ */
+const UNKNOWN = 'sconosciuto: ';
+
 /** Perché lo stato non si può riaprire con i contenuti di oggi, o null se si può. */
 function stateProblem(value: unknown, content: LoadedContent): string | null {
   const shape = shapeProblem(createInitialState(0, content.initialContent), value, 'state');
@@ -130,14 +137,19 @@ function stateProblem(value: unknown, content: LoadedContent): string | null {
   // (pubblicati.json): questo controllo serve per i file modificati a mano o rovinati.
   const { rules, initialContent } = content;
   const lots = new Set(initialContent.plantLots.map((l) => l.id));
-  if (state.openDilemmaId !== null && !has(rules.dilemmas, state.openDilemmaId)) return `dilemma: ${String(state.openDilemmaId)}`;
-  for (const id of state.activePolicies) if (!has(rules.policies, id)) return `politica: ${String(id)}`;
-  for (const lot of state.plantLots) if (!lots.has(lot.id)) return `lotto: ${lot.id}`;
-  for (const project of state.projects) if (!has(rules.projects, project.definitionId)) return `progetto: ${String(project.definitionId)}`;
+  if (state.openDilemmaId !== null && !has(rules.dilemmas, state.openDilemmaId)) return `${UNKNOWN}dilemma ${String(state.openDilemmaId)}`;
+  for (const id of state.activePolicies) if (!has(rules.policies, id)) return `${UNKNOWN}politica ${String(id)}`;
+  for (const lot of state.plantLots) if (!lots.has(lot.id)) return `${UNKNOWN}lotto ${lot.id}`;
+  for (const project of state.projects) if (!has(rules.projects, project.definitionId)) return `${UNKNOWN}progetto ${String(project.definitionId)}`;
 
   // La prova vera: la partita può chiudere un altro anno. Si lavora su una copia, senza
   // il dilemma aperto, che fermerebbe il turno.
-  if (state.status === 'running') advanceTurn({ ...state, openDilemmaId: null }, rules);
+  // Se non ci riesce, con una partita di dati diversi il motivo più probabile è un contenuto nuovo.
+  try {
+    if (state.status === 'running') advanceTurn({ ...state, openDilemmaId: null }, rules);
+  } catch (e) {
+    return `${UNKNOWN}fine anno: ${e instanceof Error ? e.message : String(e)}`;
+  }
   return null;
 }
 
@@ -157,7 +169,8 @@ function saveProblem(data: Fields, version: number, content: LoadedContent): str
 
 /**
  * Legge una partita salvata. Non lancia mai: una partita che non si può riaprire è
- * `damaged`, una fatta con un formato più nuovo del nostro è `newer`.
+ * `damaged`; una fatta con un formato più nuovo del nostro, o con dati più nuovi che usano
+ * contenuti che non conosciamo, è `newer`.
  */
 export function decodeSave(
   text: string,
@@ -177,7 +190,12 @@ export function decodeSave(
       data = { ...migrate(data as Fields), version: v + 1 };
     }
     const problem = saveProblem(data as Fields, target, content);
-    return problem === null ? { kind: 'ok', save: data as unknown as CitySave } : { kind: 'damaged', reason: problem };
+    if (problem === null) return { kind: 'ok', save: data as unknown as CitySave };
+    // Una scheda vecchia davanti a una partita della versione nuova: non è rovinata, è più nuova.
+    // Trattarla da rovinata farebbe aprire la copia precedente e scrivere sopra i progressi.
+    const spans = (data as Fields)['spans'] as RuleSpan[];
+    if (problem.startsWith(UNKNOWN) && spans[spans.length - 1]!.dataVersion !== dataVersion(content)) return { kind: 'newer', version: target };
+    return { kind: 'damaged', reason: problem };
   } catch (e) {
     return { kind: 'damaged', reason: e instanceof Error ? e.message : String(e) };
   }
@@ -237,6 +255,10 @@ export function writeSave(store: Storage, save: CitySave, content: LoadedContent
 }
 
 /** Mette da parte una partita che non si può riaprire, così non va persa. */
-export function setAside(store: Storage, text: string, kind: 'damaged' | 'newer'): boolean {
-  return write(store, kind === 'newer' ? KEYS.asideNewer : KEYS.aside, text);
+export type AsideKind = 'newer' | 'damaged';
+
+export const asideKey = (kind: AsideKind): string => (kind === 'newer' ? KEYS.asideNewer : KEYS.aside);
+
+export function setAside(store: Storage, text: string, kind: AsideKind): boolean {
+  return write(store, asideKey(kind), text);
 }

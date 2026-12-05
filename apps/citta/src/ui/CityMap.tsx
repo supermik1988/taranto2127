@@ -38,17 +38,20 @@ export function CityMap({
   onStep,
   onFailure,
   onSelect,
+  onTapEmpty,
 }: {
   state: GameState;
   controls: MutableRefObject<MapControls | null>;
   onStep: (step: LoadStep) => void;
   onFailure: (reason: string) => void;
   onSelect: (id: string) => void;
+  /** Un tocco sulla mappa che non ha preso nessun luogo. */
+  onTapEmpty: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLDivElement>(null);
-  const callbacks = useRef({ onStep, onFailure, onSelect });
-  callbacks.current = { onStep, onFailure, onSelect };
+  const callbacks = useRef({ onStep, onFailure, onSelect, onTapEmpty });
+  callbacks.current = { onStep, onFailure, onSelect, onTapEmpty };
   const [map, setMap] = useState<{ scene: CittaApi; modules: Modules } | null>(null);
 
   useEffect(() => {
@@ -92,6 +95,7 @@ export function CityMap({
         canvas: surface,
         labels: layer,
         onSelect: (_kind, id) => callbacks.current.onSelect(id),
+        onTapEmpty: () => callbacks.current.onTapEmpty(),
         onFallback: fail,
         // Lenta ma funziona: si continua con il dettaglio minimo.
         onSlow: () => undefined,

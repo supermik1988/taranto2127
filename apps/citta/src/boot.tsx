@@ -13,9 +13,16 @@ declare const __GAME_VERSION__: string | undefined;
 /** Versione del gioco (commit e giorno): la imposta vite.config.ts. Nelle prove vale «sviluppo». */
 export const GAME_VERSION: string = typeof __GAME_VERSION__ === 'string' ? __GAME_VERSION__ : 'sviluppo';
 
-/** Il gioco è partito: la sentinella di index.html non deve più intervenire. */
-export function markStarted(): void {
-  (window as Window & { __taranto2127CittaStarted?: boolean }).__taranto2127CittaStarted = true;
+/**
+ * Il gioco è partito: la sentinella di index.html non deve più intervenire e, se con una
+ * rete lenta ha già mostrato il suo messaggio, lo si toglie: il gioco funziona.
+ */
+export function markStarted(
+  page: { getElementById(id: string): { remove(): void } | null } = document,
+  win: { __taranto2127CittaStarted?: boolean } = window as Window & { __taranto2127CittaStarted?: boolean },
+): void {
+  win.__taranto2127CittaStarted = true;
+  page.getElementById('sentinella')?.remove();
 }
 
 function startOver(): void {

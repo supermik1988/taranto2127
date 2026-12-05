@@ -1,7 +1,7 @@
 /** Aiuti per le prove: non entrano nel gioco. */
 import type { LoadedContent } from '@taranto2127/content';
 import { advanceTurn, applyAction, createInitialState } from '@taranto2127/sim';
-import { SAVE_FORMAT, SAVE_VERSION, type CitySave } from './save.js';
+import { SAVE_FORMAT, SAVE_VERSION, dataVersion, type CitySave } from './save.js';
 
 export interface MemoryStorage extends Storage {
   keys(): string[];
@@ -23,7 +23,7 @@ export function memoryStorage(initial: Record<string, string> = {}): MemoryStora
   };
 }
 
-/** Una partita vera: seme 7, un cantiere avviato, tre anni chiusi; ai dilemmi si dà la prima risposta ammessa. */
+/** Una partita vera, salvata da questa stessa versione: seme 7, un cantiere avviato, tre anni chiusi; ai dilemmi si dà la prima risposta ammessa. */
 export function sampleSave(content: LoadedContent, overrides: Partial<CitySave> = {}): CitySave {
   const { rules } = content;
   let state = createInitialState(7, content.initialContent);
@@ -40,7 +40,7 @@ export function sampleSave(content: LoadedContent, overrides: Partial<CitySave> 
     version: SAVE_VERSION,
     state,
     elapsedMs: 1200,
-    spans: [{ fromTurn: 0, fromAction: 0, gameVersion: 'prova', dataVersion: '00000000' }],
+    spans: [{ fromTurn: 0, fromAction: 0, gameVersion: 'prova', dataVersion: dataVersion(content) }],
     reactions: [],
     savedAt: '2026-11-30T20:00:00.000Z',
     ...overrides,

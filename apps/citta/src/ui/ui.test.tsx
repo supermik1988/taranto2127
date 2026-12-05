@@ -107,17 +107,20 @@ describe('fine e avvisi', () => {
 describe('menu', () => {
   const props = { titleId: 't', onClose: noop, onExport: noop, onImportFile: noop, onDownloadAside: noop, onNewGame: noop, onPlaces: noop, message: null };
 
-  it('offre le partite messe da parte e lo schermo intero solo quando ci sono', () => {
-    const without = renderToStaticMarkup(<Menu {...props} hasAside={false} onFullscreen={null} />);
-    expect(without).not.toContain(T.menu.aside);
+  it('offre lo schermo intero e le partite messe da parte solo quando ci sono, un pulsante per ciascuna', () => {
+    const without = renderToStaticMarkup(<Menu {...props} asides={[]} onFullscreen={null} />);
+    expect(without).not.toContain(T.menu.asideNewer);
+    expect(without).not.toContain(T.menu.asideDamaged);
     expect(without).not.toContain(T.menu.fullscreen);
-    const all = renderToStaticMarkup(<Menu {...props} hasAside onFullscreen={noop} />);
-    expect(all).toContain(T.menu.aside);
+    const all = renderToStaticMarkup(<Menu {...props} asides={['newer', 'damaged']} onFullscreen={noop} />);
+    expect(all).toContain(T.menu.asideNewer);
+    expect(all).toContain(T.menu.asideDamaged);
     expect(all).toContain(T.menu.fullscreen);
+    expect(renderToStaticMarkup(<Menu {...props} asides={['damaged']} onFullscreen={null} />)).not.toContain(T.menu.asideNewer);
   });
 
   it('contiene l’attribuzione di OpenStreetMap', () => {
-    const out = renderToStaticMarkup(<Menu {...props} hasAside={false} onFullscreen={null} />);
+    const out = renderToStaticMarkup(<Menu {...props} asides={[]} onFullscreen={null} />);
     expect(out).toContain('OpenStreetMap');
     expect(out).toContain('https://www.openstreetmap.org/copyright');
   });

@@ -67,3 +67,8 @@ describe('pausa e blocchi', () => {
     expect(tick(clock, 100, YEAR).clock).toBe(clock);
   });
 });
+
+it('il resto non supera mai un anno', () => {
+  const { clock } = tick(createClock(10 * YEAR), 100, YEAR);
+  expect(clock.elapsedMs).toBeLessThan(YEAR);
+});

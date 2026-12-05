@@ -163,6 +163,9 @@ describe('partite che non si possono aprire', () => {
     expect(store.getItem(KEYS.current)).toBe(raw);
     session.newGame();
     expect(session.asideTexts()).toEqual([raw]);
+    expect(session.asideText('newer')).toBe(raw);
+    expect(session.asideText('damaged')).toBeNull();
+    expect(session.getView().asides).toEqual(['newer']);
     expect(holds(session)).toEqual([]);
     expect(session.getView()).toMatchObject({ saveStatus: 'saved', hasAside: true });
     expect(saved(store).state.turn).toBe(0);
@@ -407,5 +410,48 @@ describe('interfaccia', () => {
   it('la partita nuova usa il seme ricevuto', () => {
     const state: GameState = open(memoryStorage(), { newSeed: () => 42 }).getView().state;
     expect(state).toEqual(createInitialState(42, content.initialContent));
+  });
+});
+
+describe('una scheda vecchia durante un aggiornamento', () => {
+  const newerContentText = () => {
+    const save = sampleSave(content, { spans: [{ fromTurn: 0, fromAction: 0, gameVersion: 'nuova', dataVersion: 'ffffffff' }] });
+    save.state.openDilemmaId = 'dilemma-nuovo';
+    save.state.turn = 9;
+    return JSON.stringify(save);
+  };
+
+  it('aprendo, la partita dei contenuti nuovi resta intatta e la scheda chiede di ricaricare', () => {
+    const raw = newerContentText();
+    const store = memoryStorage({ [KEYS.current]: raw, [KEYS.previous]: JSON.stringify(sampleSave(content)) });
+    const session = play(store);
+    expect(holds(session)).toContain('newer-save');
+    closeYear(session);
+    session.saveNow();
+    expect(store.getItem(KEYS.current)).toBe(raw);
+  });
+
+  it('«Continua qui» non scrive una partita vecchia sopra quella dei contenuti nuovi', () => {
+    const store = memoryStorage();
+    const session = play(store);
+    store.setItem(KEYS.previous, JSON.stringify(sampleSave(content)));
+    const raw = newerContentText();
+    store.setItem(KEYS.current, raw);
+    session.onStorage(KEYS.current);
+    session.continueHere();
+    expect(holds(session)).toContain('newer-save');
+    session.saveNow();
+    expect(store.getItem(KEYS.current)).toBe(raw);
+  });
+});
+
+describe('tempo trascorso fuori misura', () => {
+  it('una partita con più di un anno già trascorso non fa correre gli anni', () => {
+    const store = memoryStorage({ [KEYS.current]: JSON.stringify(sampleSave(content, { elapsedMs: 1e9 })) });
+    const session = play(store);
+    const start = session.getView().state.turn;
+    for (let i = 0; i < 20; i++) session.tick(16);
+    expect(session.getView().state.turn - start).toBeLessThanOrEqual(1);
+    expect(session.getView().clock.elapsedMs).toBeLessThan(content.pace.secondsPerYear * 1000);
   });
 });

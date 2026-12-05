@@ -1,10 +1,11 @@
 import { useRef } from 'react';
+import type { AsideKind } from '../save.js';
 import { T } from '../texts.js';
 import { LayerTitle } from './layers.js';
 
 export function Menu({
   titleId,
-  hasAside,
+  asides,
   message,
   onClose,
   onExport,
@@ -15,13 +16,14 @@ export function Menu({
   onFullscreen,
 }: {
   titleId: string;
-  hasAside: boolean;
+  /** Le partite messe da parte: una riga e un file per ciascuna. */
+  asides: readonly AsideKind[];
   /** L'esito di un file che non si è potuto aprire. */
   message: string | null;
   onClose: () => void;
   onExport: () => void;
   onImportFile: (file: File) => void;
-  onDownloadAside: () => void;
+  onDownloadAside: (kind: AsideKind) => void;
   onNewGame: () => void;
   onPlaces: () => void;
   /** null dove il browser non permette lo schermo intero. */
@@ -58,11 +60,11 @@ export function Menu({
           }}
           data-testid="importa-file"
         />
-        {hasAside && (
-          <button type="button" onClick={onDownloadAside} data-testid="scarica-da-parte">
-            {T.menu.aside}
+        {asides.map((kind) => (
+          <button key={kind} type="button" onClick={() => onDownloadAside(kind)} data-testid={`scarica-da-parte-${kind}`}>
+            {kind === 'newer' ? T.menu.asideNewer : T.menu.asideDamaged}
           </button>
-        )}
+        ))}
         {onFullscreen !== null && (
           <button type="button" onClick={onFullscreen} data-testid="schermo-intero">
             {T.menu.fullscreen}

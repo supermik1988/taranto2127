@@ -295,3 +295,29 @@ describe('tratti di regole', () => {
     expect(dataVersion({ ...content, texts: { ...content.texts, projects: {} } })).toBe(base);
   });
 });
+
+describe('partita di una versione più nuova dei contenuti', () => {
+  /** Una partita salvata da un gioco con dati diversi dai nostri, che usa un dilemma che noi non conosciamo. */
+  const fromNewerContent = (dataVersion = 'ffffffff') => {
+    const save = sample({ spans: [{ fromTurn: 0, fromAction: 0, gameVersion: 'nuova', dataVersion }] });
+    save.state.openDilemmaId = 'dilemma-nuovo';
+    return save;
+  };
+
+  it('se usa contenuti che non conosciamo ed è fatta con dati diversi, è più nuova, non rovinata', () => {
+    expect(decode(fromNewerContent())).toEqual({ kind: 'newer', version: SAVE_VERSION });
+  });
+
+  it('con i nostri stessi dati, un contenuto sconosciuto vuol dire file rovinato', () => {
+    expect(decode(fromNewerContent(dataVersion(content))).kind).toBe('damaged');
+  });
+
+  it('non si apre la copia precedente al suo posto e non si scrive sopra', () => {
+    const raw = text(fromNewerContent());
+    const previous = text(sample());
+    const store = memoryStorage({ [KEYS.current]: raw, [KEYS.previous]: previous });
+    expect(loadSave(store, content)).toEqual({ kind: 'newer', version: SAVE_VERSION });
+    expect(writeSave(store, sample({ elapsedMs: 5 }), content)).toBe(false);
+    expect(store.getItem(KEYS.current)).toBe(raw);
+  });
+});

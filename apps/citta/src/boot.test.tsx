@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ErrorBoundary, FailureMessage, GAME_VERSION, STORAGE_PREFIX, clearGameData } from './boot.js';
+import { ErrorBoundary, FailureMessage, GAME_VERSION, STORAGE_PREFIX, clearGameData, markStarted } from './boot.js';
 import { memoryStorage } from './test-support.js';
 import { T } from './texts.js';
 
@@ -60,4 +60,13 @@ describe('messaggio di guasto', () => {
 
 it('nelle prove la versione del gioco è «sviluppo»', () => {
   expect(GAME_VERSION).toBe('sviluppo');
+});
+
+it('quando il gioco parte toglie il messaggio della sentinella, se era già comparso', () => {
+  const removed: string[] = [];
+  const page = { getElementById: (id: string) => (id === 'sentinella' ? { remove: () => void removed.push(id) } : null) };
+  const win: { __taranto2127CittaStarted?: boolean } = {};
+  markStarted(page, win);
+  expect(removed).toEqual(['sentinella']);
+  expect(win.__taranto2127CittaStarted).toBe(true);
 });

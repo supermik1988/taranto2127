@@ -18,8 +18,10 @@ import {
   writeSave,
   type CitySave,
   type Decoded,
+  type AsideKind,
   type RuleSpan,
 } from './save.js';
+import { asideKey } from './save.js';
 
 export type Notice = 'save-failed' | 'recovered-previous' | 'damaged-aside' | 'turn-failed';
 export type SaveStatus = 'saved' | 'failed' | 'off';
@@ -34,6 +36,8 @@ export interface SessionView {
   resumed: boolean;
   /** true se c'è almeno una partita messa da parte. */
   hasAside: boolean;
+  /** Quali partite sono messe da parte. */
+  asides: AsideKind[];
 }
 
 export interface SessionDeps {
@@ -182,6 +186,11 @@ export class Session {
     return [this.read(KEYS.asideNewer), this.read(KEYS.aside)].filter((t): t is string => t !== null);
   }
 
+  /** La partita messa da parte di un tipo, o null. */
+  asideText(kind: AsideKind): string | null {
+    return this.read(asideKey(kind));
+  }
+
   // ---------- Altre schede ----------
 
   /** Un'altra scheda ha cambiato l'archivio (evento `storage`); key null vuol dire che l'ha svuotato. */
@@ -251,7 +260,9 @@ export class Session {
   private adopt(save: CitySave): void {
     this.state = save.state;
     this.startSpans(save.spans);
-    this.clock = { ...this.clock, elapsedMs: save.elapsedMs };
+    // Un file modificato, o un anno accorciato da un aggiornamento: si riparte entro l'anno.
+    const yearMs = this.deps.content.pace.secondsPerYear * 1000;
+    this.clock = { ...this.clock, elapsedMs: Math.min(save.elapsedMs, yearMs - 1) };
     this.resumed = true;
     this.syncHolds();
   }
@@ -363,13 +374,16 @@ export class Session {
       saveStatus: this.saveStatus,
       resumed: this.resumed,
       hasAside: this.asideTexts().length > 0,
+      asides: (['newer', 'damaged'] as const).filter((kind) => this.asideText(kind) !== null),
     };
   }
 
   private publish(): void {
     const next = this.buildView();
     const keys = Object.keys(next) as (keyof SessionView)[];
-    if (keys.every((key) => next[key] === this.view[key])) return;
+    const same = (key: keyof SessionView) => (key === 'asides' ? next.asides.join() === this.view.asides.join() : next[key] === this.view[key]);
+    if (keys.every(same)) return;
+    if (next.asides.join() === this.view.asides.join()) next.asides = this.view.asides;
     this.view = next;
     for (const listener of [...this.listeners]) listener();
   }

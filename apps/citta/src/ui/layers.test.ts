@@ -1,7 +1,7 @@
 /** Finestre a pila, tocco che non passa attraverso, tasto Indietro che non esce dal gioco. */
 import { describe, expect, it } from 'vitest';
 import { BackGuard } from './back-guard.js';
-import { acceptsTap, closeTop, openLayer, requiredLayer, type Layer } from './layers.js';
+import { acceptsTap, closeTop, isModal, openLayer, requiredLayer, type Layer } from './layers.js';
 
 const L = (id: string, dismissible = true, openedAt = 0): Layer => ({ id, dismissible, openedAt });
 
@@ -82,5 +82,14 @@ describe('tasto Indietro', () => {
     expect(guard.popped()).toBe(false);
     expect(history.log).toEqual(['push', 'back', 'push']);
     expect(guard.popped()).toBe(true);
+  });
+});
+
+describe('finestre che non bloccano', () => {
+  it('la pagina sotto resta usabile solo se tutte le finestre aperte lo permettono', () => {
+    expect(isModal([])).toBe(false);
+    expect(isModal([{ ...L('place'), modal: false }])).toBe(false);
+    expect(isModal([L('menu')])).toBe(true);
+    expect(isModal([L('dilemma', false), { ...L('place'), modal: false }])).toBe(true);
   });
 });

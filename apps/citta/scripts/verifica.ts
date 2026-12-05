@@ -241,10 +241,22 @@ async function checkMap(browser: Browser, url: string): Promise<void> {
   check('un tocco vero su un lotto apre la sua scheda, e il clic che segue non la chiude', opened && (await page.locator(id('luogo')).isVisible()));
   await page.screenshot({ path: `${shots}luogo-640.png` });
   await page.waitForTimeout(500);
+  // Con la scheda aperta il tempo scorre: la pausa deve restare raggiungibile, e la scheda resta.
+  await page.locator(id('velocita-1')).tap();
+  await page.locator(id('velocita-0')).tap();
+  check('con la scheda aperta i comandi del tempo funzionano', (await page.locator(id('velocita-0')).getAttribute('aria-pressed')) === 'true' && (await page.locator(id('luogo')).isVisible()));
   await page.locator(`${id('luogo')} ${id('chiudi')}`).tap();
   const byX = await gone(page, 'luogo');
+  /** Un tocco su un punto della mappa dove non c'è nessun luogo: la prima posizione libera di un elenco. */
+  const tapOutside = async () => {
+    for (const [x, y] of [[40, 250], [600, 250], [40, 90], [600, 90]] as const) {
+      await page.touchscreen.tap(x, y);
+      if (await gone(page, 'luogo')) return;
+      await page.waitForTimeout(600);
+    }
+  };
   const closers: [string, () => Promise<unknown>][] = [
-    ['tocco fuori', () => page.touchscreen.tap(560, 70)],
+    ['tocco fuori', tapOutside],
     ['Esc', () => page.keyboard.press('Escape')],
     ['Indietro', () => page.goBack()],
   ];
@@ -335,7 +347,7 @@ async function checkSaves(browser: Browser, url: string): Promise<void> {
   }
   // Partita di una versione futura.
   {
-    const context = await browser.newContext(PHONE);
+    const context = await browser.newContext({ ...PHONE, acceptDownloads: true });
     const newer = JSON.stringify({ format: 'taranto2127-citta', version: 99 });
     await seedStorage(context, { [KEY]: newer });
     const page = await context.newPage();
@@ -348,6 +360,11 @@ async function checkSaves(browser: Browser, url: string): Promise<void> {
     await page.waitForTimeout(600);
     await page.locator(id('conferma')).tap();
     check('«Nuova partita» la mette da parte e riprende a salvare', (await gone(page, 'partita-futura')) && (await stored(page, `${KEY}:futura`)) === newer && JSON.parse((await stored(page))!).format === 'taranto2127-citta');
+    await page.waitForTimeout(600);
+    await page.locator(id('apri-menu')).tap();
+    await page.waitForTimeout(600);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator(id('scarica-da-parte-newer')).tap()]);
+    check('la partita più nuova messa da parte si scarica da sola, con un nome che dice cos’è', download.suggestedFilename() === 'taranto2127-partita-piu-nuova.json' && readFileSync((await download.path())!, 'utf8') === newer);
     await context.close();
   }
   // Due schede dello stesso browser.
@@ -407,6 +424,21 @@ async function checkFailures(browser: Browser, url: string): Promise<void> {
   await page.waitForTimeout(10_500);
   check('codice della mappa non scaricabile: messaggio con «Riprova», non una pagina bianca, e niente altro sopra', (await page.locator(id('mappa-riprova')).isVisible()) && (await page.locator(id('messaggio-guasto')).count()) === 0);
   await page.close();
+
+  // Rete lenta: il codice arriva dopo 11 secondi. La sentinella avvisa, poi il gioco parte e l'avviso sparisce.
+  const slow = await browser.newPage({ viewport: { width: 640, height: 300 } });
+  await slow.route('**/anteprima/assets/index-*.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 11_000));
+    await route.continue();
+  });
+  await slow.goto(url);
+  const warned = await slow.waitForSelector(id('messaggio-guasto'), { timeout: 15_000 }).then(
+    () => true,
+    () => false,
+  );
+  await slow.waitForSelector(id('inizia'), { timeout: 90_000 });
+  check('rete lenta: l’avviso dei 10 secondi sparisce quando il gioco parte', warned && (await slow.locator(id('messaggio-guasto')).count()) === 0);
+  await slow.close();
 
   // Luce uguale dopo che il browser sospende e riattiva la grafica.
   const desk = await browser.newPage({ viewport: { width: 1280, height: 720 } });

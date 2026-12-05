@@ -1222,3 +1222,17 @@ ciascuna fase.
   `pnpm test:lungo` e verifica nel browser verdi; almeno tre prove inverse descritte. **Michele
   approva testi e schermate prima dell'unione.**
 - **Regole:** come sempre.
+
+---
+
+## C1 — Ombre dopo la riattivazione della grafica (correzione al gioco attuale)
+
+- **Approvata da Michele il 5 dicembre 2026**, dentro la tappa 1 del nuovo gioco (ramo `tappa1/fondamenta`).
+- **Problema:** quando il browser sospende e riattiva la grafica (telefono in secondo piano), la
+  mappa d'ombra resta vuota e tutta la città appare in ombra: la luce media scende da 150,8 a 101,4.
+- **Correzione:** `packages/city-map/src/iso/scena.ts` ridisegna le ombre all'evento
+  `webglcontextrestored` e fa ripartire la misura della fluidità. Vale per i due giochi, perché la
+  mappa è comune.
+- **Prove:** `lavoro/prova-luce.mjs` prima della correzione (NO, 150,8 → 101,4) e dopo (OK,
+  150,8 → 150,8); nella verifica del nuovo gioco il controllo «grafica sospesa e riattivata: si
+  continua, con la stessa luce».

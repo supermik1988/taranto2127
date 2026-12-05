@@ -13,6 +13,8 @@ export interface Layer {
   dismissible: boolean;
   /** Quando si è aperta, in millisecondi (performance.now()). */
   openedAt: number;
+  /** false: la finestra lascia usare il resto della pagina (per esempio la scheda di un luogo). */
+  modal?: boolean;
 }
 
 /**
@@ -28,6 +30,11 @@ export function openLayer(stack: Layer[], layer: Layer): Layer[] {
 export function closeTop(stack: Layer[]): Layer[] {
   const top = stack[stack.length - 1];
   return top !== undefined && top.dismissible ? stack.slice(0, -1) : stack;
+}
+
+/** true se almeno una finestra aperta blocca il resto della pagina. */
+export function isModal(stack: readonly Layer[]): boolean {
+  return stack.some((l) => l.modal !== false);
 }
 
 export function acceptsTap(layer: Layer, now: number): boolean {
@@ -111,14 +118,14 @@ function LayerFrame({ layer, isTop, onDismiss, children }: { layer: Layer; isTop
   return (
     <div
       ref={frame}
-      className={`layer layer-${layer.id}`}
+      className={`layer layer-${layer.id}${layer.modal === false ? ' layer-free' : ''}`}
       onClickCapture={guard}
       onClick={(e) => {
         if (layer.dismissible && e.target === e.currentTarget) onDismiss();
       }}
       data-testid={`finestra-${layer.id}`}
     >
-      <div ref={panel} className="layer-panel" role="dialog" aria-modal="true" aria-labelledby={titleIdOf(layer.id)} tabIndex={-1} onKeyDown={trapFocus}>
+      <div ref={panel} className="layer-panel" role="dialog" aria-modal={layer.modal !== false} aria-labelledby={titleIdOf(layer.id)} tabIndex={-1} onKeyDown={layer.modal === false ? undefined : trapFocus}>
         {children}
       </div>
     </div>
@@ -142,11 +149,12 @@ export function LayerHost({
 }) {
   const base = useRef<HTMLDivElement>(null);
   const open = layers.length > 0;
+  const modal = isModal(layers);
   const top = layers[layers.length - 1];
 
   useLayoutEffect(() => {
-    base.current?.toggleAttribute('inert', open || blocked);
-  }, [open, blocked]);
+    base.current?.toggleAttribute('inert', modal || blocked);
+  }, [modal, blocked]);
 
   const current = useRef({ top, blocked, onDismiss });
   current.current = { top, blocked, onDismiss };

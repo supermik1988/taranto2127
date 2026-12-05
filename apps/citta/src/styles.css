@@ -428,10 +428,18 @@ svg {
   font-size: 15px;
 }
 
-/* La scheda di un luogo lascia vedere la mappa. */
+/* La scheda di un luogo lascia vedere e usare la mappa e i comandi: solo il pannello riceve i tocchi. */
 .layer-place {
   place-items: end start;
   background: transparent;
+}
+
+.layer-free {
+  pointer-events: none;
+}
+
+.layer-free .layer-panel {
+  pointer-events: auto;
 }
 
 .layer-place .layer-panel {
