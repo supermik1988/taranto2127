@@ -56,3 +56,42 @@ try {
   await browser.close();
   await server.close();
 }
+
+// ---------- Icone: disegnate dal codice, con il rosso e il blu della città, senza stemmi ----------
+const iconBrowser = await chromium.launch({ channel: 'msedge' });
+try {
+  const page = await iconBrowser.newPage();
+  for (const size of [192, 512]) {
+    const data = await page.evaluate((s) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = s;
+      canvas.height = s;
+      const g = canvas.getContext('2d')!;
+      g.fillStyle = '#b3262f';
+      g.fillRect(0, 0, s / 2, s);
+      g.fillStyle = '#1c5c9c';
+      g.fillRect(s / 2, 0, s / 2, s);
+      // Una città stilizzata: tre case bianche su una linea di costa.
+      g.fillStyle = '#ffffff';
+      const u = s / 16;
+      for (const [x, w, h] of [[3, 3, 6], [6.5, 3, 8], [10, 3, 5]] as const) {
+        g.fillStyle = '#ffffff';
+        g.fillRect(x * u, (12 - h) * u, w * u, h * u);
+        // Finestre a due colonne, del colore dello sfondo: così si leggono come case, non come barre.
+        for (let row = 12 - h + 1; row <= 10; row += 1.6) {
+          for (const col of [0.55, 1.75]) {
+            g.fillStyle = (x + col) * u < s / 2 ? '#b3262f' : '#1c5c9c';
+            g.fillRect((x + col) * u, row * u, 0.7 * u, 0.8 * u);
+          }
+        }
+      }
+      g.fillStyle = '#ffffff';
+      g.fillRect(2 * u, 12 * u, 12 * u, 0.8 * u);
+      return canvas.toDataURL('image/png');
+    }, size);
+    writeFileSync(`${app}public/icona-${size}.png`, Buffer.from(data.slice(data.indexOf(',') + 1), 'base64'));
+    console.log(`icona-${size}.png`);
+  }
+} finally {
+  await iconBrowser.close();
+}

@@ -11,6 +11,8 @@ import { downloadText, fullscreenAction } from './device.js';
 import { EndWindow } from './EndWindow.js';
 import { LayerHost, LayerTitle, closeTop, openLayer, requiredLayer, titleIdOf, type Layer } from './layers.js';
 import { LoadingScreen, MapFailure } from './LoadingScreen.js';
+import { MeasurePanel } from './MeasurePanel.js';
+import { wantsMeasure } from '../measure.js';
 import { Menu } from './Menu.js';
 import { NoticeBar } from './NoticeBar.js';
 import { PlaceCard, PlaceList, placesOf } from './Places.js';
@@ -67,6 +69,13 @@ export function App({ session, content }: { session: Session; content: LoadedCon
     [session],
   );
   const loading = clock.holds.includes('loading');
+  // Per il pannello di misura: quando la pagina ha offerto «Inizia».
+  const [readySeconds, setReadySeconds] = useState<number | null>(null);
+  const ready = progressOf(steps) >= 100;
+  useEffect(() => {
+    if (ready) setReadySeconds((s) => s ?? performance.now() / 1000);
+  }, [ready]);
+  const measuring = useMemo(() => wantsMeasure(window.location.search), []);
   // Sotto la schermata di caricamento la mappa e i comandi non ricevono tocchi né fuoco.
   const covered = useRef<HTMLDivElement>(null);
   useEffect(() => void covered.current?.toggleAttribute('inert', loading), [loading]);
@@ -243,6 +252,7 @@ export function App({ session, content }: { session: Session; content: LoadedCon
           <LoadingScreen progress={progressOf(steps)} resumeYear={view.resumed ? yearOfTurn(state.turn) : null} onStart={() => session.release('loading')} />
         )}
       </LayerHost>
+      {measuring && <MeasurePanel map={map} readySeconds={readySeconds} />}
       {portrait && <PortraitNotice />}
     </>
   );

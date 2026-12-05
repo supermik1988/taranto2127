@@ -1,0 +1,16 @@
+{
+  "name": "TARANTO2127 — Anteprima",
+  "short_name": "TARANTO2127",
+  "description": "Un gioco civico sul futuro di Taranto, dal 2027 al 2127.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1c5c9c",
+  "theme_color": "#17242b",
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
