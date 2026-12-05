@@ -1,0 +1,494 @@
+/**
+ * Verifica del nuovo gioco nel browser (Edge), sul gioco costruito, con il gioco attuale
+ * accanto come su GitHub Pages. Controlla misure e comandi a tre misure di schermo, il
+ * telefono girato, tocchi e gesti sulla mappa, tempo e dilemmi, salvataggi difficili,
+ * guasti, la convivenza dei due giochi e il contrasto dei testi. Salva le schermate in
+ * docs/schermate/tappa1/. Il server si chiude sempre.
+ *
+ *   pnpm --filter @taranto2127/citta verifica                (costruisce i due giochi)
+ *   pnpm --filter @taranto2127/citta verifica -- --senza-costruire
+ */
+import { execSync } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from 'playwright-core';
+import { serve } from './serve.js';
+
+const app = fileURLToPath(new URL('../', import.meta.url));
+const repo = fileURLToPath(new URL('../../../', import.meta.url));
+const shots = `${repo}docs/schermate/tappa1/`;
+const fixture = readFileSync(`${app}src/__fixtures__/partita-v1.json`, 'utf8');
+const KEY = 'taranto2127-citta:partita';
+const PHONE: BrowserContextOptions = { viewport: { width: 640, height: 300 }, hasTouch: true, isMobile: true };
+
+let failures = 0;
+function check(name: string, ok: boolean, detail = ''): void {
+  if (!ok) failures++;
+  console.log(`${ok ? 'OK  ' : 'NO  '} ${name}${detail !== '' ? ` — ${detail}` : ''}`);
+}
+
+const id = (testId: string) => `[data-testid="${testId}"]`;
+const gone = (page: Page, testId: string) =>
+  page.waitForSelector(id(testId), { state: 'detached', timeout: 5000 }).then(
+    () => true,
+    () => false,
+  );
+/** Il pezzo di anno trascorso, in percentuale, dalla barra in alto. */
+const yearPercent = async (page: Page) => Number(await page.locator(`${id('barra')} [role=progressbar]`).getAttribute('aria-valuenow'));
+const yearShown = (page: Page) => page.locator(id('anno')).innerText();
+const stored = (page: Page, key = KEY) => page.evaluate((k) => localStorage.getItem(k), key);
+
+/**
+ * Il programma che esegue questo script dà un nome alle funzioni con un aiutante, __name,
+ * che nella pagina non esiste: le funzioni passate a page.evaluate lo chiamerebbero.
+ */
+async function prepare(context: BrowserContext): Promise<void> {
+  await context.addInitScript({ content: 'window.__name = (f) => f;' });
+}
+
+/** Scrive nell'archivio del browser prima che il gioco parta, una volta sola per scheda (le ricariche non lo rifanno). */
+async function seedStorage(context: BrowserContext, entries: Record<string, string>): Promise<void> {
+  await context.addInitScript((e: Record<string, string>) => {
+    if (sessionStorage.getItem('prova-preparata') !== null) return;
+    for (const [k, v] of Object.entries(e)) localStorage.setItem(k, v);
+    sessionStorage.setItem('prova-preparata', '1');
+  }, entries);
+}
+
+/** Errori di pagina e di console di una scheda. */
+function errorsOf(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text());
+  });
+  return errors;
+}
+
+/** Apre il gioco e lo porta fino alla partita. */
+async function start(page: Page, url: string): Promise<void> {
+  await page.goto(url);
+  await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+  await page.locator(id('inizia')).click();
+  await gone(page, 'caricamento');
+}
+
+/** Un'immagine della mappa, senza i comandi, per capire se la vista è cambiata. */
+async function mapPicture(page: Page): Promise<string> {
+  const { width, height } = page.viewportSize()!;
+  return (await page.screenshot({ clip: { x: width * 0.3, y: height * 0.3, width: width * 0.4, height: height * 0.4 } })).toString('base64');
+}
+
+/** Misure dei comandi: area coperta (unione), pulsanti piccoli, testi piccoli, comandi fuori schermo, scorrimento. */
+const measureControls = (page: Page) =>
+  page.evaluate(() => {
+    const visible = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+    };
+    const hud = [...document.querySelectorAll('[data-hud]')].filter(visible).map((el) => el.getBoundingClientRect());
+    let covered = 0;
+    for (let x = 0; x < innerWidth; x += 2) for (let y = 0; y < innerHeight; y += 2) if (hud.some((b) => x >= b.left && x < b.right && y >= b.top && y < b.bottom)) covered += 4;
+    const buttons = [...document.querySelectorAll('button, a[href]')].filter(visible).map((el) => el.getBoundingClientRect());
+    const texts = [...document.querySelectorAll('body *')].filter(
+      (el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim() !== '') && el.closest('[aria-hidden=true]') === null,
+    );
+    return {
+      percent: (covered / (innerWidth * innerHeight)) * 100,
+      smallButtons: buttons.filter((b) => b.width < 44 || b.height < 44).length,
+      smallTexts: texts.filter((el) => parseFloat(getComputedStyle(el).fontSize) < 14).map((el) => el.textContent?.trim().slice(0, 20)),
+      outside: [...hud, ...buttons].filter((b) => b.left < 0 || b.top < 0 || b.right > innerWidth + 0.5 || b.bottom > innerHeight + 0.5).length,
+      scrolls: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight,
+    };
+  });
+
+/** Contrasto dei testi visibili sul colore di fondo effettivo (il primo sfondo opaco sotto di loro). */
+const contrastProblems = (page: Page) =>
+  page.evaluate(() => {
+    const rgba = (c: string) => (c.match(/[\d.]+/g) ?? ['0', '0', '0', '0']).map(Number) as [number, number, number, number?];
+    const lum = ([r, g, b]: readonly (number | undefined)[]) => {
+      const f = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);
+    };
+    const problems: string[] = [];
+    for (const el of document.querySelectorAll('body *')) {
+      const r = el.getBoundingClientRect();
+      const own = [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim() !== '');
+      if (!own || r.width === 0 || el.closest('[aria-hidden=true]') !== null || el.closest('.layer-base[inert]') !== null) continue;
+      let bg: [number, number, number, number?] | null = null;
+      for (let node: Element | null = el; node !== null; node = node.parentElement) {
+        const c = rgba(getComputedStyle(node).backgroundColor);
+        if ((c[3] ?? 1) >= 0.99) {
+          bg = c;
+          break;
+        }
+        if ((c[3] ?? 1) > 0) {
+          problems.push(`${el.textContent?.trim().slice(0, 24)}: sfondo trasparente`);
+          break;
+        }
+      }
+      if (bg === null) continue; // già segnato, oppure testo sopra la tela
+      const fg = rgba(getComputedStyle(el).color);
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x) as [number, number];
+      const ratio = (a + 0.05) / (b + 0.05);
+      if (ratio < 4.5) problems.push(`${el.textContent?.trim().slice(0, 24)}: ${ratio.toFixed(2)}`);
+    }
+    return problems;
+  });
+
+/** Due dita che si allontanano, con gli eventi di tocco veri del browser. */
+async function pinch(context: BrowserContext, page: Page): Promise<void> {
+  const cdp = await context.newCDPSession(page);
+  const { width, height } = page.viewportSize()!;
+  const [cx, cy] = [width / 2, height / 2];
+  for (let i = 0; i <= 10; i++) {
+    const d = 20 + i * 12;
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: i === 0 ? 'touchStart' : 'touchMove',
+      touchPoints: [
+        { x: cx - d, y: cy, id: 1 },
+        { x: cx + d, y: cy, id: 2 },
+      ],
+    });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+async function checkSizes(browser: Browser, url: string): Promise<void> {
+  for (const [name, options] of [
+    ['640 × 300, tocco', PHONE],
+    ['915 × 412, tocco', { ...PHONE, viewport: { width: 915, height: 412 } }],
+    ['1280 × 720, mouse', { viewport: { width: 1280, height: 720 } }],
+  ] as const) {
+    const context = await browser.newContext(options);
+    await prepare(context);
+    const page = await context.newPage();
+    const errors = errorsOf(page);
+    await start(page, url);
+    await page.waitForTimeout(1500);
+    const m = await measureControls(page);
+    check(`${name}: comandi dentro lo schermo, pulsanti da 44 px, testi da 14 px, niente scorrimento`, m.smallButtons === 0 && m.smallTexts.length === 0 && m.outside === 0 && !m.scrolls, JSON.stringify({ ...m, percent: undefined }));
+    if (name.startsWith('640')) check('640 × 300: i comandi coprono al massimo il 25%', m.percent <= 25, `${m.percent.toFixed(1)}%`);
+    const problems = await contrastProblems(page);
+    check(`${name}: contrasto dei testi almeno 4,5:1, su sfondi opachi`, problems.length === 0, problems.join(' | '));
+    await page.screenshot({ path: `${shots}partita-${options.viewport!.width}.png` });
+    await page.locator(id('apri-menu')).click();
+    await page.waitForSelector(id('menu'));
+    const inMenu = await contrastProblems(page);
+    check(`${name}: contrasto nel menu`, inMenu.length === 0, inMenu.join(' | '));
+    await page.screenshot({ path: `${shots}menu-${options.viewport!.width}.png` });
+    check(`${name}: nessun errore in console`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+}
+
+async function checkPortrait(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ ...PHONE, viewport: { width: 915, height: 412 } });
+  const page = await context.newPage();
+  await start(page, url);
+  await page.waitForFunction(() => Number(document.querySelector('[data-testid=barra] [role=progressbar]')?.getAttribute('aria-valuenow')) >= 3, undefined, { timeout: 20_000 });
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.waitForSelector(id('gira-telefono'));
+  const before = { year: await yearShown(page), percent: await yearPercent(page) };
+  await page.screenshot({ path: `${shots}verticale.png` });
+  await page.waitForTimeout(2500);
+  const during = await yearPercent(page);
+  await page.setViewportSize({ width: 915, height: 412 });
+  const back = await gone(page, 'gira-telefono');
+  check('in verticale compare l’avviso e il tempo si ferma; al ritorno anno e tempo sono quelli di prima', back && during === before.percent && (await yearShown(page)) === before.year, `${before.percent}% → ${during}%`);
+  await context.close();
+}
+
+async function checkMap(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext(PHONE);
+  const page = await context.newPage();
+  const errors = errorsOf(page);
+  await start(page, url);
+  await page.locator(id('velocita-0')).tap();
+
+  // Gesti: un dito sposta, due dita ingrandiscono.
+  let before = await mapPicture(page);
+  await page.touchscreen.tap(1, 1); // nessun effetto: angolo coperto da nessun luogo
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 320, y: 160, id: 1 }] });
+  for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 320 - i * 15, y: 160 - i * 5, id: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(800);
+  check('un dito che trascina sposta la vista', (await mapPicture(page)) !== before);
+  before = await mapPicture(page);
+  await pinch(context, page);
+  await page.waitForTimeout(800);
+  check('due dita che si allontanano ingrandiscono', (await mapPicture(page)) !== before);
+  if ((await page.locator(id('luogo')).count()) > 0) await page.keyboard.press('Escape');
+
+  // Un lotto dall'elenco: la mappa lo porta al centro; poi un tocco vero sul centro apre la sua scheda.
+  await page.locator(id('apri-menu')).tap();
+  await page.waitForTimeout(600);
+  await page.locator(id('luoghi')).tap();
+  await page.waitForTimeout(600);
+  await page.locator(id('luogo-lotto-altoforni')).tap();
+  await page.waitForSelector(`${id('luogo')}[data-luogo="lotto-altoforni"]`);
+  await page.waitForTimeout(1500);
+  await page.keyboard.press('Escape');
+  await gone(page, 'luogo');
+  await page.waitForTimeout(500);
+  await page.touchscreen.tap(320, 150);
+  const opened = await page.waitForSelector(`${id('luogo')}[data-luogo="lotto-altoforni"]`, { timeout: 2500 }).then(
+    () => true,
+    () => false,
+  );
+  await page.waitForTimeout(400);
+  check('un tocco vero su un lotto apre la sua scheda, e il clic che segue non la chiude', opened && (await page.locator(id('luogo')).isVisible()));
+  await page.screenshot({ path: `${shots}luogo-640.png` });
+  await page.waitForTimeout(500);
+  await page.locator(`${id('luogo')} ${id('chiudi')}`).tap();
+  const byX = await gone(page, 'luogo');
+  const closers: [string, () => Promise<unknown>][] = [
+    ['tocco fuori', () => page.touchscreen.tap(560, 70)],
+    ['Esc', () => page.keyboard.press('Escape')],
+    ['Indietro', () => page.goBack()],
+  ];
+  const results = [byX];
+  for (const [, close] of closers) {
+    await page.touchscreen.tap(320, 150);
+    await page.waitForSelector(id('luogo'), { timeout: 2500 });
+    await page.waitForTimeout(600);
+    await close();
+    results.push(await gone(page, 'luogo'));
+  }
+  check('la scheda si chiude con X, tocco fuori, Esc e Indietro', results.every(Boolean) && page.url() === url, results.join(', '));
+
+  // Rotella, al computer.
+  const desk = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await start(desk, url);
+  const shot = await mapPicture(desk);
+  await desk.mouse.move(640, 360);
+  await desk.mouse.wheel(0, -500);
+  await desk.waitForTimeout(800);
+  check('la rotella del mouse ingrandisce', (await mapPicture(desk)) !== shot);
+  await desk.close();
+  check('mappa: nessun errore in console', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function checkTime(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext(PHONE);
+  await context.clock.install();
+  const page = await context.newPage();
+  await start(page, url);
+  await page.locator(id('velocita-0')).tap();
+  // Da qui il tempo della pagina avanza solo quando lo dice la prova.
+  await page.clock.pauseAt(Date.now() + 1000);
+  const paused = await yearPercent(page);
+  await page.clock.runFor(5000);
+  check('in pausa il tempo non scorre', (await yearPercent(page)) === paused);
+  await page.locator(id('velocita-2')).tap();
+  await page.clock.runFor(10_000);
+  const fast = await yearPercent(page);
+  await page.locator(id('velocita-1')).tap();
+  await page.clock.runFor(10_000);
+  const normal = (await yearPercent(page)) - fast;
+  check('a velocità doppia il tempo scorre il doppio', fast - paused >= 50 && normal >= 27 && normal <= 29, `doppia ${fast - paused}%, normale ${normal}% in 10 s`);
+  await page.clock.runFor(36_000);
+  check('l’anno si chiude', (await yearShown(page)) === '2028');
+  await context.close();
+
+  // Un dilemma con la sua risposta, poi la ricarica riprende dallo stesso punto.
+  const c2 = await browser.newContext(PHONE);
+  await seedStorage(c2, { [KEY]: fixture });
+  const p2 = await c2.newPage();
+  await start(p2, url);
+  await p2.waitForSelector(id('dilemma'));
+  await p2.screenshot({ path: `${shots}dilemma-640.png` });
+  await p2.waitForTimeout(600);
+  await p2.touchscreen.tap(3, 150);
+  await p2.keyboard.press('Escape');
+  await p2.goBack().catch(() => undefined);
+  await p2.waitForTimeout(400);
+  check('il dilemma non si chiude con tocco fuori, Esc o Indietro, e non ha la X', (await p2.locator(id('dilemma')).isVisible()) && (await p2.locator(`${id('dilemma')} ${id('chiudi')}`).count()) === 0 && p2.url() === url);
+  await p2.locator(id('opzione')).first().tap();
+  await p2.locator(id('conferma-scelta')).tap();
+  check('la risposta chiude il dilemma e si salva', (await gone(p2, 'dilemma')) && JSON.parse((await stored(p2))!).state.openDilemmaId === null);
+  await p2.waitForFunction(() => Number(document.querySelector('[data-testid=barra] [role=progressbar]')?.getAttribute('aria-valuenow')) >= 4, undefined, { timeout: 20_000 });
+  await p2.locator(id('velocita-0')).tap();
+  const at = { year: await yearShown(p2), percent: await yearPercent(p2) };
+  await p2.reload();
+  await p2.waitForSelector(id('inizia'), { timeout: 90_000 });
+  const label = await p2.locator(id('inizia')).innerText();
+  await p2.locator(id('inizia')).tap();
+  await p2.locator(id('velocita-0')).tap();
+  const again = await yearPercent(p2);
+  check('dopo la ricarica riprende dallo stesso anno e dallo stesso punto', label === `Continua dal ${at.year}` && Math.abs(again - at.percent) <= 1, `${at.year} ${at.percent}% → ${label}, ${again}%`);
+  await c2.close();
+}
+
+async function checkSaves(browser: Browser, url: string): Promise<void> {
+  // Copia corrente rovinata, con una precedente valida.
+  {
+    const context = await browser.newContext(PHONE);
+    await seedStorage(context, { [KEY]: '{rovinata', [`${KEY}:prima`]: fixture });
+    const page = await context.newPage();
+    await start(page, url);
+    await page.waitForSelector(id('avviso-recovered-previous'));
+    check('copia rovinata: riprende la precedente, lo dice, e conserva quella rovinata', (await page.locator(id('anno')).innerText()) === '2030' && (await stored(page, `${KEY}:da-parte`)) === '{rovinata');
+    await context.close();
+  }
+  // Partita di una versione futura.
+  {
+    const context = await browser.newContext(PHONE);
+    const newer = JSON.stringify({ format: 'taranto2127-citta', version: 99 });
+    await seedStorage(context, { [KEY]: newer });
+    const page = await context.newPage();
+    await page.goto(url);
+    await page.waitForSelector(id('partita-futura'));
+    await page.screenshot({ path: `${shots}partita-futura-640.png` });
+    check('partita futura: lo dice e non la tocca', (await stored(page)) === newer);
+    await page.waitForTimeout(600);
+    await page.locator(id('nuova-dalla-futura')).tap();
+    await page.waitForTimeout(600);
+    await page.locator(id('conferma')).tap();
+    check('«Nuova partita» la mette da parte e riprende a salvare', (await gone(page, 'partita-futura')) && (await stored(page, `${KEY}:futura`)) === newer && JSON.parse((await stored(page))!).format === 'taranto2127-citta');
+    await context.close();
+  }
+  // Due schede dello stesso browser.
+  {
+    const context = await browser.newContext(PHONE);
+    const first = await context.newPage();
+    await start(first, url);
+    const second = await context.newPage();
+    await start(second, url);
+    await second.locator(id('apri-menu')).tap();
+    await second.waitForTimeout(600);
+    await second.locator(id('nuova-partita')).tap();
+    await second.waitForTimeout(600);
+    await second.locator(id('conferma')).tap();
+    const theirs = await stored(second);
+    await first.bringToFront();
+    await first.waitForSelector(id('altra-scheda'));
+    await first.screenshot({ path: `${shots}altra-scheda-640.png` });
+    await first.waitForTimeout(1500);
+    check('due schede: quella rimasta indietro si ferma e non sovrascrive', (await stored(first)) === theirs);
+    await first.locator(id('continua-qui')).tap();
+    check('«Continua qui» riprende la partita dell’altra scheda', (await gone(first, 'altra-scheda')) && JSON.parse((await stored(first))!).state.seed === JSON.parse(theirs!).state.seed);
+    await context.close();
+  }
+  // Archivio che rifiuta le scritture; esportazione e importazione.
+  {
+    const context = await browser.newContext({ ...PHONE, acceptDownloads: true });
+    await context.addInitScript(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('pieno', 'QuotaExceededError');
+      };
+    });
+    const page = await context.newPage();
+    await start(page, url);
+    await page.waitForSelector(id('avviso-save-failed'));
+    await page.screenshot({ path: `${shots}avviso-640.png` });
+    check('archivio pieno: l’avviso lo dice, l’archivio resta vuoto e si gioca', (await page.evaluate(() => localStorage.length)) === 0 && (await page.locator(id('salvataggio')).getAttribute('aria-label')) !== 'Partita salvata');
+    await page.locator(id('apri-menu')).tap();
+    await page.waitForTimeout(600);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator(id('esporta')).tap()]);
+    const exported = readFileSync((await download.path())!, 'utf8');
+    await page.locator(id('importa-file')).setInputFiles({ name: 'partita.json', mimeType: 'application/json', buffer: Buffer.from(fixture) });
+    await page.waitForTimeout(600);
+    await page.locator(id('conferma')).tap();
+    await page.waitForSelector(id('dilemma'));
+    check('si esporta e si importa', JSON.parse(exported).format === 'taranto2127-citta' && (await yearShown(page)) === '2030');
+    await context.close();
+  }
+}
+
+async function checkFailures(browser: Browser, url: string): Promise<void> {
+  const page = await browser.newPage({ viewport: { width: 640, height: 300 } });
+  await page.route('**/assets/scena-*.js', (r) => r.abort());
+  await page.goto(url);
+  await page.waitForSelector(id('mappa-guasta'), { timeout: 20_000 });
+  await page.screenshot({ path: `${shots}mappa-guasta-640.png` });
+  await page.waitForTimeout(10_500);
+  check('codice della mappa non scaricabile: messaggio con «Riprova», non una pagina bianca, e niente altro sopra', (await page.locator(id('mappa-riprova')).isVisible()) && (await page.locator(id('messaggio-guasto')).count()) === 0);
+  await page.close();
+
+  // Luce uguale dopo che il browser sospende e riattiva la grafica.
+  const desk = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await start(desk, url);
+  await desk.locator(id('velocita-0')).click();
+  await desk.waitForTimeout(2500);
+  const light = async () =>
+    desk.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const g = c.getContext('2d')!;
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 80, c.width, c.height - 160).data;
+      let s = 0;
+      for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+      return s / (d.length / 4);
+    }, `data:image/png;base64,${(await desk.screenshot()).toString('base64')}`);
+  const before = await light();
+  await desk.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-testid=mappa]')!;
+    const ext = (canvas.getContext('webgl2') ?? canvas.getContext('webgl'))!.getExtension('WEBGL_lose_context')!;
+    ext.loseContext();
+    setTimeout(() => ext.restoreContext(), 800);
+  });
+  await desk.waitForTimeout(4000);
+  const after = await light();
+  check('grafica sospesa e riattivata: si continua, con la stessa luce', (await desk.locator(id('mappa-guasta')).count()) === 0 && Math.abs(after - before) / before < 0.03, `${before.toFixed(1)} → ${after.toFixed(1)}`);
+  await desk.close();
+}
+
+async function checkTwoGames(browser: Browser, root: string): Promise<void> {
+  for (const [game, url, other] of [
+    ['nuovo', `${root}anteprima/`, 'taranto2127:partita'],
+    ['attuale', root, KEY],
+  ] as const) {
+    const page = await browser.newPage({ viewport: { width: 640, height: 300 } });
+    await page.goto(root);
+    await page.evaluate((newKey: string) => {
+      localStorage.clear();
+      localStorage.setItem('taranto2127:partita', 'gioco attuale');
+      localStorage.setItem(newKey, 'gioco nuovo');
+    }, KEY);
+    // Il codice non arriva: compare la sentinella con «Riparti da zero».
+    await page.route('**/assets/*.js', (r) => r.abort());
+    await page.goto(url);
+    await page.waitForSelector(id('guasto-riparti'), { timeout: 15_000 });
+    page.once('dialog', (d) => void d.accept());
+    await Promise.all([page.waitForURL(url), page.locator(id('guasto-riparti')).click()]);
+    const keys = await page.evaluate(() => Object.keys(localStorage).sort());
+    check(`«Riparti da zero» del gioco ${game} non tocca la partita dell’altro`, keys.includes(other) && keys.length === 1, keys.join(', '));
+    await page.close();
+  }
+}
+
+// ---------- Avvio ----------
+
+if (!process.argv.includes('--senza-costruire')) {
+  execSync('corepack pnpm --filter @taranto2127/game build', { cwd: repo, stdio: 'inherit' });
+  execSync('corepack pnpm --filter @taranto2127/citta build', { cwd: repo, stdio: 'inherit' });
+}
+rmSync(shots, { recursive: true, force: true });
+mkdirSync(shots, { recursive: true });
+const server = await serve({ '/': `${repo}apps/game/dist`, '/anteprima/': `${app}dist` });
+const url = `${server.url}anteprima/`;
+let browser: Browser | undefined;
+try {
+  browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
+  for (const part of [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures]) {
+    try {
+      await part(browser, url);
+    } catch (e) {
+      check(`${part.name}: prova interrotta`, false, e instanceof Error ? e.message.split('\n').slice(0, 3).join(' ') : String(e));
+    }
+  }
+  await checkTwoGames(browser, server.url).catch((e: unknown) => check('checkTwoGames: prova interrotta', false, String(e)));
+} finally {
+  await browser?.close();
+  await server.close();
+}
+console.log(failures === 0 ? '\nVerifica riuscita.' : `\nVerifica fallita: ${failures} problemi.`);
+process.exitCode = failures === 0 ? 0 : 1;

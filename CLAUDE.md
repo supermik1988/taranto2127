@@ -20,6 +20,8 @@ Pubblico: la cittadinanza. Scopo: far nascere dibattito.
 | Cartella | Contenuto | Chi ci lavora |
 | --- | --- | --- |
 | `packages/sim` | stato, turno, regole, popolazione, proteste, effetti ritardati, morale | architetto; parti definite all'esecutore |
+| `packages/city-map` | la mappa 3D di Taranto, comune ai due giochi (si importa per sottopercorsi) | architetto |
+| `packages/web-compat` | browser minimi e sostituti delle funzioni recenti, comuni ai due giochi | architetto |
 | `packages/agents` | cervello di riserva a regole, chi sa le notizie, ricambio dei gruppi, consiglio | architetto |
 | `packages/content` | quartieri, aree, progetti, dilemmi, gruppi, coefficienti, con fonti | esecutore; i testi li approva Michele |
 | `packages/voices` | formato, istruzioni e controllo delle risposte del modello | architetto |

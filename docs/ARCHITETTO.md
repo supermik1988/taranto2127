@@ -172,7 +172,7 @@ D25-D37 sostituiscono in parte D8-D11 e D13, e del tutto D23.
 | Tappa | Contenuto | Stato |
 | --- | --- | --- |
 | 0 | Regole aggiornate | Fatta il 30 novembre 2026 |
-| 1 | Fondamenta (`apps/citta`) | Piano da scrivere e far approvare a Michele |
+| 1 | Fondamenta (`apps/citta`) | Piano approvato da Michele il 30 novembre 2026 (`docs/superpowers/plans/2026-11-30-tappa-1-fondamenta.md`). Costruita dall'architetto sul ramo `tappa1/fondamenta`: mappa nei pacchetti comuni, guscio, orologio, salvataggi, sessione, schermo, mappa e caricamento, installazione e pannello di misura. `pnpm --filter @taranto2127/citta verifica`: 37 controlli verdi. Da fare: revisione di Fable, approvazione di Michele, anteprima, prova sul telefono e aggiornamento vero (Task 10). Aperti: la verifica di `apps/game` supera la soglia di fluidità anche su `main` su questo computer; i contorni dei quartieri sono approssimativi (tappa 3) |
 | 2 | Cuore giocabile | Dopo la 1. Se a Michele non viene voglia di continuare, ci si ferma e si corregge |
 | 3 | Tutti i quartieri nel motore | Aspetta il pacchetto dell'analista (ramo `ricerca/dati-citta`) |
 | 4 | Cittadini che ragionano | Aspetta i gruppi dell'istruttore (ramo `ricerca/cervello-cittadini`) |

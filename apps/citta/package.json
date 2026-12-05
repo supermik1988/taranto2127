@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "immagini": "tsx scripts/immagini.ts"
+    "immagini": "tsx scripts/immagini.ts",
+    "verifica": "tsx scripts/verifica.ts"
   },
   "dependencies": {
     "@taranto2127/city-map": "workspace:*",
