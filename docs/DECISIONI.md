@@ -47,6 +47,7 @@ documento di progetto.
 | D35 | Finale | (28-30 novembre 2026) Nel 2127 il ritratto della città da condividere, poi la modalità libera con la riserva a regole. Restano i finali anticipati, con avvisi chiari |
 | D36 | Sblocchi | (28-30 novembre 2026) Per epoche e per traguardi. Ogni traguardo si raggiunge con almeno due strade. Niente tecnologie miracolose |
 | D37 | Generazioni | (28-30 novembre 2026) I gruppi restano e a ogni epoca cambiano le persone. I figli ereditano parte dei ricordi, soprattutto le promesse mantenute o tradite |
+| D38 | Aree fuori dal Comune | (5 dicembre 2026) La mappa resta il Comune di Taranto. Le aree da bonificare di Statte e Crispiano (14 su 37 nei dati di Postilva) stanno in una **zona di confine** sul bordo: si tocca, mostra le sue aree e i loro progetti a fasi, senza edifici disegnati; gli effetti arrivano in città. L'area industriale si divide in parti con stati diversi (stabilimento, falda, discariche, aree verdi). Soluzione valida per ora |
 
 ## Cosa ne discende
 
