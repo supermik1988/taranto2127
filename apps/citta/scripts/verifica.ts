@@ -164,7 +164,14 @@ async function checkSizes(browser: Browser, url: string): Promise<void> {
     await prepare(context);
     const page = await context.newPage();
     const errors = errorsOf(page);
-    await start(page, url);
+    // La schermata di caricamento: l'attribuzione breve di OpenStreetMap si vede e si legge.
+    await page.goto(url);
+    await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+    const credit = page.locator('.loading-credit');
+    const onLoading = await contrastProblems(page);
+    check(`${name}: caricamento con «© OpenStreetMap» visibile e testi leggibili`, (await credit.isVisible()) && (await credit.innerText()) === '© OpenStreetMap' && onLoading.length === 0, onLoading.join(' | '));
+    await page.locator(id('inizia')).click();
+    await gone(page, 'caricamento');
     await page.waitForTimeout(1500);
     const m = await measureControls(page);
     check(`${name}: comandi dentro lo schermo, pulsanti da 44 px, testi da 14 px, niente scorrimento`, m.smallButtons === 0 && m.smallTexts.length === 0 && m.outside === 0 && !m.scrolls, JSON.stringify({ ...m, percent: undefined }));
@@ -177,6 +184,18 @@ async function checkSizes(browser: Browser, url: string): Promise<void> {
     const inMenu = await contrastProblems(page);
     check(`${name}: contrasto nel menu`, inMenu.length === 0, inMenu.join(' | '));
     await page.screenshot({ path: `${shots}menu-${options.viewport!.width}.png` });
+    // I crediti: attribuzione per esteso con il link alla licenza, leggibili; Esc riporta il fuoco su «Crediti».
+    await page.waitForTimeout(600); // appena aperta, una finestra ignora i tocchi
+    await page.locator(id('crediti')).click();
+    await page.waitForSelector(id('finestra-crediti'));
+    const inCredits = await contrastProblems(page);
+    const cm = await measureControls(page);
+    const link = await page.locator(`${id('finestra-crediti')} a[href="https://www.openstreetmap.org/copyright"]`).innerText();
+    check(`${name}: crediti con OpenStreetMap e licenza, leggibili, pulsanti da 44 px`, link.includes('© OpenStreetMap contributors') && link.includes('ODbL') && inCredits.length === 0 && cm.smallButtons === 0 && cm.smallTexts.length === 0, [...inCredits, JSON.stringify(cm.smallTexts)].join(' | '));
+    await page.screenshot({ path: `${shots}crediti-${options.viewport!.width}.png` });
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    check(`${name}: chiusi i crediti, il fuoco torna su «Crediti»`, (await page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.testid)) === 'crediti');
     check(`${name}: nessun errore in console`, errors.length === 0, errors.join(' | '));
     await context.close();
   }
@@ -221,10 +240,8 @@ async function checkMap(browser: Browser, url: string): Promise<void> {
   check('due dita che si allontanano ingrandiscono', (await mapPicture(page)) !== before);
   if ((await page.locator(id('luogo')).count()) > 0) await page.keyboard.press('Escape');
 
-  // Un lotto dall'elenco: la mappa lo porta al centro; poi un tocco vero sul centro apre la sua scheda.
-  await page.locator(id('apri-menu')).tap();
-  await page.waitForTimeout(600);
-  await page.locator(id('luoghi')).tap();
+  // Un lotto dall'elenco (dal pulsante «Luoghi» sulla mappa): la mappa lo porta al centro; poi un tocco vero sul centro apre la sua scheda.
+  await page.locator(id('apri-luoghi')).tap();
   await page.waitForTimeout(600);
   await page.locator(id('luogo-lotto-altoforni')).tap();
   await page.waitForSelector(`${id('luogo')}[data-luogo="lotto-altoforni"]`);

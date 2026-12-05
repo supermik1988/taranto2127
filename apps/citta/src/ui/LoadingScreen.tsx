@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { T } from '../texts.js';
 
-/** Ogni lettera del nome arriva un po' dopo la precedente (animazione in styles.css). */
-const WORD = 'TARANTO';
-
 /** L'immagine della città, il nome del gioco, la barra e, alla fine, il pulsante per cominciare. */
 export function LoadingScreen({ progress, resumeYear, onStart }: { progress: number; resumeYear: number | null; onStart: () => void }) {
   const ready = progress >= 100;
@@ -15,16 +12,18 @@ export function LoadingScreen({ progress, resumeYear, onStart }: { progress: num
     <div className="loading" data-testid="caricamento">
       <img className="loading-image" src="./caricamento.webp" alt="" />
       <div className="loading-shade" />
-      <h1 className="logo" aria-label={T.title}>
+      <h1 className="logo">
+        <span className="visually-hidden">{T.title}</span>
+        {/* Ogni lettera arriva un po' dopo la precedente (animazione in styles.css). */}
         <span className="logo-word" aria-hidden="true">
-          {[...WORD].map((letter, i) => (
+          {[...T.logo.word].map((letter, i) => (
             <span key={i} style={{ animationDelay: `${80 + i * 90}ms` }}>
               {letter}
             </span>
           ))}
         </span>
         <span className="logo-year" aria-hidden="true">
-          {T.title.slice(WORD.length)}
+          {T.logo.year}
         </span>
       </h1>
       <div className="loading-foot">

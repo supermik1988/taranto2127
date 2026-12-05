@@ -9,17 +9,24 @@
  * altro programma e nessun servizio esterno. La scritta usa lo stesso carattere del gioco (Inter).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const app = fileURLToPath(new URL('../', import.meta.url));
-const source = process.argv.slice(2).find((a) => a !== '--');
-if (source === undefined) throw new Error('manca il percorso dell’immagine originale');
+const given = process.argv.slice(2).find((a) => a !== '--');
+if (given === undefined) throw new Error('manca il percorso dell’immagine originale');
+// pnpm lancia lo script dalla cartella del gioco: il percorso vale da dove l'ha scritto chi lo usa.
+const source = resolve(process.env.INIT_CWD ?? process.cwd(), given);
 
 const LOADING_WIDTH = 1600;
 const MAX_BYTES = 200_000;
-/** Il quadrato dell'icona scelta da Michele (la 2), in pixel dell'originale da 2688 × 1520. */
+/** L'originale atteso: il ritaglio dell'icona vale solo per questa misura. */
+const SOURCE_SIZE = { width: 2688, height: 1520 };
+/** Il quadrato dell'icona scelta da Michele (la 2), in pixel dell'originale. */
 const ICON_CROP = { x: 450, y: 0, size: 1520 };
+/** 48 px per la scheda del browser (leggera, si scarica a ogni avvio); 192 e 512 per l'installazione. */
+const ICON_SIZES = [48, 192, 512];
 
 const image = readFileSync(source).toString('base64');
 const font = readFileSync(`${app}src/fonts/inter-latin-900-normal.woff2`).toString('base64');
@@ -28,6 +35,15 @@ const fontYear = readFileSync(`${app}src/fonts/inter-latin-800-normal.woff2`).to
 const browser = await chromium.launch({ channel: 'msedge' });
 try {
   const page = await browser.newPage();
+
+  const measured = await page.evaluate(async (png) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${png}`;
+    await img.decode();
+    return { width: img.width, height: img.height };
+  }, image);
+  if (measured.width !== SOURCE_SIZE.width || measured.height !== SOURCE_SIZE.height)
+    throw new Error(`l’originale misura ${measured.width} × ${measured.height}, non ${SOURCE_SIZE.width} × ${SOURCE_SIZE.height}: rivedi il ritaglio dell’icona`);
 
   // ---------- Caricamento: larga 1600 px, la qualità più alta che sta nel limite ----------
   let loading = Buffer.alloc(0);
@@ -59,7 +75,7 @@ try {
   writeFileSync(`${app}public/caricamento.webp`, loading);
 
   // ---------- Icone: il quadrato scelto, angoli arrotondati, la scritta del logo sopra ----------
-  for (const size of [192, 512]) {
+  for (const size of ICON_SIZES) {
     await page.setViewportSize({ width: size, height: size });
     await page.setContent(`<!doctype html><style>
       @font-face { font-family: Inter; font-weight: 900; src: url(data:font/woff2;base64,${font}) format('woff2'); }
@@ -83,7 +99,9 @@ try {
         const g = canvas.getContext('2d')!;
         g.imageSmoothingQuality = 'high';
         g.drawImage(img, crop.x, crop.y, crop.size, crop.size, 0, 0, canvas.width, canvas.height);
-        await document.fonts.ready;
+        // Si chiede il carattere esplicitamente: fonts.ready non aspetta quelli non ancora richiesti.
+        await document.fonts.load('900 74px Inter');
+        await document.fonts.load('800 46px Inter');
       },
       [image, ICON_CROP] as const,
     );

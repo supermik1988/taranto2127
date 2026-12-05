@@ -51,7 +51,7 @@ export function TopBar({ view, secondsPerYear, onMenu, onPlaces }: { view: Sessi
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
-      <button type="button" className="hud hud-places icon-button" data-hud aria-label={T.places.title} onClick={onPlaces} data-testid="apri-luoghi">
+      <button type="button" className="hud hud-places icon-button" data-hud aria-label={T.openPlaces} onClick={onPlaces} data-testid="apri-luoghi">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 21s-7-6.4-7-11.5a7 7 0 0 1 14 0C19 14.6 12 21 12 21z" />
           <circle cx="12" cy="9.5" r="2.5" />

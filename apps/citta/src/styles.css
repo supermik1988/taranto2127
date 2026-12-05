@@ -109,7 +109,6 @@ button {
   font: 700 16px/1.2 var(--title);
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 60ms, box-shadow 60ms;
 }
 
 button:active:not(:disabled) {
@@ -391,6 +390,7 @@ svg {
 
 .logo {
   position: absolute;
+  color: var(--white);
   top: max(var(--top), 7vh);
   left: 50%;
   display: grid;
@@ -458,7 +458,6 @@ svg {
   height: 100%;
   border-radius: 8px;
   background-image: linear-gradient(#ffe07a, #f4a91f);
-  transition: width 300ms ease-out;
 }
 
 .loading-foot button {
@@ -480,6 +479,14 @@ svg {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: transform 60ms, box-shadow 60ms;
+  }
+
+  .loading-bar span {
+    transition: width 300ms ease-out;
+  }
+
   .logo-word span {
     animation: letter 550ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
   }

@@ -23,10 +23,13 @@ const endReasons: Record<Exclude<GameState['status'], 'running'>, string> = {
 
 export const T = {
   title: 'TARANTO2127',
+  /** Il nome del gioco come appare nel logo: la parola, poi l'anno sull'etichetta d'oro. */
+  logo: { word: 'TARANTO', year: '2127' },
   preview: 'Anteprima',
   close: 'Chiudi',
   cancel: 'Annulla',
   openMenu: 'Apri il menu',
+  openPlaces: 'Apri l’elenco dei luoghi',
   mapLabel: 'Mappa di Taranto: la zona dei Tamburi e dello stabilimento',
   /** All'avvio, piccolo: la forma corta che le regole di OpenStreetMap ammettono. Per esteso nei crediti. */
   loadingCredit: '© OpenStreetMap',

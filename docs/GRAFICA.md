@@ -44,8 +44,8 @@ porto, della Città Vecchia e del Borgo.
   TARANTO in Inter con le lettere che cadono una alla volta, poi «2127» con un riflesso d'oro
   (animazione in CSS, ferma se il telefono chiede meno movimento). In basso a destra, piccolo,
   «© OpenStreetMap». Si rifà con `pnpm --filter @taranto2127/citta immagini -- <originale>.png`.
-- **Icone:** `icona-192.png` e `icona-512.png`, un quadrato della stessa immagine (l'icona 2 della
-  prova) con la scritta del logo.
+- **Icone:** `icona-48.png` (scheda del browser, 6 kB), `icona-192.png` e `icona-512.png`
+  (installazione), un quadrato della stessa immagine (l'icona 2 della prova) con la scritta del logo.
 - **Attribuzione di OpenStreetMap:** piccola sulla schermata di caricamento e per esteso, con il
   link alla licenza, nei **Crediti** del menu. È ciò che chiedono le regole della OSMF per i giochi
   (avvio e crediti); sulla schermata di gioco non c'è più.
