@@ -208,6 +208,54 @@ NOTA_STATO = {
     "B10": "solo pompaggio d'emergenza dell'olio, finito nel 2022",
 }
 
+# Decisione D38 dell'architetto: le aree fuori dal Comune di Taranto stanno in una «zona di confine»
+# sul bordo della mappa; l'area industriale si divide in quattro parti.
+ZONA_CONFINE = "zona-di-confine"
+SOTTOZONE = {"stabilimento": "suoli e impianti dello stabilimento", "falda": "acqua sotterranea sotto lo stabilimento",
+             "discariche": "discariche dentro la zona industriale", "aree-verdi": "aree verdi ai margini della fabbrica"}
+SOTTOZONA = {"C1": "stabilimento", "C35": "stabilimento", "C2": "falda", "A4": "discariche",
+             "A12": "aree-verdi", "A13": "aree-verdi", "A16": "aree-verdi"}
+
+# Dove arrivano a Taranto le conseguenze delle aree di confine (analista, 5 dicembre 2026).
+# Ogni voce: zona di Taranto, come ci arrivano, fonti [(scheda, numero del documento)] oppure stima dichiarata con motivo.
+# Una lista vuota vuol dire: nessuna conseguenza su Taranto nelle fonti, e nessuna stima ragionevole (nota_effetti).
+VALLE = ("La scheda non dice dove scorre la falda sotto l'area. Si assume la direzione scritta per la vicina zona PIP: "
+         "«la falda profonda scorre verso il mare» (scheda B10, fonte 4), cioè verso sud, attraverso la zona industriale "
+         "che sta tra Statte e il mare.")
+EFFETTI = {
+    "A1": [dict(zona="area-industriale", come="liquido dei fanghi oleosi con PCB arrivato probabilmente fino alla falda (fonte 10 della scheda), che scenderebbe verso il mare sotto la zona industriale",
+                fonti=[("A1", 10)], natura="stima dichiarata", motivo=VALLE)],
+    "A2": [dict(zona="area-industriale", come="falda profonda oltre i limiti per metalli, IPA e PCB (fonte 6), a monte della zona industriale",
+                fonti=[("A2", 6)], natura="stima dichiarata", motivo=VALLE)],
+    "A3": [dict(zona="area-industriale", come="discarica coperta senza certificato; i controlli della falda non sono pubblici",
+                fonti=[], natura="stima dichiarata", motivo=VALLE + " Se la falda sia inquinata non si sa.")],
+    "A5": [dict(zona="area-industriale", come="piazzale dei fanghi sulla provinciale Taranto-Statte (fonti 4 e 7); terreno mai analizzato",
+                fonti=[("A5+A6", 4), ("A5+A6", 7)], natura="stima dichiarata", motivo=VALLE)],
+    "A6": [dict(zona="area-industriale", come="vasche e piazzale accanto ai fanghi, mai analizzati (fonti 4 e 7)",
+                fonti=[("A5+A6", 4), ("A5+A6", 7)], natura="stima dichiarata", motivo=VALLE)],
+    "A7": [dict(zona="area-industriale", come="l'acqua raccolta va all'impianto di trattamento dello stabilimento e poi in mare dallo scarico SF1",
+                fonti=[("A7", 17), ("A7", 19)], natura="fonte", motivo="")],
+    "A8": [dict(zona="area-industriale", come="area dentro la zona industriale, a 3,6 km dal Mar Piccolo (fonte 5); piombo poco sopra il limite in un pozzo secondo il laboratorio del gestore storico, non secondo ARPA",
+                fonti=[("A8", 5)], natura="stima dichiarata", motivo=VALLE)],
+    "A18": [dict(zona="paolo-vi", come="area verde vicino all'Ospedale Nord, senza analisi",
+                 fonti=[], natura="stima dichiarata",
+                 motivo="Postilva colloca l'area vicino all'Ospedale Nord, in un punto che non ha potuto verificare sul catasto; "
+                        "Paolo VI è il quartiere di Taranto più vicino a quel punto. Il Comune dell'area non è certo.")],
+    "D16": [dict(zona="area-industriale", come="parte dello stesso stabilimento, nel Comune di Statte (fonte 1)",
+                 fonti=[("D16", 1)], natura="stima dichiarata", motivo="La fonte dice dove sta l'area, non che abbia effetti: per il gioco è il bordo nord dell'area industriale.")],
+    "D17": [dict(zona="area-industriale", come="parte dello stesso stabilimento, nel Comune di Statte (fonte 1)",
+                 fonti=[("D17", 1)], natura="stima dichiarata", motivo="La fonte dice dove sta l'area, non che abbia effetti: per il gioco è il bordo nord dell'area industriale.")],
+    "B10": [dict(zona="area-industriale", come="la falda profonda inquinata «scorre verso il mare e porta con sé l'inquinamento» (fonte 4); l'area confina a sud e a ovest con lo stabilimento (fonte 10)",
+                 fonti=[("B10", 4), ("B10", 10)], natura="fonte",
+                 motivo="Direzione verso il mare e confine sono nelle fonti; che passi proprio sotto lo stabilimento è una deduzione.")],
+    "A9": [], "D8": [], "A14": [],
+}
+NOTA_EFFETTI = {
+    "A9": "Le conseguenze riguardano Statte: l'area è a circa 100 m dalle prime case del paese. La falda profonda sotto l'area è in regola salvo ferro e manganese. Nessuna conseguenza su Taranto nelle fonti.",
+    "D8": "Le conseguenze documentate restano a Statte: divieti di arare e produrre cibo in 19 zone (ordinanza del 2017, fonte 1). Qui la direzione è opposta: la causa indicata è la ricaduta dall'aria (fonte 5), attribuita per diossine e furani al gestore storico (fonte 4), cioè dall'area industriale verso Statte.",
+    "A14": "Cava a Crispiano, lontana dalla città: nessuna conseguenza su Taranto nelle fonti.",
+}
+
 ZONE_POSTILVA = {  # punti indicativi messi da Postilva (comune.js), quando la scheda non ha coordinate ufficiali
     "acciaieria": (40.5091, 17.2083, "centro indicativo dello stabilimento: la scheda riguarda tutta l'area"),
     "statte": (40.553, 17.205, "punto generico su Statte"),
@@ -392,6 +440,8 @@ def main(originali):
         comune, q = luogo(lat, lon)
         if c in ("C1", "C2", "C35"):
             q = "area-industriale"  # tutta l'area dello stabilimento, non un punto
+        if comune != "Taranto":
+            q = ZONA_CONFINE  # decisione D38
         soldi = {x["k"]: x for x in s["soldi"]} if len(s["codes"]) == 1 else {}
         aree.append(dict(
             codice=c,
@@ -402,6 +452,8 @@ def main(originali):
             sottogruppo=ruoli(gruppo[c][1]),
             comune=comune,
             quartiere_o_zona=q or "",
+            sottozona=SOTTOZONA.get(c, "") if q == "area-industriale" else "",
+            effetti_su=";".join(x["zona"] for x in EFFETTI.get(c, [])) if q == ZONA_CONFINE else "",
             lat=round(lat, 6), lon=round(lon, 6), posizione=pos, nota_posizione=ruoli(nota_pos),
             matrici=";".join(MATRICI[c]),
             stato=STATO[c],
@@ -484,6 +536,41 @@ def main(originali):
         else:
             d["revisione"], d["nota_revisione"] = "scartata", ("le parole chiave hanno legato due atti che non sono "
                                                                 "le due tappe della fase, o la tappa d'arrivo c'è ma con altre parole")
+    # Zona di confine (D38): una voce per area, con fasi, durate valide ed effetti su Taranto.
+    per_scheda = {s["scheda"]: s for s in schede}
+    confine = []
+    for a in aree:
+        if a["quartiere_o_zona"] != ZONA_CONFINE:
+            continue
+        s = per_scheda[a["scheda"]]
+        effetti = []
+        for x in EFFETTI[a["codice"]]:
+            fonti = []
+            for chiave, n in x["fonti"]:
+                d = next(d for d in per_scheda[chiave]["documenti"] if d["n"] == n)
+                fonti.append(dict(scheda=chiave, documento=n, titolo=d["titolo"], ente=d["ente"], anno=d["anno"],
+                                  collegamento=d["collegamento"]))
+            effetti.append(dict(zona=x["zona"], come=x["come"], natura=x["natura"], fonti=fonti,
+                                **({"motivo": x["motivo"]} if x["motivo"] else {})))
+        confine.append(dict(
+            codice=a["codice"], nome=a["nome"], comune=a["comune"], scheda=a["scheda"], pagina_postilva=a["pagina_postilva"],
+            posizione=dict(lat=a["lat"], lon=a["lon"], tipo=a["posizione"], nota=a["nota_posizione"]),
+            matrici=a["matrici"].split(";"), stato=a["stato"], nota_stato=a["nota_stato"],
+            sintesi_postilva=a["sintesi_postilva"], esito_postilva=s["esito_postilva"],
+            fasi=s["fasi"],
+            durate=[{k: d[k] for k in ("durata", "da", "a", "anni", "completata", "fonti", "natura", "nota_revisione")}
+                    for d in durate if d["scheda"] == a["scheda"] and d["revisione"] == "valida"],
+            effetti_su=effetti,
+            **({"nota_effetti": NOTA_EFFETTI[a["codice"]]} if a["codice"] in NOTA_EFFETTI else {}),
+        ))
+    with open(QUI / "confine.json", "w", encoding="utf-8", newline="\n") as f:
+        json.dump(dict(
+            decisione="D38: le aree fuori dal Comune di Taranto non entrano nella mappa, ma in una zona di confine sul bordo",
+            fonte="Postilva, «Bonifiche Ilva», https://bonifiche.postilva.it/ (dati al " + D["generato"] + "), adattati: vedi README.md",
+            nature_effetti={"fonte": "la conseguenza su Taranto è scritta in un documento citato da Postilva",
+                            "stima dichiarata": "deduzione dell'analista, con il motivo nel campo «motivo»"},
+            sottozone_area_industriale=SOTTOZONE, aree=confine), f, ensure_ascii=False, indent=1)
+        f.write("\n")
     with open(QUI / "durate.csv", "w", encoding="utf-8", newline="\n") as f:
         w = csv.DictWriter(f, fieldnames=list(durate[0]), lineterminator="\n")
         w.writeheader()

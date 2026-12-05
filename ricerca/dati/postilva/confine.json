@@ -1,0 +1,4666 @@
+{
+ "decisione": "D38: le aree fuori dal Comune di Taranto non entrano nella mappa, ma in una zona di confine sul bordo",
+ "fonte": "Postilva, «Bonifiche Ilva», https://bonifiche.postilva.it/ (dati al 2026-12-01), adattati: vedi README.md",
+ "nature_effetti": {
+  "fonte": "la conseguenza su Taranto è scritta in un documento citato da Postilva",
+  "stima dichiarata": "deduzione dell'analista, con il motivo nel campo «motivo»"
+ },
+ "sottozone_area_industriale": {
+  "stabilimento": "suoli e impianti dello stabilimento",
+  "falda": "acqua sotterranea sotto lo stabilimento",
+  "discariche": "discariche dentro la zona industriale",
+  "aree-verdi": "aree verdi ai margini della fabbrica"
+ },
+ "aree": [
+  {
+   "codice": "A1",
+   "nome": "Gravina Leucaspide (sotto sequestro)",
+   "comune": "Statte",
+   "scheda": "A1",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/gravina-leucaspide.html",
+   "posizione": {
+    "lat": 40.542458,
+    "lon": 17.192013,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 21 della scheda)"
+   },
+   "matrici": [
+    "discarica",
+    "suoli"
+   ],
+   "stato": "solo-analisi-o-progetto",
+   "nota_stato": "",
+   "sintesi_postilva": "Circa 5 milioni di m³ di rifiuti del gestore storico lungo la gravina, sotto sequestro dal 2018. Piano delle analisi approvato nel 2022, analisi non partite a fine 2025; messa in sicurezza da progettare. Le indagini del Comune sul tratto sud (2022) non sono state convalidate da ARPA. Non bonificata né messa in sicurezza.",
+   "esito_postilva": "Non bonificato e non messo in sicurezza. Finora ci sono state solo indagini e controlli.",
+   "fasi": [
+    {
+     "quando": "fino agli inizi degli anni '70",
+     "anno": 1970.0,
+     "cosa": "Si accumulano terra di scavo e residui di produzione: nascono le \"collinette\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "anni '70 – metà anni '80",
+     "anno": 1970.0,
+     "cosa": "Sopra le colline si usano le vasche per i fanghi oleosi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4,
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 dicembre 2003",
+     "anno": 2003.9597,
+     "cosa": "La conferenza di servizi del Ministero esamina il piano delle analisi della gravina (Politecnico di Bari e ARPA)",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2004–2007",
+     "anno": 2004.0,
+     "cosa": "Prime analisi nelle zone accessibili, nella procedura del SIN",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2005 – novembre 2006",
+     "anno": 2005.8333,
+     "cosa": "Caratterizzazione pubblica del fondo e delle sponde della gravina: metalli, IPA e idrocarburi nei terreni, cromo esavalente nell'acqua sotterranea (rapporto di gennaio 2007)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "febbraio 2014",
+     "anno": 2014.0833,
+     "cosa": "Il NOE di Lecce descrive i cumuli di residui industriali e le 8 vasche",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2016",
+     "anno": 2016.0,
+     "cosa": "uno studio tecnico: colline stabili, ma con erosione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7,
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2018",
+     "anno": 2018.0,
+     "cosa": "L'area va sotto sequestro penale",
+     "previsto": false,
+     "tappa": "sequestro",
+     "fonti": [
+      7,
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "4 marzo 2020",
+     "anno": 2020.1747,
+     "cosa": "Il Comune di Statte manda al Ministero il progetto di fattibilità della bonifica del tratto sud",
+     "previsto": false,
+     "tappa": "progetto-presentato",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 gennaio 2021",
+     "anno": 2021.0484,
+     "cosa": "La Regione propone di finanziare il tratto sud (3,3 milioni €) e il tratto nord (2,37 milioni €)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 aprile 2021",
+     "anno": 2021.2796,
+     "cosa": "Il gestore storico manda al Ministero il piano di caratterizzazione",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 luglio 2021",
+     "anno": 2021.578,
+     "cosa": "Parere di ARPA (condiviso con ISPRA)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 settembre 2021",
+     "anno": 2021.7177,
+     "cosa": "Accordo di programma: tratto sud e tratto nord della gravina affidati al Comune di Statte",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      18
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "gennaio–febbraio 2022",
+     "anno": 2022.0,
+     "cosa": "9 sondaggi del piano di indagine del 2006",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7,
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 maggio 2022",
+     "anno": 2022.3925,
+     "cosa": "Il Ministero apre la conferenza di servizi decisoria",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "29 marzo – 5 agosto 2022",
+     "anno": 2022.2419,
+     "cosa": "Il Comune di Statte fa fare le indagini per progettare la bonifica del \"tratto sud\": 7 nuovi pozzi, acqua prelevata il 6 luglio, relazione della ditta incaricata del 31 luglio",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      11,
+      12,
+      23,
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "luglio 2022",
+     "anno": 2022.5,
+     "cosa": "Il gestore storico installa il primo sistema di controllo delle colline",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "13 luglio 2022",
+     "anno": 2022.5323,
+     "cosa": "Sopralluogo della Commissione parlamentare sui rifiuti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "5 settembre 2022",
+     "anno": 2022.6774,
+     "cosa": "Pareri di ISPRA e ARPA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5,
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 ottobre 2022",
+     "anno": 2022.7554,
+     "cosa": "Il Comune manda i risultati delle sue indagini al Ministero e ad ARPA e chiede un tavolo tecnico",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6 ottobre 2022",
+     "anno": 2022.7634,
+     "cosa": "Decreto n. 225: piano di caratterizzazione approvato (notificato il 10 ottobre)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 ottobre 2022",
+     "anno": 2022.7796,
+     "cosa": "Il Ministero chiede al Comune di mandare i risultati ad ARPA per la convalida",
+     "previsto": false,
+     "tappa": "analisi-validate",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2022 – marzo 2023",
+     "anno": 2022.1667,
+     "cosa": "13 sondaggi geotecnici",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      8,
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 gennaio 2023",
+     "anno": 2023.0484,
+     "cosa": "ARPA: le indagini del Comune non si possono convalidare, perché ARPA non ha assistito ai prelievi",
+     "previsto": false,
+     "tappa": "analisi-validate",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "febbraio–giugno 2023",
+     "anno": 2023.0833,
+     "cosa": "14 sondaggi dentro e vicino alle vasche",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 luglio 2023",
+     "anno": 2023.5296,
+     "cosa": "Il gestore storico chiede al Tribunale di poter entrare nell'area per le analisi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1,
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 luglio 2023",
+     "anno": 2023.5645,
+     "cosa": "La sezione penale del Tribunale si dichiara non competente: atti al GIP",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo"
+    },
+    {
+     "quando": "28 febbraio 2024",
+     "anno": 2024.1559,
+     "cosa": "Il giudice autorizza l'accesso",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16–18 aprile 2024",
+     "anno": 2024.2903,
+     "cosa": "Installato il controllo automatico delle colline",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 maggio 2024",
+     "anno": 2024.3763,
+     "cosa": "Il gestore storico affida gli incarichi tecnici per le analisi",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 settembre 2025",
+     "anno": 2025.6935,
+     "cosa": "Sopralluogo con ARPA sui punti di sondaggio",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "fine 2025",
+     "anno": 2025.9,
+     "cosa": "Incarico a una società di progettazione per progettare la messa in sicurezza delle colline",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "maggio 2026",
+     "anno": 2026.3333,
+     "cosa": "Il progetto del Comune risulta ancora \"in corso di rendicontazione e liquidazione\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      13
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "21 maggio 2026",
+     "anno": 2026.3871,
+     "cosa": "Il Comune approva i conti finali (determina 315): secondo il Comune, indagini senza convalida di ARPA e progetto definitivo non scritto",
+     "previsto": false,
+     "tappa": "analisi-validate",
+     "fonti": [
+      23
+     ],
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo"
+    },
+    {
+     "quando": "22 maggio 2026",
+     "anno": 2026.3898,
+     "cosa": "Il Comune chiede il saldo (46.659,32 €)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2 ottobre 2026",
+     "anno": 2026.7527,
+     "cosa": "Decreto n. 53 del Commissario: pagamento del saldo, intervento \"concluso\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre 2026",
+     "anno": 2026.6667,
+     "cosa": "Nell'anagrafe di ARPA il tratto nord (sito del Comune di Statte, dal 21/07/2025) ha analisi e analisi di rischio approvate, ma è \"sito contaminato\"",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 novembre 2026",
+     "anno": 2026.9113,
+     "cosa": "Il Comune ci manda la relazione delle indagini del 2022, la nota di ARPA e il rapporto del 2007; nessuna nota sull'uso dei terreni",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      28
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "fino agli inizi degli anni '70",
+     "a": "30 novembre 2026",
+     "anni": 56.91,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "4;28",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "liquido dei fanghi oleosi con PCB arrivato probabilmente fino alla falda (fonte 10 della scheda), che scenderebbe verso il mare sotto la zona industriale",
+     "natura": "stima dichiarata",
+     "fonti": [
+      {
+       "scheda": "A1",
+       "documento": 10,
+       "titolo": "Relazione finale sul gestore storico-Taranto",
+       "ente": "Parlamento, Commissione parlamentare d'inchiesta sulle attività illecite connesse al ciclo dei rifiuti",
+       "anno": 2022,
+       "collegamento": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/023/033/INTERO.pdf"
+      }
+     ],
+     "motivo": "La scheda non dice dove scorre la falda sotto l'area. Si assume la direzione scritta per la vicina zona PIP: «la falda profonda scorre verso il mare» (scheda B10, fonte 4), cioè verso sud, attraverso la zona industriale che sta tra Statte e il mare."
+    }
+   ]
+  },
+  {
+   "codice": "A2",
+   "nome": "Discarica Nord-Ovest (sotto sequestro dal 2018)",
+   "comune": "Statte",
+   "scheda": "A2",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/discarica-nord-ovest.html",
+   "posizione": {
+    "lat": 40.549882,
+    "lon": 17.194317,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 7 della scheda)"
+   },
+   "matrici": [
+    "discarica"
+   ],
+   "stato": "solo-analisi-o-progetto",
+   "nota_stato": "",
+   "sintesi_postilva": "Progetto di copertura (messa in sicurezza permanente, non bonifica) approvato dal Ministero il 16/12/2025, costo stimato 29,8 milioni €. Scadenza per l'inizio dei lavori spostata al 15/06/2026 (gara con un solo concorrente). Nessuna fonte dice che i lavori siano partiti.",
+   "esito_postilva": "Non bonificato. Nemmeno ancora messo in sicurezza: c'è solo il progetto approvato.",
+   "fasi": [
+    {
+     "quando": "prima del 1982",
+     "anno": 1981.0,
+     "cosa": "Inizia l'accumulo di rifiuti nella Discarica Nord-Ovest",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dal 1970",
+     "anno": 1970.0,
+     "cosa": "L'ente pubblico di allora usa l'area poi chiamata \"società pubblica di allora\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2015",
+     "anno": 2015.0,
+     "cosa": "Approvato un primo progetto di copertura della discarica (e copertura provvisoria dell'area già di una società pubblica)",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2017",
+     "anno": 2017.0,
+     "cosa": "La Guardia di Finanza chiede informazioni sui depositi vicino alla Gravina di Leucaspide",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "ottobre 2018",
+     "anno": 2018.75,
+     "cosa": "L'area va sotto sequestro",
+     "previsto": false,
+     "tappa": "sequestro",
+     "fonti": [
+      16
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "7 luglio 2023",
+     "anno": 2023.5161,
+     "cosa": "Il gestore storico manda il nuovo progetto al Ministero",
+     "previsto": false,
+     "tappa": "progetto-presentato",
+     "fonti": [
+      1,
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 luglio 2023",
+     "anno": 2023.5349,
+     "cosa": "Il Ministero apre la conferenza di servizi \"istruttoria\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 e 6 novembre 2023",
+     "anno": 2023.8387,
+     "cosa": "ARPA e ISPRA: parere favorevole con condizioni",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6,
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "4 aprile 2024",
+     "anno": 2024.2581,
+     "cosa": "Il gestore storico manda il progetto corretto",
+     "previsto": false,
+     "tappa": "progetto-presentato",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 aprile 2024",
+     "anno": 2024.2715,
+     "cosa": "Il Ministero apre la conferenza \"decisoria\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      11
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 ottobre 2024",
+     "anno": 2024.8306,
+     "cosa": "1ª riunione: molti enti assenti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      12
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "28 novembre 2024",
+     "anno": 2024.9059,
+     "cosa": "2ª riunione: molti enti assenti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      13
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 dicembre 2024",
+     "anno": 2024.9785,
+     "cosa": "Il gestore storico diffida gli enti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "8 gennaio 2025",
+     "anno": 2025.0188,
+     "cosa": "3ª riunione: manca ancora l'autorizzazione paesaggistica",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "7 ottobre 2025",
+     "anno": 2025.7661,
+     "cosa": "La Regione dà l'autorizzazione paesaggistica \"in deroga\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 novembre 2025",
+     "anno": 2025.8387,
+     "cosa": "4ª e ultima riunione: conferenza chiusa con esito positivo",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      15
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 dicembre 2025",
+     "anno": 2025.957,
+     "cosa": "Decreto n. 423: progetto approvato",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 dicembre 2025",
+     "anno": 2025.9624,
+     "cosa": "Decreto notificato al gestore storico",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "5 febbraio 2026",
+     "anno": 2026.0941,
+     "cosa": "Decreto n. 26: correzione formale",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "metà aprile 2026",
+     "anno": 2026.25,
+     "cosa": "Prima scadenza per iniziare i lavori (4 mesi dalla notifica)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 giugno 2026",
+     "anno": 2026.457,
+     "cosa": "Decreto n. 169: scadenza spostata al 15 giugno 2026",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "15 giugno 2026",
+     "anno": 2026.4543,
+     "cosa": "Nuova scadenza per l'inizio dei lavori: non si sa se è stata rispettata",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 ottobre 2026",
+     "anno": 2026.7984,
+     "cosa": "La Regione risponde alla nostra richiesta: la fideiussione non è nei suoi archivi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "febbraio 2027",
+     "anno": 2027.0833,
+     "cosa": "Prima relazione annuale obbligatoria del gestore storico sullo stato dei lavori",
+     "previsto": true,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "previsione"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "approvazione del progetto",
+     "da": "7 luglio 2023",
+     "a": "16 dicembre 2025",
+     "anni": 2.44,
+     "completata": "sì",
+     "fonti": "1;2",
+     "natura": "fatto documentato",
+     "nota_revisione": "progetto di copertura (messa in sicurezza permanente)"
+    },
+    {
+     "durata": "dal progetto approvato alla gara",
+     "da": "2015",
+     "a": "non ancora al 2026-12-01",
+     "anni": 11.92,
+     "completata": "no, ancora aperta",
+     "fonti": "6",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo progetto del 2015 è stato poi sostituito da quello approvato nel 2025"
+    },
+    {
+     "durata": "dal progetto approvato all'inizio dei lavori",
+     "da": "2015",
+     "a": "non ancora al 2026-12-01",
+     "anni": 11.92,
+     "completata": "no, ancora aperta",
+     "fonti": "6",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo progetto del 2015 è stato poi sostituito da quello approvato nel 2025"
+    },
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "prima del 1982",
+     "a": "19 ottobre 2026",
+     "anni": 56.8,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "6;26",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "falda profonda oltre i limiti per metalli, IPA e PCB (fonte 6), a monte della zona industriale",
+     "natura": "stima dichiarata",
+     "fonti": [
+      {
+       "scheda": "A2",
+       "documento": 6,
+       "titolo": "Relazione tecnica istruttoria GEO-PSC 2023/360",
+       "ente": "ISPRA, Dipartimento per il Servizio Geologico d'Italia",
+       "anno": 2023,
+       "collegamento": "https://bonifichesiticontaminati.mite.gov.it/wp-content/downloadfile.php?file=11726_178167_2023.zip"
+      }
+     ],
+     "motivo": "La scheda non dice dove scorre la falda sotto l'area. Si assume la direzione scritta per la vicina zona PIP: «la falda profonda scorre verso il mare» (scheda B10, fonte 4), cioè verso sud, attraverso la zona industriale che sta tra Statte e il mare."
+    }
+   ]
+  },
+  {
+   "codice": "A3",
+   "nome": "Discarica ex cava Due Mari",
+   "comune": "Statte",
+   "scheda": "A3",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/discarica-due-mari.html",
+   "posizione": {
+    "lat": 40.5294,
+    "lon": 17.2092,
+    "tipo": "indicativa",
+    "nota": "ricavato da Postilva dalla mappa delle aree del luglio 2022, errore stimato 100-200 m"
+   },
+   "matrici": [
+    "discarica"
+   ],
+   "stato": "coperta-senza-certificato",
+   "nota_stato": "coperta secondo il gestore storico, nessun certificato",
+   "sintesi_postilva": "Discarica coperta (2022, secondo il gestore storico), ma nessun certificato: il gestore storico ha perso la causa sulle garanzie (Consiglio di Stato 2025 e 2026). Dati sulla falda non pubblici. Messa in sicurezza non certificata.",
+   "esito_postilva": "Non bonificata. Messa in sicurezza secondo il gestore storico, ma senza certificato ufficiale.",
+   "fasi": [
+    {
+     "quando": "14 marzo 2001",
+     "anno": 2001.2016,
+     "cosa": "Decreto del Ministro dell'Ambiente che autorizza la discarica (GAB/DEC/054/01)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 marzo 2001",
+     "anno": 2001.2016,
+     "cosa": "Ordinanza del Ministro dell'Ambiente: autorizzazioni «mai riviste», discariche sospese dall'11 aprile 2001 senza nuova autorizzazione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      37
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "aprile 2001",
+     "anno": 2001.25,
+     "cosa": "La discarica smette di ricevere rifiuti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      44
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2012",
+     "anno": 2012.9167,
+     "cosa": "Progetto definitivo della copertura",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      38,
+      44
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 dicembre 2014",
+     "anno": 2014.9435,
+     "cosa": "Il sub-commissario del gestore storico fissa le regole su rifiuti, discariche e garanzie (poi rese legge nel 2015)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2019",
+     "anno": 2019.8978,
+     "cosa": "Iniziano i lavori di copertura (il gestore storico aveva annunciato il 14 marzo 2016)",
+     "previsto": false,
+     "tappa": "lavori-inizio",
+     "fonti": [
+      43,
+      44
+     ],
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo"
+    },
+    {
+     "quando": "2015",
+     "anno": 2015.0,
+     "cosa": "Prima garanzia del gestore storico, senza rilievi della Provincia",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "29 settembre 2017",
+     "anno": 2017.7419,
+     "cosa": "Il Piano ambientale lascia la chiusura della discarica (UA5) ai commissari del gestore storico",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "fine 2020",
+     "anno": 2020.9,
+     "cosa": "Copertura fatta all'80% circa, argine nord da iniziare",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      9
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "15 luglio 2020",
+     "anno": 2020.5376,
+     "cosa": "La Provincia non accetta la garanzia (determina n. 583)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "10 gennaio 2022",
+     "anno": 2022.0242,
+     "cosa": "Finito il cantiere della copertura",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      45
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 aprile 2022",
+     "anno": 2022.3065,
+     "cosa": "Il direttore dei lavori certifica la fine dei lavori (non è il certificato della Provincia)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      44
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 maggio 2023",
+     "anno": 2023.414,
+     "cosa": "Il gestore storico manda al Ministero i controlli della falda 2017–2022",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      46,
+      47
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "13 luglio 2023",
+     "anno": 2023.5323,
+     "cosa": "Il Ministero li gira a Provincia e ARPA e chiede al gestore storico di mandare a loro i prossimi risultati",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      48
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "luglio 2022",
+     "anno": 2022.5,
+     "cosa": "Il gestore storico: lavori completati, relazione di fine lavori scritta",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 aprile 2023",
+     "anno": 2023.2769,
+     "cosa": "Sentenza del TAR di Lecce n. 459: ragione in gran parte alla Provincia",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 marzo 2025",
+     "anno": 2025.2124,
+     "cosa": "Il gestore storico chiede di passare alla post-gestione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "7 maggio 2025",
+     "anno": 2025.3495,
+     "cosa": "La Provincia: richiesta inammissibile",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 maggio 2025",
+     "anno": 2025.3898,
+     "cosa": "Consiglio di Stato, sentenza n. 4442: appello del gestore storico respinto",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "26 maggio 2025",
+     "anno": 2025.4005,
+     "cosa": "La Provincia non accetta le garanzie (determina n. 683: polizza di 8,39 milioni € per Due Mari); il gestore storico ricorre al TAR",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1,
+      28
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 maggio 2025",
+     "anno": 2025.4113,
+     "cosa": "Il gestore storico ripete la domanda di post-gestione; il 19 giugno la Provincia la giudica di nuovo improcedibile",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 giugno 2025",
+     "anno": 2025.4651,
+     "cosa": "La Provincia: serve la domanda di certificazione e garanzie adeguate",
+     "previsto": false,
+     "tappa": "certificazione",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "28 luglio 2025",
+     "anno": 2025.5726,
+     "cosa": "Il gestore storico chiede la revocazione delle sentenze",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3–4 novembre 2025",
+     "anno": 2025.8387,
+     "cosa": "Ultimo prelievo della falda citato dal gestore storico",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "26 marzo 2026",
+     "anno": 2026.2339,
+     "cosa": "Consiglio di Stato, sentenza n. 2519: revocazione inammissibile",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "28 agosto 2026",
+     "anno": 2026.6559,
+     "cosa": "Decreto-legge n. 154: garanzie di un anno per le società in amministrazione straordinaria che gestiscono impianti strategici",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      18
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 settembre 2026",
+     "anno": 2026.7312,
+     "cosa": "Il gestore storico chiede alla Provincia di applicare il decreto-legge n. 154",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      33
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 ottobre 2026",
+     "anno": 2026.8091,
+     "cosa": "La Provincia: il decreto-legge n. 154 non vale per queste garanzie",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      34
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 novembre 2026",
+     "anno": 2026.8844,
+     "cosa": "La Provincia conferma il no; resta salvo un diverso parere del Ministero",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 novembre 2026",
+     "anno": 2026.9032,
+     "cosa": "La Provincia ci manda i documenti: nessun dato sui rifiuti, nessuna relazione sui controlli",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25,
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2026",
+     "anno": 2026.8978,
+     "cosa": "Il responsabile della trasparenza della Provincia respinge i reclami del gestore storico contro le nostre due richieste di documenti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      23,
+      24
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "lavori",
+     "da": "25 novembre 2019",
+     "a": "10 gennaio 2022",
+     "anni": 2.13,
+     "completata": "sì",
+     "fonti": "43;44;45",
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo; fatto documentato",
+     "nota_revisione": "copertura della discarica"
+    },
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "14 marzo 2001",
+     "a": "25 novembre 2026",
+     "anni": 25.7,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "20;23;24",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "discarica coperta senza certificato; i controlli della falda non sono pubblici",
+     "natura": "stima dichiarata",
+     "fonti": [],
+     "motivo": "La scheda non dice dove scorre la falda sotto l'area. Si assume la direzione scritta per la vicina zona PIP: «la falda profonda scorre verso il mare» (scheda B10, fonte 4), cioè verso sud, attraverso la zona industriale che sta tra Statte e il mare. Se la falda sia inquinata non si sa."
+    }
+   ]
+  },
+  {
+   "codice": "A5",
+   "nome": "Stoccaggio fanghi dell'altoforno e dell'acciaieria",
+   "comune": "Statte",
+   "scheda": "A5+A6",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/stoccaggio-fanghi.html",
+   "posizione": {
+    "lat": 40.526062,
+    "lon": 17.203814,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 4 della scheda)"
+   },
+   "matrici": [
+    "rifiuti",
+    "suoli"
+   ],
+   "stato": "interventi-parziali",
+   "nota_stato": "",
+   "sintesi_postilva": "Tolte circa 333.000 t di fanghi entro il 2023, secondo il gestore storico; le altre 113.000 t, messe in un deposito, portate via entro il 17/07/2026, prima della scadenza del 23/08: lo dice gestore storico, nessun ente l'ha ancora confermato. Terreno mai analizzato.",
+   "esito_postilva": "Non bonificato. Non messo in sicurezza. I fanghi sono stati in gran parte portati via, ma le analisi del terreno non sono ancora iniziate.",
+   "fasi": [
+    {
+     "quando": "28 marzo 2006 – 28 settembre 2011",
+     "anno": 2006.2392,
+     "cosa": "L'area fanghi è sotto sequestro (secondo il gestore storico)",
+     "previsto": false,
+     "tappa": "sequestro",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "29 settembre 2017",
+     "anno": 2017.7419,
+     "cosa": "Il DPCM affida ai commissari del gestore storico la loro parte di fanghi (prescrizione UP3), da togliere entro il 23 agosto 2023",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 ottobre 2018",
+     "anno": 2018.8306,
+     "cosa": "Spesi o impegnati 8,37 milioni €",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      16
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 giugno 2019",
+     "anno": 2019.4812,
+     "cosa": "Richieste di acquisto per la rimozione dei fanghi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 aprile 2021",
+     "anno": 2021.2796,
+     "cosa": "Il gestore storico presenta il piano di analisi del terreno",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      4,
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 giugno 2021",
+     "anno": 2021.457,
+     "cosa": "Il Ministero apre la conferenza di servizi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 maggio 2022",
+     "anno": 2022.3387,
+     "cosa": "Il Ministero: il piano di analisi va ripresentato dopo la rimozione dei fanghi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11–12 luglio 2022",
+     "anno": 2022.5269,
+     "cosa": "Primo carico di fanghi su nave verso l'estero",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2022",
+     "anno": 2022.8978,
+     "cosa": "Il gestore storico chiede al Ministero di autorizzare il deposito impermeabilizzato",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      18
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1° febbraio 2023",
+     "anno": 2023.0833,
+     "cosa": "Decreto n. 50: autorizzato il deposito impermeabilizzato",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6 giugno 2023",
+     "anno": 2023.4301,
+     "cosa": "Inizia lo spostamento dei fanghi nel deposito",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 agosto 2023",
+     "anno": 2023.6129,
+     "cosa": "Fine della rimozione dall'area: 113.107 t nel deposito; trovati \"materiali inattesi\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1,
+      12
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 agosto 2023",
+     "anno": 2023.6425,
+     "cosa": "Scadenza del DPCM per togliere i fanghi dal terreno",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 gennaio 2023",
+     "anno": 2023.078,
+     "cosa": "La Provincia autorizza fino a 20.000 t di fanghi verso la Grecia (notifica IT027713)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      31
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2 agosto 2023",
+     "anno": 2023.586,
+     "cosa": "La Provincia non accetta la garanzia di 21,6 milioni € per il deposito (determina n. 1090/2023); il gestore storico ricorre al TAR",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25,
+      28
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 gennaio 2024",
+     "anno": 2024.0215,
+     "cosa": "La Provincia proroga le spedizioni in Grecia fino al 9 gennaio 2025",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      31
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1° marzo 2024",
+     "anno": 2024.1667,
+     "cosa": "Portate via dal deposito le prime 60.000 t (61.557 t)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11–12 settembre 2024",
+     "anno": 2024.6935,
+     "cosa": "Analisi radiometriche dei materiali inattesi: \"minime anomalie\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 ottobre 2024",
+     "anno": 2024.8065,
+     "cosa": "La Procura dispone prelievi di fanghi da parte di ARPA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 gennaio 2025",
+     "anno": 2025.0806,
+     "cosa": "Restano 17.370 t nel deposito",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 marzo 2025",
+     "anno": 2025.1935,
+     "cosa": "Affidati i lavori per i nuovi pozzi di controllo della falda",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 marzo 2025",
+     "anno": 2025.2097,
+     "cosa": "La Guardia di Finanza notifica i risultati di ARPA; il gestore storico sospende l'invio dei fanghi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "5 agosto 2025",
+     "anno": 2025.5941,
+     "cosa": "Il Procuratore consente al gestore storico di riprendere, se lo smaltimento è conforme alla legge",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2 settembre 2025",
+     "anno": 2025.6694,
+     "cosa": "Iniziata la gestione dei materiali con anomalie radiometriche",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2025",
+     "anno": 2025.9167,
+     "cosa": "Completati 5 nuovi pozzi di controllo della falda",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 marzo 2026",
+     "anno": 2026.1935,
+     "cosa": "Rapporto annuale del gestore storico: da febbraio 2025 a gennaio 2026 dal deposito non è uscito niente",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 luglio 2026",
+     "anno": 2026.543,
+     "cosa": "Secondo il gestore storico il deposito è vuoto: 110.454,98 t a recupero",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 luglio 2026",
+     "anno": 2026.5699,
+     "cosa": "Il gestore storico comunica la fine dello svuotamento e l'inizio della demolizione del deposito",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 agosto 2026",
+     "anno": 2026.6425,
+     "cosa": "Scadenza per svuotare del tutto il deposito; nessuna proroga chiesta",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2026",
+     "anno": 2026.8978,
+     "cosa": "Il responsabile della trasparenza della Provincia respinge il reclamo del gestore storico contro la nostra richiesta di documenti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      24
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 novembre 2026",
+     "anno": 2026.9032,
+     "cosa": "La Provincia ci manda i documenti: nessuna proroga, nessuna spedizione all'estero nel 2025–2026",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "28 marzo 2006 – 28 settembre 2011",
+     "a": "27 novembre 2026",
+     "anni": 20.66,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "4;25",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "piazzale dei fanghi sulla provinciale Taranto-Statte (fonti 4 e 7); terreno mai analizzato",
+     "natura": "stima dichiarata",
+     "fonti": [
+      {
+       "scheda": "A5+A6",
+       "documento": 4,
+       "titolo": "Progetto di Piano di caratterizzazione ambientale \"Area stoccaggio fanghi ed aree limitrofe\"",
+       "ente": "Il gestore storico",
+       "anno": 2021,
+       "collegamento": "https://bonifichesiticontaminati.mite.gov.it/wp-content/downloadfile.php?file=8083_21_37302_PDC.zip"
+      },
+      {
+       "scheda": "A5+A6",
+       "documento": 7,
+       "titolo": "Aggiornamento sullo stato di attuazione degli interventi",
+       "ente": "Il gestore storico",
+       "anno": 2022,
+       "collegamento": null
+      }
+     ],
+     "motivo": "La scheda non dice dove scorre la falda sotto l'area. Si assume la direzione scritta per la vicina zona PIP: «la falda profonda scorre verso il mare» (scheda B10, fonte 4), cioè verso sud, attraverso la zona industriale che sta tra Statte e il mare."
+    }
+   ]
+  },
+  {
+   "codice": "A6",
+   "nome": "Aree vicine allo stoccaggio fanghi",
+   "comune": "Statte",
+   "scheda": "A5+A6",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/stoccaggio-fanghi.html",
+   "posizione": {
+    "lat": 40.526062,
+    "lon": 17.203814,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 4 della scheda)"
+   },
+   "matrici": [
+    "suoli"
+   ],
+   "stato": "nessun-intervento",
+   "nota_stato": "",
+   "sintesi_postilva": "Vasche e piazzale usati come base del cantiere dei fanghi: verranno analizzati dopo A5. Nessuna analisi finora.",
+   "esito_postilva": "Non bonificato. Non messo in sicurezza. I fanghi sono stati in gran parte portati via, ma le analisi del terreno non sono ancora iniziate.",
+   "fasi": [
+    {
+     "quando": "28 marzo 2006 – 28 settembre 2011",
+     "anno": 2006.2392,
+     "cosa": "L'area fanghi è sotto sequestro (secondo il gestore storico)",
+     "previsto": false,
+     "tappa": "sequestro",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "29 settembre 2017",
+     "anno": 2017.7419,
+     "cosa": "Il DPCM affida ai commissari del gestore storico la loro parte di fanghi (prescrizione UP3), da togliere entro il 23 agosto 2023",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 ottobre 2018",
+     "anno": 2018.8306,
+     "cosa": "Spesi o impegnati 8,37 milioni €",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      16
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 giugno 2019",
+     "anno": 2019.4812,
+     "cosa": "Richieste di acquisto per la rimozione dei fanghi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 aprile 2021",
+     "anno": 2021.2796,
+     "cosa": "Il gestore storico presenta il piano di analisi del terreno",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      4,
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 giugno 2021",
+     "anno": 2021.457,
+     "cosa": "Il Ministero apre la conferenza di servizi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 maggio 2022",
+     "anno": 2022.3387,
+     "cosa": "Il Ministero: il piano di analisi va ripresentato dopo la rimozione dei fanghi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11–12 luglio 2022",
+     "anno": 2022.5269,
+     "cosa": "Primo carico di fanghi su nave verso l'estero",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2022",
+     "anno": 2022.8978,
+     "cosa": "Il gestore storico chiede al Ministero di autorizzare il deposito impermeabilizzato",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      18
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1° febbraio 2023",
+     "anno": 2023.0833,
+     "cosa": "Decreto n. 50: autorizzato il deposito impermeabilizzato",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6 giugno 2023",
+     "anno": 2023.4301,
+     "cosa": "Inizia lo spostamento dei fanghi nel deposito",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 agosto 2023",
+     "anno": 2023.6129,
+     "cosa": "Fine della rimozione dall'area: 113.107 t nel deposito; trovati \"materiali inattesi\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1,
+      12
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 agosto 2023",
+     "anno": 2023.6425,
+     "cosa": "Scadenza del DPCM per togliere i fanghi dal terreno",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 gennaio 2023",
+     "anno": 2023.078,
+     "cosa": "La Provincia autorizza fino a 20.000 t di fanghi verso la Grecia (notifica IT027713)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      31
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2 agosto 2023",
+     "anno": 2023.586,
+     "cosa": "La Provincia non accetta la garanzia di 21,6 milioni € per il deposito (determina n. 1090/2023); il gestore storico ricorre al TAR",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25,
+      28
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 gennaio 2024",
+     "anno": 2024.0215,
+     "cosa": "La Provincia proroga le spedizioni in Grecia fino al 9 gennaio 2025",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      31
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1° marzo 2024",
+     "anno": 2024.1667,
+     "cosa": "Portate via dal deposito le prime 60.000 t (61.557 t)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11–12 settembre 2024",
+     "anno": 2024.6935,
+     "cosa": "Analisi radiometriche dei materiali inattesi: \"minime anomalie\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 ottobre 2024",
+     "anno": 2024.8065,
+     "cosa": "La Procura dispone prelievi di fanghi da parte di ARPA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 gennaio 2025",
+     "anno": 2025.0806,
+     "cosa": "Restano 17.370 t nel deposito",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 marzo 2025",
+     "anno": 2025.1935,
+     "cosa": "Affidati i lavori per i nuovi pozzi di controllo della falda",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 marzo 2025",
+     "anno": 2025.2097,
+     "cosa": "La Guardia di Finanza notifica i risultati di ARPA; il gestore storico sospende l'invio dei fanghi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "5 agosto 2025",
+     "anno": 2025.5941,
+     "cosa": "Il Procuratore consente al gestore storico di riprendere, se lo smaltimento è conforme alla legge",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2 settembre 2025",
+     "anno": 2025.6694,
+     "cosa": "Iniziata la gestione dei materiali con anomalie radiometriche",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2025",
+     "anno": 2025.9167,
+     "cosa": "Completati 5 nuovi pozzi di controllo della falda",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 marzo 2026",
+     "anno": 2026.1935,
+     "cosa": "Rapporto annuale del gestore storico: da febbraio 2025 a gennaio 2026 dal deposito non è uscito niente",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 luglio 2026",
+     "anno": 2026.543,
+     "cosa": "Secondo il gestore storico il deposito è vuoto: 110.454,98 t a recupero",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 luglio 2026",
+     "anno": 2026.5699,
+     "cosa": "Il gestore storico comunica la fine dello svuotamento e l'inizio della demolizione del deposito",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 agosto 2026",
+     "anno": 2026.6425,
+     "cosa": "Scadenza per svuotare del tutto il deposito; nessuna proroga chiesta",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2026",
+     "anno": 2026.8978,
+     "cosa": "Il responsabile della trasparenza della Provincia respinge il reclamo del gestore storico contro la nostra richiesta di documenti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      24
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 novembre 2026",
+     "anno": 2026.9032,
+     "cosa": "La Provincia ci manda i documenti: nessuna proroga, nessuna spedizione all'estero nel 2025–2026",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "28 marzo 2006 – 28 settembre 2011",
+     "a": "27 novembre 2026",
+     "anni": 20.66,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "4;25",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "vasche e piazzale accanto ai fanghi, mai analizzati (fonti 4 e 7)",
+     "natura": "stima dichiarata",
+     "fonti": [
+      {
+       "scheda": "A5+A6",
+       "documento": 4,
+       "titolo": "Progetto di Piano di caratterizzazione ambientale \"Area stoccaggio fanghi ed aree limitrofe\"",
+       "ente": "Il gestore storico",
+       "anno": 2021,
+       "collegamento": "https://bonifichesiticontaminati.mite.gov.it/wp-content/downloadfile.php?file=8083_21_37302_PDC.zip"
+      },
+      {
+       "scheda": "A5+A6",
+       "documento": 7,
+       "titolo": "Aggiornamento sullo stato di attuazione degli interventi",
+       "ente": "Il gestore storico",
+       "anno": 2022,
+       "collegamento": null
+      }
+     ],
+     "motivo": "La scheda non dice dove scorre la falda sotto l'area. Si assume la direzione scritta per la vicina zona PIP: «la falda profonda scorre verso il mare» (scheda B10, fonte 4), cioè verso sud, attraverso la zona industriale che sta tra Statte e il mare."
+    }
+   ]
+  },
+  {
+   "codice": "A7",
+   "nome": "Discarica Nuove Vasche",
+   "comune": "Statte",
+   "scheda": "A7",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/discarica-nuove-vasche.html",
+   "posizione": {
+    "lat": 40.528125,
+    "lon": 17.203217,
+    "tipo": "indicativa",
+    "nota": "baricentro delle tre vasche indicato da ISPRA (sopralluogo 2018)"
+   },
+   "matrici": [
+    "discarica",
+    "amianto",
+    "falda"
+   ],
+   "stato": "coperta-senza-certificato",
+   "nota_stato": "discarica chiusa e sorvegliata per 30 anni: i rifiuti restano",
+   "sintesi_postilva": "Discarica di rifiuti pericolosi a Statte, chiusa nel 2018 e sorvegliata per 30 anni. Dentro circa 2.850 t di materiali con amianto messe tra il 2007 e il 2010; prima del 2007 non si sa. Limiti superati nella falda fino al 2017; dopo, controlli non pubblici. Lavori per l'acqua piovana non iniziati. Non bonificata.",
+   "esito_postilva": "Non bonificata. È una discarica chiusa e sorvegliata (\"post-gestione\"): i rifiuti restano lì, coperti.",
+   "fasi": [
+    {
+     "quando": "1988",
+     "anno": 1988.0,
+     "cosa": "Le vasche entrano in uso",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "10 aprile 2001",
+     "anno": 2001.2742,
+     "cosa": "Decreto n. 47 del Commissario delegato: autorizzazione per cinque anni, 15 codici di rifiuto; due vasche già piene",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      15
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 maggio 2007",
+     "anno": 2007.3763,
+     "cosa": "La Provincia accerta la chiusura delle vasche V1 e V3",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6 marzo 2008",
+     "anno": 2008.1801,
+     "cosa": "La Provincia approva il piano di adeguamento, solo per la vasca V2",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      16
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2008",
+     "anno": 2008.0,
+     "cosa": "Il carico più grande: 2.568 t di materiali isolanti con amianto",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "5 marzo 2010",
+     "anno": 2010.1774,
+     "cosa": "Ultimo carico di rifiuti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2012",
+     "anno": 2012.0,
+     "cosa": "Cianuri sopra i limiti nel pozzo a valle P7 (gennaio e febbraio)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      17,
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 ottobre 2012",
+     "anno": 2012.7957,
+     "cosa": "Il gestore storico comunica l'avvio della chiusura",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      18,
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 marzo 2014",
+     "anno": 2014.2366,
+     "cosa": "Nota del gestore storico (DIR 123): copertura finita, chiede la chiusura",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      18
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 maggio 2018",
+     "anno": 2018.3898,
+     "cosa": "Sopralluogo di ISPRA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6 luglio 2018",
+     "anno": 2018.5134,
+     "cosa": "Il Ministero dell'Ambiente approva la chiusura: parte la post-gestione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 luglio 2018",
+     "anno": 2018.5457,
+     "cosa": "La Provincia fa partire le garanzie per la post-gestione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 febbraio 2022",
+     "anno": 2022.1452,
+     "cosa": "Il gestore storico affida il progetto per potenziare la rete dell'acqua piovana",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "giugno 2022",
+     "anno": 2022.4167,
+     "cosa": "Il Ministero segna la prescrizione UP8 come \"attuata\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "10 ottobre 2022",
+     "anno": 2022.7742,
+     "cosa": "Arriva il progetto, da modificare",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 giugno 2024",
+     "anno": 2024.4651,
+     "cosa": "Il gestore storico manda il piano di controllo della falda di tutte le sue aree",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "agosto 2025",
+     "anno": 2025.5833,
+     "cosa": "Ultimi controlli citati (acqua, percolato, polveri, fibre)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2025",
+     "anno": 2025.9167,
+     "cosa": "Completati 5 nuovi pozzi di controllo della falda (insieme all'area fanghi)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2026",
+     "anno": 2026.8978,
+     "cosa": "Il responsabile della trasparenza della Provincia respinge il reclamo del gestore storico contro la nostra richiesta di documenti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 novembre 2026",
+     "anno": 2026.9113,
+     "cosa": "La Provincia ci manda i documenti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 luglio 2048",
+     "anno": 2048.5806,
+     "cosa": "Fine prevista della post-gestione, secondo il gestore storico",
+     "previsto": true,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "previsione"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "1988",
+     "a": "30 novembre 2026",
+     "anni": 38.91,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "19;22",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "l'acqua raccolta va all'impianto di trattamento dello stabilimento e poi in mare dallo scarico SF1",
+     "natura": "fonte",
+     "fonti": [
+      {
+       "scheda": "A7",
+       "documento": 17,
+       "titolo": "Piano di sorveglianza e controllo – Discarica per rifiuti speciali pericolosi «Nuove Vasche» – Relazione annuale",
+       "ente": "Il gestore storico (dal 2015 gestore storico)",
+       "anno": 2007,
+       "collegamento": null
+      },
+      {
+       "scheda": "A7",
+       "documento": 19,
+       "titolo": "Rapporto di sopralluogo – Prescrizione UP8, discarica «Nuove Vasche»",
+       "ente": "ISPRA",
+       "anno": 2018,
+       "collegamento": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codice": "A8",
+   "nome": "Area a verde ovest (SP Statte)",
+   "comune": "Statte",
+   "scheda": "A8",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/area-verde-ovest.html",
+   "posizione": {
+    "lat": 40.523073,
+    "lon": 17.212466,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 4 della scheda)"
+   },
+   "matrici": [
+    "suoli"
+   ],
+   "stato": "solo-analisi-o-progetto",
+   "nota_stato": "",
+   "sintesi_postilva": "Terreno contaminato secondo il gestore storico stessa (PCB, tallio, diossine). Analisi di rischio non approvata nel 2023; riporto fino a 21 m. Area aperta a chiunque: recinzione ordinata nel 2020 e mai fatta. Non bonificata.",
+   "esito_postilva": "Analizzato, non bonificato né messo in sicurezza: per l'analisi di rischio del gestore storico stessa il terreno è \"contaminato\", e quella del 2023 non è stata approvata.",
+   "fasi": [
+    {
+     "quando": "2005–2006, 2016",
+     "anno": 2005.0,
+     "cosa": "Prime analisi di terreno e acqua",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      4,
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre–ottobre 2020",
+     "anno": 2020.6667,
+     "cosa": "Il gestore storico prepara e invia il piano delle analisi",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      3,
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 ottobre 2020",
+     "anno": 2020.828,
+     "cosa": "Primo ordine del gestore storico per la recinzione (mai fatta)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 gennaio 2021",
+     "anno": 2021.0699,
+     "cosa": "Decreto n. 16: piano approvato, risultati attesi entro 6 mesi",
+     "previsto": false,
+     "tappa": "piano-approvato",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "luglio–novembre 2021",
+     "anno": 2021.5,
+     "cosa": "Sondaggi e prelievi, con ARPA",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "novembre–dicembre 2022",
+     "anno": 2022.8333,
+     "cosa": "ARPA valida i risultati",
+     "previsto": false,
+     "tappa": "analisi-validate",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "15 dicembre 2022",
+     "anno": 2022.9543,
+     "cosa": "Incarico al direttore dei lavori della recinzione; poi si trovano i rifiuti al confine nord",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "8 febbraio e 1 marzo 2023",
+     "anno": 2023.1022,
+     "cosa": "Il Comune di Statte avvia la procedura per i rifiuti sul terreno a nord e li trova al sopralluogo",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1 marzo 2023",
+     "anno": 2023.1667,
+     "cosa": "Il gestore storico invia risultati e analisi di rischio",
+     "previsto": false,
+     "tappa": "adr-presentata",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "15 marzo 2023",
+     "anno": 2023.2043,
+     "cosa": "Il Ministero chiede al Comune di Statte di indicare l'uso dell'area",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "aprile–maggio 2023",
+     "anno": 2023.25,
+     "cosa": "Pareri di INAIL, ARPA e ISPRA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7,
+      8,
+      9
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "15 maggio 2023",
+     "anno": 2023.371,
+     "cosa": "Il Ministero comunica i motivi che impediscono l'approvazione",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 e 16 giugno 2023",
+     "anno": 2023.4382,
+     "cosa": "Il gestore storico farà una nuova analisi di rischio; il Ministero annuncia l'archiviazione della pratica",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      11,
+      12
+     ],
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo"
+    },
+    {
+     "quando": "12 maggio 2023",
+     "anno": 2023.3629,
+     "cosa": "Ordine del gestore storico per togliere i rifiuti dalla sua parte, da fare insieme al vicino",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "28 luglio 2023",
+     "anno": 2023.5726,
+     "cosa": "Ordinanza del sindaco n. 26 sul terreno a nord (particella 32)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25,
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "5–11 settembre 2023",
+     "anno": 2023.6774,
+     "cosa": "I proprietari del terreno a nord tolgono circa 79 tonnellate di rifiuti (calcolo nostro)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "calcolo o valutazione di Postilva"
+    },
+    {
+     "quando": "7 e 13 novembre 2023",
+     "anno": 2023.8495,
+     "cosa": "ARPA d'accordo sui 5 nuovi pozzi; il Ministero chiede al gestore storico di procedere",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      13,
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 dicembre 2023",
+     "anno": 2023.9677,
+     "cosa": "Il Comune di Statte chiude la pratica dei rifiuti del vicino; secondo il gestore storico quelli sul confine restano",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27,
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6 marzo 2024",
+     "anno": 2024.1801,
+     "cosa": "Sopralluogo del Comune: ancora rifiuti edilizi sul confine; accordo per toglierli insieme",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      28,
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 marzo e 23 aprile 2024",
+     "anno": 2024.2151,
+     "cosa": "Il Comune approva la posizione dei nuovi pozzi; nulla osta del gestore della rete del gas",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "8 settembre 2025",
+     "anno": 2025.6855,
+     "cosa": "Il gestore storico diffida il Comune di Statte a indicare l'uso dell'area",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "13–25 novembre 2025",
+     "anno": 2025.8656,
+     "cosa": "Pozzo PZ8: riporto fino a 21 m; sopralluogo ARPA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      18
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 novembre 2025 e 29 gennaio 2026",
+     "anno": 2025.0349,
+     "cosa": "Il Comune di Statte risponde: parte rurale e parte per nuove attività",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      15,
+      16
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "gennaio 2026",
+     "anno": 2026.0,
+     "cosa": "ARPA: servono nuove indagini prima di una nuova analisi di rischio",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      17
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "approvazione del piano delle analisi",
+     "da": "settembre–ottobre 2020",
+     "a": "27 gennaio 2021",
+     "anni": 0.4,
+     "completata": "sì",
+     "fonti": "3;4",
+     "natura": "fatto documentato",
+     "nota_revisione": ""
+    },
+    {
+     "durata": "dall'approvazione del piano all'inizio delle analisi",
+     "da": "27 gennaio 2021",
+     "a": "luglio–novembre 2021",
+     "anni": 0.43,
+     "completata": "sì",
+     "fonti": "3;5",
+     "natura": "fatto documentato",
+     "nota_revisione": ""
+    },
+    {
+     "durata": "dall'approvazione del piano alla validazione delle analisi",
+     "da": "27 gennaio 2021",
+     "a": "novembre–dicembre 2022",
+     "anni": 1.76,
+     "completata": "sì",
+     "fonti": "3;5",
+     "natura": "fatto documentato",
+     "nota_revisione": ""
+    },
+    {
+     "durata": "esame dell'analisi di rischio",
+     "da": "1 marzo 2023",
+     "a": "15 maggio 2023",
+     "anni": 0.2,
+     "completata": "sì",
+     "fonti": "6;10",
+     "natura": "fatto documentato",
+     "nota_revisione": "esito negativo: il Ministero indica i motivi che impediscono l'approvazione"
+    },
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "2005–2006, 2016",
+     "a": "gennaio 2026",
+     "anni": 21.0,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "4;5;17",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "area dentro la zona industriale, a 3,6 km dal Mar Piccolo (fonte 5); piombo poco sopra il limite in un pozzo secondo il laboratorio del gestore storico, non secondo ARPA",
+     "natura": "stima dichiarata",
+     "fonti": [
+      {
+       "scheda": "A8",
+       "documento": 5,
+       "titolo": "Relazione descrittiva delle indagini di caratterizzazione e analisi di rischio sanitaria e ambientale sito-specifica – Sito \"Area Verde Ovest SP Statte\"",
+       "ente": "Il gestore storico",
+       "anno": 2023,
+       "collegamento": "https://bonifichesiticontaminati.mite.gov.it/wp-content/downloadfile.php?file=9831_23_31996.zip"
+      }
+     ],
+     "motivo": "La scheda non dice dove scorre la falda sotto l'area. Si assume la direzione scritta per la vicina zona PIP: «la falda profonda scorre verso il mare» (scheda B10, fonte 4), cioè verso sud, attraverso la zona industriale che sta tra Statte e il mare."
+    }
+   ]
+  },
+  {
+   "codice": "A9",
+   "nome": "Area a verde Nord",
+   "comune": "Statte",
+   "scheda": "A9",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/area-verde-nord.html",
+   "posizione": {
+    "lat": 40.554693,
+    "lon": 17.193179,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 4 della scheda)"
+   },
+   "matrici": [
+    "suoli",
+    "falda"
+   ],
+   "stato": "solo-analisi-o-progetto",
+   "nota_stato": "",
+   "sintesi_postilva": "Dentro un parco naturale, a circa 100 m dalle case di Statte: due zone contaminate, e nel 2006 cromo esavalente nell'acqua sotterranea. Analisi di rischio archiviata a febbraio 2024; a fine 2025 i nuovi pozzi per controllare l'acqua non erano ancora finiti. Non bonificata.",
+   "esito_postilva": "Analizzato, non bonificato né messo in sicurezza: ARPA e ISPRA hanno chiesto di rifare l'analisi di rischio del gestore storico, e nel 2024 il Ministero ha archiviato la pratica.",
+   "fasi": [
+    {
+     "quando": "2005",
+     "anno": 2005.0,
+     "cosa": "Prime analisi del gestore storico (71 sondaggi)",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2005 – novembre 2006",
+     "anno": 2005.8333,
+     "cosa": "Indagine sulla Gravina di Leucaspide: 4 pozzi nell'area, cromo esavalente oltre i limiti in 3",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      23
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "8 ottobre 2020",
+     "anno": 2020.7688,
+     "cosa": "Il gestore storico invia il piano delle analisi",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 gennaio 2021",
+     "anno": 2021.0699,
+     "cosa": "Decreto n. 17: piano approvato, risultati attesi entro 6 mesi",
+     "previsto": false,
+     "tappa": "piano-approvato",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre–dicembre 2021",
+     "anno": 2021.6667,
+     "cosa": "Permessi per area protetta, parco e taglio della vegetazione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 gennaio 2022",
+     "anno": 2022.0484,
+     "cosa": "Analisi di rischio affidata all'impresa incaricata",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "giugno 2021–settembre 2022",
+     "anno": 2021.4167,
+     "cosa": "Sondaggi, pozzi e prelievi, con ARPA",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "luglio 2022",
+     "anno": 2022.5,
+     "cosa": "Il gestore storico: conclusa la rimozione dei cumuli di rifiuti",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "10 febbraio 2023",
+     "anno": 2023.1075,
+     "cosa": "ARPA valida i risultati",
+     "previsto": false,
+     "tappa": "analisi-validate",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6–11 luglio 2023",
+     "anno": 2023.5134,
+     "cosa": "Il gestore storico invia l'analisi di rischio",
+     "previsto": false,
+     "tappa": "adr-presentata",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "agosto–settembre 2023",
+     "anno": 2023.5833,
+     "cosa": "Pareri di INAIL, ARPA e ISPRA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6,
+      7,
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 dicembre 2023",
+     "anno": 2023.9677,
+     "cosa": "Il Ministero comunica i motivi che impediscono l'approvazione",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      9
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2 e 22 gennaio 2024",
+     "anno": 2024.0027,
+     "cosa": "Il gestore storico farà una nuova analisi di rischio; indicazioni di ARPA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      10,
+      11
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 febbraio 2024",
+     "anno": 2024.1237,
+     "cosa": "Il Ministero archivia la pratica",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      12
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 giugno 2024",
+     "anno": 2024.4651,
+     "cosa": "Il gestore storico invia il piano di controllo dell'acqua per tutte le sue aree (almeno 2 anni)",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2024 – marzo 2025",
+     "anno": 2024.1667,
+     "cosa": "Nuovi pozzi \"in fase di pianificazione\", poi \"in fase di avvio\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      17,
+      18
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "fine 2025",
+     "anno": 2025.9,
+     "cosa": "Secondo il gestore storico, pozzi di controllo in completamento",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 novembre 2026",
+     "anno": 2026.9113,
+     "cosa": "Il Comune di Statte: nessuna nota al Ministero sull'uso dell'area; ci manda il rapporto del 2007",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "approvazione del piano delle analisi",
+     "da": "8 ottobre 2020",
+     "a": "27 gennaio 2021",
+     "anni": 0.3,
+     "completata": "sì",
+     "fonti": "3",
+     "natura": "fatto documentato",
+     "nota_revisione": ""
+    },
+    {
+     "durata": "dall'approvazione del piano all'inizio delle analisi",
+     "da": "27 gennaio 2021",
+     "a": "giugno 2021–settembre 2022",
+     "anni": 0.35,
+     "completata": "sì",
+     "fonti": "3;4",
+     "natura": "fatto documentato",
+     "nota_revisione": ""
+    },
+    {
+     "durata": "dall'approvazione del piano alla validazione delle analisi",
+     "da": "27 gennaio 2021",
+     "a": "10 febbraio 2023",
+     "anni": 2.04,
+     "completata": "sì",
+     "fonti": "3;4",
+     "natura": "fatto documentato",
+     "nota_revisione": ""
+    },
+    {
+     "durata": "esame dell'analisi di rischio",
+     "da": "6–11 luglio 2023",
+     "a": "20 dicembre 2023",
+     "anni": 0.45,
+     "completata": "sì",
+     "fonti": "5;9",
+     "natura": "fatto documentato",
+     "nota_revisione": "esito negativo: il Ministero indica i motivi che impediscono l'approvazione"
+    },
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "2005",
+     "a": "30 novembre 2026",
+     "anni": 21.91,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "4;22",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [],
+   "nota_effetti": "Le conseguenze riguardano Statte: l'area è a circa 100 m dalle prime case del paese. La falda profonda sotto l'area è in regola salvo ferro e manganese. Nessuna conseguenza su Taranto nelle fonti."
+  },
+  {
+   "codice": "A14",
+   "nome": "Land L (Cava L'Amastuola)",
+   "comune": "Crispiano",
+   "scheda": "A14",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/land-l-amastuola.html",
+   "posizione": {
+    "lat": 40.5987,
+    "lon": 17.1703,
+    "tipo": "indicativa",
+    "nota": "punto preso da Postilva da OpenStreetMap, nessun documento ufficiale"
+   },
+   "matrici": [
+    "discarica"
+   ],
+   "stato": "nessun-intervento",
+   "nota_stato": "",
+   "sintesi_postilva": "Fuori dal SIN, decide la Regione. Cava di 128 ettari secondo il gestore storico, circa 110 secondo la Regione (verbale del 18/5/2023), con una vecchia discarica. Indagine preliminare valutata favorevolmente da ARPA nel 2023 (secondo il gestore storico), non ancora partita. Mai analizzata a fondo.",
+   "esito_postilva": "Nessuna analisi completa, nessuna messa in sicurezza, nessuna bonifica. Sono stati rimossi solo rifiuti abbandonati vicino all'ingresso.",
+   "fasi": [
+    {
+     "quando": "anni '80 – 1995",
+     "anno": 1995.0,
+     "cosa": "Discarica e stoccaggio di rifiuti in una parte della cava",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3,
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1974 – 2012",
+     "anno": 1974.0,
+     "cosa": "Si estrae calcare dolomitico per l'acciaieria; dal 1981–1982 si scaricano anche loppa e scorie",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "7 marzo 2005",
+     "anno": 2005.1828,
+     "cosa": "Parere favorevole di valutazione d'impatto ambientale per continuare a scavare, con il ripristino delle parti finite",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "13 agosto 2010",
+     "anno": 2010.6156,
+     "cosa": "La Regione Puglia autorizza il piano di recupero della cava, secondo il gestore storico (la Regione non trova l'atto)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1,
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "gennaio 2022",
+     "anno": 2022.0,
+     "cosa": "Il gestore storico nomina un direttore di cava esterno",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3,
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2 settembre 2022",
+     "anno": 2022.6694,
+     "cosa": "Il piano delle analisi viene affidato all'impresa incaricata",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 ottobre 2022",
+     "anno": 2022.7769,
+     "cosa": "Sopralluogo per lo studio sulla discarica per fanghi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "7 dicembre 2022",
+     "anno": 2022.9328,
+     "cosa": "Arriva al gestore storico lo studio su una discarica per fanghi nella cava",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 gennaio 2023",
+     "anno": 2023.0618,
+     "cosa": "Il gestore storico manda il piano delle analisi (protocollato dalla Regione il 27)",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 maggio 2023",
+     "anno": 2023.3737,
+     "cosa": "Parere favorevole di ARPA sul piano delle analisi, con prescrizioni",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 maggio 2023",
+     "anno": 2023.379,
+     "cosa": "Conferenza di servizi: prima un'indagine preliminare sui cumuli e sul terreno sotto, poi il piano va rimodulato e integrato",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1 agosto 2023",
+     "anno": 2023.5833,
+     "cosa": "Il gestore storico manda il piano di indagine preliminare",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 novembre 2023",
+     "anno": 2023.8737,
+     "cosa": "Piano rimandato con le correzioni chieste da ARPA",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 dicembre 2023",
+     "anno": 2023.9731,
+     "cosa": "Valutazione favorevole di ARPA, con prescrizioni",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2024",
+     "anno": 2024.9167,
+     "cosa": "Domande di autorizzazione per i vincoli ancora \"in fase di redazione\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      11
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "agosto 2025",
+     "anno": 2025.5833,
+     "cosa": "Il gestore storico chiede le autorizzazioni per i vincoli dell'area",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "fine 2025",
+     "anno": 2025.9,
+     "cosa": "Indagini appaltate, non ancora iniziate",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 ottobre 2026",
+     "anno": 2026.8091,
+     "cosa": "La Regione: nessuna comunicazione del gestore storico dopo il 22 dicembre 2023; il piano delle analisi si vedrà solo a procedimento chiuso",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      13
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 novembre 2026",
+     "anno": 2026.8737,
+     "cosa": "Dopo il nostro riesame la Regione ci manda il verbale della conferenza del 18 maggio 2023",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      19
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "anni '80 – 1995",
+     "a": "16 novembre 2026",
+     "anni": 52.87,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "3;6;19",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [],
+   "nota_effetti": "Cava a Crispiano, lontana dalla città: nessuna conseguenza su Taranto nelle fonti."
+  },
+  {
+   "codice": "A18",
+   "nome": "Land I (verde vicino ospedale Nord)",
+   "comune": "Statte",
+   "scheda": "A18",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/land-i.html",
+   "posizione": {
+    "lat": 40.5443,
+    "lon": 17.2753,
+    "tipo": "indicativa",
+    "nota": "messo da Postilva al centro di una particella catastale non ancora verificata"
+   },
+   "matrici": [
+    "suoli"
+   ],
+   "stato": "nessun-intervento",
+   "nota_stato": "",
+   "sintesi_postilva": "Piccola area verde: il gestore storico la dice \"senza problemi\", ma non risultano analisi né atti pubblici che lo confermino. Non verificato.",
+   "esito_postilva": "Niente analisi, niente messa in sicurezza, niente bonifica. Il gestore storico dice che non servono.",
+   "fasi": [
+    {
+     "quando": "marzo 2022",
+     "anno": 2022.1667,
+     "cosa": "Prima relazione trimestrale del gestore storico che cita l'area come \"cedibile\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "luglio 2022",
+     "anno": 2022.5,
+     "cosa": "Scheda del gestore storico: 0,2 ettari, fuori dal SIN, nessuna criticità",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2022–2025",
+     "anno": 2022.0,
+     "cosa": "Il gestore storico ripete che pensa di cederla così com'è",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5,
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "dicembre 2024",
+     "anno": 2024.9167,
+     "cosa": "Il gestore storico riduce i gruppi di aree da 4 a 3: Land I resta \"cedibile\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 novembre 2026",
+     "anno": 2026.8952,
+     "cosa": "Il Ministero delle Imprese: non ha catasto, analisi né atti della cessione, sono dei commissari del gestore storico",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "marzo 2022",
+     "a": "24 novembre 2026",
+     "anni": 4.9,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "5;10",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "paolo-vi",
+     "come": "area verde vicino all'Ospedale Nord, senza analisi",
+     "natura": "stima dichiarata",
+     "fonti": [],
+     "motivo": "Postilva colloca l'area vicino all'Ospedale Nord, in un punto che non ha potuto verificare sul catasto; Paolo VI è il quartiere di Taranto più vicino a quel punto. Il Comune dell'area non è certo."
+    }
+   ]
+  },
+  {
+   "codice": "D16",
+   "nome": "Il gestore storico: area di deposito pneumatici fuori uso \"UA26\" (Statte)",
+   "comune": "Statte",
+   "scheda": "D16",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/area-pneumatici-ua26.html",
+   "posizione": {
+    "lat": 40.529269,
+    "lon": 17.189836,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 7 della scheda)"
+   },
+   "matrici": [
+    "suoli",
+    "rifiuti"
+   ],
+   "stato": "non-contaminata",
+   "nota_stato": "«non contaminato dopo MISE» solo in base all'autocertificazione del gestore storico",
+   "sintesi_postilva": "Pneumatici rimossi dal 2016; analisi del terreno \"fatte entro il 2018\" secondo il gestore storico, ma risultati non pubblici. Per la Regione (2020) ancora \"potenzialmente contaminato\"; per l'anagrafe di ARPA (settembre 2026) \"non contaminato dopo MISE\", ma solo con l'autocertificazione del gestore storico, 16.527 m²; il 9/11/2026 la Regione conferma, in base alla sua anagrafe, \"non contaminato\" e nessun procedimento aperto, ma non trova i documenti del 2017. Nessun controllo pubblico, nessun certificato.",
+   "esito_postilva": "Pneumatici rimossi; per l'anagrafe di ARPA (2026) «non contaminato dopo MISE», sulla base dell'autocertificazione del gestore storico. Risultati non pubblici, nessun controllo pubblico, nessun certificato.",
+   "fasi": [
+    {
+     "quando": "4 marzo 2015",
+     "anno": 2015.1747,
+     "cosa": "La legge 20/2015 approva il Piano rifiuti con la prescrizione UA26",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 ottobre 2016",
+     "anno": 2016.8011,
+     "cosa": "La Guardia di Finanza toglie i sigilli",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 novembre 2016",
+     "anno": 2016.8737,
+     "cosa": "Inizia la rimozione dei pneumatici",
+     "previsto": false,
+     "tappa": "lavori-inizio",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2017",
+     "anno": 2017.0,
+     "cosa": "Comunicazione di potenziale contaminazione alla Regione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 dicembre 2018",
+     "anno": 2018.9973,
+     "cosa": "Secondo il gestore storico rimozione e analisi sono completate",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "aprile 2020",
+     "anno": 2020.25,
+     "cosa": "Per la Regione l'area è ancora \"potenzialmente contaminata\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre 2026",
+     "anno": 2026.6667,
+     "cosa": "Nell'anagrafe di ARPA \"sito non contaminato dopo MISE\", con l'autocertificazione del gestore storico",
+     "previsto": false,
+     "tappa": "certificazione",
+     "fonti": [
+      9
+     ],
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo"
+    },
+    {
+     "quando": "9 novembre 2026",
+     "anno": 2026.8548,
+     "cosa": "La Regione: sito non contaminato secondo la sua anagrafe, nessun procedimento aperto, documenti del 2017 non trovati",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      12
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "lavori",
+     "da": "16 novembre 2016",
+     "a": "31 dicembre 2018",
+     "anni": 2.12,
+     "completata": "sì",
+     "fonti": "3;5",
+     "natura": "fatto documentato",
+     "nota_revisione": "rimozione dei pneumatici; la fine è dichiarata dal gestore storico"
+    },
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "4 marzo 2015",
+     "a": "9 novembre 2026",
+     "anni": 11.68,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "3;12",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "parte dello stesso stabilimento, nel Comune di Statte (fonte 1)",
+     "natura": "stima dichiarata",
+     "fonti": [
+      {
+       "scheda": "D16",
+       "documento": 1,
+       "titolo": "Allegato 1 \"Anagrafe dei siti da bonificare\"",
+       "ente": "Regione Puglia, Sezione Ciclo Rifiuti e Bonifiche",
+       "anno": 2020,
+       "collegamento": "https://giac.consiglio.puglia.it/web/files/view/3651"
+      }
+     ],
+     "motivo": "La fonte dice dove sta l'area, non che abbia effetti: per il gioco è il bordo nord dell'area industriale."
+    }
+   ]
+  },
+  {
+   "codice": "D17",
+   "nome": "Il gestore storico: area di deposito traversine ferroviarie \"UA27\" (Statte)",
+   "comune": "Statte",
+   "scheda": "D17",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/area-traversine-ua27.html",
+   "posizione": {
+    "lat": 40.527148,
+    "lon": 17.19374,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 7 della scheda)"
+   },
+   "matrici": [
+    "suoli",
+    "rifiuti"
+   ],
+   "stato": "non-contaminata",
+   "nota_stato": "«non contaminato dopo MISE» solo in base all'autocertificazione del gestore storico",
+   "sintesi_postilva": "Sotto sequestro dal 2009 (IPA sotto le traversine al creosoto); 7.823 t di traversine rimosse nel 2016–2017; analisi del terreno \"fatte entro il 2018\" secondo il gestore storico, risultati non pubblici. Per la Regione (2020) ancora \"potenzialmente contaminato\"; per l'anagrafe di ARPA (settembre 2026) \"non contaminato dopo MISE\", ma solo con l'autocertificazione del gestore storico; il 9/11/2026 la Regione dice che quella del 2017 era un'indagine preliminare e che non c'è nessun procedimento aperto. Nessun controllo pubblico, nessun certificato.",
+   "esito_postilva": "Traversine rimosse; per l'anagrafe di ARPA (2026) «non contaminato dopo MISE», sulla base dell'autocertificazione del gestore storico. Risultati non pubblici, nessun controllo pubblico, nessun certificato.",
+   "fasi": [
+    {
+     "quando": "10 febbraio 2009",
+     "anno": 2009.1075,
+     "cosa": "Sequestro della Guardia di Finanza",
+     "previsto": false,
+     "tappa": "sequestro",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 febbraio 2009",
+     "anno": 2009.1102,
+     "cosa": "Prelievi di ARPA: IPA sotto una catasta di traversine",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "luglio 2012",
+     "anno": 2012.5,
+     "cosa": "Il sequestro diventa preventivo",
+     "previsto": false,
+     "tappa": "sequestro",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "5 marzo 2014",
+     "anno": 2014.1774,
+     "cosa": "Il gestore storico manda il progetto di rimozione",
+     "previsto": false,
+     "tappa": "progetto-presentato",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "4 marzo 2015",
+     "anno": 2015.1747,
+     "cosa": "La legge 20/2015 approva il Piano rifiuti con la prescrizione UA27",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2,
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre 2015",
+     "anno": 2015.6667,
+     "cosa": "Dissequestro dei soli rifiuti, per portarli via",
+     "previsto": false,
+     "tappa": "sequestro",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 luglio 2016 – 22 agosto 2017",
+     "anno": 2016.5484,
+     "cosa": "Rimozione: 7.823 t di traversine",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1° dicembre 2017",
+     "anno": 2017.9167,
+     "cosa": "Piano delle analisi del terreno (34 sondaggi)",
+     "previsto": false,
+     "tappa": "piano-presentato",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 dicembre 2018",
+     "anno": 2018.9973,
+     "cosa": "Secondo il gestore storico rimozione e analisi sono completate",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "aprile 2020",
+     "anno": 2020.25,
+     "cosa": "Per la Regione l'area è ancora \"potenzialmente contaminata\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre 2026",
+     "anno": 2026.6667,
+     "cosa": "Nell'anagrafe di ARPA \"sito non contaminato dopo MISE\", con l'autocertificazione del gestore storico",
+     "previsto": false,
+     "tappa": "certificazione",
+     "fonti": [
+      11
+     ],
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo"
+    },
+    {
+     "quando": "9 novembre 2026",
+     "anno": 2026.8548,
+     "cosa": "La Regione: era un'indagine preliminare, nessun procedimento aperto, documento del 2017 non trovato",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "10 febbraio 2009",
+     "a": "9 novembre 2026",
+     "anni": 17.75,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "2;14",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "parte dello stesso stabilimento, nel Comune di Statte (fonte 1)",
+     "natura": "stima dichiarata",
+     "fonti": [
+      {
+       "scheda": "D17",
+       "documento": 1,
+       "titolo": "Allegato 1 \"Anagrafe dei siti da bonificare\"",
+       "ente": "Regione Puglia, Sezione Ciclo Rifiuti e Bonifiche",
+       "anno": 2020,
+       "collegamento": "https://giac.consiglio.puglia.it/web/files/view/3651"
+      }
+     ],
+     "motivo": "La fonte dice dove sta l'area, non che abbia effetti: per il gioco è il bordo nord dell'area industriale."
+    }
+   ]
+  },
+  {
+   "codice": "B10",
+   "nome": "Zona PIP di Statte (falda profonda)",
+   "comune": "Statte",
+   "scheda": "B10",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/pip-statte.html",
+   "posizione": {
+    "lat": 40.553,
+    "lon": 17.205,
+    "tipo": "indicativa",
+    "nota": "punto generico su Statte"
+   },
+   "matrici": [
+    "falda",
+    "rifiuti"
+   ],
+   "stato": "interventi-parziali",
+   "nota_stato": "solo pompaggio d'emergenza dell'olio, finito nel 2022",
+   "sintesi_postilva": "Analisi fatte; intervento d'emergenza sull'olio finito nel 2022 secondo il Comune. Il progetto definitivo del 2020 non è stato approvato. Nel 2025 previsti 124 milioni (89,9 assegnati dal Fondo coesione); a giugno 2026 il nuovo intervento non era avviato, 0 € spesi. Per la scheda del Ministero il soggetto attuatore è il Commissario, lavori nel 2029–2033. Messa in sicurezza permanente non ancora fatta.",
+   "esito_postilva": "Né bonificato né messo in sicurezza in modo permanente: i rifiuti industriali sono ancora nella vecchia cava (lo studio del Comune ne stima circa 640.000 m³ da scavare, calcolo nostro), e finora c'è stato solo il pompaggio d'emergenza dell'olio sulla falda, finito nel 2022 e collaudato nel 2023.",
+   "fasi": [
+    {
+     "quando": "1972–1995",
+     "anno": 1972.0,
+     "cosa": "La cava viene riempita di rifiuti industriali, soprattutto loppa d'altoforno",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "26 luglio 2012",
+     "anno": 2012.5672,
+     "cosa": "Protocollo d'intesa per Taranto: ci sono anche le analisi e la messa in sicurezza del PIP",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 gennaio 2013",
+     "anno": 2013.0269,
+     "cosa": "La Presidenza del Consiglio nomina il primo Commissario di allora",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      26
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 aprile 2013",
+     "anno": 2013.328,
+     "cosa": "Il Ministero approva il piano delle analisi",
+     "previsto": false,
+     "tappa": "piano-approvato",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 luglio 2013",
+     "anno": 2013.578,
+     "cosa": "Protocollo d'intesa tra Comune di Statte e Commissario",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 settembre 2013",
+     "anno": 2013.672,
+     "cosa": "La Giunta di Statte approva il primo documento di progetto (36,6 milioni €, lavori previsti dal 7 maggio 2014)",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "26 settembre 2013",
+     "anno": 2013.7339,
+     "cosa": "Scadenza della gara per analisi di rischio e progetto preliminare (10 giorni per le offerte)",
+     "previsto": false,
+     "tappa": "gara",
+     "fonti": [
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 novembre 2013",
+     "anno": 2013.9113,
+     "cosa": "Finita la caratterizzazione di terreni e falda profonda",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 dicembre 2013",
+     "anno": 2013.9973,
+     "cosa": "Termine della delibera CIPE 87/2012 per firmare impegni vincolanti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      21
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2014",
+     "anno": 2014.0,
+     "cosa": "Analisi di rischio, Conferenza di servizi del 9 luglio 2014",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 giugno 2014",
+     "anno": 2014.4812,
+     "cosa": "Il Comune approva il progetto preliminare (31 milioni €); a luglio il Ministero chiede un \"campo prove\"",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 marzo 2015",
+     "anno": 2015.2177,
+     "cosa": "Accordo tra Commissario e Comune di Statte",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5,
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "27 marzo 2015",
+     "anno": 2015.2366,
+     "cosa": "Assegnati al Comune 36.445.000 € in via provvisoria",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 ottobre 2015",
+     "anno": 2015.7715,
+     "cosa": "Finito il \"campo prove\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 dicembre 2015",
+     "anno": 2015.9973,
+     "cosa": "Il Comune avvia la gara per l'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "gara",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 marzo 2016",
+     "anno": 2016.207,
+     "cosa": "Conferenza di servizi: condivisa la scelta del progetto preliminare, chiesto un progetto definitivo con correzioni, misure di prevenzione, indagini sul responsabile chieste alla Provincia",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      30
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "8 maggio 2017",
+     "anno": 2017.3522,
+     "cosa": "Il Commissario toglie al Comune la gara per la messa in sicurezza definitiva",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      5,
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1 agosto 2018",
+     "anno": 2018.5833,
+     "cosa": "Il Ministero approva la nuova analisi di rischio (decreto n. 313)",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 agosto 2018",
+     "anno": 2018.6452,
+     "cosa": "Gara dell'intervento d'emergenza vinta da un raggruppamento di tre imprese",
+     "previsto": false,
+     "tappa": "gara",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre 2018",
+     "anno": 2018.6667,
+     "cosa": "Spesi 1.180.649,40 € (3,19%)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 gennaio 2019",
+     "anno": 2019.0565,
+     "cosa": "Assegnati al Comune 932.202,35 € per l'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "26 giugno 2019",
+     "anno": 2019.4839,
+     "cosa": "Firmato il contratto dell'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 luglio 2019",
+     "anno": 2019.5484,
+     "cosa": "Tavolo tecnico al Ministero: la soluzione del progetto preliminare è difficile da realizzare",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "29 agosto 2019",
+     "anno": 2019.6586,
+     "cosa": "Affidate nuove indagini e il supporto tecnico per il progetto definitivo",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      22,
+      24
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 aprile 2020",
+     "anno": 2020.3118,
+     "cosa": "Il Commissario manda al Ministero il progetto definitivo (\"jet grouting\")",
+     "previsto": false,
+     "tappa": "progetto-presentato",
+     "fonti": [
+      8
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 settembre 2020",
+     "anno": 2020.7016,
+     "cosa": "L'impresa consegna il progetto esecutivo dell'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      40
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 giugno e 28 luglio 2020",
+     "anno": 2020.4624,
+     "cosa": "Conferenze di servizi: il Ministero solleva \"notevoli obiezioni\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "22 gennaio 2021",
+     "anno": 2021.0565,
+     "cosa": "Seduta del CIS: il Ministero indica di togliere i rifiuti",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 gennaio 2021",
+     "anno": 2021.0511,
+     "cosa": "Il Comune approva il progetto esecutivo dell'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1 febbraio 2021",
+     "anno": 2021.0833,
+     "cosa": "Consegnati i lavori dell'intervento d'emergenza, da finire entro il 30 luglio 2021; l'impresa firma con due riserve",
+     "previsto": false,
+     "tappa": "lavori-inizio",
+     "fonti": [
+      6,
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "7 aprile 2021",
+     "anno": 2021.2661,
+     "cosa": "Intervento d'emergenza: comincia il \"campo prove\" fuori dal cantiere",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      40
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "4 maggio 2021",
+     "anno": 2021.3414,
+     "cosa": "Il Comune diventa soggetto attuatore della messa in sicurezza definitiva (decreto prot. 23398); il \"Programma operativo di dettaglio\" previsto dal decreto non sarà mai scritto",
+     "previsto": false,
+     "tappa": "lavori-fine",
+     "fonti": [
+      7,
+      22,
+      39
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "28 maggio 2021",
+     "anno": 2021.4059,
+     "cosa": "Primo pompaggio dell'olio, dal pozzo di prova",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      40
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 agosto 2021",
+     "anno": 2021.5887,
+     "cosa": "Intervento d'emergenza: proroga di 60 giorni, fino al 28 settembre 2021",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 agosto – 14 settembre 2021",
+     "anno": 2021.6613,
+     "cosa": "Scavati i cinque pozzi dell'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      40
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1 dicembre 2021",
+     "anno": 2021.9167,
+     "cosa": "Variante \"in diminuzione\" dell'intervento d'emergenza: il contratto scende a 623.449,26 € più IVA",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20 gennaio 2022",
+     "anno": 2022.0511,
+     "cosa": "L'impresa firma la variante: nuova scadenza il 19 maggio 2022",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 febbraio 2022",
+     "anno": 2022.0887,
+     "cosa": "Il cantiere dell'intervento d'emergenza riparte dopo la variante",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      40
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 marzo 2022",
+     "anno": 2022.2016,
+     "cosa": "Il Comune presenta lo studio di fattibilità da 89,9 milioni €",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      9,
+      11
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "aprile 2022",
+     "anno": 2022.25,
+     "cosa": "Pareri di ISPRA (14/4) e ARPA (20/4): mancano dati",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      13,
+      14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "20–21 aprile 2022",
+     "anno": 2022.3011,
+     "cosa": "Arrivano i serbatoi per l'olio, con quasi due mesi di ritardo: comincia il pompaggio dai cinque pozzi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      40
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "6 maggio 2022",
+     "anno": 2022.3468,
+     "cosa": "Intervento d'emergenza fatto per circa il 58%",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      23
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1 giugno 2022",
+     "anno": 2022.4167,
+     "cosa": "Intervento d'emergenza: proroga di 134 giorni, fino al 30 settembre 2022",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 luglio 2022",
+     "anno": 2022.5296,
+     "cosa": "Certificato di fine lavori dell'intervento d'emergenza (461,97 t di olio tolte secondo il Comune, cifra che non è nei certificati)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      31,
+      35
+     ],
+     "natura": "dichiarazione di un soggetto coinvolto, non verificata da un ente di controllo"
+    },
+    {
+     "quando": "30 settembre 2022",
+     "anno": 2022.7446,
+     "cosa": "Ultima scadenza per finire l'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6,
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "3 ottobre 2022",
+     "anno": 2022.7554,
+     "cosa": "Secondo e ultimo stato di avanzamento; visita di collaudo in cantiere",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 dicembre 2022",
+     "anno": 2022.9651,
+     "cosa": "Relazione del direttore dei lavori al collaudatore",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      40
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 gennaio 2023",
+     "anno": 2023.0296,
+     "cosa": "Certificato di collaudo tecnico-amministrativo dell'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      36
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 gennaio 2023",
+     "anno": 2023.0806,
+     "cosa": "Il Comune approva il collaudo (determina n. 20, Reg. Gen. n. 60 del 6 febbraio 2023) e manda a pagare il saldo di 65.916,02 €",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      37,
+      39
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1 febbraio 2023",
+     "anno": 2023.0833,
+     "cosa": "Incontro tecnico: servono analisi integrative per aggiornare il progetto",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      7
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "8 luglio 2024",
+     "anno": 2024.5188,
+     "cosa": "La Regione mette il PIP al primo posto tra le priorità del SIN",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "10 novembre 2025",
+     "anno": 2025.8575,
+     "cosa": "Accordo per la Coesione: 89,9 milioni € dal Fondo 2021-2027 (124 milioni in tutto)",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      2
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "10 dicembre 2025",
+     "anno": 2025.9409,
+     "cosa": "Delibera CIPESS n. 51 che assegna i fondi al Ministero",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      15
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 gennaio 2026",
+     "anno": 2026.078,
+     "cosa": "Vertice in Prefettura: il CIS dice che ora c'è la \"copertura finanziaria\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      16
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "7 e 17 aprile 2026",
+     "anno": 2026.2661,
+     "cosa": "Delibera CIPESS registrata dalla Corte dei conti e pubblicata in Gazzetta Ufficiale",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      15
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "maggio 2026",
+     "anno": 2026.3333,
+     "cosa": "L'opuscolo: conti dei primi lavori da chiudere, progettazione da affidare",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 giugno 2026",
+     "anno": 2026.4624,
+     "cosa": "Incontro informale in municipio con Commissario e Unità tecnica della Presidenza del Consiglio, senza resoconto",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      31
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 giugno 2026",
+     "anno": 2026.4946,
+     "cosa": "OpenCoesione: nuovo intervento \"non avviato\", 0 € spesi",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "12 novembre 2026",
+     "anno": 2026.8629,
+     "cosa": "Il Ministero ci scrive che i 34,17 milioni del nuovo intervento sono fondi della Regione del 2012",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      32
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 novembre 2026",
+     "anno": 2026.8952,
+     "cosa": "Il Commissario ci manda fine lavori, collaudo e contratto dell'intervento d'emergenza",
+     "previsto": false,
+     "tappa": "affidamento",
+     "fonti": [
+      34
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "30 novembre 2026",
+     "anno": 2026.9113,
+     "cosa": "Il Comune ci manda la relazione del direttore dei lavori: il verbale della visita di collaudo non si trova, il Programma operativo non è mai stato scritto",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      39,
+      40
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "dal progetto approvato all'inizio dei lavori",
+     "da": "3 settembre 2013",
+     "a": "1 febbraio 2021",
+     "anni": 7.41,
+     "completata": "sì",
+     "fonti": "6;20;36",
+     "natura": "fatto documentato",
+     "nota_revisione": "dal primo documento di progetto del Comune ai primi lavori, che sono d'emergenza"
+    },
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "1972–1995",
+     "a": "30 novembre 2026",
+     "anni": 54.91,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "10;39;40",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [
+    {
+     "zona": "area-industriale",
+     "come": "la falda profonda inquinata «scorre verso il mare e porta con sé l'inquinamento» (fonte 4); l'area confina a sud e a ovest con lo stabilimento (fonte 10)",
+     "natura": "fonte",
+     "fonti": [
+      {
+       "scheda": "B10",
+       "documento": 4,
+       "titolo": "Messa in sicurezza terreni e falda aree industriali Comune di Statte",
+       "ente": "Presidenza del Consiglio dei ministri – Struttura di missione per il coordinamento degli interventi nell'area di Taranto, portale \"Open Taranto\" del CIS, scheda",
+       "anno": 2018,
+       "collegamento": "https://web.archive.org/web/20191014152416/http://cistaranto.coesionemezzogiorno.it/progetti/aree-industriali-statte/"
+      },
+      {
+       "scheda": "B10",
+       "documento": 10,
+       "titolo": "Studio di fattibilità – Progetto di rimozione sorgenti primarie di contaminazione in Area P.I.P., R1 – Relazione tecnica descrittiva",
+       "ente": "Comune di Statte",
+       "anno": null,
+       "collegamento": null
+      }
+     ],
+     "motivo": "Direzione verso il mare e confine sono nelle fonti; che passi proprio sotto lo stabilimento è una deduzione."
+    }
+   ]
+  },
+  {
+   "codice": "D8",
+   "nome": "Area vasta di Statte: suolo (Comune di Statte)",
+   "comune": "Statte",
+   "scheda": "D8",
+   "pagina_postilva": "https://bonifiche.postilva.it/r/area-vasta-statte.html",
+   "posizione": {
+    "lat": 40.553652,
+    "lon": 17.226804,
+    "tipo": "ufficiale",
+    "nota": "coordinate da un documento ufficiale (fonte n. 8 della scheda)"
+   },
+   "matrici": [
+    "suoli"
+   ],
+   "stato": "solo-analisi-o-progetto",
+   "nota_stato": "",
+   "sintesi_postilva": "Analisi di rischio approvata nel 2017: in alcune zone rischio \"inaccettabile\", divieti di arare e coltivare cibo (ordinanza del 2017, valida fino a fine 2018). Nel 2018 la Provincia ha chiuso la pratica sul responsabile: secondo ARPA (in Parlamento, a memoria) è gestore storico, per diossine e furani; un'ordinanza contro il responsabile, tra gli atti della Provincia, è «non presente» (elenco dei documenti mandato al gestore storico, e a noi in copia, il 9/11/2026). Nell'anagrafe di ARPA del 2026 ancora \"contaminato\", ma di 3,3 km² invece di 58 (non spiegato). Non bonificata.",
+   "esito_postilva": "Analisi e divieti d'uso. Nessuna messa in sicurezza, nessuna bonifica, nessun certificato.",
+   "fasi": [
+    {
+     "quando": "3 e 14 aprile 2008",
+     "anno": 2008.2554,
+     "cosa": "Ordinanze n. 11 e 13: divieto di pascolo in alcune aree incolte",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2011",
+     "anno": 2011.0,
+     "cosa": "Inizio del procedimento secondo l'elenco della Regione",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2014–2015",
+     "anno": 2014.0,
+     "cosa": "Analisi di tutto il territorio comunale fuori dal SIN (lavori dal 28 aprile 2014 al 20 gennaio 2015)",
+     "previsto": false,
+     "tappa": "analisi-inizio",
+     "fonti": [
+      1,
+      11
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "28 marzo 2017",
+     "anno": 2017.2392,
+     "cosa": "La conferenza di servizi approva l'analisi di rischio",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "26 maggio 2017",
+     "anno": 2017.4005,
+     "cosa": "Determinazione della Regione n. 124",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 ottobre 2017",
+     "anno": 2017.8118,
+     "cosa": "Ordinanza n. 62: divieti nelle aree con rischio \"inaccettabile\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      1
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "1° febbraio 2018",
+     "anno": 2018.0833,
+     "cosa": "La Provincia apre la pratica sul responsabile",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 aprile 2018",
+     "anno": 2018.2984,
+     "cosa": "La Provincia chiude la pratica e avvia l'ordinanza contro il responsabile",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "2018",
+     "anno": 2018.0,
+     "cosa": "Ricorso del gestore storico al TAR di Lecce",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "aprile 2020",
+     "anno": 2020.25,
+     "cosa": "Per la Regione il sito è \"contaminato\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "13 aprile 2021",
+     "anno": 2021.2823,
+     "cosa": "Impegnati i 750.000 € per le nuove analisi delle aree agricole",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      10
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "giugno 2021",
+     "anno": 2021.4167,
+     "cosa": "Piano regionale: perimetri delle zone contaminate \"in fase di definizione\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      6
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "29 giugno 2022",
+     "anno": 2022.4919,
+     "cosa": "ARPA in Parlamento: responsabile gestore storico \"per alcuni parametri come diossine e furani\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      4
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "15 dicembre 2022",
+     "anno": 2022.9543,
+     "cosa": "Il TAR chiude il ricorso del gestore storico: \"improcedibile\"",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      3
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "settembre 2026",
+     "anno": 2026.6667,
+     "cosa": "Per ARPA il sito è ancora \"contaminato\", ma di 3.261.530 m² invece di 58.450.318",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      5,
+      12
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 novembre 2026",
+     "anno": 2026.8548,
+     "cosa": "La Provincia: tra i suoi atti nessuna ordinanza emessa dopo l'aprile 2018",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      13
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 novembre 2026",
+     "anno": 2026.8817,
+     "cosa": "La Provincia respinge l'opposizione del gestore storico e accoglie la nostra richiesta",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      14
+     ],
+     "natura": "fatto documentato"
+    }
+   ],
+   "durate": [
+    {
+     "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
+     "da": "3 e 14 aprile 2008",
+     "a": "19 novembre 2026",
+     "anni": 18.63,
+     "completata": "no, nessuna bonifica certificata",
+     "fonti": "1;14",
+     "natura": "fatto documentato",
+     "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+    }
+   ],
+   "effetti_su": [],
+   "nota_effetti": "Le conseguenze documentate restano a Statte: divieti di arare e produrre cibo in 19 zone (ordinanza del 2017, fonte 1). Qui la direzione è opposta: la causa indicata è la ricaduta dall'aria (fonte 5), attribuita per diossine e furani al gestore storico (fonte 4), cioè dall'area industriale verso Statte."
+  }
+ ]
+}

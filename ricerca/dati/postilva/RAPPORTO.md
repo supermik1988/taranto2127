@@ -87,11 +87,14 @@ grandezza, non medie statistiche.
 
 Posizione confrontata con i quartieri approvati e con i confini comunali (dettagli in `aree.csv`):
 
-- **Area industriale (7 aree).** Comprende i suoli, la falda e l'amianto dello stabilimento (C1, C2,
-  C35), più la discarica del cementificio (A4) e tre aree appena fuori dalla fabbrica, verso la
-  Statale 7 Appia e lungo il vecchio canale di scarico (A12, A13, A16).
-  Proposta: dividere la zona «area industriale» in sottoaree con stati diversi (stabilimento, falda,
-  discariche, aree verdi), invece di un blocco unico.
+- **Area industriale (7 aree), divisa in quattro parti (decisione D38):**
+
+  | Parte | Aree | Stato |
+  |---|---|---|
+  | stabilimento | suoli (C1), amianto (C35) | solo analisi; amianto tolto in parte secondo il gestore |
+  | falda | C2 | misure provvisorie (barriera di pozzi dal 2018) |
+  | discariche | discarica del cementificio (A4) | coperta senza certificato, falda a valle pompata ogni settimana |
+  | aree verdi | A12, A13, A16 | rifiuti sepolti in parte tolti; analisi di rischio ferma; una dichiarata non contaminata |
 - **Tamburi (13 aree).** Le aree sono:
   - suoli del quartiere in quattro sottoperimetri, uno certificato (D1-D5), e la falda (D6);
   - collinette ecologiche (A15), cimitero San Brunone (B8), campo sportivo (B9), aree verdi delle
@@ -103,10 +106,22 @@ Posizione confrontata con i quartieri approvati e con i confini comunali (dettag
 - **Mar Piccolo (3 aree, zona «acque»).** Fondali del 1° seno: studi conclusi, una gara mai
   aggiudicata, un'area di 170 ettari davanti all'Arsenale senza progetto approvato. È l'esempio più
   chiaro di bonifica che il gioco può proporre come grande progetto a fasi.
-- **Statte e Crispiano (14 aree), fuori dal Comune.** Comprendono la Gravina di Leucaspide con circa 5
-  milioni di m³ di rifiuti, le discariche, l'area vasta di Statte e la zona PIP. **Da decidere
-  (architetto):** se la mappa del gioco includa il bordo di Statte o tratti queste aree come
-  «fuori mappa» con effetti sulla città.
+- **Zona di confine (14 aree a Statte e Crispiano, decisione D38).** Comprendono la Gravina di
+  Leucaspide con circa 5 milioni di m³ di rifiuti, le discariche, l'area vasta di Statte e la zona PIP.
+  Sono in `confine.json`, ciascuna con fasi, durate ed effetti su Taranto:
+
+  | Effetto su | Aree | Natura |
+  |---|---|---|
+  | area industriale | zona PIP (B10), discarica Nuove Vasche (A7) | fonte |
+  | area industriale | Gravina (A1), discariche (A2, A3), fanghi e aree vicine (A5, A6), area verde ovest (A8), depositi di pneumatici e traversine (D16, D17) | stima dichiarata: falda verso il mare attraverso la zona industriale, oppure aree che fanno parte dello stabilimento |
+  | Paolo VI | area verde vicino all'Ospedale Nord (A18) | stima dichiarata: quartiere più vicino, a circa 1 km; posizione non verificata da Postilva |
+  | nessuna zona di Taranto | area vasta di Statte (D8), area verde Nord (A9), cava di Crispiano (A14) | conseguenze documentate a Statte, o nessuna |
+
+  **Per il gioco:** quasi tutte le conseguenze verso Taranto passano dall'area industriale. Una
+  bonifica della zona di confine può quindi pesare sulla falda dell'area industriale. Viceversa,
+  l'area vasta di Statte mostra il percorso opposto: le ricadute dall'aria vanno dallo stabilimento
+  verso Statte. **Nessuna fonte collega direttamente le aree di Statte alla falda dei Tamburi.** Se
+  il gioco vuole questo legame, deve presentarlo come ipotesi.
 
 ## 4. Costi (ordini di grandezza)
 

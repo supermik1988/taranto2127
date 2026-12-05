@@ -40,7 +40,8 @@ Che cosa serve al gioco, e perché, è in [RAPPORTO.md](RAPPORTO.md).
 
 | File | Che cosa contiene |
 |---|---|
-| `aree.csv` | una riga per area (37, con i codici di Postilva): comune, quartiere o zona, posizione, tipo di inquinamento, stato, sintesi, costi, prima e ultima data, pagina di Postilva |
+| `aree.csv` | una riga per area (37, con i codici di Postilva): comune, quartiere o zona, sottozona dell'area industriale, effetti su Taranto delle aree di confine, posizione, tipo di inquinamento, stato, sintesi, costi, prima e ultima data, pagina di Postilva |
+| `confine.json` | le 14 aree della «zona di confine» (decisione D38): nome, tipo di inquinamento, stato, fasi con date e fonti, durate valide, `effetti_su` |
 | `schede.json` | per scheda (32): esito, soggetti, fondi, fasi con data, soldi e documenti citati. Ogni fase e ogni cifra ha i numeri dei documenti e la sua natura |
 | `durate.csv` | durate tra due tappe della stessa pratica, ricavate dalle date, con la mia revisione (`valida` o `scartata`) |
 | `estrai.py` | rifà tutto dalle copie grezze: `python ricerca/dati/postilva/estrai.py "<originali>"` |
@@ -68,9 +69,26 @@ il nome di una persona sono scritti come «scuole del quartiere», «Ospedale No
   - **Posizioni:** 26 aree hanno coordinate da un documento ufficiale. 11 hanno un punto indicativo
     messo da Postilva, con l'errore che dichiara; per le tre schede su tutto lo stabilimento il punto
     non conta e la zona è l'area industriale.
-  - **Fuori dal Comune:** 14 aree sono a Statte o a Crispiano, quindi non hanno un quartiere.
+  - **Fuori dal Comune:** 14 aree sono a Statte o a Crispiano. Per la decisione D38 dell'architetto
+    stanno nella `zona-di-confine`, sul bordo della mappa, con il campo `effetti_su` (vedi sotto).
+  - **Area industriale in quattro parti** (D38), colonna `sottozona`:
+    - **stabilimento:** suoli e amianto (C1, C35);
+    - **falda:** C2;
+    - **discariche:** la discarica del cementificio (A4);
+    - **aree verdi:** A12, A13, A16.
   - **Attenzione ai Tamburi:** nella nostra divisione il quartiere comprende la campagna intorno allo
     stabilimento. Per questo ci cadono anche aree vicine alla fabbrica, come Land A, Land C e Pozzo 25.
+- **Effetti delle aree di confine su Taranto** (`effetti_su` in `confine.json`). Ogni effetto indica la
+  zona di Taranto, come ci arrivano le conseguenze e la natura:
+  - **fonte**, se la conseguenza è scritta in un documento citato da Postilva: succede per 2 aree, la zona
+    PIP (la falda «scorre verso il mare» e l'area confina con lo stabilimento) e la discarica Nuove Vasche
+    (l'acqua passa dall'impianto di trattamento dello stabilimento);
+  - **stima dichiarata**, con il motivo, per 9 aree: per lo più la falda che scende verso il mare
+    attraverso la zona industriale.
+
+  Per 3 aree la lista è vuota, con una nota: l'area vasta di Statte (le conseguenze, cioè i divieti sul
+  cibo, restano a Statte, e la causa va dall'area industriale verso Statte), l'area verde Nord (accanto
+  alle case di Statte) e la cava di Crispiano.
 - **Tipo di inquinamento** (suoli, falda, fondali, discarica, rifiuti, amianto). È una mia lettura
   della sintesi e della scheda di Postilva.
 - **Stato, in sei classi**, dalla più avanzata alla più ferma:
@@ -116,6 +134,9 @@ il nome di una persona sono scritti come «scuole del quartiere», «Ospedale No
 `controlla.mjs` **fallisce** in questi casi:
 
 - quartieri o zone inesistenti, o aree di Taranto senza quartiere;
+- aree fuori dal Comune non nella zona di confine, e aree industriali senza sottozona;
+- nella zona di confine: aree mancanti, effetti su zone inesistenti, fonti che non risultano, stime
+  senza motivo, liste di effetti vuote senza nota;
 - nomi di aziende o persone, comprese le forme tipiche: una forma societaria, un titolo professionale
   seguito da un nome, un'iniziale seguita da un cognome, «impresa» o «Commissario» seguiti da un nome;
 - copie grezze nella cartella, stati o tipi non previsti, collegamenti con nomi.

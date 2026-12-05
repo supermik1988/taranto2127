@@ -4,7 +4,10 @@
 //
 // ERRORI (il controllo fallisce):
 //  - un quartiere o una zona che non esiste tra quelli approvati (ricerca/dati/quartieri/quartieri.json);
-//  - un'area nel Comune di Taranto senza quartiere, o fuori dal Comune con un quartiere;
+//  - un'area nel Comune di Taranto senza quartiere, o fuori dal Comune non nella «zona di confine» (D38);
+//  - un'area dell'area industriale senza una delle quattro sottozone (stabilimento, falda, discariche, aree verdi);
+//  - nella zona di confine (confine.json): un'area mancante, un effetto su una zona che non esiste, una fonte
+//    che non è tra i documenti della scheda, una stima senza motivo, una lista di effetti vuota senza nota;
 //  - un nome di azienda o di persona nei file pubblici (elenco qui sotto e forme tipiche: «S.r.l.»,
 //    «S.p.A.», «arch. Nome», «R. Cognome», «impresa Nome», «Commissario Nome»);
 //  - una copia grezza del sito nella cartella (pagine, script, documenti scaricati);
@@ -52,7 +55,7 @@ function leggiCsv(testo) {
 }
 
 const testi = {};
-for (const f of ['aree.csv', 'schede.json', 'durate.csv', 'README.md', 'RAPPORTO.md'])
+for (const f of ['aree.csv', 'schede.json', 'durate.csv', 'confine.json', 'README.md', 'RAPPORTO.md'])
   try {
     testi[f] = readFileSync(join(qui, f), 'utf8');
   } catch {
@@ -122,6 +125,7 @@ for (const [f, t] of Object.entries(testi)) {
 
 // 3. Aree: quartieri, comuni, classi.
 const MATRICI = new Set(['suoli', 'falda', 'fondali', 'discarica', 'rifiuti', 'amianto']);
+const SOTTOZONE = new Set(['stabilimento', 'falda', 'discariche', 'aree-verdi']);
 const stati = new Set(Object.keys(dati.stati ?? {}));
 const codici = new Set();
 for (const a of aree) {
@@ -130,7 +134,13 @@ for (const a of aree) {
   if (a.comune === 'Taranto') {
     if (!ammessi.has(a.quartiere_o_zona))
       errori.push(`area ${a.codice}: quartiere o zona «${a.quartiere_o_zona}» inesistente tra gli 11 quartieri e le 5 zone`);
-  } else if (a.quartiere_o_zona) errori.push(`area ${a.codice}: fuori dal Comune di Taranto (${a.comune}) ma con un quartiere`);
+  } else if (a.quartiere_o_zona !== 'zona-di-confine')
+    errori.push(`area ${a.codice}: fuori dal Comune di Taranto (${a.comune}) ma non nella zona di confine`);
+  if (a.quartiere_o_zona === 'area-industriale' && !SOTTOZONE.has(a.sottozona))
+    errori.push(`area ${a.codice}: nell'area industriale senza una sottozona valida («${a.sottozona}»)`);
+  if (a.quartiere_o_zona !== 'area-industriale' && a.sottozona) errori.push(`area ${a.codice}: sottozona fuori dall'area industriale`);
+  for (const z of a.effetti_su ? a.effetti_su.split(';') : [])
+    if (!ammessi.has(z)) errori.push(`area ${a.codice}: effetti su «${z}», che non è un quartiere o una zona di Taranto`);
   if (!a.comune) errori.push(`area ${a.codice}: manca il comune`);
   for (const m of a.matrici.split(';')) if (!MATRICI.has(m)) errori.push(`area ${a.codice}: tipo «${m}» non previsto`);
   if (!stati.has(a.stato)) errori.push(`area ${a.codice}: stato «${a.stato}» non previsto`);
@@ -176,7 +186,31 @@ for (const s of dati.schede) {
     if (x.valore_eur !== null) verifica(`scheda ${s.scheda}, soldi «${x.tipo}» (${x.valore_eur} €)`, x.fonti, x.natura);
   });
 }
-for (const a of aree) for (const p of a.scheda.split('+').length > 1 ? [a.scheda] : [a.scheda]) if (!schede.has(p)) errori.push(`area ${a.codice}: la scheda ${p} non c'è`);
+for (const a of aree) if (!schede.has(a.scheda)) errori.push(`area ${a.codice}: la scheda ${a.scheda} non c'è`);
+
+// 5. Zona di confine (D38): una voce per ogni area fuori dal Comune, con effetti verificabili.
+const confine = JSON.parse(testi['confine.json'] ?? '{"aree":[]}');
+const numeriDi = Object.fromEntries(dati.schede.map((s) => [s.scheda, new Set(s.documenti.map((d) => d.n))]));
+const fuori = aree.filter((a) => a.quartiere_o_zona === 'zona-di-confine').map((a) => a.codice);
+const inConfine = confine.aree.map((a) => a.codice);
+for (const c of fuori) if (!inConfine.includes(c)) errori.push(`zona di confine: manca l'area ${c}`);
+for (const c of inConfine) if (!fuori.includes(c)) errori.push(`zona di confine: l'area ${c} non è fuori dal Comune`);
+for (const a of confine.aree) {
+  const dove = `zona di confine, area ${a.codice}`;
+  if (!a.nome || !a.matrici?.length || !stati.has(a.stato)) errori.push(`${dove}: mancano nome, tipo o stato`);
+  if (!Array.isArray(a.fasi) || !a.fasi.length) errori.push(`${dove}: nessuna fase`);
+  if (!Array.isArray(a.durate)) errori.push(`${dove}: manca l'elenco delle durate`);
+  if (!Array.isArray(a.effetti_su)) errori.push(`${dove}: manca effetti_su`);
+  else if (!a.effetti_su.length && !a.nota_effetti) errori.push(`${dove}: nessun effetto e nessuna nota che spieghi perché`);
+  for (const e of a.effetti_su ?? []) {
+    if (!ammessi.has(e.zona)) errori.push(`${dove}: effetto su «${e.zona}», che non è un quartiere o una zona di Taranto`);
+    if (!['fonte', 'stima dichiarata'].includes(e.natura)) errori.push(`${dove}: natura dell'effetto «${e.natura}»`);
+    if (e.natura === 'fonte' && !e.fonti?.length) errori.push(`${dove}: effetto «da fonte» senza fonti`);
+    if (e.natura === 'stima dichiarata' && !e.motivo) errori.push(`${dove}: stima dichiarata senza motivo`);
+    for (const f of e.fonti ?? [])
+      if (!numeriDi[f.scheda]?.has(f.documento)) errori.push(`${dove}: cita il documento ${f.documento} della scheda ${f.scheda}, che non c'è`);
+  }
+}
 durate.forEach((d, i) => {
   if (!schede.has(d.scheda)) errori.push(`durata ${i + 1}: scheda ${d.scheda} inesistente`);
   if (!Number.isFinite(Number(d.anni)) || Number(d.anni) < 0) errori.push(`durata ${i + 1}: anni «${d.anni}»`);
