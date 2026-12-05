@@ -18,7 +18,8 @@ Il gioco non scarica nulla da OpenStreetMap durante la partita.
 
 | Che cosa | Dove | Origine | Licenza | Note |
 | --- | --- | --- | --- | --- |
-| Immagine di caricamento del nuovo gioco | `apps/citta/public/caricamento.webp` | Fotografia della nostra mappa, fatta da `apps/citta/scripts/immagini.ts`; nessun servizio esterno e nessuna immagine generata con l'intelligenza artificiale | Come i contenuti (CC BY-SA 4.0) | Mostra dati © OpenStreetMap contributors (ODbL 1.0); l'attribuzione è sulla mappa e nel menu |
+| Immagine di caricamento e icone del nuovo gioco | `apps/citta/public/caricamento.webp`, `icona-192.png`, `icona-512.png` | Generate con Higgsfield (modello GPT Image 2.6) il 5 dicembre 2026, su richiesta di Michele, partendo da una veduta aerea del Ponte Girevole che Michele ha fornito (`Reference luoghi taranto/`, fuori dal repository) e dallo stile di una prima immagine Higgsfield. L'originale (2688 × 1520) resta in `lavoro/approvazione/stile/higgsfield/ponte-1.png`; `apps/citta/scripts/immagini.ts` lo ridimensiona e aggiunge la scritta del logo | Da verificare: **di chi è la foto di partenza** (aperto, prima della pubblicazione definitiva) e i termini d'uso di Higgsfield per le immagini generate | Annotato nei Crediti del gioco. Prima immagine: una veduta della nostra mappa, sostituita su scelta di Michele (scheda C2) |
+| Caratteri del nuovo gioco: Fredoka, Nunito, Inter | `apps/citta/src/fonts/` | Pacchetti Fontsource (file WOFF2, solo alfabeto latino), serviti dal gioco stesso: nessun servizio esterno durante la partita | [SIL Open Font License 1.1](https://openfontlicense.org) | Annotati nei Crediti del gioco |
 
 ## Librerie
 

@@ -31,11 +31,24 @@ porto, della Città Vecchia e del Borgo.
 - **Grafica sospesa dal browser:** quando riparte, la mappa ridisegna le ombre, altrimenti la città
   resterebbe scura. Se non riparte entro 5 secondi con la pagina visibile, la partita si salva e
   appare un messaggio con «Riprova».
-- **Immagine di caricamento:** `apps/citta/public/caricamento.webp` (1600 × 720, al massimo
-  200 kB). È una fotografia della nostra mappa, fatta con `pnpm --filter @taranto2127/citta
-  immagini` sul gioco già costruito: lo stabilimento, i parchi minerali, i Tamburi, i due mari e
-  la Città Vecchia. Il riquadro con il nome sta in basso a sinistra, sul mare. Da approvare da
-  Michele.
+- **Stile delle schermate (scheda C2, approvato da Michele il 5 dicembre 2026):** pannelli chiari
+  color tufo con bordo bianco in rilievo, pulsanti «a cuscino» che si abbassano al tocco (il
+  principale è d'oro), capsule scure in alto con l'icona d'oro che sporge, pulsante rotondo
+  verde acqua per chiudere, avvisi che scendono dall'alto con un'icona. Caratteri: Fredoka per
+  titoli e pulsanti, Nunito per i testi, Inter per la scritta del logo. Ispirato al genere dei
+  city builder per telefono, senza nomi, immagini o schermate di altri giochi (regola 13).
+  Ogni testo ha sotto un colore opaco: la verifica misura il contrasto.
+- **Immagine di caricamento:** `apps/citta/public/caricamento.webp` (1600 × 905, al massimo
+  200 kB): Castello Aragonese, Ponte Girevole, Città Vecchia e Borgo nel 2127, con più verde e
+  qualche pannello solare, rifatta con Higgsfield dalla foto scelta da Michele. Sopra, la scritta
+  TARANTO in Inter con le lettere che cadono una alla volta, poi «2127» con un riflesso d'oro
+  (animazione in CSS, ferma se il telefono chiede meno movimento). In basso a destra, piccolo,
+  «© OpenStreetMap». Si rifà con `pnpm --filter @taranto2127/citta immagini -- <originale>.png`.
+- **Icone:** `icona-192.png` e `icona-512.png`, un quadrato della stessa immagine (l'icona 2 della
+  prova) con la scritta del logo.
+- **Attribuzione di OpenStreetMap:** piccola sulla schermata di caricamento e per esteso, con il
+  link alla licenza, nei **Crediti** del menu. È ciò che chiedono le regole della OSMF per i giochi
+  (avvio e crediti); sulla schermata di gioco non c'è più.
 - **Limite noto:** i contorni dei quartieri sono approssimativi (i Tamburi hanno 6 punti), quindi
   toccare alcune zone non apre nessuna scheda. Tutti i luoghi si raggiungono da «Luoghi» nel
   menu. I contorni veri arrivano nella tappa 3.

@@ -8,7 +8,7 @@ import { T } from '../texts.js';
 import { DilemmaWindow } from './DilemmaWindow.js';
 import { EndWindow } from './EndWindow.js';
 import { LoadingScreen, MapFailure } from './LoadingScreen.js';
-import { Menu } from './Menu.js';
+import { Credits, Menu } from './Menu.js';
 import { NoticeBar } from './NoticeBar.js';
 import { PlaceCard, PlaceList, placesOf } from './Places.js';
 import { SpeedControls } from './SpeedControls.js';
@@ -22,7 +22,7 @@ describe('barra in alto', () => {
   it('mostra l’anno, quanto ne è passato, i fondi e lo stato del salvataggio', () => {
     const view = newSession().getView();
     const out = renderToStaticMarkup(
-      <TopBar view={{ ...view, clock: { ...view.clock, elapsedMs: 9000 } }} secondsPerYear={36} onMenu={noop} />,
+      <TopBar view={{ ...view, clock: { ...view.clock, elapsedMs: 9000 } }} secondsPerYear={36} onMenu={noop} onPlaces={noop} />,
     );
     expect(out).toContain('2027');
     expect(out).toContain('aria-valuenow="25"');
@@ -35,7 +35,7 @@ describe('barra in alto', () => {
     const view = newSession().getView();
     const state = structuredClone(view.state);
     state.economy.funds.own = -12.4;
-    expect(renderToStaticMarkup(<TopBar view={{ ...view, state }} secondsPerYear={36} onMenu={noop} />)).toMatch(/[-−]12/);
+    expect(renderToStaticMarkup(<TopBar view={{ ...view, state }} secondsPerYear={36} onMenu={noop} onPlaces={noop} />)).toMatch(/[-−]12/);
   });
 
   it('ogni stato del salvataggio ha un testo diverso', () => {
@@ -105,7 +105,7 @@ describe('fine e avvisi', () => {
 });
 
 describe('menu', () => {
-  const props = { titleId: 't', onClose: noop, onExport: noop, onImportFile: noop, onDownloadAside: noop, onNewGame: noop, onPlaces: noop, message: null };
+  const props = { titleId: 't', onClose: noop, onExport: noop, onImportFile: noop, onDownloadAside: noop, onNewGame: noop, onPlaces: noop, onCredits: noop, message: null };
 
   it('offre lo schermo intero e le partite messe da parte solo quando ci sono, un pulsante per ciascuna', () => {
     const without = renderToStaticMarkup(<Menu {...props} asides={[]} onFullscreen={null} />);
@@ -119,9 +119,11 @@ describe('menu', () => {
     expect(renderToStaticMarkup(<Menu {...props} asides={['damaged']} onFullscreen={null} />)).not.toContain(T.menu.asideNewer);
   });
 
-  it('contiene l’attribuzione di OpenStreetMap', () => {
-    const out = renderToStaticMarkup(<Menu {...props} asides={[]} onFullscreen={null} />);
-    expect(out).toContain('OpenStreetMap');
+  it('porta ai crediti, dove c’è l’attribuzione di OpenStreetMap per esteso con il link alla licenza', () => {
+    expect(renderToStaticMarkup(<Menu {...props} asides={[]} onFullscreen={null} />)).toContain(T.menu.credits);
+    const out = renderToStaticMarkup(<Credits titleId="t" onClose={noop} />);
+    expect(out).toContain('© OpenStreetMap contributors');
+    expect(out).toContain('ODbL');
     expect(out).toContain('https://www.openstreetmap.org/copyright');
   });
 });
@@ -132,6 +134,7 @@ describe('caricamento', () => {
     expect(out).toContain('role="progressbar"');
     expect(out).toContain('aria-valuenow="45"');
     expect(out).toContain(T.title);
+    expect(out).toContain(T.loadingCredit);
     expect(out).not.toContain('<button');
   });
 

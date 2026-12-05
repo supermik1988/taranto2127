@@ -58,7 +58,7 @@ export function LayerTitle({ id, title, onClose }: { id: string; title: string; 
     <header className="layer-title">
       <h2 id={id}>{title}</h2>
       {onClose !== undefined && (
-        <button type="button" className="icon-button" aria-label={T.close} onClick={onClose} data-testid="chiudi">
+        <button type="button" className="icon-button close-button" aria-label={T.close} onClick={onClose} data-testid="chiudi">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>

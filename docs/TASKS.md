@@ -1236,3 +1236,22 @@ ciascuna fase.
 - **Prove:** `lavoro/prova-luce.mjs` prima della correzione (NO, 150,8 → 101,4) e dopo (OK,
   150,8 → 150,8); nella verifica del nuovo gioco il controllo «grafica sospesa e riattivata: si
   continua, con la stessa luce».
+
+## C2 — Nuovo stile delle schermate, icona e caricamento (tappa 1)
+
+- **Approvata da Michele il 5 dicembre 2026** sulla pagina di prova «TARANTO2127 nuovo stile»:
+  schermate, immagine di caricamento 1 (dal Ponte Girevole), icona 2, scritta del logo in Inter.
+- **Skill usate:** `router`, `game-ui-ux` (comandi da 44 px, contrasto 4,5:1 su sfondi opachi,
+  colore mai unico segnale), `create-game-assets` (immagini Higgsfield con fonte annotata).
+- **Cosa cambia:**
+  - tema: pannelli chiari con bordo in rilievo, pulsanti «a cuscino», capsule scure in alto,
+    pulsante rotondo per chiudere; caratteri Fredoka, Nunito e Inter (SIL OFL) serviti dal gioco;
+  - caricamento: immagine Higgsfield, logo animato in CSS, «© OpenStreetMap» piccolo in basso;
+  - schermata di gioco: l'attribuzione esce dalla mappa e va nei **Crediti** del menu, per esteso
+    e con il link alla licenza (regole OSMF per i giochi: avvio + crediti); pulsante «Luoghi» a destra;
+  - icone 192 e 512 dall'immagine di caricamento, con la scritta in Inter.
+- **File:** `apps/citta/src/**`, `apps/citta/public/**`, `apps/citta/scripts/immagini.ts`,
+  `apps/citta/scripts/verifica.ts`, `docs/GRAFICA.md`, `docs/FONTI.md`, `docs/schermate/tappa1/`.
+- **Non cambia:** motore, contratto, regole, testi di gioco già approvati (solo i nuovi testi dei crediti).
+- **Prove:** test e verifica del nuovo gioco verdi su clone pulito; a 640 × 300 i comandi coprono
+  al massimo il 25%; contrasto e misure dei pulsanti controllati dalla verifica.

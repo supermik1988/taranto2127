@@ -9,21 +9,34 @@ const SAVE_ICONS: Record<SaveStatus, string> = {
   off: 'M6 6l12 12M18 6L6 18',
 };
 
-/** In alto a sinistra: anno, fondi e salvataggio. In alto a destra: il menu. */
-export function TopBar({ view, secondsPerYear, onMenu }: { view: SessionView; secondsPerYear: number; onMenu: () => void }) {
+/** L'icona d'oro che sporge a sinistra di ogni capsula. */
+function PillIcon({ d }: { d: string }) {
+  return (
+    <span className="pill-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d={d} />
+      </svg>
+    </span>
+  );
+}
+
+/** In alto a sinistra: anno, fondi e salvataggio. In alto a destra: il menu e i luoghi. */
+export function TopBar({ view, secondsPerYear, onMenu, onPlaces }: { view: SessionView; secondsPerYear: number; onMenu: () => void; onPlaces: () => void }) {
   const { state, clock, saveStatus } = view;
   const year = yearOfTurn(state.turn);
   const percent = Math.min(100, Math.floor((clock.elapsedMs / (secondsPerYear * 1000)) * 100));
   return (
     <>
       <div className="hud hud-status" data-hud data-testid="barra">
-        <div className="hud-year">
+        <div className="pill hud-year">
+          <PillIcon d="M5 7h14v12H5zM5 11h14M9 4v4M15 4v4" />
           <strong data-testid="anno">{year}</strong>
           <div className="year-track" role="progressbar" aria-label={T.top.yearProgress(year)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
             <span style={{ width: `${percent}%` }} />
           </div>
         </div>
-        <span className="hud-funds" title={T.top.funds} data-testid="fondi">
+        <span className="pill hud-funds" title={T.top.funds} data-testid="fondi">
+          <PillIcon d="M16 7.5a5.5 5.5 0 1 0 0 9M5 10.5h8M5 13.5h8" />
           <span className="visually-hidden">{T.top.funds}: </span>
           {`${Math.round(state.economy.funds.own).toLocaleString('it-IT')} ${T.top.millions}`}
         </span>
@@ -36,6 +49,12 @@ export function TopBar({ view, secondsPerYear, onMenu }: { view: SessionView; se
       <button type="button" className="hud hud-menu icon-button" data-hud aria-label={T.openMenu} onClick={onMenu} data-testid="apri-menu">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <button type="button" className="hud hud-places icon-button" data-hud aria-label={T.places.title} onClick={onPlaces} data-testid="apri-luoghi">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7-6.4-7-11.5a7 7 0 0 1 14 0C19 14.6 12 21 12 21z" />
+          <circle cx="12" cy="9.5" r="2.5" />
         </svg>
       </button>
     </>

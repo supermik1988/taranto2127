@@ -1,16 +1,67 @@
-/* Orizzontale, da 640 × 300 px. Gli sfondi dei comandi sono opachi: il contrasto non dipende dalla mappa. */
+/*
+ * Orizzontale, da 640 × 300 px. Stile approvato da Michele il 5 dicembre 2026 (scheda C2):
+ * pannelli chiari con bordo in rilievo, pulsanti «a cuscino», capsule scure in alto.
+ * Ogni sfondo sotto un testo ha un colore opaco (background-color), anche quando sopra c'è
+ * un gradiente: così il contrasto non dipende dalla mappa e la verifica lo può misurare.
+ */
+@font-face {
+  font-family: Fredoka;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/fredoka-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Fredoka;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/fredoka-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Nunito;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/nunito-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Nunito;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/nunito-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/inter-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./fonts/inter-latin-900-normal.woff2') format('woff2');
+}
+
 :root {
-  --ink: #17242b;
-  --paper: #f7f3ea;
+  --ink: #1d2a33;
+  --soft: #45525c;
+  --sea: #0b3b5e;
+  --sea-dark: #06253b;
+  --teal: #127a8a;
+  --teal-dark: #0b5663;
+  --paper: #fbf4e6;
+  --paper-2: #f2e6cd;
+  --paper-edge: #c9b48c;
+  --gold: #f7bf3a;
+  --gold-dark: #b06d0f;
+  --gold-ink: #3b2500;
   --white: #ffffff;
-  --line: #66747c;
-  --action: #14508f;
   --warn: #9a3412;
   --edge: 8px;
   --left: max(var(--edge), env(safe-area-inset-left));
   --right: max(var(--edge), env(safe-area-inset-right));
   --top: max(var(--edge), env(safe-area-inset-top));
   --bottom: max(var(--edge), env(safe-area-inset-bottom));
+  --title: Fredoka, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 * {
@@ -27,44 +78,67 @@ body,
 }
 
 body {
-  background: var(--paper);
+  background: var(--sea);
   color: var(--ink);
-  font: 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 600 16px/1.4 Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
+h1,
 h2,
+h3,
 p {
   margin: 0;
 }
 
+strong {
+  font-weight: 800;
+}
+
+/* ---------- Pulsanti: chiari «a cuscino»; il principale è d'oro ---------- */
+
 button {
   min-width: 44px;
   min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--action);
-  border-radius: 10px;
-  background: var(--white);
-  color: var(--action);
-  font: inherit;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 14px;
+  background-color: #f6efe0;
+  background-image: linear-gradient(#ffffff, #eadfc8);
+  box-shadow: 0 4px 0 #b9a47e, 0 6px 10px rgb(0 0 0 / 18%), inset 0 2px 0 #ffffff;
+  color: var(--sea);
+  font: 700 16px/1.2 var(--title);
   cursor: pointer;
   touch-action: manipulation;
+  transition: transform 60ms, box-shadow 60ms;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b9a47e, inset 0 2px 0 #ffffff;
 }
 
 button.primary {
-  background: var(--action);
-  color: var(--white);
+  background-color: var(--gold);
+  background-image: linear-gradient(#ffe07a, #f4a91f);
+  box-shadow: 0 4px 0 var(--gold-dark), 0 6px 10px rgb(0 0 0 / 18%), inset 0 2px 0 rgb(255 255 255 / 55%);
+  color: var(--gold-ink);
+}
+
+button.primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--gold-dark);
 }
 
 button:disabled {
-  border-color: var(--line);
-  background: #e6e6e1;
+  background-color: #e6e1d6;
+  background-image: none;
+  box-shadow: none;
   color: #4a565d;
   cursor: default;
 }
 
 :focus-visible {
-  outline: 3px solid var(--action);
-  outline-offset: 2px;
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
 }
 
 .icon-button {
@@ -80,7 +154,7 @@ svg {
   height: 24px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.4;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -88,6 +162,27 @@ svg {
 .filled svg {
   fill: currentColor;
   stroke: none;
+}
+
+/* Il pulsante rotondo per chiudere. */
+.close-button {
+  flex: none;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background-color: var(--teal);
+  background-image: radial-gradient(circle at 35% 30%, #4fc4d1, var(--teal) 55%, var(--teal-dark));
+  box-shadow: 0 3px 0 #073a43, 0 5px 8px rgb(0 0 0 / 25%);
+  color: var(--white);
+}
+
+.close-button svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3.6;
+}
+
+.close-button:active:not(:disabled) {
+  box-shadow: 0 1px 0 #073a43;
 }
 
 .visually-hidden {
@@ -131,81 +226,122 @@ svg {
   z-index: 2;
 }
 
+/* In alto a sinistra: capsule scure con l'icona che sporge a sinistra. */
 .hud-status {
-  top: var(--top);
-  left: var(--left);
+  top: calc(var(--top) + 4px);
+  left: calc(var(--left) + 12px);
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background: var(--white);
+  gap: 20px;
   font-variant-numeric: tabular-nums;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px 0 26px;
+  border-radius: 17px;
+  background-color: var(--sea-dark);
+  background-image: linear-gradient(#0d3550, #082436);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 18%);
+  color: var(--white);
+  font: 600 17px/1 var(--title);
+  white-space: nowrap;
+}
+
+.pill-icon {
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  background-image: radial-gradient(circle at 35% 30%, #ffe9a6, var(--gold) 45%, #e08e1b);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 40%);
+  color: var(--gold-ink);
+  transform: translateY(-50%);
+}
+
+.pill-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .hud-year {
   display: grid;
+  align-content: center;
   gap: 3px;
-  line-height: 1.1;
 }
 
 .year-track {
-  width: 48px;
+  width: 44px;
   height: 5px;
   overflow: hidden;
   border-radius: 3px;
-  background: #cfd6da;
+  background: rgb(255 255 255 / 25%);
 }
 
 .year-track span {
   display: block;
   height: 100%;
-  background: var(--action);
+  border-radius: 3px;
+  background: var(--gold);
 }
 
+/* Il salvataggio: solo il cerchio, con un segno diverso per ogni stato. */
 .hud-save {
+  position: relative;
   display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-image: radial-gradient(circle at 35% 30%, #c9f2b4, #5cc25f 45%, #2f8a3c);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 40%);
+  color: var(--white);
 }
 
-.hud-save.failed,
+.hud-save svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3.4;
+}
+
+.hud-save.failed {
+  background-image: radial-gradient(circle at 35% 30%, #ffd2a8, #f08a3c 45%, var(--warn));
+}
+
 .hud-save.off {
-  color: var(--warn);
+  background-image: radial-gradient(circle at 35% 30%, #e3e7ea, #9aa5ad 45%, #5d6870);
 }
 
 .hud-menu {
   top: var(--top);
   right: var(--right);
-  border: 0;
-  color: var(--ink);
+}
+
+.hud-places {
+  top: calc(var(--top) + 54px);
+  right: var(--right);
 }
 
 .hud-speed {
   right: var(--right);
-  bottom: var(--bottom);
+  bottom: calc(var(--bottom) + 4px);
   display: flex;
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--white);
-}
-
-.hud-speed button {
-  border: 0;
-  border-radius: 0;
-  color: var(--ink);
+  gap: 6px;
 }
 
 .hud-speed button[aria-pressed='true'] {
-  background: var(--action);
-  color: var(--white);
-}
-
-.hud-speed button:focus-visible {
-  outline-offset: -4px;
-}
-
-.hud-speed button[aria-pressed='true']:focus-visible {
-  outline-color: var(--white);
+  background-color: var(--gold);
+  background-image: linear-gradient(#ffd96a, #f2a524);
+  box-shadow: 0 4px 0 var(--gold-dark), 0 6px 10px rgb(0 0 0 / 18%), inset 0 2px 0 rgb(255 255 255 / 50%);
+  color: var(--gold-ink);
 }
 
 .map-footer {
@@ -215,7 +351,7 @@ svg {
   left: var(--left);
   display: flex;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
   pointer-events: none;
 }
@@ -225,12 +361,8 @@ svg {
 }
 
 .preview-badge {
-  background: var(--ink);
+  background: var(--sea-dark);
   color: var(--white);
-}
-
-.attribution {
-  background: var(--white);
 }
 
 /* ---------- Caricamento ---------- */
@@ -239,11 +371,8 @@ svg {
   position: fixed;
   z-index: 5;
   inset: 0;
-  display: grid;
-  /* In basso a sinistra, sul mare: così la Città Vecchia resta scoperta. */
-  place-items: end start;
-  padding: var(--top) calc(var(--right) + 8px) calc(var(--bottom) + 8px) calc(var(--left) + 8px);
-  background: #1c5c9c;
+  overflow: hidden;
+  background: var(--sea);
 }
 
 .loading-image {
@@ -254,65 +383,193 @@ svg {
   object-fit: cover;
 }
 
-.loading-panel {
-  position: relative;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 8px;
-  width: min(270px, 100%);
-  min-height: 116px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: var(--paper);
+.loading-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0%) 55%, rgb(0 0 0 / 45%));
 }
 
-.loading-panel h1 {
-  margin: 0;
-  font-size: 28px;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
+.logo {
+  position: absolute;
+  top: max(var(--top), 7vh);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.logo-word {
+  color: var(--white);
+  font: 900 min(18vh, 11vw)/1 Inter, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  -webkit-text-stroke: 0.08em var(--sea);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--sea), 0 0.11em 0 var(--sea-dark), 0 0.17em 0.22em rgb(0 0 0 / 45%);
+}
+
+.logo-word span {
+  display: inline-block;
+}
+
+.logo-year {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.3em;
+  padding: 0.16em 0.6em;
+  border-radius: 0.45em;
+  background-color: var(--gold);
+  background-image: linear-gradient(#ffe48a, #f2a524);
+  box-shadow: 0 0 0 0.1em var(--white), 0 0.16em 0 var(--gold-dark), 0 0.3em 0.45em rgb(0 0 0 / 35%);
+  color: var(--gold-ink);
+  font: 800 min(7.5vh, 4.6vw)/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.logo-year::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 60%) 50%, transparent 70%);
+  transform: translateX(-120%);
+  content: '';
+}
+
+.loading-foot {
+  position: absolute;
+  bottom: calc(var(--bottom) + 14px);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: min(320px, 60vw);
+  transform: translateX(-50%);
 }
 
 .loading-bar {
   width: 100%;
-  height: 12px;
+  height: 16px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--white);
+  border-radius: 8px;
+  background: var(--sea-dark);
+  box-shadow: 0 0 0 3px var(--white), 0 4px 10px rgb(0 0 0 / 35%);
 }
 
 .loading-bar span {
   display: block;
   height: 100%;
-  background: var(--action);
+  border-radius: 8px;
+  background-image: linear-gradient(#ffe07a, #f4a91f);
+  transition: width 300ms ease-out;
 }
+
+.loading-foot button {
+  min-height: 50px;
+  padding-inline: 40px;
+  font-size: 21px;
+}
+
+/* Le regole di OpenStreetMap per i giochi: all'avvio basta questa forma corta; per esteso nei crediti. */
+.loading-credit {
+  position: absolute;
+  right: calc(var(--right) + 2px);
+  bottom: calc(var(--bottom) - 4px);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--sea-dark);
+  color: var(--white);
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-word span {
+    animation: letter 550ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+
+  .logo-year {
+    animation: pop 500ms 900ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+
+  .logo-year::after {
+    animation: shine 1s 1.6s ease-in-out forwards;
+  }
+
+  .loading-foot button {
+    animation: pop 450ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+
+  .year-track span {
+    transition: width 250ms linear;
+  }
+
+  .notice-bar {
+    animation: drop 550ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+}
+
+@keyframes letter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.7em) scale(0.6);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translate(-50%, -120px);
+  }
+}
+
+/* ---------- Avvisi: scendono dall'alto, con un'icona ---------- */
 
 .notice-bar {
   position: fixed;
   z-index: 3;
-  top: calc(var(--top) + 52px);
+  top: calc(var(--top) + 50px);
   left: 50%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: min(560px, calc(100% - var(--left) - var(--right)));
-  padding: 6px 6px 6px 14px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: var(--white);
+  gap: 10px;
+  width: min(540px, calc(100% - var(--left) - var(--right) - 120px));
+  padding: 6px 8px 6px 6px;
+  border-radius: 18px;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--paper), var(--paper-2));
+  box-shadow: 0 4px 0 var(--paper-edge), 0 10px 18px rgb(0 0 0 / 30%);
+  font-size: 15px;
   transform: translateX(-50%);
+}
+
+.notice-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background-image: linear-gradient(#5cd0dc, var(--teal));
+  box-shadow: 0 3px 0 var(--teal-dark);
+  color: var(--white);
+}
+
+.notice-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .notice-bar p {
   flex: 1;
-}
-
-.notice-bar button {
-  flex: none;
-  border: 0;
-  color: var(--ink);
 }
 
 /* ---------- Finestre ---------- */
@@ -324,7 +581,7 @@ svg {
   display: grid;
   place-items: center;
   padding: var(--top) var(--right) var(--bottom) var(--left);
-  background: rgb(23 36 43 / 60%);
+  background: rgb(6 37 59 / 55%);
 }
 
 .layer-panel {
@@ -332,9 +589,10 @@ svg {
   max-height: 100%;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 12px 16px 16px;
-  border-radius: 14px;
-  background: var(--paper);
+  padding: 10px 16px 18px;
+  border-radius: 22px;
+  background-color: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--white), 0 6px 0 var(--paper-edge), 0 16px 30px rgb(0 0 0 / 35%);
   outline: none;
 }
 
@@ -345,58 +603,68 @@ svg {
 .layer-title {
   position: sticky;
   z-index: 1;
-  top: -12px;
+  top: -10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding-block: 6px;
-  background: var(--paper);
+  background-color: var(--paper);
 }
 
 .layer-title h2 {
-  font-size: 20px;
-  line-height: 1.25;
-}
-
-.layer-title button {
-  flex: none;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
+  color: var(--sea);
+  font: 700 21px/1.15 var(--title);
 }
 
 .layer-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
 }
 
 .kicker {
-  font-size: 14px;
+  justify-self: start;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: var(--gold);
+  box-shadow: 0 2px 0 #e08e1b;
+  color: var(--gold-ink);
+  font: 700 14px/1.3 var(--title);
 }
 
 .menu-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 8px;
-  margin-top: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+  padding-bottom: 4px;
 }
 
-.credits a {
+.credits-list {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits-list a {
   display: inline-block;
   min-height: 44px;
-  padding-top: 12px;
-  color: var(--action);
-  font-size: 14px;
+  padding-top: 11px;
+  color: var(--sea);
 }
 
 .options {
   display: grid;
-  gap: 8px;
-  margin: 10px 0 0;
-  padding: 0;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0 3px;
   border: 0;
 }
 
@@ -404,33 +672,40 @@ svg {
   display: flex;
   gap: 12px;
   min-height: 44px;
-  padding: 10px 12px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
   background: var(--white);
+  box-shadow: 0 0 0 3px #e3d4b6, 0 3px 0 #d6c39f;
   cursor: pointer;
 }
 
 .option:has(input:checked) {
-  border-color: var(--action);
+  box-shadow: 0 0 0 3px var(--gold), 0 3px 0 #e08e1b;
+}
+
+.option strong {
+  color: var(--sea);
+  font: 700 17px/1.25 var(--title);
 }
 
 .option input {
   flex: none;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: var(--action);
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: #e08e1b;
 }
 
 .option-line {
   display: block;
+  color: var(--soft);
   font-size: 15px;
 }
 
-/* La scheda di un luogo lascia vedere e usare la mappa e i comandi: solo il pannello riceve i tocchi. */
+/* La scheda di un luogo è una barra in basso: mappa e comandi del tempo restano usabili. */
 .layer-place {
   place-items: end start;
+  padding-right: calc(var(--right) + 160px);
   background: transparent;
 }
 
@@ -443,13 +718,15 @@ svg {
 }
 
 .layer-place .layer-panel {
-  width: min(360px, 100%);
-  border: 2px solid var(--ink);
+  width: min(440px, 100%);
+  padding-block: 6px 12px;
+  border-radius: 20px;
 }
 
 .place-group {
-  margin: 10px 0 6px;
-  font-size: 16px;
+  margin: 12px 0 6px;
+  color: var(--sea);
+  font: 700 17px/1.2 var(--title);
 }
 
 /* ---------- Pannello di misura (?misura=1): non conta nel limite dei comandi ---------- */
@@ -462,7 +739,7 @@ svg {
   max-width: calc(100% - var(--left) - var(--right));
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgb(23 36 43 / 88%);
+  background: rgb(6 37 59 / 90%);
   color: var(--white);
   font-size: 14px;
   line-height: 1.35;
@@ -470,7 +747,6 @@ svg {
 
 .measure button {
   margin-top: 4px;
-  background: var(--white);
 }
 
 /* ---------- Telefono in verticale ---------- */
@@ -484,9 +760,13 @@ svg {
   justify-items: center;
   gap: 12px;
   padding: 24px;
-  background: var(--ink);
+  background: var(--sea);
   color: var(--white);
   text-align: center;
+}
+
+.portrait-notice h2 {
+  font: 700 24px/1.2 var(--title);
 }
 
 .portrait-notice svg {
@@ -500,11 +780,13 @@ svg {
   height: 100%;
   overflow: auto;
   padding: 16px var(--right) 16px var(--left);
+  background: var(--paper);
 }
 
 .failure h1 {
   margin: 0 0 8px;
-  font-size: 20px;
+  color: var(--sea);
+  font: 700 22px/1.2 var(--title);
 }
 
 .failure p {
@@ -518,11 +800,5 @@ svg {
 .failure-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .year-track span {
-    transition: width 250ms linear;
-  }
+  gap: 12px;
 }

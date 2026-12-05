@@ -13,7 +13,7 @@ import { LayerHost, LayerTitle, closeTop, openLayer, requiredLayer, titleIdOf, t
 import { LoadingScreen, MapFailure } from './LoadingScreen.js';
 import { MeasurePanel } from './MeasurePanel.js';
 import { wantsMeasure } from '../measure.js';
-import { Menu } from './Menu.js';
+import { Credits, Menu } from './Menu.js';
 import { NoticeBar } from './NoticeBar.js';
 import { PlaceCard, PlaceList, placesOf } from './Places.js';
 import { PortraitNotice } from './PortraitNotice.js';
@@ -24,7 +24,7 @@ import { useSession } from './useSession.js';
 /** Oltre questa misura un file non è una partita: non si legge nemmeno. */
 const MAX_FILE_BYTES = 5_000_000;
 
-type OpenId = 'menu' | 'confirm-new' | 'confirm-import' | 'places' | 'place';
+type OpenId = 'menu' | 'confirm-new' | 'confirm-import' | 'places' | 'place' | 'credits';
 
 /** Una finestra con un testo e due scelte. */
 function Confirm({ id, title, children, yes, onYes, onNo }: { id: string; title: string; children: ReactNode; yes: string; onYes: () => void; onNo: () => void }) {
@@ -166,8 +166,11 @@ export function App({ session, content }: { session: Session; content: LoadedCon
             onNewGame={() => open('confirm-new')}
             onPlaces={() => open('places')}
             onFullscreen={fullscreenAction()}
+            onCredits={() => open('credits')}
           />
         );
+      case 'credits':
+        return <Credits titleId={titleId} onClose={close} />;
       case 'places':
         return <PlaceList places={places} titleId={titleId} onSelect={showPlace} onClose={close} />;
       case 'place':
@@ -243,14 +246,11 @@ export function App({ session, content }: { session: Session; content: LoadedCon
           <main className="stage">
             <CityMap state={state} controls={map} onStep={onStep} onFailure={onFailure} onSelect={onSelect} onTapEmpty={onTapEmpty} />
           </main>
-          <TopBar view={view} secondsPerYear={content.pace.secondsPerYear} onMenu={openMenu} />
+          <TopBar view={view} secondsPerYear={content.pace.secondsPerYear} onMenu={openMenu} onPlaces={() => open('places')} />
           <SpeedControls speed={clock.speed} onChange={(speed) => session.setSpeed(speed)} />
           <NoticeBar notice={view.notice} onClose={() => session.dismissNotice()} />
           <p className="map-footer" data-hud>
             <span className="preview-badge">{T.preview}</span>
-            <span className="attribution" data-testid="attribuzione">
-              {T.attribution}
-            </span>
           </p>
         </div>
         {loading && (

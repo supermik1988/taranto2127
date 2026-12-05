@@ -1,97 +1,96 @@
 /**
- * Crea l'immagine di caricamento fotografando la nostra mappa: nessun servizio
- * esterno e nessun costo. Serve il gioco già costruito.
+ * Prepara l'immagine di caricamento e le icone a partire dall'immagine originale fatta con
+ * Higgsfield (scheda C2, approvata da Michele il 5 dicembre 2026). L'originale (PNG da 2688 × 1520)
+ * resta fuori dal repository, nella cartella di lavoro: qui si annotano solo i passaggi.
  *
- *   pnpm --filter @taranto2127/citta build
- *   pnpm --filter @taranto2127/citta immagini
+ *   pnpm --filter @taranto2127/citta immagini -- <percorso dell'originale>.png
+ *
+ * Il ridimensionamento, la conversione in WebP e la scritta del logo li fa il browser: nessun
+ * altro programma e nessun servizio esterno. La scritta usa lo stesso carattere del gioco (Inter).
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { serve } from './serve.js';
 
 const app = fileURLToPath(new URL('../', import.meta.url));
-const WIDTH = 1600;
-const HEIGHT = 720;
-const MAX_BYTES = 200_000;
+const source = process.argv.slice(2).find((a) => a !== '--');
+if (source === undefined) throw new Error('manca il percorso dell’immagine originale');
 
-const server = await serve(`${app}dist`);
+const LOADING_WIDTH = 1600;
+const MAX_BYTES = 200_000;
+/** Il quadrato dell'icona scelta da Michele (la 2), in pixel dell'originale da 2688 × 1520. */
+const ICON_CROP = { x: 450, y: 0, size: 1520 };
+
+const image = readFileSync(source).toString('base64');
+const font = readFileSync(`${app}src/fonts/inter-latin-900-normal.woff2`).toString('base64');
+const fontYear = readFileSync(`${app}src/fonts/inter-latin-800-normal.woff2`).toString('base64');
+
 const browser = await chromium.launch({ channel: 'msedge' });
 try {
-  const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
-  await page.goto(server.url);
-  await page.click('[data-testid=inizia]', { timeout: 120_000 });
-  await page.click('[data-testid=velocita-0]');
-  await page.addStyleTag({ content: '[data-hud], .notice-bar { display: none !important; }' });
-  // Da lontano: stabilimento, parchi minerali, Tamburi, i due mari e la Città Vecchia.
-  await page.mouse.move(WIDTH / 2, HEIGHT / 2);
-  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, 240);
-  await page.waitForTimeout(3000);
-  const png = (await page.screenshot({ type: 'png' })).toString('base64');
+  const page = await browser.newPage();
 
-  // Playwright non salva in WebP: la conversione la fa il browser, con la qualità più alta che sta nel limite.
-  let image = Buffer.alloc(0);
-  for (const quality of [0.8, 0.7, 0.6, 0.5, 0.44, 0.38, 0.32]) {
+  // ---------- Caricamento: larga 1600 px, la qualità più alta che sta nel limite ----------
+  let loading = Buffer.alloc(0);
+  for (const quality of [0.8, 0.72, 0.64, 0.56, 0.5, 0.44, 0.38]) {
     const data = await page.evaluate(
-      async ([source, q]) => {
+      async ([png, width, q]) => {
         const img = new Image();
-        img.src = `data:image/png;base64,${source}`;
+        img.src = `data:image/png;base64,${png}`;
         await img.decode();
         const canvas = document.createElement('canvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
-        canvas.getContext('2d')!.drawImage(img, 0, 0);
-        return canvas.toDataURL('image/webp', q);
+        canvas.width = width;
+        canvas.height = Math.round((img.height * width) / img.width);
+        const g = canvas.getContext('2d')!;
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(img, 0, 0, canvas.width, canvas.height);
+        return `${canvas.width}x${canvas.height}|${canvas.toDataURL('image/webp', q)}`;
       },
-      [png, quality] as const,
+      [image, LOADING_WIDTH, quality] as const,
     );
-    if (!data.startsWith('data:image/webp')) throw new Error('il browser non sa scrivere WebP');
-    image = Buffer.from(data.slice(data.indexOf(',') + 1), 'base64');
-    if (image.length <= MAX_BYTES) break;
+    const [size, url] = data.split('|') as [string, string];
+    if (!url.startsWith('data:image/webp')) throw new Error('il browser non sa scrivere WebP');
+    loading = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+    if (loading.length <= MAX_BYTES) {
+      console.log(`caricamento.webp: ${size}, qualità ${quality}, ${Math.round(loading.length / 1000)} kB`);
+      break;
+    }
   }
-  if (image.length > MAX_BYTES) throw new Error(`immagine troppo grande: ${image.length} byte`);
-  writeFileSync(`${app}public/caricamento.webp`, image);
-  console.log(`caricamento.webp: ${WIDTH} × ${HEIGHT}, ${Math.round(image.length / 1000)} kB`);
+  if (loading.length > MAX_BYTES) throw new Error(`immagine troppo grande: ${loading.length} byte`);
+  writeFileSync(`${app}public/caricamento.webp`, loading);
+
+  // ---------- Icone: il quadrato scelto, angoli arrotondati, la scritta del logo sopra ----------
+  for (const size of [192, 512]) {
+    await page.setViewportSize({ width: size, height: size });
+    await page.setContent(`<!doctype html><style>
+      @font-face { font-family: Inter; font-weight: 900; src: url(data:font/woff2;base64,${font}) format('woff2'); }
+      @font-face { font-family: Inter; font-weight: 800; src: url(data:font/woff2;base64,${fontYear}) format('woff2'); }
+      html, body { margin: 0; background: transparent; }
+      .icon { position: relative; width: ${size}px; height: ${size}px; overflow: hidden; border-radius: 22%; font-size: ${size / 512}px; }
+      canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .w { position: absolute; left: 0; right: 0; top: 7%; text-align: center; color: #fff; font: 900 74em/1 Inter;
+        letter-spacing: -0.025em; -webkit-text-stroke: 0.16em #0b3b5e; paint-order: stroke fill;
+        text-shadow: 0 0.08em 0 #0b3b5e, 0 0.14em 0.2em rgb(0 0 0 / 40%); }
+      .y { display: inline-block; margin-top: 0.25em; padding: 0.08em 0.5em; border-radius: 0.4em; font: 800 0.62em/1 Inter;
+        letter-spacing: 0.02em; color: #3b2500; -webkit-text-stroke: 0; text-shadow: none;
+        background: linear-gradient(#ffe48a, #f2a524); box-shadow: 0 0 0 0.1em #fff; }
+    </style><div class="icon"><canvas width="${size * 2}" height="${size * 2}"></canvas><div class="w">TARANTO<br><span class="y">2127</span></div></div>`);
+    await page.evaluate(
+      async ([png, crop]) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${png}`;
+        await img.decode();
+        const canvas = document.querySelector('canvas')!;
+        const g = canvas.getContext('2d')!;
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(img, crop.x, crop.y, crop.size, crop.size, 0, 0, canvas.width, canvas.height);
+        await document.fonts.ready;
+      },
+      [image, ICON_CROP] as const,
+    );
+    const png = await page.locator('.icon').screenshot({ omitBackground: true });
+    writeFileSync(`${app}public/icona-${size}.png`, png);
+    console.log(`icona-${size}.png: ${Math.round(png.length / 1000)} kB`);
+  }
 } finally {
   await browser.close();
-  await server.close();
-}
-
-// ---------- Icone: disegnate dal codice, con il rosso e il blu della città, senza stemmi ----------
-const iconBrowser = await chromium.launch({ channel: 'msedge' });
-try {
-  const page = await iconBrowser.newPage();
-  for (const size of [192, 512]) {
-    const data = await page.evaluate((s) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = s;
-      canvas.height = s;
-      const g = canvas.getContext('2d')!;
-      g.fillStyle = '#b3262f';
-      g.fillRect(0, 0, s / 2, s);
-      g.fillStyle = '#1c5c9c';
-      g.fillRect(s / 2, 0, s / 2, s);
-      // Una città stilizzata: tre case bianche su una linea di costa.
-      g.fillStyle = '#ffffff';
-      const u = s / 16;
-      for (const [x, w, h] of [[3, 3, 6], [6.5, 3, 8], [10, 3, 5]] as const) {
-        g.fillStyle = '#ffffff';
-        g.fillRect(x * u, (12 - h) * u, w * u, h * u);
-        // Finestre a due colonne, del colore dello sfondo: così si leggono come case, non come barre.
-        for (let row = 12 - h + 1; row <= 10; row += 1.6) {
-          for (const col of [0.55, 1.75]) {
-            g.fillStyle = (x + col) * u < s / 2 ? '#b3262f' : '#1c5c9c';
-            g.fillRect((x + col) * u, row * u, 0.7 * u, 0.8 * u);
-          }
-        }
-      }
-      g.fillStyle = '#ffffff';
-      g.fillRect(2 * u, 12 * u, 12 * u, 0.8 * u);
-      return canvas.toDataURL('image/png');
-    }, size);
-    writeFileSync(`${app}public/icona-${size}.png`, Buffer.from(data.slice(data.indexOf(',') + 1), 'base64'));
-    console.log(`icona-${size}.png`);
-  }
-} finally {
-  await iconBrowser.close();
 }

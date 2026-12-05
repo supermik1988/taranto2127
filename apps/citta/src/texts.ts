@@ -28,7 +28,8 @@ export const T = {
   cancel: 'Annulla',
   openMenu: 'Apri il menu',
   mapLabel: 'Mappa di Taranto: la zona dei Tamburi e dello stabilimento',
-  attribution: '© OpenStreetMap contributors',
+  /** All'avvio, piccolo: la forma corta che le regole di OpenStreetMap ammettono. Per esteso nei crediti. */
+  loadingCredit: '© OpenStreetMap',
   loading: {
     bar: 'Caricamento',
     start: 'Inizia',
@@ -75,9 +76,15 @@ export const T = {
     asideDamaged: 'Scarica la partita rovinata messa da parte',
     newGame: 'Nuova partita',
     fullscreen: 'Schermo intero',
-    credits: 'Mappa: © OpenStreetMap contributors, licenza ODbL 1.0',
+    credits: 'Crediti',
     fileDamaged: 'Non riesco ad aprire questo file. La tua partita non è cambiata.',
     fileNewer: 'Questo file viene da una versione più nuova del gioco. La tua partita non è cambiata.',
+  },
+  credits: {
+    title: 'Crediti',
+    map: 'Mappa: dati © OpenStreetMap contributors, licenza ODbL 1.0',
+    images: 'Immagine di caricamento e icona: create con Higgsfield a partire da una veduta del Ponte Girevole.',
+    fonts: 'Caratteri: Fredoka, Nunito e Inter, licenza SIL Open Font License 1.1.',
   },
   confirmNew: {
     title: 'Vuoi iniziare una nuova partita?',
