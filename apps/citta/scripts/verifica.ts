@@ -247,16 +247,7 @@ async function checkMap(browser: Browser, url: string): Promise<void> {
   check('con la scheda aperta i comandi del tempo funzionano', (await page.locator(id('velocita-0')).getAttribute('aria-pressed')) === 'true' && (await page.locator(id('luogo')).isVisible()));
   await page.locator(`${id('luogo')} ${id('chiudi')}`).tap();
   const byX = await gone(page, 'luogo');
-  /** Un tocco su un punto della mappa dove non c'è nessun luogo: la prima posizione libera di un elenco. */
-  const tapOutside = async () => {
-    for (const [x, y] of [[40, 250], [600, 250], [40, 90], [600, 90]] as const) {
-      await page.touchscreen.tap(x, y);
-      if (await gone(page, 'luogo')) return;
-      await page.waitForTimeout(600);
-    }
-  };
   const closers: [string, () => Promise<unknown>][] = [
-    ['tocco fuori', tapOutside],
     ['Esc', () => page.keyboard.press('Escape')],
     ['Indietro', () => page.goBack()],
   ];
@@ -268,7 +259,19 @@ async function checkMap(browser: Browser, url: string): Promise<void> {
     await close();
     results.push(await gone(page, 'luogo'));
   }
-  check('la scheda si chiude con X, tocco fuori, Esc e Indietro', results.every(Boolean) && page.url() === url, results.join(', '));
+  check('la scheda si chiude con X, Esc e Indietro', results.every(Boolean) && page.url() === url, results.join(', '));
+
+  // Tocco fuori, con la vista iniziale: la scheda dei Tamburi, poi un punto della mappa dove non c'è nessun luogo
+  // (con la mappa ingrandita su un lotto, il lotto riempie lo schermo e un punto «fuori» non c'è).
+  const fresh = await context.newPage();
+  await start(fresh, url);
+  await fresh.locator(id('velocita-0')).tap();
+  await fresh.touchscreen.tap(600, 120);
+  await fresh.waitForSelector(`${id('luogo')}[data-luogo="tamburi"]`, { timeout: 3000 });
+  await fresh.waitForTimeout(600);
+  await fresh.touchscreen.tap(40, 90);
+  check('toccando la mappa fuori da ogni luogo la scheda si chiude', await gone(fresh, 'luogo'));
+  await fresh.close();
 
   // Rotella, al computer.
   const desk = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -360,7 +363,9 @@ async function checkSaves(browser: Browser, url: string): Promise<void> {
     await page.waitForTimeout(600);
     await page.locator(id('conferma')).tap();
     check('«Nuova partita» la mette da parte e riprende a salvare', (await gone(page, 'partita-futura')) && (await stored(page, `${KEY}:futura`)) === newer && JSON.parse((await stored(page))!).format === 'taranto2127-citta');
-    await page.waitForTimeout(600);
+    // La finestra della partita futura compare durante il caricamento: dopo la scelta si torna a «Inizia».
+    await page.locator(id('inizia')).tap({ timeout: 90_000 });
+    await gone(page, 'caricamento');
     await page.locator(id('apri-menu')).tap();
     await page.waitForTimeout(600);
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator(id('scarica-da-parte-newer')).tap()]);
@@ -431,7 +436,8 @@ async function checkFailures(browser: Browser, url: string): Promise<void> {
     await new Promise((done) => setTimeout(done, 11_000));
     await route.continue();
   });
-  await slow.goto(url);
+  // Senza aspettare il caricamento: l'avviso compare a 10 secondi e sparisce poco dopo.
+  await slow.goto(url, { waitUntil: 'commit' });
   const warned = await slow.waitForSelector(id('messaggio-guasto'), { timeout: 15_000 }).then(
     () => true,
     () => false,
