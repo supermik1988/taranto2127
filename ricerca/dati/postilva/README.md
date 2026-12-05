@@ -1,0 +1,124 @@
+# Bonifiche: i dati di Postilva
+
+Lavoro dell'analista dei dati, 5 dicembre 2026. Fonte: **Postilva, «Bonifiche Ilva»,
+https://bonifiche.postilva.it/**, con i dati aggiornati dall'associazione al 1° dicembre 2026.
+L'associazione ha dato il permesso di usarli: me l'ha riferito Michele, non l'ho visto per iscritto.
+
+Che cosa serve al gioco, e perché, è in [RAPPORTO.md](RAPPORTO.md).
+
+## Condizioni d'uso (dalla pagina privacy.html di Postilva, aggiornata al 23 novembre 2026)
+
+- **Licenza dei contenuti di Postilva.** Testi, report, tabelle e disegni sono in **CC BY 4.0**: si
+  possono copiare e modificare, anche per scopi commerciali, citando «Bonifiche Ilva» con il link al
+  sito e dicendo se sono stati modificati. **Qui sono modificati:** estratti, con nomi di aziende e
+  persone sostituiti dal ruolo, e con classificazioni aggiunte da me. Il codice del sito è in MIT.
+- **Che cosa la licenza non copre.** Documenti degli enti, foto, mappe e caratteri hanno le loro
+  licenze. Il contorno dello stabilimento e alcuni punti della mappa vengono da OpenStreetMap (ODbL).
+  Dei documenti degli enti qui ci sono solo titolo, ente, anno, numero e collegamento, non il testo.
+- **Persone.** Postilva cita le persone solo per il ruolo che hanno negli atti. Qui i nomi non ci
+  sono proprio.
+- **Metodo dichiarato da Postilva.** Ogni frase viene da un documento ufficiale (Ministero, Regione,
+  ARPA, ISPRA, Commissario…), citato con il suo numero. I giornali non sono fonte. Un'area è
+  «bonificata» solo con il certificato.
+- **Citazione.** Postilva va sempre citata come fonte: è in ogni file (`schede.json`, campo `fonte`)
+  e in ogni riga (pagina della scheda).
+
+## Come ho letto il sito
+
+- **Il file robots.txt permette tutto.** La sitemap elenca 35 pagine: la home, mappa.html,
+  soldi.html e 32 schede in /r/.
+- **Le richieste sono state 7**, ognuna una volta sola, il 5 dicembre 2026: robots.txt, sitemap.xml,
+  la home, privacy.html e i due file di dati della home (`dati.js` e `comune.js`). C'erano almeno 3,5
+  secondi tra una richiesta e l'altra, con un identificativo generico, senza nomi né contatti.
+- **Non ho scaricato le 32 schede in HTML.** Esiste già un file di dati pronto: `dati.js`, che
+  l'associazione genera dalle schede approvate e che le contiene tutte. La nota sulle fonti è nella
+  home e in privacy.html.
+- **Le copie grezze** e il registro delle richieste (ora, esito, impronta di ogni file) sono in
+  `D:\NEW FILE\TARANTO2127\dati-originali\postilva\`, fuori da Git.
+
+## I file
+
+| File | Che cosa contiene |
+|---|---|
+| `aree.csv` | una riga per area (37, con i codici di Postilva): comune, quartiere o zona, posizione, tipo di inquinamento, stato, sintesi, costi, prima e ultima data, pagina di Postilva |
+| `schede.json` | per scheda (32): esito, soggetti, fondi, fasi con data, soldi e documenti citati. Ogni fase e ogni cifra ha i numeri dei documenti e la sua natura |
+| `durate.csv` | durate tra due tappe della stessa pratica, ricavate dalle date, con la mia revisione (`valida` o `scartata`) |
+| `estrai.py` | rifà tutto dalle copie grezze: `python ricerca/dati/postilva/estrai.py "<originali>"` |
+| `controlla.mjs` | il controllo: `node ricerca/dati/postilva/controlla.mjs` |
+
+## Ruoli al posto dei nomi
+
+| Ruolo | Chi è |
+|---|---|
+| gestore storico | la società che ha gestito lo stabilimento fino al 2018, oggi in amministrazione straordinaria; comprende anche il gestore pubblico precedente |
+| gestore attuale | la società che gestisce lo stabilimento dal 2018, in amministrazione straordinaria dal 2024 |
+| Commissario | il Commissario straordinario per la bonifica di Taranto, nominato dal Governo; «di allora» quando Postilva ne cita uno per nome |
+| impresa incaricata | ditte, studi tecnici e raggruppamenti di imprese che hanno fatto analisi o lavori |
+| società di ingegneria del Ministero | la società pubblica che progetta per il Ministero dell'Ambiente |
+| cementificio, raffineria | gli impianti vicini allo stabilimento |
+| patrimonio destinato del gestore storico | il fondo per bonifiche e risanamento formato con le somme degli ex proprietari |
+
+Enti pubblici, tribunali e luoghi restano con il loro nome. Le scuole, l'ospedale e le vie che portano
+il nome di una persona sono scritti come «scuole del quartiere», «Ospedale Nord», «una via del quartiere».
+
+## Che cosa ho aggiunto io (e quanto fidarsi)
+
+- **Quartiere o zona.** Il punto dell'area è confrontato con gli 11 quartieri e le 5 zone approvati
+  (compito 1) e con i confini comunali ISTAT 2021.
+  - **Posizioni:** 26 aree hanno coordinate da un documento ufficiale. 11 hanno un punto indicativo
+    messo da Postilva, con l'errore che dichiara; per le tre schede su tutto lo stabilimento il punto
+    non conta e la zona è l'area industriale.
+  - **Fuori dal Comune:** 14 aree sono a Statte o a Crispiano, quindi non hanno un quartiere.
+  - **Attenzione ai Tamburi:** nella nostra divisione il quartiere comprende la campagna intorno allo
+    stabilimento. Per questo ci cadono anche aree vicine alla fabbrica, come Land A, Land C e Pozzo 25.
+- **Tipo di inquinamento** (suoli, falda, fondali, discarica, rifiuti, amianto). È una mia lettura
+  della sintesi e della scheda di Postilva.
+- **Stato, in sei classi**, dalla più avanzata alla più ferma:
+  1. bonifica certificata;
+  2. dichiarata non contaminata;
+  3. coperta senza certificato;
+  4. interventi parziali;
+  5. solo analisi o progetto;
+  6. nessun intervento.
+
+  È una mia classificazione. Le scelte discutibili hanno una nota (`nota_stato`); l'esito di Postilva
+  resta accanto, adattato.
+- **Natura di ogni fase e di ogni cifra.** È riconosciuta da parole del testo di Postilva, quindi può
+  sbagliare in qualche caso:
+  - **fatto documentato:** c'è un documento citato, che può anche essere del gestore;
+  - **dichiarazione di un soggetto coinvolto, non verificata:** per esempio «secondo il gestore» o
+    un'autocertificazione;
+  - **calcolo o valutazione di Postilva:** per esempio «calcolo nostro»;
+  - **previsione.**
+
+  Le cifre spese dal patrimonio destinato vengono dai rendiconti del gestore storico, fermi a febbraio
+  2023: sono dichiarazioni.
+- **Durate.** Le tappe (piano, analisi, analisi di rischio, progetto, gara, lavori, certificazione)
+  sono riconosciute da parole chiave, poi **riviste a mano una per una**: 38 valide, 38 scartate con il
+  motivo. In più, per ogni scheda c'è l'arco della cronologia, che può partire dall'origine
+  dell'inquinamento e quindi non è una durata amministrativa.
+
+## Collegamenti e nomi: le scelte da confermare
+
+- **I collegamenti.** Su 774 documenti citati, 536 hanno un collegamento ufficiale e qui ne restano
+  393. **143 sono omessi perché l'indirizzo contiene il nome di un'azienda**: per esempio una cartella
+  con quel nome, o il dominio dell'osservatorio del Ministero sullo stabilimento, che porta il nome
+  dell'azienda attaccato. Il documento si trova nella scheda di Postilva con lo stesso numero. 238
+  documenti non hanno un collegamento nemmeno in Postilva. I cognomi si cercano solo come parola
+  intera, perché un cognome può essere anche un pezzo di parola (per esempio «giustizia»).
+- **Le pagine.** Tre pagine di Postilva hanno il nome di un'azienda nell'indirizzo (aree A4, C1, C2):
+  qui rimandano alla mappa del sito con il codice dell'area.
+- **Il titolo del sito.** «Bonifiche Ilva» resta, perché la licenza chiede di citarlo. È l'unica
+  eccezione, e `controlla.mjs` la ammette solo tra virgolette.
+
+## Il controllo
+
+`controlla.mjs` **fallisce** in questi casi:
+
+- quartieri o zone inesistenti, o aree di Taranto senza quartiere;
+- nomi di aziende o persone, comprese le forme tipiche: una forma societaria, un titolo professionale
+  seguito da un nome, un'iniziale seguita da un cognome, «impresa» o «Commissario» seguiti da un nome;
+- copie grezze nella cartella, stati o tipi non previsti, collegamenti con nomi.
+
+**Segnala invece** come avvisi i dati senza fonte e le fonti citate che non risultano tra i documenti.
+Oggi: 0 errori e 0 avvisi. Ogni fase e ogni cifra di Postilva cita almeno un documento.
