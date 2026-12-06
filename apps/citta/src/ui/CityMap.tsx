@@ -106,7 +106,7 @@ export function CityMap({
           ),
         // D42: da qualche isolato con la costa (0,6) a un palazzo da vicino (3); la tela resta sopra i dati.
         vista: { ppmMin: 0.6, ppmMax: 3, dentro: true },
-        campagnaRicca: true,
+        paesaggioRicco: true,
       });
       const built = scene;
       controls.current = { focus: (id) => built.focus(id), select: (id) => built.setSelected(id), scene: built };

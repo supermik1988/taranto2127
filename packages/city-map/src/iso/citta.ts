@@ -35,7 +35,7 @@ export interface Citta {
 /** Opzioni del nuovo gioco (C3): senza, la città è quella del gioco attuale. */
 export interface OpzioniCitta {
   /** Campagna più ricca: uliveti, vigneti e macchia mediterranea dove oggi c'è erba (D42). */
-  campagnaRicca?: boolean;
+  paesaggioRicco?: boolean;
 }
 
 export function costruisciCitta(opzioni: OpzioniCitta = {}): Citta {
@@ -59,7 +59,7 @@ export function costruisciCitta(opzioni: OpzioniCitta = {}): Citta {
   }
 
   const alberi = new Alberi();
-  const suolo = costruisciSuolo(griglia, alberi, opzioni.campagnaRicca === true);
+  const suolo = costruisciSuolo(griglia, alberi, opzioni.paesaggioRicco === true);
   const impianti = costruisciImpianti(edifici, griglia);
   for (const o of suolo.oggetti) gruppo.add(o);
   for (const o of impianti.oggetti) gruppo.add(o);

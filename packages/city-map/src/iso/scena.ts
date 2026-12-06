@@ -108,7 +108,7 @@ export interface CittaOptions {
   /** Limiti della vista del nuovo gioco (D42): zoom fisso e tela sempre sopra i dati. Senza, quelli del gioco attuale. */
   vista?: OpzioniVista;
   /** Campagna più ricca (nuovo gioco, D42): vedi OpzioniCitta. */
-  campagnaRicca?: boolean;
+  paesaggioRicco?: boolean;
   /** Solo per le prove: il ciclo delle immagini si rompe, e deve scattare onFallback (T12d). */
   simulateFailure?: boolean;
 }
@@ -180,7 +180,7 @@ function materialiAFasce(radice: THREE.Object3D, cache: Map<THREE.Material, THRE
 }
 const RIEMPITIVO = new Set(['cespugli', 'alberi-ulivo']);
 
-export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTapEmpty, onLivello, scelta = 'auto', areaLibera, vista: opzioniVista, campagnaRicca = false, simulateFailure = false }: CittaOptions): CittaApi {
+export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTapEmpty, onLivello, scelta = 'auto', areaLibera, vista: opzioniVista, paesaggioRicco = false, simulateFailure = false }: CittaOptions): CittaApi {
   const aFasce = new Map<THREE.Material, THREE.Material>();
   const contorni: THREE.LineSegments[] = [];
   // Stencil: il mare segna i suoi pixel, i fondi del terreno li saltano (suolo.ts).
@@ -204,7 +204,7 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTa
   sun.shadow.normalBias = 0.6;
   scene.add(sun, sun.target);
 
-  const citta: Citta = costruisciCitta({ campagnaRicca });
+  const citta: Citta = costruisciCitta({ paesaggioRicco });
   // Con lo zoom minimo del nuovo gioco (D42) cespugli e ulivi restano accesi fino in fondo: sono la campagna.
   const ppmRiempitivo = opzioniVista?.ppmMin === undefined ? PPM_RIEMPITIVO : Math.min(PPM_RIEMPITIVO, opzioniVista.ppmMin);
   materialiAFasce(citta.gruppo, aFasce, contorni);

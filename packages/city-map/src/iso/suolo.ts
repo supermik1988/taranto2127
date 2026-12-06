@@ -153,7 +153,7 @@ export interface RisultatoSuolo {
  * Costruisce il suolo. La griglia deve già contenere edifici e lotti; qui si
  * aggiungono acqua e strade. Gli alberi e i cespugli vanno in `alberi`.
  */
-export function costruisciSuolo(griglia: Griglia, alberi: Alberi, campagnaRicca = false): RisultatoSuolo {
+export function costruisciSuolo(griglia: Griglia, alberi: Alberi, paesaggioRicco = false): RisultatoSuolo {
   const oggetti: THREE.Object3D[] = [];
   const pezze: Pezza[] = [];
   // Ogni strato e ogni tipo di suolo ha la sua geometria: i fondi si disegnano prima di tutto,
@@ -213,14 +213,25 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, campagnaRicca 
    * attorno a Taranto, soprattutto uliveti, poi seminativi, vigneti e macchia mediterranea.
    * Ogni appezzamento ha una tinta sua, così da lontano il verde non è mai piatto.
    */
+  const murettiGeo = new Geo3();
+  const muretto = colore('#ece4d0');
+  /** Muretti a secco su una parte dei lati dell'appezzamento. */
+  const muretti = (cella: Pt[], i: number, j: number) => {
+    for (let k = 0; k < cella.length; k++) {
+      if (hash01(i * 31 + k, j, 308) > 0.55) continue;
+      murettiGeo.ribbon([cella[k]!, cella[(k + 1) % cella.length]!], 1.4, QUOTE.verde, muretto, 4);
+    }
+  };
   const campagna = (cella: Pt[], i: number, j: number, r: number) => {
     const t = hash01(i, j, 306);
     if (r < 0.22) {
-      // Seminativo: grano chiaro, stoppie o terra arata.
-      pezza('campi', cella, 'stima', 'stima', colore(pick(['#fff6d8', '#f4ecd0', '#e9dcb4', '#f0f4cc'], t)));
+      // Seminativo: grano, stoppie o terra arata, nei colori secchi del sud.
+      pezza('campi', cella, 'stima', 'stima', colore(pick(['#f6e2a8', '#e8cf96', '#d9b98a', '#efe0b0'], t)));
+      muretti(cella, i, j);
     } else if (r < 0.56) {
-      // Uliveto: terra chiara e file di ulivi ogni 15 m.
-      pezza('erba', cella, 'stima', 'stima', colore(pick(['#f2e6c4', '#eadcb6', '#efe9c8'], t)));
+      // Uliveto: terra rossiccia e file di ulivi ogni 15 m.
+      pezza('erba', cella, 'stima', 'stima', colore(pick(['#d9b98a', '#d2ae80', '#dcc196'], t)));
+      muretti(cella, i, j);
       const { minX, minY, maxX, maxY } = riquadro(cella);
       for (let px = minX + 7; px < maxX; px += 15) {
         for (let py = minY + 7; py < maxY; py += 15) {
@@ -230,10 +241,11 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, campagnaRicca 
       }
     } else if (r < 0.72) {
       // Vigneto: i filari li disegna la trama dei campi, in verde.
-      pezza('campi', cella, 'stima', 'stima', colore(pick(['#b9dc7c', '#c6e08a', '#aed276'], t)));
+      pezza('campi', cella, 'stima', 'stima', colore(pick(['#a9c46c', '#b6c878', '#9dba66'], t)));
+      muretti(cella, i, j);
     } else {
-      // Macchia mediterranea: erba più scura, cespugli fitti e qualche pino.
-      pezza('erba', cella, 'stima', 'stima', colore(pick(['#d6e8b0', '#c8e0a0', '#e2ecbc'], t)));
+      // Macchia mediterranea: erba bruciata dal sole, cespugli fitti e qualche pino.
+      pezza('erba', cella, 'stima', 'stima', colore(pick(['#c9c890', '#bfc084', '#d2cc98'], t)));
       piantaCespugli(cella, alberi, griglia, 700, hashString(`m${i},${j}`));
       if (hash01(i, j, 307) < 0.5) pianta(cella, alberi, griglia, 34, 'pino', hashString(`p${i},${j}`), 0.9, 2);
     }
@@ -247,7 +259,7 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, campagnaRicca 
       continue;
     }
     const r = hash01(i, j, 304);
-    if (campagnaRicca) {
+    if (paesaggioRicco) {
       campagna(cella, i, j, r);
       continue;
     }
@@ -299,6 +311,10 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, campagnaRicca 
   // 6. Mare, costa e moli.
   const mare = costruisciMare();
   oggetti.push(...mare.oggetti);
+  if (paesaggioRicco) {
+    if (!murettiGeo.empty) oggetti.push(meshDa(murettiGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), { nome: 'muretti' }));
+    oggetti.push(...costruisciLargo(griglia));
+  }
 
   // 7. Strade, binari e filari.
   const strade = costruisciStrade(griglia, alberi, quartieri);
@@ -605,6 +621,84 @@ function costruisciMare(): { oggetti: THREE.Object3D[]; onde: THREE.Texture; num
   }
   oggetti.push(...barcheMesh);
   return { oggetti, onde: textureOnde(), numeri: { rive: rivePerTipo, scogli: massi.length, barche: barche.length } };
+}
+
+/**
+ * Il mare lontano dalla riva nel nuovo gioco (C3, D42): barche al largo con la scia e gli
+ * allevamenti di cozze, file di galleggianti tipiche dei mari di Taranto. Solo decorazione,
+ * a regole fisse dal punto: stessa disposizione a ogni apertura. Stima dichiarata in docs/GRAFICA.md.
+ */
+function costruisciLargo(griglia: Griglia): THREE.Object3D[] {
+  const largo = (x: number, y: number, d: number) =>
+    [
+      [0, 0],
+      [d, 0],
+      [-d, 0],
+      [0, d],
+      [0, -d],
+    ].every(([dx, dy]) => x + dx! > -MEZZA_X && x + dx! < MEZZA_X && y + dy! > -MEZZA_Y && y + dy! < MEZZA_Y && (griglia.get(x + dx!, y + dy!) & OCCUPATO.acqua) !== 0);
+  const scafi: THREE.Matrix4[] = [];
+  const vele: THREE.Matrix4[] = [];
+  const pescherecci: THREE.Matrix4[] = [];
+  const galleggianti: THREE.Matrix4[] = [];
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const su = new THREE.Vector3(0, 1, 0);
+  const uno = new THREE.Vector3(1, 1, 1);
+  const passo = 110;
+  for (let x = -MEZZA_X + passo / 2; x < MEZZA_X; x += passo) {
+    for (let y = -MEZZA_Y + passo / 2; y < MEZZA_Y; y += passo) {
+      const i = Math.round(x / passo);
+      const j = Math.round(y / passo);
+      const r = hash01(i, j, 531);
+      const px = x + (hash01(i, j, 532) - 0.5) * passo * 0.6;
+      const py = y + (hash01(i, j, 533) - 0.5) * passo * 0.6;
+      if (r < 0.03 && largo(px, py, 70)) {
+        q.setFromAxisAngle(su, hash01(i, j, 534) * Math.PI * 2);
+        m.compose(new THREE.Vector3(px, LIVELLO_MARE, -py), q, uno);
+        (hash01(i, j, 535) < 0.55 ? vele : pescherecci).push(m.clone());
+        scafi.push(m.clone());
+      } else if (r > 0.985 && largo(px, py, 160)) {
+        // Allevamento di cozze: file parallele di galleggianti, 8 file a 7 m, un galleggiante ogni 5 m.
+        const angolo = hash01(i, j, 536) * Math.PI;
+        const c = Math.cos(angolo);
+        const s = Math.sin(angolo);
+        for (let f = 0; f < 8; f++) {
+          for (let k = 0; k < 24; k++) {
+            const a = (k - 12) * 5;
+            const b = (f - 4) * 7;
+            const gx = px + a * c - b * s;
+            const gy = py + a * s + b * c;
+            if (!largo(gx, gy, 20)) continue;
+            m.makeTranslation(gx, LIVELLO_MARE + 0.2, -gy);
+            galleggianti.push(m.clone());
+          }
+        }
+      }
+    }
+  }
+  // Scafo lungo 14 m con la scia: due strisce chiare che si allargano dietro la poppa.
+  const scia = new THREE.BufferGeometry();
+  scia.setAttribute('position', new THREE.Float32BufferAttribute([-6, 0.1, 0.6, -46, 0.1, 6, -46, 0.1, 9, -6, 0.1, -0.6, -46, 0.1, -9, -46, 0.1, -6], 3));
+  scia.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+  const scafo = new THREE.BoxGeometry(14, 1.6, 4.4).translate(0, 0.5, 0);
+  const vela = new THREE.ConeGeometry(3.2, 13, 3).scale(1, 1, 0.25).translate(0.5, 7.5, 0);
+  const cabina = unisci([new THREE.BoxGeometry(4, 2.4, 3.4).translate(-1.5, 2.2, 0), new THREE.BoxGeometry(0.3, 6, 0.3).translate(2.5, 4, 0)], [colore('#f2f2ee'), colore('#5b6168')]);
+  const out: THREE.Object3D[] = [];
+  // La scia ha un colore suo: non prende quello dello scafo.
+  out.push(...ripetuti('scie-largo', scia, '#e8f4fa', scafi, false));
+  const scafiMesh = ripetuti('barche-largo', scafo, '#ffffff', scafi, false);
+  for (const b of scafiMesh) {
+    const c = new THREE.Color();
+    for (let i = 0; i < b.count; i++) b.setColorAt(i, c.set(pick(['#ffffff', '#2f5d8a', '#c4473a', '#f2f2ee', '#3f7a4b'], hash01(i, 537))));
+  }
+  out.push(...scafiMesh);
+  out.push(...ripetuti('vele-largo', vela, '#fbfbf6', vele, false));
+  const cabine = ripetuti('pescherecci-largo', cabina, '#ffffff', pescherecci, false);
+  for (const b of cabine) (b.material as THREE.MeshLambertMaterial).vertexColors = true;
+  out.push(...cabine);
+  out.push(...ripetuti('vivai-cozze', new THREE.OctahedronGeometry(0.9, 0), '#2b2f33', galleggianti, false));
+  return out;
 }
 
 function barcheLungo(a: Pt, b: Pt, len: number, ox: number, oy: number, barche: THREE.Matrix4[], quota: number): void {
