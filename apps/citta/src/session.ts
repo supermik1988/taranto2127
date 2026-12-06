@@ -61,6 +61,8 @@ export class Session {
   private notice: Notice | null = null;
   private saveStatus: SaveStatus = 'saved';
   private resumed = false;
+  /** L'ultima velocità diversa dalla pausa: si salva con la partita. */
+  private lastSpeed: 1 | 2 = 1;
 
   /** La copia corrente come l'ha letta o scritta questa scheda: se è diversa, l'ha cambiata un'altra. */
   private lastSeen: string | null = null;
@@ -119,6 +121,7 @@ export class Session {
   }
 
   setSpeed(speed: Speed): void {
+    if (speed !== 0) this.lastSpeed = speed;
     this.changeClock(setSpeed(this.clock, speed));
   }
 
@@ -262,7 +265,8 @@ export class Session {
     this.startSpans(save.spans);
     // Un file modificato, o un anno accorciato da un aggiornamento: si riparte entro l'anno.
     const yearMs = this.deps.content.pace.secondsPerYear * 1000;
-    this.clock = { ...this.clock, elapsedMs: Math.min(save.elapsedMs, yearMs - 1) };
+    this.clock = setSpeed({ ...this.clock, elapsedMs: Math.min(save.elapsedMs, yearMs - 1) }, save.speed);
+    this.lastSpeed = save.speed;
     this.resumed = true;
     this.syncHolds();
   }
@@ -331,6 +335,7 @@ export class Session {
       version: SAVE_VERSION,
       state: this.state,
       elapsedMs: this.clock.elapsedMs,
+      speed: this.lastSpeed,
       spans: this.spans,
       reactions: [],
       savedAt: this.deps.now().toISOString(),

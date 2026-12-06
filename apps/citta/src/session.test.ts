@@ -128,6 +128,17 @@ describe('riprendere', () => {
     expect(second.getView().state).toEqual(first.getView().state);
   });
 
+  it('riprende dall’ultima velocità scelta, anche se era in pausa, e solo dopo «Continua»', () => {
+    const store = memoryStorage();
+    const first = play(store);
+    first.setSpeed(2);
+    first.setSpeed(0);
+    first.saveNow();
+    expect(saved(store).speed).toBe(2);
+    const second = open(store);
+    expect(second.getView().clock).toMatchObject({ speed: 2, holds: ['loading'] });
+  });
+
   it('una partita nuova non risulta ripresa', () => {
     expect(open(memoryStorage()).getView().resumed).toBe(false);
   });

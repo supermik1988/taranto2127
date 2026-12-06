@@ -351,6 +351,15 @@ async function checkTime(browser: Browser, url: string): Promise<void> {
   await p2.locator(id('velocita-0')).tap();
   const again = await yearPercent(p2);
   check('dopo la ricarica riprende dallo stesso anno e dallo stesso punto', label === `Continua dal ${at.year}` && Math.abs(again - at.percent) <= 1, `${at.year} ${at.percent}% → ${label}, ${again}%`);
+  // Salvataggio versione 2: la velocità doppia, poi la pausa; dopo la ricarica si riparte a velocità doppia.
+  await p2.locator(id('velocita-2')).tap();
+  await p2.locator(id('velocita-0')).tap();
+  await p2.reload();
+  await p2.waitForSelector(id('inizia'), { timeout: 90_000 });
+  const written = JSON.parse((await stored(p2))!);
+  await p2.locator(id('inizia')).tap();
+  const fastAgain = (await p2.locator(id('velocita-2')).getAttribute('aria-pressed')) === 'true';
+  check('la partita si riscrive nella versione 2 e dopo la ricarica riparte a velocità doppia, l’ultima scelta', written.version === 2 && written.speed === 2 && fastAgain, `versione ${written.version}, velocità salvata ${written.speed}, doppia premuta: ${fastAgain}`);
   await c2.close();
 }
 

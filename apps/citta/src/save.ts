@@ -8,7 +8,7 @@ import { advanceTurn, createInitialState, validateState, type GameState } from '
 import { STORAGE_PREFIX } from './storage.js';
 
 export const SAVE_FORMAT = 'taranto2127-citta';
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 export const KEYS = {
   current: `${STORAGE_PREFIX}partita`,
@@ -37,6 +37,8 @@ export interface CitySave {
   state: GameState;
   /** Millisecondi dell'anno in corso già trascorsi. */
   elapsedMs: number;
+  /** L'ultima velocità diversa dalla pausa: alla riapertura si riparte da lì (versione 2). */
+  speed: 1 | 2;
   spans: RuleSpan[];
   /** Reazioni dei cittadini registrate (tappa 4): per ora sempre vuoto. */
   reactions: never[];
@@ -57,7 +59,10 @@ export type Loaded =
 export type Migration = (old: Record<string, unknown>) => Record<string, unknown>;
 
 /** Le conversioni: la chiave n porta dalla versione n alla n + 1. Non si cancellano mai. */
-export const MIGRATIONS: Readonly<Record<number, Migration>> = {};
+export const MIGRATIONS: Readonly<Record<number, Migration>> = {
+  // 1 → 2: si ricorda la velocità; le partite di prima riprendono a velocità normale.
+  1: (old) => ({ ...old, speed: 1 }),
+};
 
 // ---------- Versioni ----------
 
@@ -156,6 +161,7 @@ function stateProblem(value: unknown, content: LoadedContent): string | null {
 function saveProblem(data: Fields, version: number, content: LoadedContent): string | null {
   if (data['version'] !== version) return 'versione';
   if (!(typeof data['elapsedMs'] === 'number' && Number.isFinite(data['elapsedMs']) && data['elapsedMs'] >= 0)) return 'tempo trascorso';
+  if (data['speed'] !== 1 && data['speed'] !== 2) return 'velocità';
   if (typeof data['savedAt'] !== 'string' || Number.isNaN(Date.parse(data['savedAt']))) return 'data';
   if (!Array.isArray(data['reactions'])) return 'reazioni';
   const spans = data['spans'];

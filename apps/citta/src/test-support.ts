@@ -40,6 +40,7 @@ export function sampleSave(content: LoadedContent, overrides: Partial<CitySave> 
     version: SAVE_VERSION,
     state,
     elapsedMs: 1200,
+    speed: 1,
     spans: [{ fromTurn: 0, fromAction: 0, gameVersion: 'prova', dataVersion: dataVersion(content) }],
     reactions: [],
     savedAt: '2026-11-30T20:00:00.000Z',

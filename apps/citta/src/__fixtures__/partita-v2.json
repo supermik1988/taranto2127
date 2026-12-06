@@ -1,0 +1,310 @@
+{
+  "format": "taranto2127-citta",
+  "version": 2,
+  "state": {
+    "seed": 7,
+    "calibrationVersion": "0.2-stime",
+    "turn": 3,
+    "districts": {
+      "tamburi": {
+        "id": "tamburi",
+        "population": {
+          "young": 2800,
+          "adult": 10500,
+          "elder": 4700
+        },
+        "airQuality": 43.939249999999994,
+        "contaminatedSoil": 60,
+        "cumulativeExposure": 76.3327875,
+        "health": 44.961839812499996,
+        "services": 40.89999999999999,
+        "greenCover": 20,
+        "floodRisk": 15,
+        "trust": 27.178333058445947,
+        "tension": 64.26116903210811,
+        "belonging": 70
+      },
+      "paolo-vi": {
+        "id": "paolo-vi",
+        "population": {
+          "young": 3200,
+          "adult": 9000,
+          "elder": 3300
+        },
+        "airQuality": 60.229925,
+        "contaminatedSoil": 40,
+        "cumulativeExposure": 53.5,
+        "health": 51.762693750000004,
+        "services": 30.900000000000002,
+        "greenCover": 30,
+        "floodRisk": 10,
+        "trust": 27.921087195945947,
+        "tension": 60.585288708108116,
+        "belonging": 45
+      },
+      "citta-vecchia": {
+        "id": "citta-vecchia",
+        "population": {
+          "young": 500,
+          "adult": 1800,
+          "elder": 900
+        },
+        "airQuality": 64.6447,
+        "contaminatedSoil": 25,
+        "cumulativeExposure": 43.5,
+        "health": 50.54713125,
+        "services": 35.89999999999999,
+        "greenCover": 10,
+        "floodRisk": 35,
+        "trust": 31.408879695945945,
+        "tension": 52.81659870810811,
+        "belonging": 80
+      },
+      "borgo": {
+        "id": "borgo",
+        "population": {
+          "young": 6500,
+          "adult": 22000,
+          "elder": 11500
+        },
+        "airQuality": 68.30272500000001,
+        "contaminatedSoil": 15,
+        "cumulativeExposure": 38.5,
+        "health": 59.75826875,
+        "services": 65,
+        "greenCover": 20,
+        "floodRisk": 25,
+        "trust": 39.723056195945944,
+        "tension": 44.511451108108105,
+        "belonging": 60
+      },
+      "talsano-lama-san-vito": {
+        "id": "talsano-lama-san-vito",
+        "population": {
+          "young": 8000,
+          "adult": 26000,
+          "elder": 11000
+        },
+        "airQuality": 75.788125,
+        "contaminatedSoil": 10,
+        "cumulativeExposure": 23.5,
+        "health": 64.47744375,
+        "services": 50.89999999999999,
+        "greenCover": 45,
+        "floodRisk": 30,
+        "trust": 43.88861719594595,
+        "tension": 40.35864870810811,
+        "belonging": 55
+      },
+      "area-industriale": {
+        "id": "area-industriale",
+        "population": {
+          "young": 20,
+          "adult": 120,
+          "elder": 60
+        },
+        "airQuality": 31.102324999999997,
+        "contaminatedSoil": 90,
+        "cumulativeExposure": 88.35065875000001,
+        "health": 39.75977414374999,
+        "services": 10.900000000000002,
+        "greenCover": 5,
+        "floodRisk": 20,
+        "trust": 19.331671584695947,
+        "tension": 57.965948685708106,
+        "belonging": 30
+      }
+    },
+    "labor": {
+      "employed": {
+        "steel": 1200,
+        "remediation": 300,
+        "energy": 650,
+        "sea": 2500,
+        "culture-tourism": 3000,
+        "services": 32000,
+        "public": 13000
+      },
+      "onWageSupport": 6750,
+      "unemployed": 14000,
+      "inTraining": 600,
+      "trained": 0
+    },
+    "economy": {
+      "funds": {
+        "own": 40.06628554168205,
+        "state": 108,
+        "eu-earmarked": 120,
+        "private": 0
+      },
+      "averageIncome": 42,
+      "supplierFirms": 350,
+      "spendingCapacity": 70,
+      "deficitYears": 0,
+      "euTranches": [
+        {
+          "id": "rata-2028",
+          "remaining": 40,
+          "expiresOnTurn": 4
+        }
+      ]
+    },
+    "climate": {
+      "co2Emissions": 45,
+      "seaLevelRiseCm": 1.2000000000000002,
+      "summerHeat": 55.75,
+      "waterStress": 50.60000000000001
+    },
+    "plantLots": [
+      {
+        "id": "lotto-parchi-minerali",
+        "path": "energy",
+        "progress": 0.5,
+        "remediated": false
+      },
+      {
+        "id": "lotto-cokerie",
+        "path": "idle",
+        "progress": 0,
+        "remediated": false
+      },
+      {
+        "id": "lotto-altoforni",
+        "path": "idle",
+        "progress": 0,
+        "remediated": false
+      },
+      {
+        "id": "lotto-acciaieria",
+        "path": "idle",
+        "progress": 0,
+        "remediated": false
+      },
+      {
+        "id": "lotto-laminatoi",
+        "path": "idle",
+        "progress": 0,
+        "remediated": false
+      },
+      {
+        "id": "lotto-banchine",
+        "path": "idle",
+        "progress": 0,
+        "remediated": false
+      }
+    ],
+    "projects": [
+      {
+        "id": "project-0-0",
+        "definitionId": "lotto-energia",
+        "lotId": "lotto-parchi-minerali",
+        "phase": "works",
+        "startedOnTurn": 0,
+        "turnsLeftInPhase": 3,
+        "delayTurns": 0,
+        "shortcutTaken": false,
+        "localHires": 250,
+        "worksStalled": false,
+        "outsideHires": 0,
+        "frozenTurns": 0,
+        "onceEffectsApplied": false
+      }
+    ],
+    "activePolicies": [],
+    "policySince": {},
+    "trainingCohorts": [],
+    "openDilemmaId": "scuole-giorni-di-vento",
+    "lowTrustYears": 0,
+    "moral": {
+      "conscience": 0,
+      "reputation": 0,
+      "byDimension": {
+        "truth": 0,
+        "word": 0,
+        "care": 0,
+        "legality": 0,
+        "listening": 0
+      },
+      "hiddenActs": [],
+      "scandals": []
+    },
+    "promises": [],
+    "council": [
+      {
+        "id": "cons-lavoro",
+        "name": "Consigliere al lavoro e all'industria",
+        "vision": "work-industry",
+        "trustInPlayer": 45,
+        "patience": 60,
+        "electedInEpoch": 0
+      },
+      {
+        "id": "cons-salute",
+        "name": "Consigliere alla salute e all'ambiente",
+        "vision": "health-environment",
+        "trustInPlayer": 45,
+        "patience": 60,
+        "electedInEpoch": 0
+      },
+      {
+        "id": "cons-mare",
+        "name": "Consigliere al mare e alla cultura",
+        "vision": "sea-culture",
+        "trustInPlayer": 45,
+        "patience": 60,
+        "electedInEpoch": 0
+      },
+      {
+        "id": "cons-conti",
+        "name": "Consigliere al bilancio",
+        "vision": "public-accounts",
+        "trustInPlayer": 45,
+        "patience": 60,
+        "electedInEpoch": 0
+      },
+      {
+        "id": "cons-giovani",
+        "name": "Consigliere ai giovani e al futuro",
+        "vision": "youth-future",
+        "trustInPlayer": 45,
+        "patience": 60,
+        "electedInEpoch": 0
+      },
+      {
+        "id": "cons-periferie",
+        "name": "Consigliere ai quartieri e alle periferie",
+        "vision": "districts-periphery",
+        "trustInPlayer": 45,
+        "patience": 60,
+        "electedInEpoch": 0
+      }
+    ],
+    "pendingEffects": [],
+    "decisionProvider": "rules",
+    "recordedDecisions": [],
+    "researchConsent": false,
+    "history": [
+      {
+        "turn": 0,
+        "action": {
+          "kind": "convert-lot",
+          "lotId": "lotto-parchi-minerali",
+          "path": "energy"
+        }
+      }
+    ],
+    "status": "running"
+  },
+  "elapsedMs": 1200,
+  "speed": 2,
+  "spans": [
+    {
+      "fromTurn": 0,
+      "fromAction": 0,
+      "gameVersion": "prova",
+      "dataVersion": "00000000"
+    }
+  ],
+  "reactions": [],
+  "savedAt": "2026-12-06T12:00:00.000Z"
+}

@@ -158,6 +158,17 @@ describe('conversioni', () => {
     expect(decodeSave(text(sample({ version: 1 })), content, { version: 2, migrations: { 1: broken } }).kind).toBe('damaged');
   });
 
+  it('converte la partita della versione 1: velocità normale, stato e tempo identici', () => {
+    const before = JSON.parse(readFixture('partita-v1.json'));
+    const result = decodeSave(readFixture('partita-v1.json'), content);
+    expect(result).toMatchObject({ kind: 'ok', save: { version: 2, speed: 1, elapsedMs: before.elapsedMs } });
+    if (result.kind === 'ok') expect(result.save.state).toEqual(before.state);
+  });
+
+  it('rifiuta una velocità non valida', () => {
+    for (const speed of [0, 3, '2', null, undefined]) expect(decode({ ...sample(), speed }).kind, String(speed)).toBe('damaged');
+  });
+
   it('c’è una conversione per ogni versione pubblicata, e ogni partita di prova si apre', () => {
     for (let v = 1; v < SAVE_VERSION; v++) expect(MIGRATIONS[v], `conversione ${v}`).toBeTypeOf('function');
     for (let v = 1; v <= SAVE_VERSION; v++) expect(decodeSave(readFixture(`partita-v${v}.json`), content), `versione ${v}`).toMatchObject({ kind: 'ok' });
