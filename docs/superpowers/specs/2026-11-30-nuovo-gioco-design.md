@@ -488,8 +488,8 @@ Michele le ha approvate con questo documento: sono decisioni sue, registrate nel
 | — | Nuove: mappa come meccanica centrale (D30); 11 quartieri e 5 zone (D31); solo casse della città, mai soldi veri (D32); niente dialetto (D33); notizie solo con approvazione (D34); finale e modalità libera (D35); sblocchi per epoche e traguardi (D36); ricambio delle generazioni (D37) |
 
 **Restano:** Red/Blu e le cinque dimensioni (e nessun peso morale alle strade), i nomi inventati, i
-luoghi veri, i numeri nei dati con una fonte, il tono sobrio, il codice aperto, D21 e D22 per i
-consiglieri e D24 per la grafica. T14 e T15 si riscrivono nelle tappe 5 e 6.
+luoghi veri, i numeri nei dati con una fonte, il tono sobrio, il codice aperto, D21 e D41 (che dal 6 dicembre
+sostituisce D22) per i consiglieri e D24 per la grafica. T14 e T15 si riscrivono nelle tappe 5 e 6.
 
 ## 13. Che cosa decide chi costruisce
 

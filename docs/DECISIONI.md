@@ -31,7 +31,7 @@ documento di progetto.
 | D19 | Ambiente di sviluppo     | Lo sviluppo prosegue interamente dentro Antigravity, con l'architetto lì. Passaggio di consegne in `docs/ARCHITETTO.md` |
 | D20 | Stile della mappa        | (24 novembre 2026) Città isometrica nello stile dei gestionali di città di fine anni '90, ricca di dettagli e a colori pieni, senza effetto modellino né bordi. Ispirata al genere, nessun elemento copiato da giochi esistenti. Vista fissa con rotazione a scatti di 90°; si parte dalla zona già fatta (Tamburi, stabilimento, Mar Piccolo) e poi si estende; dettaglio ricco, ridotto da solo sui dispositivi lenti. Sostituisce l'effetto modellino di D18 |
 | D21 | Consiglieri              | (24 novembre 2026) Personaggi inventati con volto, nome, età, mestiere e una storia legata a Taranto. Mai persone reali. Sostituisce D17 |
-| D22 | Ritratti                 | (24 novembre 2026) Ritratti dei consiglieri illustrati dal codice, nello stile della mappa, con più espressioni. Niente immagini esterne né servizi a pagamento |
+| D22 | Ritratti                 | **Sostituita da D41.** (24 novembre 2026) Ritratti dei consiglieri illustrati dal codice, nello stile della mappa, con più espressioni. Niente immagini esterne né servizi a pagamento |
 | D23 | Interfaccia              | (24 novembre 2026) Interfaccia da gestionale di città (barra di stato, notizie che scorrono, comandi a icone, minimappa), ispirata al genere senza copiare nessun gioco. Si fa dopo la mappa isometrica (T12) |
 | D24 | Grafica premium          | (25 novembre 2026) Città in 3D moderno, liscio e pulito, a colori vivi, come i gestionali per telefono di oggi: ispirata al genere, nessun elemento copiato. Gli edifici diventano un catalogo di modelli 3D tipici di Taranto, generati con l'intelligenza artificiale (Higgsfield) e controllati uno per uno, collocati sulle piante vere della mappa. Ogni generazione si fa solo dopo che Michele ha approvato il costo in crediti. Le foto di riferimento dei luoghi servono a descriverli a parole e non si caricano nei generatori. Origine, licenza e uso dell'IA di ogni modello registrati e dichiarati nei crediti. Sostituisce, per la grafica di gioco, «Grafica e strumenti creativi» (D13) e lo stile illustrato di T12c |
 | D25 | Piattaforme | (28-30 novembre 2026) Telefono **solo in orizzontale**, dito o mouse con gli stessi gesti. Sostituisce la parte verticale di D8 |
@@ -50,6 +50,7 @@ documento di progetto.
 | D38 | Aree fuori dal Comune | (5 dicembre 2026) La mappa resta il Comune di Taranto. Le aree da bonificare di Statte e Crispiano (14 su 37 nei dati di Postilva) stanno in una **zona di confine** sul bordo: si tocca, mostra le sue aree e i loro progetti a fasi, senza edifici disegnati; gli effetti arrivano in città. L'area industriale si divide in parti con stati diversi (stabilimento, falda, discariche, aree verdi). Soluzione valida per ora |
 | D39 | Effetti delle aree di confine | (6 dicembre 2026, architetto) Un'area di confine ha effetti sulla città solo dove `effetti_su` li indica, con una fonte o con una stima dichiarata. Le tre aree senza effetti su Taranto (area vasta di Statte, area verde Nord, cava di Crispiano) restano nella zona di confine e si possono bonificare. La loro scheda dice che le conseguenze restano fuori dal Comune; nessun effetto inventato. Il legame tra le aree di Statte e la falda dei Tamburi non ha fonte: non entra nel gioco |
 | D40 | Chi pone i dilemmi | (6 dicembre 2026, richiesta di Michele) Ogni dilemma lo pone un consigliere: il suo ritratto a mezzo busto appare accanto alla finestra, come nella reference di Michele. I personaggi arrivano nella tappa 5 (D21) e li approva Michele; fino ad allora il dilemma resta senza ritratto |
+| D41 | Ritratti dei consiglieri | (6 dicembre 2026, scelta di Michele) I ritratti dei consiglieri si illustrano con Higgsfield, nello stile dell'immagine di caricamento, con più espressioni per personaggio. Ogni spesa la approva prima Michele; ogni immagine ha la sua riga in `docs/FONTI.md`. Volti inventati, mai somiglianti a persone reali (regola 6). Sostituisce D22 |
 
 ## Cosa ne discende
 
@@ -198,7 +199,7 @@ dell'area in 10-15 anni.
 
 ## Ancora da decidere
 
-- Nomi e volti dei sei consiglieri della prima epoca: deciso il principio (D21, D22); i personaggi si propongono nella tappa 5 e li approva Michele, compreso chi guida i primi minuti.
+- Nomi e volti dei sei consiglieri della prima epoca: deciso il principio (D21, D41); i personaggi si propongono nella tappa 5 e li approva Michele, compreso chi guida i primi minuti.
 - Elenco delle aree da trasformare in ogni quartiere: lo approva Michele.
 - Dove sta il server (Vercel o Cloudflare): si sceglie alla tappa 4.
 - Chi ospita le prime prove sul campo.
