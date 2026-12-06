@@ -1262,3 +1262,33 @@ ciascuna fase.
   (architetto e Michele, 6 dicembre), entrate nel commit 4c56d5e insieme alle modifiche di C2.
 - **Prove:** test e verifica del nuovo gioco verdi su clone pulito; a 640 × 300 i comandi coprono
   al massimo il 25%; contrasto e misure dei pulsanti controllati dalla verifica.
+
+## C3 — Zoom e confini della mappa (nuovo gioco)
+
+- **Richiesta di Michele del 7 dicembre 2026**, dopo la prova sul telefono: troppo zoom, confini
+  piatti, verde piatto. Riferimenti suoi in `reference_grafica_sitoweb/` (fuori dal repository):
+  `confini.mp4`, `unnamed.webp`, `photo_2026-12-07_00-13-36.jpg`. Ispirazione, non copia.
+- **Scelte approvate da Michele il 7 dicembre** sulla pagina «Zoom della mappa»: ingrandimento da
+  **0,6 a 3 pixel per metro**; attorno alla città un paesaggio vero ma non giocabile (D42).
+- **Skill usate:** `router`, `camera-systems` (si limita la vista, non il centro; nessun salto ai
+  bordi), `threejs-materials-lighting` (materiali leggeri, nessuna luce in più).
+- **Cosa cambia, solo nel nuovo gioco** (il gioco attuale resta com'è: tutto passa da opzioni di
+  `createCitta` che `apps/game` non usa):
+  1. zoom tra 0,6 e 3; la partita parte dentro questo intervallo;
+  2. la vista resta dentro il riquadro dei dati (9,5 × 6 km): spostando la mappa ci si ferma prima
+     che si vedano le fasce piatte di oltre la zona;
+  3. campagna più viva dove oggi è verde piatto: uliveti a filari, macchie di alberi, campi con
+     solchi, muretti a secco e qualche masseria, con varianti di colore; tutto a regole fisse dal
+     punto (stesso aspetto a ogni apertura) e con alberi in istanze, per restare veloce sul telefono;
+  4. mare aperto con più movimento (onde e riflessi) e qualche barca lontana;
+  5. il bordo del mare a pezzi visto a 0,6 si corregge.
+- **Dopo, in una scheda a parte (C3b):** allargare il riquadro dei dati verso le isole Cheradi,
+  Statte e Crispiano, con un nuovo scaricamento da OpenStreetMap, insieme alla zona di confine (D38).
+- **File:** `packages/city-map/src/iso/{scena,vista,suolo,texture,edifici,vita}.ts` e le loro prove,
+  `apps/citta/src/ui/CityMap.tsx`, `apps/citta/scripts/verifica.ts`, `docs/GRAFICA.md`,
+  `docs/DECISIONI.md` (D42), `docs/schermate/tappa1/`.
+- **Non cambia:** motore, contratto, dati, testi, gioco attuale (la sua verifica deve restare verde,
+  salvo il fumetto già noto della partita guidata).
+- **Prove:** test e verifica verdi su clone pulito; nella verifica: lo zoom non esce da 0,6-3, ai
+  bordi la vista non mostra le fasce di oltre la zona, fluidità al livello medio con processore
+  rallentato come oggi; schermate dei quattro bordi da mostrare a Michele.
