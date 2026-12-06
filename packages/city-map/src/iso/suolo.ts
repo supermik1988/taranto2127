@@ -251,7 +251,8 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, paesaggioRicco
     }
   };
   // Campagna e periferia: appezzamenti irregolari di circa 150 m, erba, campi e uliveti in file.
-  for (const { cella, i, j } of celleIrregolari(150, 303)) {
+  // Nel nuovo gioco appezzamenti più piccoli (circa 100 m): da lontano la campagna non fa macchie uniformi.
+  for (const { cella, i, j } of celleIrregolari(paesaggioRicco ? 100 : 150, 303)) {
     const centro = centroid(cella);
     if (inStabilimento(centro) || inQuartiere(centro)) continue;
     if (cella.some(bagnato) || bagnato(centro)) {

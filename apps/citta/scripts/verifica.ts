@@ -505,6 +505,43 @@ async function checkFailures(browser: Browser, url: string): Promise<void> {
   await desk.close();
 }
 
+/**
+ * Fluidità alla distanza massima (0,6), dove la campagna e il mare hanno più oggetti (C3): processore
+ * rallentato 4×, densità 2, dettaglio scelto dal gioco; si trascina la mappa per 8 secondi e si legge il
+ * 95° percentile dei tempi delle immagini nel pannello di misura. Limite: 33 ms, cioè 30 immagini al secondo.
+ */
+async function checkSmooth(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ viewport: { width: 640, height: 300 }, deviceScaleFactor: 2 });
+  await prepare(context);
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await page.goto(`${url}?misura=1`);
+  await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+  await page.locator(id('inizia')).click();
+  await gone(page, 'caricamento');
+  await page.locator(id('velocita-0')).click();
+  await page.mouse.move(320, 180);
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 1500);
+  await page.waitForTimeout(1500);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.locator(id('azzera-misure')).click();
+  const fine = Date.now() + 8000;
+  for (let k = 0; Date.now() < fine; k++) {
+    const verso = k % 2 === 0 ? 1 : -1;
+    await page.mouse.move(320, 180);
+    await page.mouse.down();
+    for (let s = 1; s <= 10; s++) await page.mouse.move(320 + verso * s * 18, 180 + verso * s * 6);
+    await page.mouse.up();
+  }
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  await page.waitForTimeout(1300);
+  const text = await page.locator(id('misure')).innerText();
+  const p95 = Number(/percentile ([\d.]+) ms/.exec(text)?.[1] ?? 'NaN');
+  const level = /Dettaglio: (\S+)/.exec(text)?.[1] ?? '?';
+  check('alla distanza massima, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', p95 < 33, `95° percentile ${p95} ms, dettaglio ${level}`);
+  await context.close();
+}
+
 async function checkTwoGames(browser: Browser, root: string): Promise<void> {
   for (const [game, url, other] of [
     ['nuovo', `${root}anteprima/`, 'taranto2127:partita'],
@@ -542,7 +579,7 @@ const url = `${server.url}anteprima/`;
 let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
-  for (const part of [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures]) {
+  for (const part of [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth]) {
     try {
       await part(browser, url);
     } catch (e) {

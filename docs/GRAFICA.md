@@ -53,6 +53,23 @@ porto, della Città Vecchia e del Borgo.
   su una capsula scura: **Opzioni** (un ingranaggio: salvataggi, schermo intero, crediti, nuova
   partita) e **Luoghi** (una mappa piegata: l'elenco dei luoghi). Sostituiscono le tre righe e lo
   spillo, che non dicevano a cosa servono (richiesta di Michele del 6 dicembre 2026).
+- **Zoom e confini (C3, D42, scelte di Michele del 7 dicembre 2026):** ingrandimento da 0,6 a 3
+  pixel per metro. La tela intera resta sempre sopra il riquadro dei dati (9,5 × 6 km): spostando la
+  mappa ci si ferma prima che si vedano le fasce piatte di oltre la zona. Tutto passa da opzioni di
+  `createCitta` (`vista`, `paesaggioRicco`): il gioco attuale non cambia.
+- **Paesaggio non giocabile (C3), stime dichiarate:** in campagna appezzamenti di circa 100 m, con
+  questa ripartizione presa dal paesaggio agrario attorno a Taranto: 22% seminativi (grano, stoppie,
+  terra arata), 34% uliveti (ulivi ogni 15 m su terra rossiccia), 16% vigneti (filari della trama dei
+  campi, in verde), 28% macchia mediterranea (cespugli fitti, pini su metà degli appezzamenti). Più
+  della metà dei lati degli appezzamenti coltivati ha un muretto a secco. Cespugli e ulivi restano
+  accesi fino a 0,6. In mare aperto, a più di 70 m dalla riva, una barca ogni 30 punti circa di una
+  griglia di 110 m (vele e pescherecci, con la scia) e, a più di 160 m, qualche allevamento di cozze:
+  8 file di galleggianti scuri a 7 m l'una dall'altra. Tutto a regole fisse dal punto: la stessa
+  disposizione a ogni apertura.
+- **Fluidità (C3):** alla distanza massima, processore rallentato 4×, densità 2, dettaglio medio
+  scelto dal gioco: 95° percentile 25,4 ms (limite 33). Misurato dalla verifica del nuovo gioco.
+- **Dopo (C3b):** il riquadro dei dati si allarga verso le isole Cheradi, Statte e Crispiano, con un
+  nuovo scaricamento da OpenStreetMap, insieme alla zona di confine (D38).
 - **Limite noto:** i contorni dei quartieri sono approssimativi (i Tamburi hanno 6 punti), quindi
   toccare alcune zone non apre nessuna scheda. Tutti i luoghi si raggiungono dal pulsante «Luoghi». I contorni
   veri arrivano nella tappa 3.
