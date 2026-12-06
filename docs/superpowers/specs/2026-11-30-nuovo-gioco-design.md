@@ -205,6 +205,13 @@ prima schermata utilizzabile entro 10 secondi e al massimo 15 MB scaricati al pr
 rete 4G. Sui dispositivi lenti il dettaglio si riduce da solo. La pagina non resta mai bianca: se
 la mappa 3D non parte, un messaggio chiaro dice che cosa fare.
 
+**Misure della tappa 1** (6 dicembre 2026, pannello `?misura=1` sul telefono Android di Michele,
+Chrome 158, schermo 814 × 322 a densità 3): 90 immagini al secondo spostando la mappa, 95°
+percentile 12,6 ms, dettaglio alto scelto dal gioco; pronta in 3,8 s. La misura è stata fatta con
+il gioco già in memoria del browser (0,01 MB scaricati): il primo avvio scarica al massimo il gioco
+costruito, 2,9 MB senza compressione, meno con la compressione di GitHub Pages. **I tre limiti sono
+confermati.** La prova decisiva con la città intera resta all'inizio della tappa 5.
+
 ## 6. I cittadini
 
 ### Chi sono
