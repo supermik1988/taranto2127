@@ -325,8 +325,53 @@ svg {
 }
 
 .hud-places {
-  top: calc(var(--top) + 54px);
+  top: calc(var(--top) + 74px);
   right: var(--right);
+}
+
+/* In alto a destra: pulsanti rotondi come quello per chiudere, con il nome sotto. */
+.hud-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 64px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.hud-tool:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.hud-tool .round {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background-color: var(--teal);
+  background-image: radial-gradient(circle at 35% 30%, #4fc4d1, var(--teal) 55%, var(--teal-dark));
+  box-shadow: 0 3px 0 #073a43, 0 5px 8px rgb(0 0 0 / 25%);
+  color: var(--white);
+}
+
+.hud-tool:active:not(:disabled) .round {
+  box-shadow: 0 1px 0 #073a43;
+}
+
+.hud-tool .round svg {
+  stroke-width: 2.4;
+}
+
+.hud-label {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sea-dark);
+  color: var(--white);
+  font: 700 14px/1.2 var(--title);
 }
 
 .hud-speed {
@@ -466,18 +511,6 @@ svg {
   font-size: 21px;
 }
 
-/* Le regole di OpenStreetMap per i giochi: all'avvio basta questa forma corta; per esteso nei crediti. */
-.loading-credit {
-  position: absolute;
-  right: calc(var(--right) + 2px);
-  bottom: calc(var(--bottom) - 4px);
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--sea-dark);
-  color: var(--white);
-  font-size: 11px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   button {
     transition: transform 60ms, box-shadow 60ms;
@@ -548,7 +581,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: min(540px, calc(100% - var(--left) - var(--right) - 120px));
+  width: min(540px, calc(100% - var(--left) - var(--right) - 160px));
   padding: 6px 8px 6px 6px;
   border-radius: 18px;
   background-color: var(--paper);

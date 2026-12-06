@@ -42,16 +42,18 @@ porto, della Città Vecchia e del Borgo.
   200 kB): Castello Aragonese, Ponte Girevole, Città Vecchia e Borgo nel 2127, con più verde e
   qualche pannello solare, rifatta con Higgsfield dalla foto scelta da Michele. Sopra, la scritta
   TARANTO in Inter con le lettere che cadono una alla volta, poi «2127» con un riflesso d'oro
-  (animazione in CSS, ferma se il telefono chiede meno movimento). In basso a destra, piccolo,
-  «© OpenStreetMap». Si rifà con `pnpm --filter @taranto2127/citta immagini -- <originale>.png`.
+  (animazione in CSS, ferma se il telefono chiede meno movimento). Si rifà con `pnpm --filter @taranto2127/citta immagini -- <originale>.png`.
 - **Icone:** `icona-48.png` (scheda del browser, 6 kB), `icona-192.png` e `icona-512.png`
   (installazione), un quadrato della stessa immagine (l'icona 2 della prova) con la scritta del logo.
-- **Attribuzione di OpenStreetMap:** piccola sulla schermata di caricamento e per esteso, con il
-  link alla licenza, nei **Crediti** del menu. È ciò che chiedono le regole della OSMF per i giochi
-  (avvio e crediti); sulla schermata di gioco non c'è più.
+- **Attribuzione di OpenStreetMap:** per esteso, con il link alla licenza, nei **Crediti** delle
+  Opzioni (scelta di Michele del 6 dicembre 2026). Le regole della OSMF per i giochi ammettono «la
+  pagina dei crediti» o «il menu»; sulla schermata di caricamento e su quella di gioco non c'è.
+- **Pulsanti in alto a destra:** rotondi e color acqua come quello per chiudere, con il nome sotto
+  su una capsula scura: **Opzioni** (un ingranaggio: salvataggi, schermo intero, crediti, nuova
+  partita) e **Luoghi** (una mappa piegata: l'elenco dei luoghi). Sostituiscono le tre righe e lo
+  spillo, che non dicevano a cosa servono (richiesta di Michele del 6 dicembre 2026).
 - **Limite noto:** i contorni dei quartieri sono approssimativi (i Tamburi hanno 6 punti), quindi
-  toccare alcune zone non apre nessuna scheda. Tutti i luoghi si raggiungono da «Luoghi» nel
-  menu. I contorni veri arrivano nella tappa 3.
+  toccare alcune zone non apre nessuna scheda. Tutti i luoghi si raggiungono dal pulsante «Luoghi». I contorni veri arrivano nella tappa 3.
 
 ## Disposizione
 

@@ -3,8 +3,8 @@ import type { Notice, SaveStatus } from './session.js';
 import type { GameState } from '@taranto2127/sim';
 
 const notices: Record<Notice, string> = {
-  'save-failed': 'Non riesco a salvare in questo browser. Puoi continuare a giocare e salvare la partita in un file dal menu.',
-  'damaged-aside': "Non riesco ad aprire la partita salvata. L'ho messa da parte: puoi scaricarla dal menu.",
+  'save-failed': 'Non riesco a salvare in questo browser. Puoi continuare a giocare e salvare la partita in un file dalle Opzioni.',
+  'damaged-aside': "Non riesco ad aprire la partita salvata. L'ho messa da parte: puoi scaricarla dalle Opzioni.",
   'recovered-previous': "L'ultimo salvataggio era rovinato: ho ripreso quello precedente.",
   'turn-failed': "Non sono riuscito a chiudere l'anno. Il gioco è in pausa e non hai perso niente.",
 };
@@ -28,11 +28,12 @@ export const T = {
   preview: 'Anteprima',
   close: 'Chiudi',
   cancel: 'Annulla',
-  openMenu: 'Apri il menu',
+  openMenu: 'Apri le opzioni: salvataggi, schermo intero, crediti, nuova partita',
   openPlaces: 'Apri l’elenco dei luoghi',
+  /** Le scritte sotto i due pulsanti rotondi in alto a destra. */
+  tools: { menu: 'Opzioni', places: 'Luoghi' },
   mapLabel: 'Mappa di Taranto: la zona dei Tamburi e dello stabilimento',
   /** All'avvio, piccolo: la forma corta che le regole di OpenStreetMap ammettono. Per esteso nei crediti. */
-  loadingCredit: '© OpenStreetMap',
   loading: {
     bar: 'Caricamento',
     start: 'Inizia',
@@ -72,7 +73,7 @@ export const T = {
   /** Nell'ordine: pausa, velocità normale, velocità doppia. */
   speed: ['Pausa', 'Velocità normale', 'Velocità doppia'],
   menu: {
-    title: 'Menu',
+    title: 'Opzioni',
     export: 'Salva la partita in un file',
     import: 'Apri una partita da un file',
     asideNewer: 'Scarica la partita più nuova messa da parte',
@@ -91,19 +92,19 @@ export const T = {
   },
   confirmNew: {
     title: 'Vuoi iniziare una nuova partita?',
-    body: 'La nuova partita prende il posto di quella di adesso. Se vuoi tenerla, prima salvala in un file dal menu.',
+    body: 'La nuova partita prende il posto di quella di adesso. Se vuoi tenerla, prima salvala in un file dalle Opzioni.',
     yes: 'Inizia una nuova partita',
   },
   confirmImport: {
     title: 'Vuoi aprire questa partita?',
-    body: 'La partita del file prende il posto di quella di adesso. Se vuoi tenerla, prima salvala in un file dal menu.',
+    body: 'La partita del file prende il posto di quella di adesso. Se vuoi tenerla, prima salvala in un file dalle Opzioni.',
     yes: 'Apri la partita',
   },
   newer: {
     title: 'Partita di una versione più nuova',
     body: 'Questa partita viene da una versione più nuova del gioco. Ricarica la pagina per aggiornarlo. La partita resta salvata.',
     reload: 'Ricarica',
-    confirm: 'La partita più nuova resta salvata a parte: potrai scaricarla dal menu.',
+    confirm: 'La partita più nuova resta salvata a parte: potrai scaricarla dalle Opzioni.',
     failed: 'Non riesco a mettere da parte la partita più nuova. Per non perderla, non ne inizio un’altra.',
   },
   otherTab: {

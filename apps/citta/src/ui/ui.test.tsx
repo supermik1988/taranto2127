@@ -134,7 +134,7 @@ describe('caricamento', () => {
     expect(out).toContain('role="progressbar"');
     expect(out).toContain('aria-valuenow="45"');
     expect(out).toContain(T.title);
-    expect(out).toContain(T.loadingCredit);
+    expect(out).not.toContain('OpenStreetMap');
     expect(T.logo.word + T.logo.year).toBe(T.title);
     expect(out).not.toContain('<button');
   });

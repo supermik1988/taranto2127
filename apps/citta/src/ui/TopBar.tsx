@@ -9,6 +9,17 @@ const SAVE_ICONS: Record<SaveStatus, string> = {
   off: 'M6 6l12 12M18 6L6 18',
 };
 
+/** L'ingranaggio delle opzioni: otto denti calcolati una volta sola. */
+const GEAR = (() => {
+  const points: string[] = [];
+  for (let i = 0; i < 32; i++) {
+    const r = i % 4 < 2 ? 9.5 : 7;
+    const a = ((i + 0.5) * Math.PI) / 16;
+    points.push(`${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${points.join('L')}Z`;
+})();
+
 /** L'icona d'oro che sporge a sinistra di ogni capsula. */
 function PillIcon({ d }: { d: string }) {
   return (
@@ -46,16 +57,26 @@ export function TopBar({ view, secondsPerYear, onMenu, onPlaces }: { view: Sessi
           </svg>
         </span>
       </div>
-      <button type="button" className="hud hud-menu icon-button" data-hud aria-label={T.openMenu} onClick={onMenu} data-testid="apri-menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
+      <button type="button" className="hud hud-menu hud-tool" data-hud aria-label={T.openMenu} onClick={onMenu} data-testid="apri-menu">
+        <span className="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d={GEAR} />
+            <circle cx="12" cy="12" r="2.8" />
+          </svg>
+        </span>
+        <span className="hud-label" aria-hidden="true">
+          {T.tools.menu}
+        </span>
       </button>
-      <button type="button" className="hud hud-places icon-button" data-hud aria-label={T.openPlaces} onClick={onPlaces} data-testid="apri-luoghi">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 21s-7-6.4-7-11.5a7 7 0 0 1 14 0C19 14.6 12 21 12 21z" />
-          <circle cx="12" cy="9.5" r="2.5" />
-        </svg>
+      <button type="button" className="hud hud-places hud-tool" data-hud aria-label={T.openPlaces} onClick={onPlaces} data-testid="apri-luoghi">
+        <span className="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13" />
+          </svg>
+        </span>
+        <span className="hud-label" aria-hidden="true">
+          {T.tools.places}
+        </span>
       </button>
     </>
   );

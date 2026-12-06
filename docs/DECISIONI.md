@@ -48,6 +48,8 @@ documento di progetto.
 | D36 | Sblocchi | (28-30 novembre 2026) Per epoche e per traguardi. Ogni traguardo si raggiunge con almeno due strade. Niente tecnologie miracolose |
 | D37 | Generazioni | (28-30 novembre 2026) I gruppi restano e a ogni epoca cambiano le persone. I figli ereditano parte dei ricordi, soprattutto le promesse mantenute o tradite |
 | D38 | Aree fuori dal Comune | (5 dicembre 2026) La mappa resta il Comune di Taranto. Le aree da bonificare di Statte e Crispiano (14 su 37 nei dati di Postilva) stanno in una **zona di confine** sul bordo: si tocca, mostra le sue aree e i loro progetti a fasi, senza edifici disegnati; gli effetti arrivano in città. L'area industriale si divide in parti con stati diversi (stabilimento, falda, discariche, aree verdi). Soluzione valida per ora |
+| D39 | Effetti delle aree di confine | (6 dicembre 2026, architetto) Un'area di confine ha effetti sulla città solo dove `effetti_su` li indica, con una fonte o con una stima dichiarata. Le tre aree senza effetti su Taranto (area vasta di Statte, area verde Nord, cava di Crispiano) restano nella zona di confine e si possono bonificare. La loro scheda dice che le conseguenze restano fuori dal Comune; nessun effetto inventato. Il legame tra le aree di Statte e la falda dei Tamburi non ha fonte: non entra nel gioco |
+| D40 | Chi pone i dilemmi | (6 dicembre 2026, richiesta di Michele) Ogni dilemma lo pone un consigliere: il suo ritratto a mezzo busto appare accanto alla finestra, come nella reference di Michele. I personaggi arrivano nella tappa 5 (D21) e li approva Michele; fino ad allora il dilemma resta senza ritratto |
 
 ## Cosa ne discende
 

@@ -37,7 +37,6 @@ export function LoadingScreen({ progress, resumeYear, onStart }: { progress: num
           </div>
         )}
       </div>
-      <p className="loading-credit">{T.loadingCredit}</p>
     </div>
   );
 }

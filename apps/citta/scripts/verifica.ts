@@ -164,12 +164,12 @@ async function checkSizes(browser: Browser, url: string): Promise<void> {
     await prepare(context);
     const page = await context.newPage();
     const errors = errorsOf(page);
-    // La schermata di caricamento: l'attribuzione breve di OpenStreetMap si vede e si legge.
+    // La schermata di caricamento: testi leggibili. L'attribuzione di OpenStreetMap sta nei crediti
+    // (scelta di Michele del 6 dicembre 2026; le regole di OpenStreetMap per i giochi lo ammettono).
     await page.goto(url);
     await page.waitForSelector(id('inizia'), { timeout: 90_000 });
-    const credit = page.locator('.loading-credit');
     const onLoading = await contrastProblems(page);
-    check(`${name}: caricamento con «© OpenStreetMap» visibile e testi leggibili`, (await credit.isVisible()) && (await credit.innerText()) === '© OpenStreetMap' && onLoading.length === 0, onLoading.join(' | '));
+    check(`${name}: caricamento con testi leggibili`, onLoading.length === 0, onLoading.join(' | '));
     await page.locator(id('inizia')).click();
     await gone(page, 'caricamento');
     await page.waitForTimeout(1500);
@@ -283,7 +283,7 @@ async function checkMap(browser: Browser, url: string): Promise<void> {
   const fresh = await context.newPage();
   await start(fresh, url);
   await fresh.locator(id('velocita-0')).tap();
-  await fresh.touchscreen.tap(600, 120);
+  await fresh.touchscreen.tap(500, 180); // a sinistra dei pulsanti «Opzioni» e «Luoghi»
   await fresh.waitForSelector(`${id('luogo')}[data-luogo="tamburi"]`, { timeout: 3000 });
   await fresh.waitForTimeout(600);
   await fresh.touchscreen.tap(40, 90);
