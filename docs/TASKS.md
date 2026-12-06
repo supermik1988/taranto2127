@@ -1246,12 +1246,19 @@ ciascuna fase.
 - **Cosa cambia:**
   - tema: pannelli chiari con bordo in rilievo, pulsanti «a cuscino», capsule scure in alto,
     pulsante rotondo per chiudere; caratteri Fredoka, Nunito e Inter (SIL OFL) serviti dal gioco;
-  - caricamento: immagine Higgsfield, logo animato in CSS, «© OpenStreetMap» piccolo in basso;
-  - schermata di gioco: l'attribuzione esce dalla mappa e va nei **Crediti** del menu, per esteso
-    e con il link alla licenza (regole OSMF per i giochi: avvio + crediti); pulsante «Luoghi» a destra;
-  - icone 192 e 512 dall'immagine di caricamento, con la scritta in Inter.
+  - caricamento: immagine Higgsfield, logo animato in CSS, nessuna attribuzione;
+  - schermata di gioco: l'attribuzione esce dalla mappa e va solo nei **Crediti** delle Opzioni, per
+    esteso e con il link alla licenza (scelta di Michele del 6 dicembre; le regole OSMF per i giochi
+    ammettono la pagina dei crediti o il menu);
+  - in alto a destra due pulsanti rotondi color acqua con il nome sotto: «Opzioni» (ingranaggio, al
+    posto delle tre righe) e «Luoghi» (mappa piegata, al posto dello spillo). Richiesta di Michele del
+    6 dicembre: la finestra «Menu» diventa «Opzioni» e i testi «dal menu» diventano «dalle Opzioni»;
+  - icone 48, 192 e 512 dall'immagine di caricamento, con la scritta in Inter.
 - **File:** `apps/citta/src/**`, `apps/citta/public/**`, `apps/citta/scripts/immagini.ts`,
   `apps/citta/scripts/verifica.ts`, `docs/GRAFICA.md`, `docs/FONTI.md`, `docs/schermate/tappa1/`.
-- **Non cambia:** motore, contratto, regole, testi di gioco già approvati (solo i nuovi testi dei crediti).
+- **Non cambia:** motore, contratto, regole, testi di gioco già approvati, tranne i nuovi testi dei
+  crediti e il passaggio da «menu» a «Opzioni» chiesto da Michele.
+- **Fuori dalla scheda, nello stesso ramo:** le decisioni D39 e D40 in `docs/DECISIONI.md`
+  (architetto e Michele, 6 dicembre), entrate nel commit 4c56d5e insieme alle modifiche di C2.
 - **Prove:** test e verifica del nuovo gioco verdi su clone pulito; a 640 × 300 i comandi coprono
   al massimo il 25%; contrasto e misure dei pulsanti controllati dalla verifica.

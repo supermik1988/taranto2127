@@ -28,6 +28,11 @@ describe('barra in alto', () => {
     expect(out).toContain('aria-valuenow="25"');
     expect(out).toContain(`${Math.round(view.state.economy.funds.own).toLocaleString('it-IT')} ${T.top.millions}`);
     expect(out).toContain(T.top.save.saved);
+    // In alto a destra: i due pulsanti rotondi con il nome scritto sotto.
+    expect(out).toContain(T.tools.menu);
+    expect(out).toContain(T.tools.places);
+    expect(out).toContain(`aria-label="${T.openMenu}"`);
+    expect(out).toContain(`aria-label="${T.openPlaces}"`);
     expect(out).toContain('data-hud');
   });
 

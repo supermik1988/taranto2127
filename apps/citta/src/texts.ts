@@ -28,12 +28,11 @@ export const T = {
   preview: 'Anteprima',
   close: 'Chiudi',
   cancel: 'Annulla',
-  openMenu: 'Apri le opzioni: salvataggi, schermo intero, crediti, nuova partita',
+  openMenu: 'Apri le opzioni',
   openPlaces: 'Apri l’elenco dei luoghi',
   /** Le scritte sotto i due pulsanti rotondi in alto a destra. */
   tools: { menu: 'Opzioni', places: 'Luoghi' },
   mapLabel: 'Mappa di Taranto: la zona dei Tamburi e dello stabilimento',
-  /** All'avvio, piccolo: la forma corta che le regole di OpenStreetMap ammettono. Per esteso nei crediti. */
   loading: {
     bar: 'Caricamento',
     start: 'Inizia',

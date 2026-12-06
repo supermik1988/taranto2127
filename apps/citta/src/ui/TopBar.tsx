@@ -64,7 +64,7 @@ export function TopBar({ view, secondsPerYear, onMenu, onPlaces }: { view: Sessi
             <circle cx="12" cy="12" r="2.8" />
           </svg>
         </span>
-        <span className="hud-label" aria-hidden="true">
+        <span className="hud-label">
           {T.tools.menu}
         </span>
       </button>
@@ -74,7 +74,7 @@ export function TopBar({ view, secondsPerYear, onMenu, onPlaces }: { view: Sessi
             <path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13" />
           </svg>
         </span>
-        <span className="hud-label" aria-hidden="true">
+        <span className="hud-label">
           {T.tools.places}
         </span>
       </button>
