@@ -32,7 +32,13 @@ export interface Citta {
   camini: Camino[];
 }
 
-export function costruisciCitta(): Citta {
+/** Opzioni del nuovo gioco (C3): senza, la città è quella del gioco attuale. */
+export interface OpzioniCitta {
+  /** Campagna più ricca: uliveti, vigneti e macchia mediterranea dove oggi c'è erba (D42). */
+  campagnaRicca?: boolean;
+}
+
+export function costruisciCitta(opzioni: OpzioniCitta = {}): Citta {
   const gruppo = new THREE.Group();
   gruppo.name = 'citta';
   const griglia = new Griglia();
@@ -53,7 +59,7 @@ export function costruisciCitta(): Citta {
   }
 
   const alberi = new Alberi();
-  const suolo = costruisciSuolo(griglia, alberi);
+  const suolo = costruisciSuolo(griglia, alberi, opzioni.campagnaRicca === true);
   const impianti = costruisciImpianti(edifici, griglia);
   for (const o of suolo.oggetti) gruppo.add(o);
   for (const o of impianti.oggetti) gruppo.add(o);

@@ -104,6 +104,9 @@ export function CityMap({
             surface.getBoundingClientRect(),
             [...document.querySelectorAll<HTMLElement>('[data-hud]')].map((el) => el.getBoundingClientRect()),
           ),
+        // D42: da qualche isolato con la costa (0,6) a un palazzo da vicino (3); la tela resta sopra i dati.
+        vista: { ppmMin: 0.6, ppmMax: 3, dentro: true },
+        campagnaRicca: true,
       });
       const built = scene;
       controls.current = { focus: (id) => built.focus(id), select: (id) => built.setSelected(id), scene: built };

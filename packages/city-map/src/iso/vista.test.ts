@@ -239,3 +239,64 @@ describe('vista della città isometrica', () => {
     expect(ELEVAZIONE).toBeCloseTo(Math.PI / 6, 12);
   });
 });
+
+describe('vista del nuovo gioco: zoom fisso e vista dentro i dati (C3, D42)', () => {
+  const OPZ = { ppmMin: 0.6, ppmMax: 3, dentro: true } as const;
+  /** I quattro angoli della tela, portati a terra. */
+  const angoliATerra = (v: Vista): Pt[] => [
+    v.aTerra(0, 0),
+    v.aTerra(v.w, 0),
+    v.aTerra(v.w, v.h),
+    v.aTerra(0, v.h),
+  ];
+  const dentro = (p: Pt) => p[0] >= LIM.minX - 1e-6 && p[0] <= LIM.maxX + 1e-6 && p[1] >= LIM.minY - 1e-6 && p[1] <= LIM.maxY + 1e-6;
+
+  it('l’ingrandimento resta tra 0,6 e 3, a ogni misura dello schermo', () => {
+    for (const [w, h] of [
+      [640, 300],
+      [814, 322],
+      [1280, 720],
+    ] as const) {
+      const v = new Vista([0, 0], 1.1, LIM, OPZ);
+      v.dimensioni(w, h);
+      v.ingrandisci(0.001, w / 2, h / 2, true);
+      expect(v.ora.ppm).toBeCloseTo(0.6, 9);
+      v.ingrandisci(1000, w / 2, h / 2, true);
+      expect(v.ora.ppm).toBeCloseTo(3, 9);
+      v.centra([0, 0], 0.01);
+      expect(v.ora.ppm).toBeCloseTo(0.6, 9);
+    }
+  });
+
+  it('spingendo la vista oltre ogni bordo, in ogni orientamento, la tela intera resta sopra i dati', () => {
+    const v = new Vista([0, 0], 0.6, LIM, OPZ);
+    v.dimensioni(814, 322);
+    for (let o = 0; o < 4; o++) {
+      for (const [dx, dy] of [
+        [1e6, 0],
+        [-1e6, 0],
+        [0, 1e6],
+        [0, -1e6],
+        [1e6, 1e6],
+        [-1e6, -1e6],
+        [1e6, -1e6],
+        [-1e6, 1e6],
+      ] as const) {
+        v.centra([0, 0]);
+        v.trascina(dx, dy);
+        assesta(v);
+        for (const p of angoliATerra(v)) expect(dentro(p), `orientamento ${o}, spinta (${dx}, ${dy}), angolo ${p.join(', ')}`).toBe(true);
+      }
+      v.ruota(1);
+      assesta(v);
+    }
+  });
+
+  it('il gioco attuale non cambia: senza opzioni valgono i limiti di prima', () => {
+    const v = new Vista([0, 0], 1, LIM);
+    v.dimensioni(1280, 900);
+    v.ingrandisci(1000, 640, 450, true);
+    expect(v.ora.ppm).toBe(PPM_MAX);
+    expect(v.ppmMinimo()).toBeLessThanOrEqual(PPM_MIN);
+  });
+});

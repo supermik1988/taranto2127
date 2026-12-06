@@ -20,7 +20,7 @@ import { MEZZA_X, MEZZA_Y } from './griglia.js';
 import { IMPOSTAZIONI, Regolatore, type Livello, type Scelta } from './livelli.js';
 import { caminoAcciaio, costruisciAspetto, type Animato } from './lotti.js';
 import { memoriaTexture, textureFacciata } from './texture.js';
-import { Vista, direzioneCamera, impronta, type Area } from './vista.js';
+import { Vista, direzioneCamera, impronta, type Area, type OpzioniVista } from './vista.js';
 import { Vita, type StatoVita } from './vita.js';
 
 export interface PlasticoApi {
@@ -105,6 +105,10 @@ export interface CittaOptions {
   /** Rettangolo della tela libero dai comandi che la coprono, in pixel della tela (T12e); null = tutta. */
   areaLibera?: () => Area | null;
   scelta?: Scelta;
+  /** Limiti della vista del nuovo gioco (D42): zoom fisso e tela sempre sopra i dati. Senza, quelli del gioco attuale. */
+  vista?: OpzioniVista;
+  /** Campagna più ricca (nuovo gioco, D42): vedi OpzioniCitta. */
+  campagnaRicca?: boolean;
   /** Solo per le prove: il ciclo delle immagini si rompe, e deve scattare onFallback (T12d). */
   simulateFailure?: boolean;
 }
@@ -176,7 +180,7 @@ function materialiAFasce(radice: THREE.Object3D, cache: Map<THREE.Material, THRE
 }
 const RIEMPITIVO = new Set(['cespugli', 'alberi-ulivo']);
 
-export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTapEmpty, onLivello, scelta = 'auto', areaLibera, simulateFailure = false }: CittaOptions): CittaApi {
+export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTapEmpty, onLivello, scelta = 'auto', areaLibera, vista: opzioniVista, campagnaRicca = false, simulateFailure = false }: CittaOptions): CittaApi {
   const aFasce = new Map<THREE.Material, THREE.Material>();
   const contorni: THREE.LineSegments[] = [];
   // Stencil: il mare segna i suoi pixel, i fondi del terreno li saltano (suolo.ts).
@@ -200,7 +204,9 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTa
   sun.shadow.normalBias = 0.6;
   scene.add(sun, sun.target);
 
-  const citta: Citta = costruisciCitta();
+  const citta: Citta = costruisciCitta({ campagnaRicca });
+  // Con lo zoom minimo del nuovo gioco (D42) cespugli e ulivi restano accesi fino in fondo: sono la campagna.
+  const ppmRiempitivo = opzioniVista?.ppmMin === undefined ? PPM_RIEMPITIVO : Math.min(PPM_RIEMPITIVO, opzioniVista.ppmMin);
   materialiAFasce(citta.gruppo, aFasce, contorni);
   // Vita: auto, treni, barche, fumo, persone, gabbiani (vita.ts).
   const vita = new Vita();
@@ -309,7 +315,7 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTa
   // T12e: nessun margine in metri (da vicino valeva centinaia di pixel e nascondeva i vertici sotto i comandi);
   // il margine è in pixel, dentro l'area libera (vista.ts, MARGINE_PX).
   const margine = 0;
-  const vista = new Vista([(tamburi[0] + parks[0]) / 2, (tamburi[1] + parks[1]) / 2], 1.1, { minX: -MEZZA_X - margine, maxX: MEZZA_X + margine, minY: -MEZZA_Y - margine, maxY: MEZZA_Y + margine });
+  const vista = new Vista([(tamburi[0] + parks[0]) / 2, (tamburi[1] + parks[1]) / 2], 1.1, { minX: -MEZZA_X - margine, maxX: MEZZA_X + margine, minY: -MEZZA_Y - margine, maxY: MEZZA_Y + margine }, opzioniVista);
 
   // ---------- Livelli di dettaglio ----------
   const regolatore = new Regolatore(scelta);
@@ -489,7 +495,7 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTa
     vista.applica(camera);
     // Sotto un certo ingrandimento gli oggetti piccoli non si vedono: si spengono.
     const vis = vista.ora.ppm >= PPM_DETTAGLI;
-    const riemp = vista.ora.ppm >= PPM_RIEMPITIVO;
+    const riemp = vista.ora.ppm >= ppmRiempitivo;
     if (vis !== dettagliVisibili || riemp !== riempitivoVisibile) {
       dettagliVisibili = vis;
       riempitivoVisibile = riemp;

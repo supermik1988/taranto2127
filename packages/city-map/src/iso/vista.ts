@@ -234,6 +234,32 @@ export function limitaCentro(centro: Pt, ppm: number, azimut: number, w: number,
   return [destra[0] * ca + avanti[0] * cb, destra[1] * ca + avanti[1] * cb];
 }
 
+/**
+ * Centro ammesso perché la tela intera resti sopra la zona (nuovo gioco, D42): i quattro angoli
+ * dello schermo, portati a terra, non escono dal rettangolo dei dati. Si limita la vista, non il
+ * centro: la sua impronta a terra, ruotata con l'orientamento, si proietta sugli assi della zona.
+ * Su un asse in cui la zona è più piccola dell'impronta, si sta al centro della zona.
+ */
+export function limitaDentro(centro: Pt, ppm: number, azimut: number, w: number, h: number, lim: Limiti): Pt {
+  const { destra, avanti } = assiATerra(azimut);
+  const { lungoDestra, inAvanti } = impronta(ppm, w, h);
+  const ex = Math.abs(destra[0]) * lungoDestra + Math.abs(avanti[0]) * inAvanti;
+  const ey = Math.abs(destra[1]) * lungoDestra + Math.abs(avanti[1]) * inAvanti;
+  const asse = (c: number, min: number, max: number, e: number) => (min + e > max - e ? (min + max) / 2 : Math.min(max - e, Math.max(min + e, c)));
+  return [asse(centro[0], lim.minX, lim.maxX, ex), asse(centro[1], lim.minY, lim.maxY, ey)];
+}
+
+/**
+ * Opzioni del nuovo gioco (D42). Senza opzioni la vista è quella del gioco attuale.
+ * - ppmMin, ppmMax: ingrandimento minimo e massimo, fissi;
+ * - dentro: la tela intera resta sopra la zona (limitaDentro), invece del solo estremo della zona.
+ */
+export interface OpzioniVista {
+  ppmMin?: number;
+  ppmMax?: number;
+  dentro?: boolean;
+}
+
 /** Fattore di avvicinamento per un passo di tempo: 1 − exp(−k·dt). */
 export function fattore(dt: number, rapidita = RAPIDITA): number {
   return 1 - Math.exp(-rapidita * Math.max(0, dt));
@@ -254,6 +280,7 @@ export class Vista {
     centro: Pt,
     ppm: number,
     readonly limiti: Limiti,
+    private readonly opzioni: OpzioniVista = {},
   ) {
     this.ora = { centro: [...centro], ppm, azimut: AZIMUT_BASE };
     this.meta = { centro: [...centro], ppm, azimut: AZIMUT_BASE };
@@ -268,8 +295,19 @@ export class Vista {
     this.w = Math.max(1, w);
     this.h = Math.max(1, h);
     this.limita();
-    this.ora.ppm = Math.min(PPM_MAX, Math.max(this.ppmMinimo(this.ora.azimut), this.ora.ppm));
-    this.ora.centro = limitaCentro(this.ora.centro, this.ora.ppm, this.ora.azimut, this.w, this.h, this.limiti, this.libera);
+    this.ora.ppm = Math.min(this.ppmMassimo, Math.max(this.ppmMinimo(this.ora.azimut), this.ora.ppm));
+    this.ora.centro = this.centroAmmesso(this.ora);
+  }
+
+  /** Ingrandimento massimo: quello delle opzioni, altrimenti PPM_MAX. */
+  get ppmMassimo(): number {
+    return this.opzioni.ppmMax ?? PPM_MAX;
+  }
+
+  private centroAmmesso(s: Stato): Pt {
+    return this.opzioni.dentro === true
+      ? limitaDentro(s.centro, s.ppm, s.azimut, this.w, this.h, this.limiti)
+      : limitaCentro(s.centro, s.ppm, s.azimut, this.w, this.h, this.limiti, this.libera);
   }
 
   /** L'area della tela libera dai comandi (pixel dalla sinistra e dall'alto della tela). */
@@ -294,12 +332,13 @@ export class Vista {
 
   /** Ingrandimento minimo (distanza massima): vedi ppmDistanzaMassima; al più PPM_MIN. */
   ppmMinimo(azimut = this.meta.azimut): number {
+    if (this.opzioni.ppmMin !== undefined) return this.opzioni.ppmMin;
     return Math.min(PPM_MIN, ppmDistanzaMassima(azimut, this.limiti, this.libera));
   }
 
   private limita(): void {
-    this.meta.ppm = Math.min(PPM_MAX, Math.max(this.ppmMinimo(), this.meta.ppm));
-    this.meta.centro = limitaCentro(this.meta.centro, this.meta.ppm, this.meta.azimut, this.w, this.h, this.limiti, this.libera);
+    this.meta.ppm = Math.min(this.ppmMassimo, Math.max(this.ppmMinimo(), this.meta.ppm));
+    this.meta.centro = this.centroAmmesso(this.meta);
   }
 
   /** Ruota di un quarto di giro (verso = +1 o −1), con passaggio morbido. */
@@ -344,7 +383,7 @@ export class Vista {
   ingrandisci(k: number, sx = this.w / 2, sy = this.h / 2, subito = false): void {
     const base = subito ? this.ora : this.meta;
     const fermo = this.aTerra(sx, sy, base);
-    const ppm = Math.min(PPM_MAX, Math.max(this.ppmMinimo(), base.ppm * k));
+    const ppm = Math.min(this.ppmMassimo, Math.max(this.ppmMinimo(), base.ppm * k));
     const r = base.ppm / ppm;
     this.meta.ppm = ppm;
     this.meta.centro = [fermo[0] + (base.centro[0] - fermo[0]) * r, fermo[1] + (base.centro[1] - fermo[1]) * r];

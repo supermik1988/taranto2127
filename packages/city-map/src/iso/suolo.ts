@@ -153,7 +153,7 @@ export interface RisultatoSuolo {
  * Costruisce il suolo. La griglia deve già contenere edifici e lotti; qui si
  * aggiungono acqua e strade. Gli alberi e i cespugli vanno in `alberi`.
  */
-export function costruisciSuolo(griglia: Griglia, alberi: Alberi): RisultatoSuolo {
+export function costruisciSuolo(griglia: Griglia, alberi: Alberi, campagnaRicca = false): RisultatoSuolo {
   const oggetti: THREE.Object3D[] = [];
   const pezze: Pezza[] = [];
   // Ogni strato e ogni tipo di suolo ha la sua geometria: i fondi si disegnano prima di tutto,
@@ -208,6 +208,36 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi): RisultatoSuol
   }
   // Quartieri: giardini a forma libera negli spazi vuoti tra le case, con qualche albero.
   for (const r of quartieri) giardini(r, griglia, alberi, (ring) => pezza('erba', ring, 'stima', 'stima', colore('#f0f6dc')));
+  /**
+   * Campagna del nuovo gioco (C3, D42), stima dichiarata in docs/GRAFICA.md: come la campagna
+   * attorno a Taranto, soprattutto uliveti, poi seminativi, vigneti e macchia mediterranea.
+   * Ogni appezzamento ha una tinta sua, così da lontano il verde non è mai piatto.
+   */
+  const campagna = (cella: Pt[], i: number, j: number, r: number) => {
+    const t = hash01(i, j, 306);
+    if (r < 0.22) {
+      // Seminativo: grano chiaro, stoppie o terra arata.
+      pezza('campi', cella, 'stima', 'stima', colore(pick(['#fff6d8', '#f4ecd0', '#e9dcb4', '#f0f4cc'], t)));
+    } else if (r < 0.56) {
+      // Uliveto: terra chiara e file di ulivi ogni 15 m.
+      pezza('erba', cella, 'stima', 'stima', colore(pick(['#f2e6c4', '#eadcb6', '#efe9c8'], t)));
+      const { minX, minY, maxX, maxY } = riquadro(cella);
+      for (let px = minX + 7; px < maxX; px += 15) {
+        for (let py = minY + 7; py < maxY; py += 15) {
+          if (!pointInPolygon([px, py], cella)) continue;
+          if (griglia.libero(px, py, OCCUPATO.edificio | OCCUPATO.strada | OCCUPATO.acqua | OCCUPATO.binari, 3)) alberi.add(px, py, 'ulivo', Math.round(px * 7 + py * 13), 0.8, 2);
+        }
+      }
+    } else if (r < 0.72) {
+      // Vigneto: i filari li disegna la trama dei campi, in verde.
+      pezza('campi', cella, 'stima', 'stima', colore(pick(['#b9dc7c', '#c6e08a', '#aed276'], t)));
+    } else {
+      // Macchia mediterranea: erba più scura, cespugli fitti e qualche pino.
+      pezza('erba', cella, 'stima', 'stima', colore(pick(['#d6e8b0', '#c8e0a0', '#e2ecbc'], t)));
+      piantaCespugli(cella, alberi, griglia, 700, hashString(`m${i},${j}`));
+      if (hash01(i, j, 307) < 0.5) pianta(cella, alberi, griglia, 34, 'pino', hashString(`p${i},${j}`), 0.9, 2);
+    }
+  };
   // Campagna e periferia: appezzamenti irregolari di circa 150 m, erba, campi e uliveti in file.
   for (const { cella, i, j } of celleIrregolari(150, 303)) {
     const centro = centroid(cella);
@@ -217,6 +247,10 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi): RisultatoSuol
       continue;
     }
     const r = hash01(i, j, 304);
+    if (campagnaRicca) {
+      campagna(cella, i, j, r);
+      continue;
+    }
     if (r < 0.3) pezza('campi', cella, 'stima', 'stima', colore(pick(['#ffffff', '#f4ecd0', '#e9f0c8'], hash01(i, j, 305))));
     else if (r < 0.42) {
       pezza('erba', cella, 'stima', 'stima', colore('#f2e6c4'));
