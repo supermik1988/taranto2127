@@ -15,3 +15,6 @@ Thumbs.db
 # File locali di Michele: dati originali e voti, mai nel repository
 dati-originali/
 voti-*.xlsx
+
+# File temporanei di Vite
+*.timestamp-*.mjs
