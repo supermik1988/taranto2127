@@ -139,6 +139,22 @@ describe('riprendere', () => {
     expect(second.getView().clock).toMatchObject({ speed: 2, holds: ['loading'] });
   });
 
+  it('una partita nuova tiene la velocità scelta', () => {
+    const store = memoryStorage();
+    const session = play(store);
+    session.setSpeed(2);
+    session.newGame();
+    expect(session.getView().clock.speed).toBe(2);
+    expect(saved(store).speed).toBe(2);
+  });
+
+  it('la velocità scelta si salva subito', () => {
+    const store = memoryStorage();
+    const session = play(store);
+    session.setSpeed(2);
+    expect(saved(store).speed).toBe(2);
+  });
+
   it('una partita nuova non risulta ripresa', () => {
     expect(open(memoryStorage()).getView().resumed).toBe(false);
   });
@@ -370,6 +386,15 @@ describe('archivio pieno o assente', () => {
 });
 
 describe('importare', () => {
+  it('importando una partita la pausa resta, e la sua velocità diventa quella ricordata', () => {
+    const store = memoryStorage();
+    const session = play(store);
+    session.setSpeed(0);
+    expect(session.importText(text(sampleSave(content, { speed: 2 }))).kind).toBe('ok');
+    expect(session.getView().clock.speed).toBe(0);
+    expect(saved(store).speed).toBe(2);
+  });
+
   it('un testo sbagliato non cambia la partita', () => {
     const session = play(memoryStorage());
     const before = session.getView();

@@ -121,8 +121,11 @@ export class Session {
   }
 
   setSpeed(speed: Speed): void {
+    const remember = speed !== 0 && speed !== this.lastSpeed;
     if (speed !== 0) this.lastSpeed = speed;
     this.changeClock(setSpeed(this.clock, speed));
+    // La velocità scelta fa parte della partita: si scrive subito, non solo al salvataggio dopo.
+    if (remember) this.persist();
   }
 
   hold(reason: HoldReason): void {
@@ -265,7 +268,10 @@ export class Session {
     this.startSpans(save.spans);
     // Un file modificato, o un anno accorciato da un aggiornamento: si riparte entro l'anno.
     const yearMs = this.deps.content.pace.secondsPerYear * 1000;
-    this.clock = setSpeed({ ...this.clock, elapsedMs: Math.min(save.elapsedMs, yearMs - 1) }, save.speed);
+    this.clock = { ...this.clock, elapsedMs: Math.min(save.elapsedMs, yearMs - 1) };
+    // Solo all'apertura si riparte dalla velocità salvata (il tempo resta fermo fino a «Continua»).
+    // Importando un file o con «Continua qui» la velocità di adesso resta, anche se è la pausa.
+    if (this.clock.holds.includes('loading')) this.clock = setSpeed(this.clock, save.speed);
     this.lastSpeed = save.speed;
     this.resumed = true;
     this.syncHolds();
