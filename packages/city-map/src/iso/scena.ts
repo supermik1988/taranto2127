@@ -344,8 +344,6 @@ export function createCitta({ canvas, labels, onSelect, onFallback, onSlow, onTa
   const aggiornaVisibilita = () => {
     scene.traverse((o) => {
       if (DETTAGLI.has(o.name)) o.visible = impostazioni.dettagli && dettagliVisibili && (regolatore.livello === 'alto' || !SOLO_ALTO.has(o.name));
-      // Nel nuovo gioco gli ulivi sono il paesaggio (D42): restano anche al livello medio.
-      else if (paesaggioRicco && o.name === 'alberi-ulivo') o.visible = regolatore.livello !== 'basso' && riempitivoVisibile;
       else if (RIEMPITIVO.has(o.name)) o.visible = impostazioni.riempitivo && riempitivoVisibile;
       else if (o instanceof THREE.InstancedMesh && o.name.startsWith('alberi-')) {
         const soglie = o.userData['soglie'] as number[] | undefined;

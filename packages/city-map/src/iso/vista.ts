@@ -242,7 +242,8 @@ export function limitaCentro(centro: Pt, ppm: number, azimut: number, w: number,
  */
 export function limitaDentro(centro: Pt, ppm: number, azimut: number, w: number, h: number, lim: Limiti): Pt {
   const { destra, avanti } = assiATerra(azimut);
-  const { lungoDestra, inAvanti } = impronta(ppm, w, h);
+  // Due pixel in più per lato: sul bordo non resta neanche un filo delle fasce di oltre la zona.
+  const { lungoDestra, inAvanti } = impronta(ppm, w + 4, h + 4);
   const ex = Math.abs(destra[0]) * lungoDestra + Math.abs(avanti[0]) * inAvanti;
   const ey = Math.abs(destra[1]) * lungoDestra + Math.abs(avanti[1]) * inAvanti;
   const asse = (c: number, min: number, max: number, e: number) => (min + e > max - e ? (min + max) / 2 : Math.min(max - e, Math.max(min + e, c)));

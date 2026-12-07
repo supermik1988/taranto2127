@@ -63,15 +63,16 @@ porto, della Città Vecchia e del Borgo.
   terra arata), 34% uliveti (ulivi ogni 15 m su terra rossiccia), 16% vigneti (filari della trama dei
   campi, in verde), 28% macchia mediterranea (cespugli fitti, pini su metà degli appezzamenti). Più
   della metà dei lati degli appezzamenti coltivati ha un muretto a secco, mai attraverso acqua, strade,
-  binari o edifici. Gli ulivi restano accesi fino a 0,6 ai livelli alto e medio (sono il paesaggio); i
-  cespugli solo al livello alto. In mare aperto (circa 70 m dalla riva, controllati su cinque punti a
+  binari o edifici. Ulivi e cespugli si vedono al livello alto, fino a 0,6 (al livello medio restano
+  appezzamenti, muretti e pini: con gli ulivi accesi anche lì, sul computer rallentato 4× la mappa
+  scendeva sopra i 33 ms). In mare aperto (circa 70 m dalla riva, controllati su cinque punti a
   croce) una barca ogni 30 punti circa di una griglia di 110 m (vele e pescherecci, con la scia) e,
   più al largo (circa 160 m), qualche allevamento di cozze: 8 file di galleggianti scuri a 7 m l'una
   dall'altra. Tutto a regole fisse dal punto: la stessa disposizione a ogni apertura. Conteggi
   (prova lunga `paesaggio.lungo.ts`): 22.043 ulivi, 17.175 cespugli in tutta la mappa, 39 barche al
   largo, 3.259 galleggianti.
 - **Fluidità (C3):** la verifica del nuovo gioco la misura alla distanza massima (0,6), con il
-  processore rallentato 4×, densità 2 e il dettaglio scelto dal gioco (mai il basso), ulivi accesi.
+  processore rallentato 4×, densità 2 e il dettaglio scelto dal gioco (mai il basso).
   Limite: 33 ms al 95° percentile.
 - **Dopo (C3b):** il riquadro dei dati si allarga verso le isole Cheradi, Statte e Crispiano, con un
   nuovo scaricamento da OpenStreetMap, insieme alla zona di confine (D38).
