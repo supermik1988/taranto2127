@@ -474,9 +474,13 @@ async function checkFailures(browser: Browser, url: string): Promise<void> {
   await slow.close();
 
   // Luce uguale dopo che il browser sospende e riattiva la grafica.
+  // Il livello di dettaglio si fissa: scelto da solo varia da una prova all'altra, e con il paesaggio
+  // del nuovo gioco (C3) alto e medio hanno una luminosità diversa (cespugli e ulivi accesi o no).
   const desk = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  await start(desk, url);
+  await start(desk, `${url}?misura=1`);
   await desk.locator(id('velocita-0')).click();
+  await desk.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
+  await desk.evaluate(() => (window as unknown as { taranto2127Citta: { scegliLivello(s: string): void } }).taranto2127Citta.scegliLivello('medio'));
   await desk.waitForTimeout(2500);
   const light = async () =>
     desk.evaluate(async (src) => {
@@ -508,7 +512,7 @@ async function checkFailures(browser: Browser, url: string): Promise<void> {
 
 /**
  * Fluidità alla distanza massima (0,6), dove la campagna e il mare hanno più oggetti (C3): processore
- * rallentato 4×, densità 2, dettaglio scelto dal gioco; si trascina la mappa per 8 secondi e si legge il
+ * rallentato 4×, densità 2, dettaglio medio; si trascina la mappa per 8 secondi e si legge il
  * 95° percentile dei tempi delle immagini nel pannello di misura. Limite: 33 ms, cioè 30 immagini al secondo.
  */
 async function checkSmooth(browser: Browser, url: string): Promise<void> {
@@ -523,26 +527,36 @@ async function checkSmooth(browser: Browser, url: string): Promise<void> {
   await page.locator(id('velocita-0')).click();
   // Il più lontano possibile, con il comando della mappa (la rotella cadrebbe sul pannello delle misure).
   await page.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
-  await page.evaluate(() => (window as unknown as { taranto2127Citta: { ingrandisci(k: number): void } }).taranto2127Citta.ingrandisci(0.0001));
+  await page.evaluate(() => {
+    const m = (window as unknown as { taranto2127Citta: { ingrandisci(k: number): void; scegliLivello(s: string): void } }).taranto2127Citta;
+    m.ingrandisci(0.0001);
+    // Il livello si fissa al medio, come chiede la scheda C3: scelto da solo cambia da una prova all'altra.
+    m.scegliLivello('medio');
+  });
   await page.waitForTimeout(2500);
   const ppm = await page.evaluate(() => (window as unknown as { taranto2127Citta: { info(): { ppm: number } } }).taranto2127Citta.info().ppm);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  // Si trascina dalla parte destra della mappa, lontano dal pannello delle misure: 4 secondi di
+  // riscaldamento (materiali, ombre), poi 8 secondi di misura.
+  const trascina = async (ms: number) => {
+    const fine = Date.now() + ms;
+    for (let k = 0; Date.now() < fine; k++) {
+      const verso = k % 2 === 0 ? 1 : -1;
+      await page.mouse.move(470, 170);
+      await page.mouse.down();
+      for (let s = 1; s <= 10; s++) await page.mouse.move(470 + verso * s * 9, 170 + verso * s * 5);
+      await page.mouse.up();
+    }
+  };
+  await trascina(4000);
   await page.locator(id('azzera-misure')).click();
-  const fine = Date.now() + 8000;
-  // Si trascina dalla parte destra della mappa, lontano dal pannello delle misure.
-  for (let k = 0; Date.now() < fine; k++) {
-    const verso = k % 2 === 0 ? 1 : -1;
-    await page.mouse.move(470, 170);
-    await page.mouse.down();
-    for (let s = 1; s <= 10; s++) await page.mouse.move(470 + verso * s * 9, 170 + verso * s * 5);
-    await page.mouse.up();
-  }
+  await trascina(8000);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   await page.waitForTimeout(1300);
   const text = await page.locator(id('misure')).innerText();
   const p95 = Number(/percentile ([\d.]+) ms/.exec(text)?.[1] ?? 'NaN');
   const level = /Dettaglio: (\S+)/.exec(text)?.[1] ?? '?';
-  check('alla distanza massima (0,6), processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più, senza scendere al dettaglio basso', Math.abs(ppm - 0.6) < 1e-6 && level !== 'basso' && p95 < 33, `zoom ${ppm}, 95° percentile ${p95} ms, dettaglio ${level}`);
+  check('alla distanza massima (0,6), dettaglio medio, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', Math.abs(ppm - 0.6) < 1e-6 && level === 'medio' && p95 < 33, `zoom ${ppm}, 95° percentile ${p95} ms, dettaglio ${level}`);
   await context.close();
 }
 

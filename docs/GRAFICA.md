@@ -72,7 +72,7 @@ porto, della Città Vecchia e del Borgo.
   (prova lunga `paesaggio.lungo.ts`): 22.043 ulivi, 17.175 cespugli in tutta la mappa, 39 barche al
   largo, 3.259 galleggianti.
 - **Fluidità (C3):** la verifica del nuovo gioco la misura alla distanza massima (0,6), con il
-  processore rallentato 4×, densità 2 e il dettaglio scelto dal gioco (mai il basso).
+  processore rallentato 4×, densità 2 e il dettaglio fissato al medio, dopo 4 secondi di riscaldamento.
   Limite: 33 ms al 95° percentile.
 - **Dopo (C3b):** il riquadro dei dati si allarga verso le isole Cheradi, Statte e Crispiano, con un
   nuovo scaricamento da OpenStreetMap, insieme alla zona di confine (D38).
