@@ -234,8 +234,8 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, paesaggioRicco
       pezza('campi', cella, 'stima', 'stima', colore(pick(['#f6e2a8', '#e8cf96', '#d9b98a', '#efe0b0'], t)));
       muretti(cella, i, j);
     } else if (r < 0.56) {
-      // Uliveto: terra rossiccia e file di ulivi ogni 15 m.
-      pezza('erba', cella, 'stima', 'stima', colore(pick(['#d9b98a', '#d2ae80', '#dcc196'], t)));
+      // Uliveto: terra rossa (la trama della terra battuta, scaldata) e file di ulivi ogni 15 m.
+      pezza('terra', cella, 'stima', 'stima', colore(pick(['#ffe6cc', '#f6d6b8', '#fff0dc'], t)));
       muretti(cella, i, j);
       const { minX, minY, maxX, maxY } = riquadro(cella);
       for (let px = minX + 7; px < maxX; px += 15) {

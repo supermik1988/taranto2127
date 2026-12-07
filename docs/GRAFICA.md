@@ -60,7 +60,7 @@ porto, della Città Vecchia e del Borgo.
   `createCitta` (`vista`, `paesaggioRicco`): il gioco attuale non cambia.
 - **Paesaggio non giocabile (C3), stime dichiarate:** in campagna appezzamenti di circa 100 m, con
   questa ripartizione presa dal paesaggio agrario attorno a Taranto: 22% seminativi (grano, stoppie,
-  terra arata), 34% uliveti (ulivi ogni 15 m su terra rossiccia), 16% vigneti (filari della trama dei
+  terra arata), 34% uliveti (ulivi ogni 15 m su terra rossa), 16% vigneti (filari della trama dei
   campi, in verde), 28% macchia mediterranea (cespugli fitti, pini su metà degli appezzamenti). Più
   della metà dei lati degli appezzamenti coltivati ha un muretto a secco, mai attraverso acqua, strade,
   binari o edifici. Ulivi e cespugli si vedono al livello alto, fino a 0,6 (al livello medio restano
