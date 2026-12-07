@@ -219,7 +219,12 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, paesaggioRicco
   const muretti = (cella: Pt[], i: number, j: number) => {
     for (let k = 0; k < cella.length; k++) {
       if (hash01(i * 31 + k, j, 308) > 0.55) continue;
-      murettiGeo.ribbon([cella[k]!, cella[(k + 1) % cella.length]!], 1.4, QUOTE.verde, muretto, 4);
+      const a = cella[k]!;
+      const b = cella[(k + 1) % cella.length]!;
+      // Niente muretti attraverso acqua, strade, binari ed edifici.
+      if (!griglia.libero((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, OCCUPATO.acqua | OCCUPATO.strada | OCCUPATO.binari | OCCUPATO.edificio, 2)) continue;
+      // Appena sopra la sua cella: verde, dati e strade lo coprono come coprono la cella.
+      murettiGeo.ribbon([a, b], 1.4, QUOTE.stima + 0.02, muretto, 4);
     }
   };
   const campagna = (cella: Pt[], i: number, j: number, r: number) => {
@@ -313,7 +318,15 @@ export function costruisciSuolo(griglia: Griglia, alberi: Alberi, paesaggioRicco
   const mare = costruisciMare();
   oggetti.push(...mare.oggetti);
   if (paesaggioRicco) {
-    if (!murettiGeo.empty) oggetti.push(meshDa(murettiGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), { nome: 'muretti' }));
+    if (!murettiGeo.empty) {
+      // Come i fondi del terreno: non si disegna dove il mare ha segnato i suoi pixel. Nell'ordine degli
+      // strati sta tra «dati» (che lo copre) e «stima» (che copre lui): vedi l'ordine qui sopra.
+      const mat = materialeSuolo('erba');
+      Object.assign(mat, { map: null });
+      const m = meshDa(murettiGeo, mat, { nome: 'muretti' });
+      m.renderOrder = ORDINE_SUOLO - (ordine.indexOf('stima') + ordine.indexOf('dati')) * 5;
+      oggetti.push(m);
+    }
     oggetti.push(...costruisciLargo(griglia));
   }
 

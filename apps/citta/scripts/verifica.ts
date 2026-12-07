@@ -523,6 +523,7 @@ async function checkSmooth(browser: Browser, url: string): Promise<void> {
   await page.mouse.move(320, 180);
   for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 1500);
   await page.waitForTimeout(1500);
+  const ppm = await page.evaluate(() => (window as unknown as { taranto2127Citta: { info(): { ppm: number } } }).taranto2127Citta.info().ppm);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await page.locator(id('azzera-misure')).click();
   const fine = Date.now() + 8000;
@@ -538,8 +539,74 @@ async function checkSmooth(browser: Browser, url: string): Promise<void> {
   const text = await page.locator(id('misure')).innerText();
   const p95 = Number(/percentile ([\d.]+) ms/.exec(text)?.[1] ?? 'NaN');
   const level = /Dettaglio: (\S+)/.exec(text)?.[1] ?? '?';
-  check('alla distanza massima, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', p95 < 33, `95° percentile ${p95} ms, dettaglio ${level}`);
+  check('alla distanza massima (0,6), processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più, senza scendere al dettaglio basso', Math.abs(ppm - 0.6) < 1e-6 && level !== 'basso' && p95 < 33, `zoom ${ppm}, 95° percentile ${p95} ms, dettaglio ${level}`);
   await context.close();
+}
+
+/**
+ * Zoom e bordi (C3, D42): lo zoom resta tra 0,6 e 3; spingendo la mappa oltre ogni bordo, in ogni
+ * orientamento, i quattro angoli della tela restano dentro il riquadro dei dati (mai le fasce di oltre
+ * la zona). Una schermata per bordo, a 640 × 300, per Michele.
+ */
+async function checkBorders(browser: Browser, url: string): Promise<void> {
+  type Mappa = {
+    info(): { ppm: number };
+    ingrandisci(k: number): void;
+    ruota(verso: 1 | -1): void;
+    spingi(p: [number, number] | null, dx: number, dy: number): void;
+    areaLibera(): { vertici: { x: number; y: number }[] };
+  };
+  const dentro = (p: { x: number; y: number }, poly: { x: number; y: number }[]) => {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const a = poly[i]!;
+      const b = poly[j]!;
+      if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) c = !c;
+    }
+    return c;
+  };
+  for (const [w, h] of [
+    [640, 300],
+    [1280, 720],
+  ] as const) {
+    const context = await browser.newContext({ viewport: { width: w, height: h } });
+    await prepare(context);
+    const page = await context.newPage();
+    await page.goto(`${url}?misura=1`);
+    await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+    await page.locator(id('inizia')).click();
+    await gone(page, 'caricamento');
+    await page.locator(id('velocita-0')).click();
+    await page.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
+    const call = <T,>(fn: string, ...args: unknown[]) =>
+      page.evaluate(([f, a]) => {
+        const m = (window as unknown as { taranto2127Citta: Record<string, (...x: unknown[]) => unknown> }).taranto2127Citta;
+        return m[f as string]!(...(a as unknown[]));
+      }, [fn, args] as const) as Promise<T>;
+    await call('ingrandisci', 1000);
+    await page.waitForTimeout(1500);
+    const vicino = (await call<{ ppm: number }>('info')).ppm;
+    await call('ingrandisci', 0.0001);
+    await page.waitForTimeout(1500);
+    const lontano = (await call<{ ppm: number }>('info')).ppm;
+    check(`${w} × ${h}: lo zoom va da 0,6 a 3`, Math.abs(vicino - 3) < 1e-6 && Math.abs(lontano - 0.6) < 1e-6, `più vicino ${vicino}, più lontano ${lontano}`);
+    const fuori: string[] = [];
+    const nomi = ['ovest', 'est', 'nord', 'sud'];
+    for (let o = 0; o < 4; o++) {
+      for (const [k, [dx, dy]] of ([[1e5, 0], [-1e5, 0], [0, 1e5], [0, -1e5], [1e5, 1e5], [-1e5, -1e5]] as const).entries()) {
+        await call('spingi', null, dx, dy);
+        await page.waitForTimeout(700);
+        const { vertici } = await call<{ vertici: { x: number; y: number }[] }>('areaLibera');
+        const angoli = [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }];
+        if (!angoli.every((p) => dentro(p, vertici))) fuori.push(`orientamento ${o}, spinta ${k}`);
+        if (w === 640 && o === 0 && k < 4) await page.screenshot({ path: `${shots}bordo-${nomi[k]}-640.png` });
+      }
+      await call('ruota', 1);
+      await page.waitForTimeout(900);
+    }
+    check(`${w} × ${h}: spingendo la mappa oltre ogni bordo, in ogni orientamento, la tela resta dentro i dati`, fuori.length === 0, fuori.join('; '));
+    await context.close();
+  }
 }
 
 async function checkTwoGames(browser: Browser, root: string): Promise<void> {
@@ -579,7 +646,7 @@ const url = `${server.url}anteprima/`;
 let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
-  for (const part of [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth]) {
+  for (const part of [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders]) {
     try {
       await part(browser, url);
     } catch (e) {

@@ -14,6 +14,7 @@ function read(map: MapControls | null, readySeconds: ReadySeconds): string[] {
   return [
     frames === null ? 'Immagini: misura in corso' : `Immagini: ${frames.fps.toFixed(0)} al secondo · 95° percentile ${frames.p95Ms.toFixed(1)} ms`,
     `Dettaglio: ${map === null ? '—' : map.scene.livello()}`,
+    `Zoom: ${map === null ? '—' : map.scene.info().ppm.toFixed(2)} pixel per metro`,
     `Pronto in: ${readySeconds === null ? '—' : `${readySeconds.toFixed(1)} s`}`,
     `Scaricati in questa apertura: ${megabytes.toFixed(2)} MB`,
     `Schermo: ${innerWidth} × ${innerHeight} · densità ${devicePixelRatio}`,
@@ -25,7 +26,11 @@ function read(map: MapControls | null, readySeconds: ReadySeconds): string[] {
 export function MeasurePanel({ map, readySeconds }: { map: MutableRefObject<MapControls | null>; readySeconds: ReadySeconds }) {
   const [lines, setLines] = useState<string[]>([]);
   useEffect(() => {
-    const update = () => setLines(read(map.current, readySeconds));
+    const update = () => {
+      setLines(read(map.current, readySeconds));
+      // Solo in questo pannello: la verifica legge la mappa (zoom, bordi) come fa con il gioco attuale.
+      (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta = map.current?.scene;
+    };
     update();
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);

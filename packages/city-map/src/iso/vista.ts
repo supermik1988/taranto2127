@@ -332,7 +332,14 @@ export class Vista {
 
   /** Ingrandimento minimo (distanza massima): vedi ppmDistanzaMassima; al più PPM_MIN. */
   ppmMinimo(azimut = this.meta.azimut): number {
-    if (this.opzioni.ppmMin !== undefined) return this.opzioni.ppmMin;
+    if (this.opzioni.ppmMin !== undefined) {
+      if (this.opzioni.dentro !== true) return this.opzioni.ppmMin;
+      // Su uno schermo molto grande l'impronta della vista, a qualunque angolo (anche durante una
+      // rotazione), deve entrare nella zona: il suo raggio non supera la metà del lato più corto.
+      const raggioPerPpm = Math.hypot(this.w / 2, this.h / 2 / Math.sin(ELEVAZIONE));
+      const meta = Math.min(this.limiti.maxX - this.limiti.minX, this.limiti.maxY - this.limiti.minY) / 2;
+      return Math.max(this.opzioni.ppmMin, raggioPerPpm / meta);
+    }
     return Math.min(PPM_MIN, ppmDistanzaMassima(azimut, this.limiti, this.libera));
   }
 

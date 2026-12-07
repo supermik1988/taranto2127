@@ -1280,12 +1280,14 @@ ciascuna fase.
   3. campagna più viva dove oggi è verde piatto: uliveti a filari, macchie di alberi, campi con
      solchi, muretti a secco e qualche masseria, con varianti di colore; tutto a regole fisse dal
      punto (stesso aspetto a ogni apertura) e con alberi in istanze, per restare veloce sul telefono;
-  4. mare aperto con più movimento (onde e riflessi) e qualche barca lontana;
-  5. il bordo del mare a pezzi visto a 0,6 si corregge.
+  4. qualche barca al largo, con la scia, e allevamenti di cozze;
+  5. **rimandati a C3b:** masserie, solchi dei campi, onde e riflessi più vivi in mare aperto e il
+     bordo chiaro del basso fondale, che a 0,6 si vede a pezzi vicino al porto.
 - **Dopo, in una scheda a parte (C3b):** allargare il riquadro dei dati verso le isole Cheradi,
   Statte e Crispiano, con un nuovo scaricamento da OpenStreetMap, insieme alla zona di confine (D38).
-- **File:** `packages/city-map/src/iso/{scena,vista,suolo,texture,edifici,vita}.ts` e le loro prove,
-  `apps/citta/src/ui/CityMap.tsx`, `apps/citta/scripts/verifica.ts`, `docs/GRAFICA.md`,
+- **File:** `packages/city-map/src/iso/{scena,vista,suolo,citta,texture,edifici,vita}.ts` e le loro
+  prove (anche `paesaggio.lungo.ts`), `apps/citta/src/ui/{CityMap,MeasurePanel}.tsx` (con
+  `?misura=1` il pannello mostra lo zoom e la verifica legge la mappa), `apps/citta/scripts/verifica.ts`, `docs/GRAFICA.md`,
   `docs/DECISIONI.md` (D42), `docs/schermate/tappa1/`.
 - **Non cambia:** motore, contratto, dati, testi, gioco attuale (la sua verifica deve restare verde,
   salvo il fumetto già noto della partita guidata).

@@ -297,6 +297,34 @@ describe('vista del nuovo gioco: zoom fisso e vista dentro i dati (C3, D42)', ()
     v.dimensioni(1280, 900);
     v.ingrandisci(1000, 640, 450, true);
     expect(v.ora.ppm).toBe(PPM_MAX);
-    expect(v.ppmMinimo()).toBeLessThanOrEqual(PPM_MIN);
+    const lontano = new Vista([0, 0], 1, LIM);
+    lontano.dimensioni(1280, 900);
+    lontano.ingrandisci(1e-6, 640, 450, true);
+    // Il gioco attuale arriva ancora a vedere la zona intera, ben sotto 0,6.
+    expect(lontano.ora.ppm).toBeLessThan(0.3);
+  });
+
+  it('a zoom 3 e durante una rotazione a metà, la tela resta sopra i dati', () => {
+    const v = new Vista([0, 0], 3, LIM, OPZ);
+    v.dimensioni(640, 300);
+    v.trascina(1e6, 1e6);
+    assesta(v);
+    for (const p of angoliATerra(v)) expect(dentro(p)).toBe(true);
+    v.ingrandisci(0.001, 320, 150, true);
+    v.trascina(-1e6, 0);
+    assesta(v);
+    v.ruota(1);
+    for (let i = 0; i < 6; i++) v.aggiorna(1 / 60); // a metà della rotazione
+    for (const p of angoliATerra(v)) expect(dentro(p), `angolo ${p.join(', ')}`).toBe(true);
+  });
+
+  it('su uno schermo enorme lo zoom minimo sale quanto basta perché la vista resti dentro i dati', () => {
+    const v = new Vista([0, 0], 0.6, LIM, OPZ);
+    v.dimensioni(3840, 2160);
+    expect(v.ppmMinimo()).toBeGreaterThan(0.6);
+    v.ingrandisci(1e-6, 1920, 1080, true);
+    v.trascina(1e6, -1e6);
+    assesta(v);
+    for (const p of angoliATerra(v)) expect(dentro(p)).toBe(true);
   });
 });
