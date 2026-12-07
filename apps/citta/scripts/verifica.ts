@@ -549,13 +549,6 @@ async function checkSmooth(browser: Browser, url: string): Promise<void> {
  * la zona). Una schermata per bordo, a 640 × 300, per Michele.
  */
 async function checkBorders(browser: Browser, url: string): Promise<void> {
-  type Mappa = {
-    info(): { ppm: number };
-    ingrandisci(k: number): void;
-    ruota(verso: 1 | -1): void;
-    spingi(p: [number, number] | null, dx: number, dy: number): void;
-    areaLibera(): { vertici: { x: number; y: number }[] };
-  };
   const dentro = (p: { x: number; y: number }, poly: { x: number; y: number }[]) => {
     let c = false;
     for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
