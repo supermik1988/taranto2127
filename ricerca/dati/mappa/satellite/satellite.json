@@ -1,0 +1,84 @@
+{
+ "descrizione": "Colore del terreno dal satellite sul riquadro della mappa realistica, un pixel ogni 10 m.",
+ "fonte": {
+  "nome": "Copernicus Sentinel-2, livello 2A (riflettanza al suolo), immagine a colori naturali (TCI)",
+  "archivio": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+  "catalogo": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/",
+  "scene": [
+   {
+    "id": "S2A_33TYF_20260530_1_L2A",
+    "data": "2026-05-30T09:49:31.835000Z",
+    "nuvole_tessera_pct": 0.004837,
+    "piastrella": "MGRS-33TYF",
+    "pixel_usati": 672062
+   },
+   {
+    "id": "S2A_33TXF_20260530_0_L2A",
+    "data": "2026-05-30T09:49:34.969000Z",
+    "nuvole_tessera_pct": 0.005929,
+    "piastrella": "MGRS-33TXF",
+    "pixel_usati": 2932578
+   },
+   {
+    "id": "S2A_33TYE_20260530_1_L2A",
+    "data": "2026-05-30T09:49:46.368000Z",
+    "nuvole_tessera_pct": 0.107468,
+    "piastrella": "MGRS-33TYE",
+    "pixel_usati": 1129580
+   },
+   {
+    "id": "S2A_33TXE_20260530_0_L2A",
+    "data": "2026-05-30T09:49:49.640000Z",
+    "nuvole_tessera_pct": 0.000856,
+    "piastrella": "MGRS-33TXE",
+    "pixel_usati": 4787060
+   }
+  ],
+  "licenza": "dati Copernicus Sentinel: accesso libero, completo e aperto (Regolamento delegato UE 1159/2013)"
+ },
+ "nota_licenza": "Contains modified Copernicus Sentinel data 2026",
+ "riquadro": {
+  "sud": 40.37,
+  "ovest": 17.06,
+  "nord": 40.645,
+  "est": 17.43
+ },
+ "proiezione": {
+  "descrizione": "metri dal centro del riquadro, x verso est e y verso nord; stessa formula di apps/game/scripts/geo-utili.ts",
+  "lat0": 40.5075,
+  "lon0": 17.245,
+  "metri_per_grado_lon": 84638.928,
+  "metri_per_grado_lat": 110540,
+  "formula": "x = (lon - lon0) * metri_per_grado_lon; y = (lat - lat0) * metri_per_grado_lat",
+  "larghezza": 31316,
+  "altezza": 30399
+ },
+ "griglia": {
+  "colonne": 3132,
+  "righe": 3040,
+  "passo_m": 10,
+  "primo_centro": {
+   "x": -15653.202,
+   "y": 15194.25
+  },
+  "ordine": "riga 0 = bordo nord, colonna 0 = bordo ovest"
+ },
+ "ricampionamento": "pixel più vicino dell'immagine originale (UTM 33 N) per ogni centro della griglia",
+ "correzione_colore": {
+  "metodo": "allungamento lineare uguale per i tre canali tra i percentili 0,5 e 99,5 della terraferma, poi gamma 0,9",
+  "valori_originali": {
+   "basso": 25.0,
+   "alto": 255.0
+  }
+ },
+ "nuvole_nel_riquadro": {
+  "pixel": {
+   "ombra di nuvola": 0,
+   "nuvola media": 116,
+   "nuvola alta": 124,
+   "cirro": 0
+  },
+  "percentuale": 0.003,
+  "fonte": "strato di classificazione della scena (SCL) a 20 m"
+ }
+}

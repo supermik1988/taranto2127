@@ -1,0 +1,196 @@
+{
+ "fonte": {
+  "nome": "OpenStreetMap, estratto Geofabrik «Italia Sud»",
+  "link": "https://download.geofabrik.de/europe/italy/sud.html",
+  "attribuzione": "© OpenStreetMap contributors",
+  "licenza": "Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright",
+  "nota": "Gli strati sono un database derivato da OpenStreetMap: restano sotto ODbL 1.0 e vanno citati come «© OpenStreetMap contributors»."
+ },
+ "riquadro": {
+  "sud": 40.37,
+  "ovest": 17.06,
+  "nord": 40.645,
+  "est": 17.43
+ },
+ "proiezione": {
+  "descrizione": "metri dal centro del riquadro, x verso est e y verso nord; stessa formula di apps/game/scripts/geo-utili.ts",
+  "lat0": 40.5075,
+  "lon0": 17.245,
+  "metri_per_grado_lon": 84638.928,
+  "metri_per_grado_lat": 110540,
+  "formula": "x = (lon - lon0) * metri_per_grado_lon; y = (lat - lat0) * metri_per_grado_lat",
+  "larghezza": 31316,
+  "altezza": 30399
+ },
+ "semplificazione_m": 1.0,
+ "coordinate": "metri interi dal centro del riquadro, x verso est e y verso nord",
+ "strati": {
+  "edifici": {
+   "oggetti": 82801,
+   "byte": 15604171,
+   "byte_gzip": 2929621,
+   "per_tipo": {
+    "altro": 44339,
+    "basso": 33539,
+    "industriale": 2473,
+    "palazzina": 789,
+    "casa": 332,
+    "agricolo": 299,
+    "in_costruzione": 250,
+    "impianto": 213,
+    "chiesa": 205,
+    "serra": 157,
+    "scuola": 85,
+    "pubblico": 68,
+    "commerciale": 49,
+    "rovina": 3
+   }
+  },
+  "suolo": {
+   "oggetti": 3471,
+   "byte": 1549533,
+   "byte_gzip": 487527,
+   "per_tipo": {
+    "prati": 763,
+    "macchia": 586,
+    "boschi": 428,
+    "parcheggi": 416,
+    "incolti": 280,
+    "sport": 259,
+    "parchi": 258,
+    "scogli": 108,
+    "aree_residenziali": 61,
+    "aree_industriali": 59,
+    "vigneti": 43,
+    "aree_militari": 40,
+    "seminativi": 30,
+    "frutteti": 22,
+    "cave": 17,
+    "uliveti": 17,
+    "cimiteri": 15,
+    "spiagge": 15,
+    "aree_protette": 12,
+    "aie_e_masserie": 10,
+    "aree_ferroviarie": 10,
+    "aree_commerciali": 8,
+    "cantieri": 5,
+    "servizi": 4,
+    "zone_umide": 3,
+    "serre": 1,
+    "orti": 1
+   }
+  },
+  "muretti": {
+   "oggetti": 787,
+   "byte": 77300,
+   "byte_gzip": 17082,
+   "per_tipo": {
+    "muretto": 738,
+    "siepe": 49
+   }
+  },
+  "strade": {
+   "oggetti": 15354,
+   "byte": 2809260,
+   "byte_gzip": 483459,
+   "per_tipo": {
+    "residential": 5022,
+    "service": 2108,
+    "track": 1746,
+    "tertiary": 1479,
+    "unclassified": 1392,
+    "path": 1010,
+    "footway": 650,
+    "secondary": 597,
+    "primary": 318,
+    "trunk_link": 278,
+    "trunk": 199,
+    "pedestrian": 148,
+    "steps": 140,
+    "cycleway": 89,
+    "living_street": 87,
+    "tertiary_link": 27,
+    "primary_link": 16,
+    "motorway_link": 12,
+    "busway": 10,
+    "motorway": 7,
+    "emergency_bay": 7,
+    "services": 4,
+    "secondary_link": 3,
+    "raceway": 2,
+    "bridleway": 1,
+    "planned": 1,
+    "rest_area": 1
+   }
+  },
+  "ferrovie": {
+   "oggetti": 711,
+   "byte": 97360,
+   "byte_gzip": 22699,
+   "per_tipo": {
+    "rail": 699,
+    "disused": 12
+   }
+  },
+  "acque": {
+   "oggetti": 1113,
+   "byte": 247340,
+   "byte_gzip": 63785,
+   "per_tipo": {
+    "reservoir": 855,
+    "drain": 93,
+    "stream": 70,
+    "ditch": 27,
+    "wastewater": 24,
+    "canal": 10,
+    "acqua": 7,
+    "river": 7,
+    "basin": 4,
+    "high": 4,
+    "harbour": 4,
+    "costa": 4,
+    "mare": 2,
+    "pond": 1,
+    "reflecting_pool": 1
+   }
+  },
+  "impianti": {
+   "oggetti": 1151,
+   "byte": 164729,
+   "byte_gzip": 32623,
+   "per_tipo": {
+    "silo": 608,
+    "storage_tank": 245,
+    "mast": 67,
+    "centrale_plant": 52,
+    "pier": 48,
+    "chimney": 38,
+    "centrale_substation": 35,
+    "breakwater": 21,
+    "tower": 17,
+    "water_tower": 8,
+    "goods_conveyor": 7,
+    "pipeline": 3,
+    "groyne": 2
+   }
+  },
+  "luoghi": {
+   "oggetti": 40,
+   "byte": 2921,
+   "byte_gzip": 1126,
+   "per_tipo": {
+    "village": 9,
+    "hamlet": 7,
+    "suburb": 7,
+    "town": 6,
+    "locality": 4,
+    "islet": 2,
+    "neighbourhood": 2,
+    "city": 1,
+    "island": 1,
+    "quarter": 1
+   }
+  }
+ },
+ "oggetti_letti_dall_estratto": 11518364
+}
