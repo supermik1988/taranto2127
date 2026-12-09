@@ -1,11 +1,20 @@
 # Dati per la mappa realistica (C3b)
 
-Lavoro dell'analista dei dati, 7 dicembre 2026, su richiesta dell'architetto (C3b, approvata da Michele).
-Tre dati sullo **stesso riquadro e con le stesse coordinate**:
+Lavoro dell'analista dei dati, 7 dicembre 2026, su richiesta dell'architetto (C3b, approvata da Michele);
+aggiornato il 9 dicembre 2026 con le risposte dell'architetto al rapporto.
+Cinque dati sullo **stesso riquadro e con le stesse coordinate**:
 
 - **cosa c'è sul suolo** (OpenStreetMap, cartella `osm/`);
+- **le altezze stimate degli edifici** (`osm/altezze.json`);
 - **il rilievo** (Copernicus DEM, cartella `rilievo/`);
-- **il colore del terreno** (Sentinel-2, cartella `satellite/`).
+- **il colore del terreno** (Sentinel-2, cartella `satellite/`);
+- **la carta grezza delle colture** (Sentinel-2, cartella `colture/`).
+
+**Decisioni dell'architetto (9 dicembre 2026):** carta delle colture sì; altezze stimate per tipo e per
+zona, dichiarate come stime, senza registrazione al portale della Regione; il peso va bene nel ramo, ma
+alle rigenerazioni gli strati grandi non si ricaricano se non cambiano; confermate le tre note di
+licenza per i crediti; fuori dal riquadro uno sfondo generico, nessun secondo rilievo; **terra e mare si
+distinguono con il mare di OpenStreetMap**, non con la quota.
 
 Che cosa dicono, che cosa manca e le domande per l'architetto sono in [RAPPORTO.md](RAPPORTO.md).
 
@@ -20,14 +29,14 @@ Che cosa dicono, che cosa manca e le domande per l'architetto sono in [RAPPORTO.
   ```
 
   Tutti i parametri sono nel campo `proiezione` di ogni file di metadati (`osm/osm.json`,
-  `rilievo/rilievo.json`, `satellite/satellite.json`).
+  `rilievo/rilievo.json`, `satellite/satellite.json`, `colture/colture.json`, `osm/altezze.json`).
 - **Perché questo riquadro:**
   - **i confini veri:** il Comune di Taranto, isole amministrative escluse, arriva a est fino a
     17,39 (Talsano e San Vito) e a sud fino a 40,39; il centro di Crispiano arriva a nord fino a 40,62
     (confini ISTAT 2021);
   - **il margine:** intorno ci sono circa 3 km di campagna o di mare. Il riquadro indicativo della
     richiesta (17,36 a est) avrebbe tagliato Talsano e la costa fino a Lama;
-  - **il peso:** 25 MB in tutto, sotto i 40 MB.
+  - **il peso:** 25 MB con i primi tre dati, sotto i 40 MB; 29,8 MB con colture e altezze.
 - **Programma comune:** il codice che calcola riquadro e coordinate è `riquadro.py`, usato da tutti gli
   altri programmi.
 
@@ -48,6 +57,7 @@ tornano.
 | `acque.json` | acque | `tipo` (mare, costa, specchi e vasche secondo il valore `water`, fiumi, canali, fossi…), `forma` (area o linea) |
 | `impianti.json` | serbatoi, silos, ciminiere, torri, gru, antenne, nastri trasportatori, tubazioni, pontili, moli, centrali e sottostazioni | `tipo`, `forma` (punto, linea, area), `altezza` |
 | `luoghi.json` | **gli unici nomi**: località, quartieri, isole | `tipo`, `nome`, `x`, `y` |
+| `altezze.json` | altezza stimata di ogni edificio, vedi sotto | `altezze`: identificativo → [metri, metodo] |
 | `osm.json` | fonte, licenza, conteggi e pesi di ogni strato | |
 | `anteprima.png` | disegno di tutti gli strati, 1 pixel = 20 m | |
 
@@ -57,13 +67,35 @@ tornano.
   di punti `[x, y]` in metri interi. Le linee sono semplificate con una tolleranza di 1 m e ritagliate
   sul riquadro.
 - **Il mare** non è disegnato in OpenStreetMap: l'ho ricostruito dalla linea di costa, che ha la terra
-  a sinistra. Comprende golfo, Mar Grande e Mar Piccolo.
+  a sinistra. Comprende golfo e Mar Grande. Il **Mar Piccolo** in OpenStreetMap è un'area d'acqua
+  dentro la costa: `osm.py` unisce al mare ogni area d'acqua di oltre 5 km² che lo tocca (entro 50 m).
+  Nel riquadro ce n'è una sola, il Mar Piccolo. Il mare così misura 245,8 km².
 - **Nomi:** negli strati non ci sono nomi né altre etichette. Il controllo ammette solo le chiavi
   elencate sopra.
 
 **Licenza.** © OpenStreetMap contributors, dati con licenza Open Database License (ODbL) 1.0:
 https://www.openstreetmap.org/copyright. Gli strati sono un **database derivato**: restano sotto ODbL e
 chi li usa deve citare «© OpenStreetMap contributors».
+
+### Altezze degli edifici (`osm/altezze.json`)
+
+**Sono stime**, come ha deciso l'architetto. Una per ogni identificativo di `edifici.json` (82.791: gli
+edifici fatti di più parti hanno una sola altezza). Ogni valore ha il suo metodo, in quest'ordine:
+
+| Metodo | Edifici | Come |
+|---|---:|---|
+| `osm_altezza` | 151 | altezza scritta in OpenStreetMap |
+| `osm_piani` | 468 | piani scritti in OpenStreetMap × 3,2 m |
+| `censimento_2011` | 33.522 | abitazioni (casa, palazzina o edificio generico di almeno 30 m²): nella sezione di censimento ISTAT 2011 si sa quanti edifici residenziali hanno 1, 2, 3, 4 o più piani (variabili E17-E20). Gli edifici della sezione, in ordine di superficie, ricevono i piani in quelle proporzioni: i più grandi i più alti. «4 o più» diventa 5 piani, 7 sopra i 400 m² di pianta (stima dichiarata) |
+| `tipo` | 48.650 | valore fisso per tipo, stima dichiarata senza fonte: tettoie e baracche 3 m, case ed edifici generici 6,4 m, palazzine 16 m, capannoni 10 m (15 m oltre 2.000 m²), impianti e chiese 15 m, scuole ed edifici pubblici 10 m, negozi 7 m, rustici 5 m, serre e rovine 4 m, cantieri 6 m |
+
+- **Valori:** da 2,5 a 64 m (i valori estremi vengono da OpenStreetMap). Nel Borgo prevalgono i 7 piani (22,4 m), in periferia 1-2 piani.
+- **Limiti:** il censimento è del 2011 e conta gli edifici residenziali, non le loro piante: l'ordine per
+  superficie è un'ipotesi. Gli edifici non residenziali senza dati hanno solo il valore per tipo.
+- **Fonti:** © OpenStreetMap contributors (ODbL 1.0); ISTAT, Censimento 2011, dati per sezione di
+  censimento e basi territoriali 2011, CC BY 4.0
+  (https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip). Il file è derivato
+  anche da OpenStreetMap, quindi resta sotto ODbL.
 
 ## 2. Rilievo (`rilievo/`)
 
@@ -114,13 +146,48 @@ chi li usa deve citare «© OpenStreetMap contributors».
 
   > Contains modified Copernicus Sentinel data 2026
 
+## 4. Carta grezza delle colture (`colture/`)
+
+- `colture.png`: PNG a **8 bit**, un canale, **stessa griglia del satellite** (3.132 × 3.040, un pixel
+  ogni 10 m, riga 0 a nord). Il valore del pixel è il codice della classe:
+
+  | Codice | Classe | Terraferma |
+  |---:|---|---:|
+  | 0 | mare (da OpenStreetMap) | — |
+  | 1 | seminativi | 23,8% |
+  | 2 | uliveti (con vigneti e frutteti, vedi sotto) | 26,3% |
+  | 3 | serre | 0,1% |
+  | 4 | suolo nudo | 4,2% |
+  | 5 | verde perenne (boschi, macchia folta, colture irrigue, giardini) | 18,2% |
+  | 6 | costruito e non agricolo (da OpenStreetMap) | 10,5% |
+  | 7 | acque interne | 0,3% |
+  | 8 | non classificato | 16,6% |
+
+- **È una stima.** Le classi vengono da regole sull'indice di verde (NDVI) in tre date, 8 aprile,
+  30 maggio e 1 agosto 2026, e sulla luminosità nel visibile. Le regole e le soglie sono in
+  `colture.json`, campo `regole`; il programma è `colture.py`.
+- **Uliveti, vigneti e frutteti** a 10 m con queste regole non si separano: la classe «uliveti» li
+  comprende tutti.
+- **Confronto con OpenStreetMap** (i pochi campi disegnati, in `colture.json`): il 53,7% dei seminativi
+  di OSM è seminativo nella carta, il 48,2% degli uliveti è uliveto, l'83,1% dei boschi è verde
+  perenne. Le soglie sono state tarate proprio su quei campi, quindi il confronto è ottimista.
+- **Le serre non tornano:** le 630 celle di serre disegnate in OSM nella carta sono uliveti o non
+  classificate. La classe «serre» prende superfici chiare e poco verdi; va presa come indicazione.
+- **Fonti:** Copernicus Sentinel-2 livello 2A, bande B02, B03, B04, B08 e classificazione della scena,
+  dall'archivio pubblico su AWS; le scene sono elencate in `colture.json`. Maschere di mare, acque e
+  costruito da OpenStreetMap.
+- **Note:** «Contains modified Copernicus Sentinel data 2026» e «© OpenStreetMap contributors».
+- `anteprima.png`: la carta a colori, con i colori elencati in `colture.json`.
+
 ## Allineamento verificato
 
 - **Metadati:** stesso riquadro, stessa proiezione, griglie che partono dall'angolo nord-ovest e
   immagini con le dimensioni dichiarate.
 - **Contenuto:** il mare di OpenStreetMap coincide con le celle a quota zero del rilievo. Lo stesso
   vale per l'acqua riconosciuta nella scena Sentinel-2 (99,7% delle celle, contro il 98,1-98,5% con i
-  dati spostati di 300 m). Il controllo rifà ogni volta il confronto tra OSM e rilievo.
+  dati spostati di 300 m). Il controllo rifà ogni volta il confronto tra OSM e rilievo: con il Mar
+  Piccolo nel mare coincidono nel 99,8% delle celle (98,6% con i dati spostati di 300 m).
+- **Colture:** stessa griglia del satellite; il mare della carta (246,1 km²) è quello di OpenStreetMap.
 
 ## Come si rifà e come si controlla
 
@@ -132,7 +199,13 @@ python ricerca/dati/mappa/osm.py        "<originali>/osm-c3b/sud-261206.osm.pbf"
 python ricerca/dati/mappa/rilievo.py    "<originali>/copernicus-dem/Copernicus_DSM_COG_10_N40_00_E017_00_DEM.tif"
 python ricerca/dati/mappa/satellite.py  "<originali>/sentinel-2" S2A_33TYF_20260530_1_L2A S2A_33TXF_20260530_0_L2A S2A_33TYE_20260530_1_L2A S2A_33TXE_20260530_0_L2A
 python ricerca/dati/mappa/anteprima_osm.py
+python ricerca/dati/mappa/altezze.py    "<originali>/istat"
+python ricerca/dati/mappa/colture.py    "<originali>/sentinel-2"
 node   ricerca/dati/mappa/controlla.mjs
 ```
 
-Librerie Python: osmium, shapely, pyproj, rasterio, numpy, pillow.
+Librerie Python: osmium, shapely, pyproj, rasterio, numpy, pillow, pyshp.
+
+**Rigenerazioni:** gli strati grandi (`edifici.json`, `satellite.jpg`, `rilievo.png`) si ricaricano nel
+repository solo se cambiano. Dopo una nuova esecuzione, `git status` mostra quali file sono davvero
+diversi.

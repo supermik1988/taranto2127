@@ -1,0 +1,235 @@
+{
+ "descrizione": "Carta grezza delle colture dal satellite, un pixel ogni 10 m, stessa griglia di satellite/satellite.jpg.",
+ "stima": true,
+ "metodo": "regole sull'indice di verde (NDVI) in tre date e sulla luminosità nel visibile; maschere da OpenStreetMap",
+ "fonte": {
+  "nome": "Copernicus Sentinel-2 livello 2A, bande B02, B03, B04, B08 (10 m) e classificazione della scena (20 m)",
+  "archivio": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+  "scene": {
+   "aprile": [
+    "S2C_33TYF_20260408_0_L2A",
+    "S2C_33TXF_20260408_0_L2A",
+    "S2C_33TYE_20260408_0_L2A",
+    "S2C_33TXE_20260408_0_L2A"
+   ],
+   "maggio": [
+    "S2A_33TYF_20260530_1_L2A",
+    "S2A_33TXF_20260530_0_L2A",
+    "S2A_33TYE_20260530_1_L2A",
+    "S2A_33TXE_20260530_0_L2A"
+   ],
+   "agosto": [
+    "S2B_33TYF_20260801_0_L2A",
+    "S2B_33TXF_20260801_0_L2A",
+    "S2B_33TYE_20260801_0_L2A",
+    "S2B_33TXE_20260801_0_L2A"
+   ]
+  },
+  "altre_fonti": "OpenStreetMap (osm/): mare, acque, edifici, strade principali, aree non agricole, cave"
+ },
+ "nota_licenza": "Contains modified Copernicus Sentinel data 2026",
+ "attribuzione_osm": "© OpenStreetMap contributors (ODbL 1.0) per le maschere di mare, acque e aree costruite",
+ "riquadro": {
+  "sud": 40.37,
+  "ovest": 17.06,
+  "nord": 40.645,
+  "est": 17.43
+ },
+ "proiezione": {
+  "descrizione": "metri dal centro del riquadro, x verso est e y verso nord; stessa formula di apps/game/scripts/geo-utili.ts",
+  "lat0": 40.5075,
+  "lon0": 17.245,
+  "metri_per_grado_lon": 84638.928,
+  "metri_per_grado_lat": 110540,
+  "formula": "x = (lon - lon0) * metri_per_grado_lon; y = (lat - lat0) * metri_per_grado_lat",
+  "larghezza": 31316,
+  "altezza": 30399
+ },
+ "griglia": {
+  "colonne": 3132,
+  "righe": 3040,
+  "passo_m": 10,
+  "primo_centro": {
+   "x": -15653.202,
+   "y": 15194.25
+  },
+  "ordine": "riga 0 = bordo nord, colonna 0 = bordo ovest"
+ },
+ "lettura": {
+  "formato": "PNG a 8 bit, un canale: il valore del pixel è il codice della classe",
+  "legenda": {
+   "0": "mare",
+   "1": "seminativi",
+   "2": "uliveti",
+   "3": "serre",
+   "4": "suolo_nudo",
+   "5": "verde_perenne",
+   "6": "costruito_e_non_agricolo",
+   "7": "acque_interne",
+   "8": "non_classificato"
+  },
+  "colori_anteprima": {
+   "mare": [
+    165,
+    200,
+    228
+   ],
+   "seminativi": [
+    230,
+    205,
+    120
+   ],
+   "uliveti": [
+    110,
+    140,
+    60
+   ],
+   "serre": [
+    245,
+    245,
+    250
+   ],
+   "suolo_nudo": [
+    190,
+    120,
+    90
+   ],
+   "verde_perenne": [
+    40,
+    110,
+    60
+   ],
+   "costruito_e_non_agricolo": [
+    150,
+    150,
+    155
+   ],
+   "acque_interne": [
+    90,
+    150,
+    210
+   ],
+   "non_classificato": [
+    215,
+    210,
+    195
+   ]
+  }
+ },
+ "regole": [
+  "mare: superficie di mare di OpenStreetMap (osm/acque.json, tipo «mare»)",
+  "acque_interne: acque di OpenStreetMap, oppure acqua nella classificazione della scena (SCL 6) in almeno due date",
+  "costruito_e_non_agricolo: edifici, strade principali e aree residenziali, industriali, portuali, ferroviarie, commerciali, militari, cimiteri, parcheggi, cantieri e impianti sportivi di OpenStreetMap",
+  "serre: chiare (luminosità nel visibile almeno 0,20 a maggio e ad agosto), bianco-azzurre (blu meno rosso almeno −0,02) e poco verdi (NDVI di agosto sotto 0,25), fuori dalle cave di OpenStreetMap",
+  "verde_perenne: NDVI di agosto almeno 0,50 (boschi, macchia folta, colture irrigue, giardini)",
+  "seminativi: NDVI di aprile almeno 0,45 e di agosto sotto 0,24 (verde in primavera, secco d'estate)",
+  "uliveti: NDVI di agosto tra 0,24 e 0,50 e di maggio almeno 0,25, con terra visibile tra le piante (luminosità di maggio almeno 0,07 e blu meno rosso al massimo −0,04): comprende anche vigneti e frutteti, che a 10 m con queste regole non si separano",
+  "suolo_nudo: NDVI sotto 0,30 ad aprile, sotto 0,22 a maggio e sotto 0,20 ad agosto (terra arata o lasciata a riposo tutto l'anno, cave non disegnate)",
+  "non_classificato: tutto il resto (prati, incolti, macchia rada, colture con stagioni diverse, casi incerti)"
+ ],
+ "conteggi": {
+  "pixel": {
+   "mare": 2461184,
+   "seminativi": 1676989,
+   "uliveti": 1856910,
+   "serre": 7102,
+   "suolo_nudo": 293914,
+   "verde_perenne": 1288313,
+   "costruito_e_non_agricolo": 742808,
+   "acque_interne": 19719,
+   "non_classificato": 1174341
+  },
+  "percentuale_della_terraferma": {
+   "seminativi": 23.8,
+   "uliveti": 26.3,
+   "serre": 0.1,
+   "suolo_nudo": 4.2,
+   "verde_perenne": 18.2,
+   "costruito_e_non_agricolo": 10.5,
+   "acque_interne": 0.3,
+   "non_classificato": 16.6
+  }
+ },
+ "confronto_con_openstreetmap": {
+  "spiegazione": "per ogni classe di uso del suolo disegnata in OpenStreetMap, percentuale dei suoi pixel che la carta mette in ogni classe",
+  "risultati": {
+   "seminativi": {
+    "pixel": 26174,
+    "seminativi": 53.7,
+    "uliveti": 16.2,
+    "serre": 0.0,
+    "suolo_nudo": 7.4,
+    "verde_perenne": 3.9,
+    "costruito_e_non_agricolo": 0.7,
+    "acque_interne": 0.0,
+    "non_classificato": 18.0
+   },
+   "uliveti": {
+    "pixel": 8887,
+    "seminativi": 18.0,
+    "uliveti": 48.2,
+    "serre": 0.0,
+    "suolo_nudo": 4.1,
+    "verde_perenne": 8.2,
+    "costruito_e_non_agricolo": 1.4,
+    "acque_interne": 0.0,
+    "non_classificato": 20.1
+   },
+   "vigneti": {
+    "pixel": 24105,
+    "seminativi": 27.2,
+    "uliveti": 50.7,
+    "serre": 0.0,
+    "suolo_nudo": 1.6,
+    "verde_perenne": 5.6,
+    "costruito_e_non_agricolo": 0.2,
+    "acque_interne": 0.0,
+    "non_classificato": 14.8
+   },
+   "frutteti": {
+    "pixel": 20025,
+    "seminativi": 5.5,
+    "uliveti": 61.0,
+    "serre": 0.0,
+    "suolo_nudo": 0.1,
+    "verde_perenne": 13.6,
+    "costruito_e_non_agricolo": 2.1,
+    "acque_interne": 0.0,
+    "non_classificato": 17.6
+   },
+   "boschi": {
+    "pixel": 523805,
+    "seminativi": 1.2,
+    "uliveti": 4.9,
+    "serre": 0.0,
+    "suolo_nudo": 0.1,
+    "verde_perenne": 83.1,
+    "costruito_e_non_agricolo": 1.2,
+    "acque_interne": 0.0,
+    "non_classificato": 9.5
+   },
+   "macchia": {
+    "pixel": 644260,
+    "seminativi": 12.8,
+    "uliveti": 16.1,
+    "serre": 0.0,
+    "suolo_nudo": 0.5,
+    "verde_perenne": 41.9,
+    "costruito_e_non_agricolo": 2.7,
+    "acque_interne": 0.0,
+    "non_classificato": 26.0
+   },
+   "serre": {
+    "pixel": 630,
+    "seminativi": 11.9,
+    "uliveti": 61.4,
+    "serre": 0.0,
+    "suolo_nudo": 0.0,
+    "verde_perenne": 0.0,
+    "costruito_e_non_agricolo": 0.2,
+    "acque_interne": 0.0,
+    "non_classificato": 26.5
+   }
+  }
+ }
+}

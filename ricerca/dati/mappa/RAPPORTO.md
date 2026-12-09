@@ -3,7 +3,70 @@
 Rapporto dell'analista dei dati per Michele e l'architetto, 7 dicembre 2026. Dettagli tecnici e note di
 licenza in [README.md](README.md).
 
-## In breve
+## Aggiornamento del 9 dicembre 2026
+
+Dopo le risposte dell'architetto ho aggiunto due dati e corretto il mare.
+
+### La carta grezza delle colture
+
+![Anteprima della carta delle colture](colture/anteprima.png)
+
+Giallo i seminativi, verde oliva gli uliveti, verde scuro il verde perenne, bianco le serre, rosso
+mattone il suolo nudo, grigio il costruito, beige il non classificato.
+
+- **Che cos'è:** una classe ogni 10 m, sulla stessa griglia del satellite, ricavata da tre date
+  (8 aprile, 30 maggio, 1 agosto 2026). È **una stima**, e lo dice il file.
+- **Sulla terraferma:**
+  - seminativi 23,8%;
+  - uliveti 26,3%;
+  - verde perenne (boschi, macchia, giardini, colture irrigue) 18,2%;
+  - suolo nudo 4,2%;
+  - serre 0,1%;
+  - costruito 10,5%;
+  - non classificato 16,6%.
+- **Che cosa funziona:** il mosaico dei campi, gli uliveti, i boschi delle gravine. Confrontata con i
+  pochi campi disegnati in OpenStreetMap, la carta dà la stessa classe nel 54% dei seminativi, nel 48%
+  degli uliveti e nell'83% dei boschi. Le soglie sono tarate su quegli stessi campi, quindi il confronto
+  è ottimista.
+- **Che cosa sapere:**
+  - **uliveti, vigneti e frutteti** non si separano: sono tutti nella classe «uliveti»;
+  - **le serre non sono affidabili:** le serre disegnate in OpenStreetMap la carta le vede come uliveti
+    o non classificate. Le zone bianche sono superfici chiare e poco verdi, da prendere come
+    indicazione;
+  - il «non classificato» comprende le celle che non rispettano nessuna regola: per esempio un quarto
+    della macchia disegnata in OpenStreetMap, e le poche celle con nuvole in aprile o agosto.
+
+### Le altezze degli edifici
+
+- **Ogni edificio ha un'altezza stimata**, con il metodo accanto (`osm/altezze.json`):
+  - **619** edifici dall'altezza o dai piani di OpenStreetMap;
+  - **33.522** abitazioni dai piani del censimento ISTAT 2011, sezione per sezione: si sa quante
+    abitazioni hanno 1, 2, 3 o più piani, e le assegno agli edifici in ordine di grandezza;
+  - **48.650** edifici con un valore per tipo (tettoie 3 m, case 6,4 m, capannoni 10-15 m…), stima
+    senza fonte.
+- **Che cosa si ottiene:** nel Borgo prevalgono i 7 piani, in periferia e in campagna 1-2 piani. I
+  valori vanno da 2,5 a 64 m.
+- **Che cosa sapere:** il censimento è del 2011 e non dice quale edificio ha quanti piani. Dentro una
+  sezione gli edifici più grandi ricevono più piani: è un'ipotesi, dichiarata nel file.
+
+### Il mare
+
+- **Correzione:** il Mar Piccolo prima era un'acqua interna; ora è mare, come chiesto («terra e mare
+  con il mare di OpenStreetMap»). Il mare misura 245,8 km².
+- **Effetto:** il mare di OpenStreetMap ora coincide con il mare del rilievo nel 99,8% delle celle;
+  prima era il 97,6%.
+- **Gli altri strati non cambiano:** edifici, strade e gli altri file grandi sono identici a quelli
+  già caricati e non li ho ricaricati.
+
+### Peso
+
+Con colture e altezze i dati arrivano a **29,8 MB**, sotto i 40 MB:
+
+- altezze 2,4 MB (0,3 MB compresso);
+- carta delle colture 1,6 MB;
+- anteprima 0,8 MB.
+
+## In breve (7 dicembre)
 
 - **Il riquadro** comprende Taranto, Statte, Crispiano, le isole Cheradi e la costa da Lido Azzurro a
   Lama, più 3 km di campagna o di mare. Misura **31 × 30 km**.
@@ -32,7 +95,7 @@ Le grandi zone chiare sono terra **senza nessun uso del suolo disegnato**.
 | edifici | 82.801 | 15,6 MB | 2,9 MB |
 | strade | 15.354 | 2,8 MB | 0,5 MB |
 | uso del suolo | 3.471 | 1,6 MB | 0,5 MB |
-| acque (con il mare) | 1.113 | 0,3 MB | 0,1 MB |
+| acque (con il mare) | 1.112 | 0,3 MB | 0,1 MB |
 | impianti | 1.151 | 0,2 MB | 0,03 MB |
 | muretti e siepi | 787 | 0,1 MB | 0,02 MB |
 | ferrovie | 711 | 0,1 MB | 0,02 MB |
@@ -118,7 +181,18 @@ Come chiedevi, mi sono fermato qui.
 | Anteprime | 0,9 MB | 0,9 MB |
 | **Totale** | **25,0 MB** | **8,4 MB** |
 
-## Domande per l'architetto
+## Domande per l'architetto (con le risposte del 9 dicembre)
+
+Le risposte sono riassunte nel README. In breve:
+
+1. carta delle colture: sì, fatta;
+2. altezze stimate per tipo e per zona, dichiarate come stime; nessuna registrazione al portale;
+3. il peso va bene nel ramo; alle rigenerazioni non si ricaricano gli strati grandi che non cambiano;
+4. confermate le tre note per i crediti;
+5. oltre il riquadro uno sfondo generico, nessun secondo rilievo;
+6. terra e mare con il mare di OpenStreetMap.
+
+Le domande come erano state poste:
 
 1. **Campi.** OpenStreetMap non li ha. Si può ricavare una carta grezza delle colture dalla stessa scena
    Sentinel-2 (verde e suolo nudo, uliveti scuri, serre chiare): servono le bande non visibili, dallo

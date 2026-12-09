@@ -133,9 +133,9 @@
    }
   },
   "acque": {
-   "oggetti": 1113,
-   "byte": 247340,
-   "byte_gzip": 63785,
+   "oggetti": 1112,
+   "byte": 247167,
+   "byte_gzip": 66379,
    "per_tipo": {
     "reservoir": 855,
     "drain": 93,
@@ -143,8 +143,8 @@
     "ditch": 27,
     "wastewater": 24,
     "canal": 10,
-    "acqua": 7,
     "river": 7,
+    "acqua": 6,
     "basin": 4,
     "high": 4,
     "harbour": 4,

@@ -264,6 +264,17 @@ def main(pbf):
                 if f.contains(Point(mx - nx, my - ny)):
                     voti[j] -= 1
     mare = unary_union([f for j, f in enumerate(facce) if voti[j] > 0])
+    # Il Mar Piccolo in OpenStreetMap è uno specchio d'acqua (natural=water) attaccato al mare, non dentro la
+    # linea di costa: ogni specchio d'acqua di oltre 5 km² che tocca il mare entra nel mare.
+    seni = []
+    for o in list(strati["acque"]):
+        if o["forma"] == "area":
+            g = Polygon(o["pianta"][0], o["pianta"][1:]).buffer(0)
+            if g.area > 5e6 and g.distance(mare) < 50:
+                seni.append(g)
+                strati["acque"].remove(o)
+    if seni:
+        mare = unary_union([mare] + seni)
     for p in poligoni(mare):
         strati["acque"].append(dict(tipo="mare", forma="area", pianta=p))
     for p in linee(linea if not linea.is_empty else LineString()):

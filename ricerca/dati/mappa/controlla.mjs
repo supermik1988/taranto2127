@@ -8,7 +8,10 @@
 //  2. i conteggi per strato: quelli dichiarati in osm.json sono quelli dei file; nessun punto fuori dal riquadro;
 //  3. nessun nome di persona o di attività: negli strati ci sono solo le chiavi previste, i nomi stanno solo in
 //     luoghi.json e lì non ci sono forme da azienda;
-//  4. fonte e note di licenza presenti, con il testo esatto chiesto dalle licenze Copernicus.
+//  4. fonte e note di licenza presenti, con il testo esatto chiesto dalle licenze Copernicus;
+//  5. carta delle colture: stessa griglia del satellite, solo codici della legenda, conteggi uguali a quelli
+//     dichiarati, mare uguale a quello di OpenStreetMap, dichiarata come stima;
+//  6. altezze: una per ogni edificio e nessuna in più, metodo dichiarato, valori plausibili, dichiarate come stime.
 // Esce con codice 1 se qualcosa non torna.
 
 import { readFileSync } from 'node:fs';
@@ -24,10 +27,11 @@ const uguali = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const osm = leggi('osm', 'osm.json');
 const rilievo = leggi('rilievo', 'rilievo.json');
 const satellite = leggi('satellite', 'satellite.json');
+const colture = leggi('colture', 'colture.json');
 
 // 1. Allineamento
 const { riquadro, proiezione } = osm;
-for (const [nome, m] of [['rilievo', rilievo], ['satellite', satellite]]) {
+for (const [nome, m] of [['rilievo', rilievo], ['satellite', satellite], ['colture', colture]]) {
   if (!uguali(m.riquadro, riquadro)) errori.push(`${nome}: riquadro diverso da quello di osm`);
   if (!uguali(m.proiezione, proiezione)) errori.push(`${nome}: proiezione diversa da quella di osm`);
   const g = m.griglia;
@@ -101,10 +105,11 @@ if (fuori) errori.push(`${fuori} punti fuori dal riquadro`);
 if (conteggi.edifici < 1000 || conteggi.strade < 1000) errori.push('troppo pochi edifici o strade: estratto incompleto?');
 
 // 2b. Allineamento sul contenuto: il mare di OpenStreetMap deve coincidere con le celle a quota zero del rilievo.
-function leggiPng16(file) {
+function leggiPng(file) {
   const b = readFileSync(file);
   const w = b.readUInt32BE(16);
   const h = b.readUInt32BE(20);
+  if (b[25] !== 0) throw new Error(`${file}: atteso un PNG a un canale`);
   const parti = [];
   for (let i = 8; i < b.length; ) {
     const n = b.readUInt32BE(i);
@@ -112,9 +117,9 @@ function leggiPng16(file) {
     i += 12 + n;
   }
   const raw = inflateSync(Buffer.concat(parti));
-  const bpp = 2;
+  const bpp = b[24] / 8;
   const riga = w * bpp;
-  const out = new Uint16Array(w * h);
+  const out = bpp === 2 ? new Uint16Array(w * h) : new Uint8Array(w * h);
   let prec = Buffer.alloc(riga);
   for (let y = 0; y < h; y++) {
     const f = raw[y * (riga + 1)];
@@ -130,12 +135,13 @@ function leggiPng16(file) {
       const pred = [0, a, up, (a + up) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? up : c][f];
       cur[x] = (cur[x] + pred) & 255;
     }
-    for (let x = 0; x < w; x++) out[y * w + x] = cur.readUInt16BE(x * 2);
+    for (let x = 0; x < w; x++) out[y * w + x] = bpp === 2 ? cur.readUInt16BE(x * 2) : cur[x];
     prec = cur;
   }
-  return { w, h, q: (c, r) => out[r * w + c] / 10 - 50 };
+  return { w, h, v: out };
 }
-const dem = leggiPng16(join(qui, 'rilievo', 'rilievo.png'));
+const demPng = leggiPng(join(qui, 'rilievo', 'rilievo.png'));
+const dem = { w: demPng.w, h: demPng.h, q: (c, r) => demPng.v[r * demPng.w + c] / 10 - 50 };
 const g = rilievo.griglia;
 // Il mare di OSM, riempito riga per riga sulla griglia del rilievo (regola pari-dispari sugli anelli),
 // confrontato con le celle del rilievo a quota zero (il DEM mette il mare a 0).
@@ -191,6 +197,52 @@ const readme = readFileSync(join(qui, 'README.md'), 'utf8');
 for (const t of [NOTA_DEM, AVVERTENZA_DEM, `Contains modified Copernicus Sentinel data ${anno}`, '© OpenStreetMap contributors'])
   if (!readme.includes(t)) errori.push(`README.md: manca la nota «${t.slice(0, 50)}…»`);
 
+// 5. Carta delle colture
+if (!uguali(colture.griglia, satellite.griglia)) errori.push('colture: griglia diversa da quella del satellite');
+if (colture.stima !== true) errori.push('colture: non è dichiarata come stima');
+if (colture.nota_licenza !== `Contains modified Copernicus Sentinel data ${anno}`) errori.push('colture: nota di licenza diversa da quella richiesta');
+if (!colture.attribuzione_osm?.includes('OpenStreetMap contributors')) errori.push('colture: manca l’attribuzione a OpenStreetMap');
+const [lc, ac, bc] = dimensioniPng(join(qui, 'colture', 'colture.png'));
+if (lc !== colture.griglia.colonne || ac !== colture.griglia.righe) errori.push(`colture.png: ${lc}×${ac} invece di ${colture.griglia.colonne}×${colture.griglia.righe}`);
+if (bc !== 8) errori.push(`colture.png: ${bc} bit invece di 8`);
+const legenda = colture.lettura.legenda;
+const carta = leggiPng(join(qui, 'colture', 'colture.png'));
+const perClasse = {};
+let ignoti = 0;
+for (const v of carta.v) {
+  const nome = legenda[v];
+  if (nome === undefined) ignoti++;
+  else perClasse[nome] = (perClasse[nome] ?? 0) + 1;
+}
+if (ignoti) errori.push(`colture.png: ${ignoti} pixel con un codice fuori dalla legenda`);
+for (const nome of Object.values(legenda))
+  if ((perClasse[nome] ?? 0) !== (colture.conteggi.pixel[nome] ?? 0))
+    errori.push(`colture: ${perClasse[nome] ?? 0} pixel «${nome}» nel file, ${colture.conteggi.pixel[nome]} dichiarati`);
+const areaMare = anelliMare.reduce((t, a) => {
+  let s2 = 0;
+  for (let i = 0; i + 1 < a.length; i++) s2 += a[i][0] * a[i + 1][1] - a[i + 1][0] * a[i][1];
+  return t + s2 / 2;
+}, 0);
+const mareColture = ((perClasse.mare ?? 0) * colture.griglia.passo_m ** 2) / 1e6;
+if (Math.abs(mareColture - Math.abs(areaMare) / 1e6) > 0.01 * (Math.abs(areaMare) / 1e6))
+  errori.push(`colture: mare di ${mareColture.toFixed(1)} km² invece dei ${(Math.abs(areaMare) / 1e6).toFixed(1)} di OpenStreetMap`);
+
+// 6. Altezze degli edifici
+const altezze = leggi('osm', 'altezze.json');
+if (altezze.stima !== true) errori.push('altezze: non sono dichiarate come stime');
+if (!uguali(altezze.riquadro, riquadro)) errori.push('altezze: riquadro diverso');
+const idEdifici = new Set(leggi('osm', 'edifici.json').oggetti.map((o) => String(o.id)));
+const perMetodo = {};
+for (const [id, [m, metodo]] of Object.entries(altezze.altezze)) {
+  if (!idEdifici.delete(id)) errori.push(`altezze: l'edificio ${id} non è in edifici.json`);
+  if (!(metodo in altezze.metodi)) errori.push(`altezze: metodo non dichiarato «${metodo}»`);
+  if (!(m >= 2 && m <= 200)) errori.push(`altezze: ${m} m per l'edificio ${id}`);
+  perMetodo[metodo] = (perMetodo[metodo] ?? 0) + 1;
+}
+if (idEdifici.size) errori.push(`altezze: ${idEdifici.size} edifici senza altezza`);
+if (!uguali(Object.keys(perMetodo).sort().map((k) => [k, perMetodo[k]]), Object.keys(altezze.conteggi).sort().map((k) => [k, altezze.conteggi[k]])))
+  errori.push('altezze: conteggi per metodo diversi da quelli dichiarati');
+
 if (errori.length) {
   console.error(`Controllo della mappa: ${errori.length} problemi`);
   for (const e of [...new Set(errori)].slice(0, 40)) console.error(' -', e);
@@ -200,6 +252,7 @@ console.log(
   `Controllo della mappa: tutto torna. Riquadro ${proiezione.larghezza} × ${proiezione.altezza} m; rilievo ` +
     `${rilievo.griglia.colonne}×${rilievo.griglia.righe}, satellite ${satellite.griglia.colonne}×${satellite.griglia.righe}; ` +
     `mare OSM e rilievo coincidono nel ${sulPosto}% delle celle (spostando di 300 m: ${spostato}%); ` +
+    `colture ${carta.w}×${carta.h}, mare ${mareColture.toFixed(1)} km²; altezze ${Object.keys(altezze.altezze).length}; ` +
     Object.entries(conteggi)
       .map(([k, v]) => `${k} ${v}`)
       .join(', ') +
