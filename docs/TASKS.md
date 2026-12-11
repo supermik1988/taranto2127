@@ -1294,3 +1294,66 @@ ciascuna fase.
 - **Prove:** test e verifica verdi su clone pulito; nella verifica: lo zoom non esce da 0,6-3, ai
   bordi la vista non mostra le fasce di oltre la zona, fluidità al livello medio con processore
   rallentato come oggi; schermate dei quattro bordi da mostrare a Michele.
+
+## C4 — La città in stile «gioco» nel nuovo gioco (tappa 1, da approvare)
+
+- **Decisioni di Michele:** D43 (stile «gioco», telecamera libera, zona giocabile allargata), D44
+  (prima il PC), D45 (scuole). Riferimenti suoi, fuori dal repository:
+  `reference_grafica_sitoweb/images.jfif` e `Video_gameplay.mp4`. Ispirazione, non copia
+  (regola 13).
+- **Base:** le due prove usa e getta in `lavoro/prototipi/stile-realistico/`, fuori dal
+  repository. Ci sono le regole scritte (`CATALOGO.md`) e il giro di controllo (`CONTROLLO.md`).
+  Dalla prova si prendono **le scelte e le misure, non il codice**: il codice si riscrive qui con
+  test e dati nei file giusti (regola 4).
+- **Skill usate:** `router`, `threejs-scene-setup`, `threejs-materials-lighting`,
+  `camera-systems` (si limita il punto guardato, non la vista; nessun salto ai bordi),
+  `performance-optimization` (riquadri e livelli di dettaglio, misure su PC e telefono),
+  `game-ui-ux` (comandi da tastiera e da tocco).
+- **Si divide in cinque parti, ognuna con il suo ramo, la sua revisione del codice e il sì di
+  Michele:**
+  1. **C4a — Dati della città.** Uno script in `tools/geo/` riduce i dati dell'analista (ramo
+     `ricerca/dati-citta`) per tutta la città, da Paolo VI a Lama e San Vito, e scrive in
+     `packages/content/geo/`:
+     - quote del terreno nudo in PNG a 16 bit su due canali;
+     - mare;
+     - edifici con cortili, altezze (censimento o stima dichiarata) e tipo;
+     - strade e ferrovie;
+     - carta delle colture;
+     - pontili e frangiflutti;
+     - luoghi simbolo, con le coordinate e la loro fonte.
+
+     Ogni file ha il campo `fonte` e la licenza: ODbL, Copernicus, ISTAT CC BY 4.0. Il plastico di
+     oggi resta, perché lo usa il gioco attuale. **Tetto:** 8 MB compressi in tutto.
+  2. **C4b — Scena e telecamera.** Un modulo nuovo, `packages/city-map/src/gioco/`, usato solo
+     da `apps/citta`. Il gioco attuale continua a usare `iso/`.
+     - terreno a maglie di 30, 60 e 150 m;
+     - fondale e mare piatto a quota zero;
+     - cielo, luce calda e resa dei colori che li tiene saturi;
+     - telecamera libera: trascinare, rotellina, tasto destro, W A S D, Q E, R F, uno e due dita;
+     - linea tratteggiata della zona giocabile;
+     - livello di dettaglio «PC» e «telefono».
+  3. **C4c — Edifici e strade.**
+     - edifici a riquadri di 1 km, con lo stile per zona di `CATALOGO.md`: cornicioni, terrazzi,
+       vetri, tende, tetti di coppi, isolati a corte, capannoni;
+     - strade con marciapiedi, strisce pedonali e lampioni;
+     - banchine, balaustra e palme lungo il mare di città.
+
+     I numeri stanno in `packages/content` (regola 4).
+  4. **C4d — Vita e paesaggio.**
+     - alberi in istanze (uliveti a filari dalla carta delle colture, boschi, viali, cortili);
+     - auto;
+     - porticcioli con le barche, frangiflutti, pali delle cozze.
+
+     Tutto a regole fisse dal punto: stesso aspetto a ogni apertura.
+  5. **C4e — Luoghi simbolo**, rifatti nello stile gioco: Castello, Ponte Girevole, Duomo, Palazzo
+     del Governo, Concattedrale, Monumento al Marinaio.
+- **Non cambia:** motore, contratto, regole, testi già approvati e gioco attuale (`apps/game`,
+  `packages/city-map/src/iso/`). La verifica del gioco attuale deve restare verde.
+- **Prove di ogni parte:**
+  - test, controllo dei tipi e verifica del nuovo gioco verdi su clone pulito;
+  - nella verifica: nessun errore in console; il punto guardato non esce dalla zona più 1,5 km;
+    i tasti muovono la telecamera; sul PC al livello «PC» almeno 30 immagini al secondo, misurate
+    con la verifica rallentata come oggi;
+  - il giro di controllo dall'alto sulla zona giocabile, con i fogli da guardare;
+  - schermate delle stesse inquadrature della prova, da mostrare a Michele;
+  - misura di Michele sul telefono prima del sì.
