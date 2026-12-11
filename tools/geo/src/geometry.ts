@@ -94,8 +94,36 @@ export function piecesInside(line: Pt[], r: Rect): Pt[][] {
       cur.push(p);
       out.push(cur);
       cur = [];
+    } else if (i > 0 && segmentCrosses(line[i - 1]!, p, r)) {
+      // Entrambi i capi fuori, ma il tratto attraversa il rettangolo (per esempio ne taglia un angolo).
+      out.push([line[i - 1]!, p]);
     }
   });
   if (cur.length > 0) out.push(cur);
   return out.filter((piece) => piece.length >= 2);
+}
+
+/** Il segmento ab attraversa il rettangolo? (Liang-Barsky) */
+function segmentCrosses(a: Pt, b: Pt, r: Rect): boolean {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  let t0 = 0;
+  let t1 = 1;
+  const edges: [number, number][] = [
+    [-dx, a[0] - r.minX],
+    [dx, r.maxX - a[0]],
+    [-dy, a[1] - r.minY],
+    [dy, r.maxY - a[1]],
+  ];
+  for (const [p, q] of edges) {
+    if (p === 0) {
+      if (q < 0) return false;
+    } else {
+      const t = q / p;
+      if (p < 0) t0 = Math.max(t0, t);
+      else t1 = Math.min(t1, t);
+      if (t0 > t1) return false;
+    }
+  }
+  return true;
 }

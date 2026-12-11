@@ -140,7 +140,10 @@ export function buildCity(dir: string): CityFiles {
     .map((o) => o.pianta!);
   const sea = seaPolys
     .filter((p) => Math.abs(signedArea(p[0]!)) >= MIN_SEA_AREA)
-    .map((p) => p.map((ring, k) => orient(roundRing(toGame(ring)), k === 0)).filter((ring) => ring.length >= 3));
+    .map((p) => p.map((ring, k) => orient(roundRing(toGame(ring)), k === 0)))
+    // Se il contorno arrotondato non regge, si scarta tutto il poligono: i buchi non diventano contorno.
+    .filter((p) => p[0]!.length >= 3)
+    .map((p) => p.filter((ring) => ring.length >= 3));
   json['mare.json'] = {
     ...header(`${OSM}; mare ricostruito dalla linea di costa dall'analista (osm/acque.json)`, ODBL),
     formato: 'mare: poligoni; ogni poligono è un elenco di anelli [[x, y], ...], prima il contorno (antiorario) e poi i buchi (orari); metri interi',
@@ -152,6 +155,7 @@ export function buildCity(dir: string): CityFiles {
   const dem = readJson<{ griglia: AnalystGrid }>(dir, 'rilievo/rilievo.json').griglia;
   const demImg = decodePng(readFileSync(join(dir, 'rilievo/rilievo.png')));
   if (demImg.width !== dem.colonne || demImg.height !== dem.righe) throw new Error('Rilievo: dimensioni diverse dai metadati');
+  if (demImg.channels !== 1 || demImg.depth !== 16) throw new Error('Rilievo: atteso un PNG grigio a 16 bit');
   const demGrid: Grid = { cols: dem.colonne, rows: dem.righe, x0: dem.primo_centro.x, y0: dem.primo_centro.y, step: dem.passo_m };
   const seaMask = fillRings(demGrid, seaPolys.flat());
   const land = seaMask.map((v) => 1 - v);
@@ -171,7 +175,7 @@ export function buildCity(dir: string): CityFiles {
     avvertenza: 'The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30',
     stima: true,
     metodo:
-      'terreno nudo stimato dal modello della superficie: apertura (minimo poi massimo) su 9×9 celle (270 m) senza contare il mare, al massimo 0,5 m sopra la superficie, due medie 3×3; terra almeno a 0,3 m, mare a 0; negli ultimi 2,8 km verso il bordo del riquadro il rilievo scende dolcemente a 0,3 m',
+      'terreno nudo stimato dal modello della superficie: apertura (minimo poi massimo) su 9×9 celle (270 m) senza contare il mare, due medie 3×3, poi al massimo 0,5 m sopra la superficie; terra almeno a 0,3 m, mare a 0; negli ultimi 2,8 km verso il bordo del riquadro il rilievo scende dolcemente a 0,3 m; copre tutto il riquadro dell\'analista (circa 31 × 30 km), più largo della zona delle mappe, per i rilievi all\'orizzonte',
     lettura: 'PNG RGB a 8 bit: decimetri = rosso·256 + verde (il blu non si usa); riga 0 a nord; il centro della cella (r, c) è x = x0 + passoX·c, y = y0 − passoY·r',
     ...gridNote(dem, dem.primo_centro.x, dem.primo_centro.y, dem.colonne, dem.righe),
   };
@@ -182,6 +186,7 @@ export function buildCity(dir: string): CityFiles {
   const cg = crops.griglia;
   const cropImg = decodePng(readFileSync(join(dir, 'colture/colture.png')));
   if (cropImg.width !== cg.colonne || cropImg.height !== cg.righe) throw new Error('Colture: dimensioni diverse dai metadati');
+  if (cropImg.channels !== 1 || cropImg.depth !== 8) throw new Error('Colture: atteso un PNG grigio a 8 bit');
   const [gx0, gy0] = analystToGame([cg.primo_centro.x, cg.primo_centro.y]);
   const c0 = Math.max(0, Math.floor((MAP_AREA.minX - gx0) / (cg.passo_m * SCALE_X)));
   const c1 = Math.min(cg.colonne, Math.ceil((MAP_AREA.maxX - gx0) / (cg.passo_m * SCALE_X)) + 1);

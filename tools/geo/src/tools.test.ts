@@ -52,6 +52,13 @@ describe('geometria', () => {
     expect(piecesInside([[-5, 5], [5, 5], [15, 5], [20, 5]], r)).toEqual([[[-5, 5], [5, 5], [15, 5]]]);
     expect(piecesInside([[-5, 5], [-1, 5]], r)).toEqual([]);
   });
+
+  it('tiene il tratto con i due capi fuori che taglia un angolo del rettangolo', () => {
+    const r = { minX: 0, minY: 0, maxX: 10, maxY: 10 };
+    expect(piecesInside([[-2, 5], [5, -2]], r)).toEqual([[[-2, 5], [5, -2]]]);
+    expect(piecesInside([[-1, 2], [2, -1], [3, -5]], r)).toEqual([[[-1, 2], [2, -1]]]);
+    expect(piecesInside([[-5, 1], [1, -5]], r)).toEqual([]);
+  });
 });
 
 describe('griglie', () => {
@@ -77,5 +84,16 @@ describe('griglie', () => {
     expect(bare[20 * 40 + 20]).toBeLessThan(25);
     expect(bare[20 * 40 + 30]!).toBeGreaterThan(bare[20 * 40 + 10]!);
     for (let i = 0; i < bare.length; i++) if (land[i]) expect(bare[i]).toBeGreaterThanOrEqual(0.3);
+  });
+
+  it('il fondo di una gravina stretta non sale oltre 0,5 m sopra la superficie', () => {
+    const big: Grid = { cols: 40, rows: 40, x0: 0, y0: 0, step: 30 };
+    const land = new Uint8Array(40 * 40).fill(1);
+    const surface = new Float64Array(40 * 40).fill(30);
+    for (let r = 0; r < 40; r++) surface[r * 40 + 20] = 5; // una gravina larga una cella
+    const o = { openingCells: 9, maxAboveSurface: 0.5, landFloor: 0.3, edgeStart: 0, edgeWidth: 1 };
+    const bare = bareEarth(surface, land, big, o);
+    for (let i = 0; i < bare.length; i++) expect(bare[i]!).toBeLessThanOrEqual(surface[i]! + 0.5 + 1e-9);
+    expect(bare[20 * 40 + 20]).toBeCloseTo(5.5, 6);
   });
 });

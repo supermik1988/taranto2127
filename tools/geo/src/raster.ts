@@ -111,7 +111,8 @@ export interface BareEarthOptions {
 
 /**
  * Dal modello della superficie (case e chiome comprese) al terreno nudo: apertura (minimo poi
- * massimo) che toglie edifici e alberi e lascia gravine e scarpate, poi due medie 3×3. Le celle di
+ * massimo) che toglie edifici e alberi e lascia gravine e scarpate, poi due medie 3×3 e il tetto
+ * sopra la superficie misurata. Le celle di
  * mare non contano e restano a zero.
  */
 export function bareEarth(surface: Float64Array, land: Uint8Array, grid: Grid, o: BareEarthOptions): Float64Array {
@@ -119,14 +120,14 @@ export function bareEarth(surface: Float64Array, land: Uint8Array, grid: Grid, o
   const h = surface.map((v, i) => (land[i] ? Math.max(v, 0) : 0));
   const eroded = windowFilter(h, land, cols, rows, o.openingCells, Math.min, 1e9);
   const opened = windowFilter(eroded, land, cols, rows, o.openingCells, Math.max, -1e9);
-  const capped = opened.map((v, i) => (land[i] ? Math.min(v, h[i]! + o.maxAboveSurface) : 0));
-  const smooth = landMean3(landMean3(capped, land, cols, rows), land, cols, rows);
+  const smooth = landMean3(landMean3(opened, land, cols, rows), land, cols, rows);
   const out = new Float64Array(h.length);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const i = r * cols + c;
       if (!land[i]) continue;
-      const v = Math.max(smooth[i]!, o.landFloor);
+      // Il tetto viene dopo le medie: le medie possono alzare il fondo di una gravina.
+      const v = Math.max(Math.min(smooth[i]!, h[i]! + o.maxAboveSurface), o.landFloor);
       const edge = Math.min(r, rows - 1 - r, c, cols - 1 - c) * step;
       const t = Math.min(1, Math.max(0, (edge - o.edgeStart) / o.edgeWidth));
       out[i] = o.landFloor + (v - o.landFloor) * t * t * (3 - 2 * t);
