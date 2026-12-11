@@ -1,0 +1,12 @@
+{
+  "name": "@taranto2127/geo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Riduce i dati geografici dell'analista nei file della città del nuovo gioco (C4a).",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  }
+}

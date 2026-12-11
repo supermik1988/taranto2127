@@ -1295,7 +1295,7 @@ ciascuna fase.
   bordi la vista non mostra le fasce di oltre la zona, fluidità al livello medio con processore
   rallentato come oggi; schermate dei quattro bordi da mostrare a Michele.
 
-## C4 — La città in stile «gioco» nel nuovo gioco (tappa 1, da approvare)
+## C4 — La città in stile «gioco» nel nuovo gioco (tappa 1, approvata da Michele l'11 dicembre 2026)
 
 - **Decisioni di Michele:** D43 (stile «gioco», telecamera libera, zona giocabile allargata), D44
   (prima il PC), D45 (scuole). Riferimenti suoi, fuori dal repository:
