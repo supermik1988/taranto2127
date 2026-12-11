@@ -177,8 +177,10 @@ non consuma il tetto mensile. [architetto]
 - **La città è viva**: auto, giorno e notte, luci, fumo e persone. Case e luci mostrano chi arriva
   e chi parte. Suoni d'ambiente ed effetti sono originali o con una licenza compatibile, annotata.
 
-Lo stile resta quello di D24: 3D moderno e originale, ispirato al genere senza copiare nessun
-gioco. Ogni generazione a pagamento richiede prima il sì di Michele sul costo.
+Lo stile è quello di D43 (11 dicembre 2026): 3D «giocattolo» sulla geografia vera di Taranto,
+telecamera libera, zona giocabile tratteggiata. È originale e ispirato al genere, senza copiare
+nessun gioco. Si progetta prima per il PC (D44) e anche per le scuole (D45). Ogni generazione a
+pagamento richiede prima il sì di Michele sul costo.
 
 ## 5. La città e i dati
 

@@ -52,8 +52,9 @@ Un agente modifica solo le proprie cartelle. Se serve altro, apre una richiesta.
    sigle, aziende e stabilimento inventati. Mai nominare persone reali.
 7. **Ogni dato reale ha una fonte** annotata nel campo `fonte` del file di dati.
 8. **Tono.** Il tema tocca malattie e lutti veri: sobrio, mai morti "a punteggio".
-9. **Prima il tocco, in orizzontale.** Il telefono si usa solo in orizzontale. Ogni schermata
-   deve funzionare da 640 × 300 px. In verticale appare «Gira il telefono».
+9. **Prima il PC, poi il telefono in orizzontale** (D44). Si progetta per mouse, rotellina e
+   tastiera; ogni schermata deve funzionare anche sul telefono in orizzontale da 640 × 300 px. Sul
+   telefono, in verticale, appare «Gira il telefono».
 10. **Tempi realistici, orologio veloce.** Un turno è un anno e dura 36 secondi (valore di
     partenza, nei dati). Ogni progetto attraversa fasi con durate prese dai dati, con una fonte
     o come stima dichiarata. Pagare per accelerare non scende sotto la durata minima; saltare
