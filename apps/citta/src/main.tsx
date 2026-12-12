@@ -7,22 +7,40 @@ import { ErrorBoundary, GAME_VERSION } from './boot.js';
 import { Session } from './session.js';
 import { browserStorage } from './storage.js';
 import { App } from './ui/App.js';
+import { NewMapPreview } from './ui/NewMapPreview.js';
 import './styles.css';
 
-const content = loadContent();
-const session = new Session({
-  content,
-  store: browserStorage(),
-  gameVersion: GAME_VERSION,
-  now: () => new Date(),
-  // Il caso dell'interfaccia non entra nel motore: il motore riceve solo il seme.
-  newSeed: () => Date.now() % 1_000_000,
-});
+const root = createRoot(document.getElementById('root')!);
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ErrorBoundary>
-      <App session={session} content={content} />
-    </ErrorBoundary>
-  </StrictMode>,
-);
+// Anteprima della città nuova (C4): solo la mappa, finché non entra nel gioco.
+if (new URLSearchParams(location.search).get('mappa') === 'gioco') {
+  root.render(
+    <StrictMode>
+      <ErrorBoundary>
+        <NewMapPreview />
+      </ErrorBoundary>
+    </StrictMode>,
+  );
+} else {
+  startGame();
+}
+
+function startGame(): void {
+  const content = loadContent();
+  const session = new Session({
+    content,
+    store: browserStorage(),
+    gameVersion: GAME_VERSION,
+    now: () => new Date(),
+    // Il caso dell'interfaccia non entra nel motore: il motore riceve solo il seme.
+    newSeed: () => Date.now() % 1_000_000,
+  });
+
+  root.render(
+    <StrictMode>
+      <ErrorBoundary>
+        <App session={session} content={content} />
+      </ErrorBoundary>
+    </StrictMode>,
+  );
+}

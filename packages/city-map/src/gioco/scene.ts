@@ -1,0 +1,305 @@
+/**
+ * La scena della vista nuova (C4b): terreno a maglie di 30, 60 e 150 m, fondale e mare piatto a
+ * quota zero, cielo, luce calda, resa dei colori che li tiene saturi, linea tratteggiata della zona
+ * giocabile e telecamera libera. La usa solo `apps/citta`; il gioco attuale resta su `iso/`.
+ * Skill: `threejs-scene-setup`, `threejs-materials-lighting`, `camera-systems`.
+ */
+import * as THREE from 'three';
+import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
+import { createBorder } from './border-mesh.js';
+import { CAMERA_KEYS, cameraPosition, clampTarget, dampingFactor, keyboardStep, targetLimits, type View } from './camera.js';
+import type { CityData } from './data.js';
+import { DETAILS, type Detail } from './detail.js';
+import { createGround } from './ground.js';
+import { gridOver, seaMask, signedDistanceBytes } from './sea.js';
+import {
+  ABOVE_GROUND,
+  DISTANCE_MAX,
+  DISTANCE_MIN,
+  FOG_DENSITY,
+  LIGHT,
+  SEA_CELL,
+  SEA_CELL_FAR,
+  SEA_DISTANCE_MAX,
+  START,
+  TILT_MAX,
+  TILT_MIN,
+} from './settings.js';
+import { HORIZON, SUN_DIRECTION, createSky, skyEnvironment } from './sky.js';
+import { TerrainMesh, type Rect } from './terrain.js';
+
+export interface GameSceneOptions {
+  canvas: HTMLCanvasElement;
+  data: CityData;
+  detail: Detail;
+}
+
+export interface GameSceneInfo {
+  detail: Detail;
+  /** Immagini al secondo e 95° percentile dei tempi, in millisecondi, sulle ultime immagini. */
+  fps: number;
+  p95: number;
+  triangles: number;
+  calls: number;
+  view: View;
+  /** Quota della telecamera e del terreno sotto di lei, in metri. */
+  cameraHeight: number;
+  groundBelowCamera: number;
+  limits: Rect;
+  play: Rect;
+  /** Millisecondi per costruire la scena. */
+  buildMs: number;
+}
+
+export interface GameSceneApi {
+  info(): GameSceneInfo;
+  /** Tempi delle ultime immagini, in millisecondi (al più 600). */
+  times(): number[];
+  resetTimes(): void;
+  /** Mette subito la vista dove si chiede, nei limiti. */
+  look(v: Partial<View>): void;
+  /** Guarda dritto in basso un quadrato di `side` metri: per il giro di controllo, fuori dai limiti. */
+  overhead(x: number, y: number, side: number): void;
+  /** Quota del terreno disegnato, x verso est e y verso nord. */
+  heightAt(x: number, y: number): number;
+  /** Diagnosi delle prestazioni: nasconde gli oggetti con questi nomi e accende o spegne le ombre. */
+  diagnose(hide: string[], shadows: boolean): void;
+  dispose(): void;
+}
+
+const MAX_TIMES = 600;
+
+export function createGameScene({ canvas, data, detail }: GameSceneOptions): GameSceneApi {
+  const started = performance.now();
+  const settings = DETAILS[detail];
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: settings.antialias, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.pixelRatio));
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  // La resa neutra tiene i colori puliti e saturi dello stile «gioco» (D43).
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = LIGHT.exposure;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = settings.softShadows ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(HORIZON.clone(), FOG_DENSITY);
+  const environment = skyEnvironment(renderer);
+  scene.environment = environment;
+  scene.environmentIntensity = LIGHT.environment;
+
+  // Terreno e mare.
+  const mesh = TerrainMesh.forArea(data.heights, data.maps, data.play);
+  const nearGrid = gridOver(data.maps, SEA_CELL);
+  const farGrid = gridOver(mesh.box, SEA_CELL_FAR);
+  const ground = createGround({
+    mesh,
+    play: data.play,
+    crops: data.crops,
+    seaNear: { grid: nearGrid, bytes: signedDistanceBytes(seaMask(nearGrid, data.sea), nearGrid, SEA_DISTANCE_MAX) },
+    seaFar: { grid: farGrid, bytes: signedDistanceBytes(seaMask(farGrid, data.sea), farGrid, SEA_DISTANCE_MAX) },
+    grain: settings.groundGrain,
+    anisotropy: settings.anisotropy,
+  });
+  const heightAt = (x: number, y: number) => mesh.heightAt(x, y);
+  const border = createBorder(data.play, heightAt);
+  const sky = createSky();
+  scene.add(ground.group, border.mesh, sky);
+
+  // Luce: sole caldo del pomeriggio con le ombre, cielo azzurro sopra e terra verde sotto.
+  const sun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunIntensity);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(settings.shadowMap, settings.shadowMap);
+  sun.shadow.bias = -0.0008;
+  sun.shadow.normalBias = 0.8;
+  scene.add(sun, sun.target, new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.skyIntensity));
+
+  // Telecamera libera: trascinare sposta, rotellina avvicina verso il puntatore, tasto destro ruota
+  // e inclina; un dito sposta, due dita avvicinano e ruotano.
+  const camera = new THREE.PerspectiveCamera(40, 1, 1, 40_000);
+  const controls = new MapControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.minDistance = DISTANCE_MIN;
+  controls.maxDistance = DISTANCE_MAX;
+  controls.minPolarAngle = TILT_MIN;
+  controls.maxPolarAngle = TILT_MAX;
+  controls.zoomToCursor = true;
+  controls.screenSpacePanning = false;
+  controls.rotateSpeed = 0.6;
+  controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  const limits = targetLimits(data.play, data.maps);
+  let free = false;
+
+  const spherical = new THREE.Spherical();
+  const offset = new THREE.Vector3();
+  const readView = (): View => {
+    offset.copy(camera.position).sub(controls.target);
+    spherical.setFromVector3(offset);
+    return { x: controls.target.x, y: -controls.target.z, distance: spherical.radius, tilt: spherical.phi, azimuth: spherical.theta };
+  };
+  const writeView = (v: View) => {
+    const h = heightAt(v.x, v.y);
+    controls.target.set(v.x, h, -v.y);
+    camera.position.set(...cameraPosition(v, h));
+  };
+  /** Punto guardato nei limiti e sul terreno; telecamera sopra il terreno. */
+  const constrain = () => {
+    if (free) return;
+    const t = controls.target;
+    const [x, y] = clampTarget(t.x, -t.z, limits);
+    const shift = new THREE.Vector3(x - t.x, heightAt(x, y) - t.y, -y - t.z);
+    if (shift.lengthSq() > 1e-6) {
+      t.add(shift);
+      camera.position.add(shift);
+    }
+    const floor = heightAt(camera.position.x, -camera.position.z) + ABOVE_GROUND;
+    if (camera.position.y < floor) camera.position.y = floor;
+  };
+  writeView({ ...START });
+  controls.update();
+  const endFree = () => {
+    if (!free) return;
+    free = false;
+    controls.minPolarAngle = TILT_MIN;
+    controls.maxDistance = DISTANCE_MAX;
+  };
+  controls.addEventListener('start', endFree);
+
+  // Tastiera (PC): W A S D o frecce, Q E, R F, + e −, Maiuscolo per andare più veloci.
+  const keys = new Set<string>();
+  const typing = (e: KeyboardEvent) => {
+    const t = e.target;
+    return t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName));
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (CAMERA_KEYS.has(e.code)) {
+      endFree();
+      e.preventDefault(); // le frecce non fanno scorrere la pagina
+    }
+    keys.add(e.code);
+  };
+  const onKeyUp = (e: KeyboardEvent) => keys.delete(e.code);
+  const onBlur = () => keys.clear();
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', onBlur);
+
+  // Misura della tela: segue l'elemento, anche quando il telefono si gira.
+  const resize = () => {
+    const w = Math.max(1, canvas.clientWidth);
+    const h = Math.max(1, canvas.clientHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  resize();
+
+  const times: number[] = [];
+  let last = performance.now();
+  const start = last;
+  const shadowCamera = sun.shadow.camera;
+  const snapped = new THREE.Vector3();
+  const frame = () => {
+    const now = performance.now();
+    times.push(now - last);
+    if (times.length > MAX_TIMES) times.shift();
+    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+    last = now;
+    if (keys.size > 0 && [...keys].some((k) => CAMERA_KEYS.has(k))) writeView(keyboardStep(readView(), keys, dt, limits));
+    controls.dampingFactor = dampingFactor(dt);
+    controls.update();
+    constrain();
+    ground.setTime((now - start) / 1000);
+    const distance = camera.position.distanceTo(controls.target);
+    camera.near = Math.min(20, Math.max(0.5, distance * 0.01));
+    camera.updateProjectionMatrix();
+    // Ombre: riquadro della luce attorno al punto guardato, grande quanto la vista, a passi interi
+    // di texel per non far tremolare le ombre mentre ci si sposta.
+    const s = Math.min(3200, Math.max(140, distance * 1.1));
+    if (Math.abs(shadowCamera.right - s) > s * 0.1) {
+      Object.assign(shadowCamera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 9000 });
+      shadowCamera.updateProjectionMatrix();
+    }
+    const texel = (2 * shadowCamera.right) / settings.shadowMap;
+    const t = controls.target;
+    snapped.set(Math.round(t.x / texel) * texel, t.y, Math.round(t.z / texel) * texel);
+    sun.target.position.copy(snapped);
+    sun.position.copy(snapped).addScaledVector(SUN_DIRECTION, 4000);
+    sky.position.copy(camera.position);
+    border.update(distance);
+    renderer.render(scene, camera);
+  };
+  renderer.setAnimationLoop(frame);
+  const buildMs = Math.round(performance.now() - started);
+
+  return {
+    info: () => {
+      const sorted = [...times].sort((a, b) => a - b);
+      const mean = times.reduce((a, b) => a + b, 0) / Math.max(1, times.length);
+      return {
+        detail,
+        fps: mean > 0 ? 1000 / mean : 0,
+        p95: sorted[Math.floor(sorted.length * 0.95)] ?? 0,
+        triangles: renderer.info.render.triangles,
+        calls: renderer.info.render.calls,
+        view: readView(),
+        cameraHeight: camera.position.y,
+        groundBelowCamera: heightAt(camera.position.x, -camera.position.z),
+        limits,
+        play: data.play,
+        buildMs,
+      };
+    },
+    times: () => [...times],
+    resetTimes: () => {
+      times.length = 0;
+    },
+    look: (v) => {
+      endFree();
+      const merged = { ...readView(), ...v };
+      const [x, y] = clampTarget(merged.x, merged.y, limits);
+      const distance = Math.min(DISTANCE_MAX, Math.max(DISTANCE_MIN, merged.distance));
+      const tilt = Math.min(TILT_MAX, Math.max(TILT_MIN, merged.tilt));
+      writeView({ ...merged, x, y, distance, tilt });
+      controls.update();
+    },
+    overhead: (x, y, side) => {
+      free = true;
+      controls.minPolarAngle = 0;
+      controls.maxDistance = 20_000;
+      const distance = side / 2 / Math.tan((camera.fov / 2) * (Math.PI / 180)) / Math.min(1, camera.aspect);
+      const h = heightAt(x, y);
+      controls.target.set(x, h, -y);
+      camera.position.set(x, h + distance, -y + 0.01);
+      controls.update();
+    },
+    heightAt,
+    diagnose: (hide, shadows) => {
+      scene.traverse((o) => {
+        if (o.name !== '') o.visible = !hide.includes(o.name);
+      });
+      sun.castShadow = shadows;
+      renderer.shadowMap.enabled = shadows;
+      scene.traverse((o) => {
+        if (o instanceof THREE.Mesh) (o.material as THREE.Material).needsUpdate = true;
+      });
+    },
+    dispose: () => {
+      renderer.setAnimationLoop(null);
+      observer.disconnect();
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+      controls.removeEventListener('start', endFree);
+      controls.dispose();
+      ground.dispose();
+      border.dispose();
+      sky.geometry.dispose();
+      (sky.material as THREE.Material).dispose();
+      environment.dispose();
+      renderer.dispose();
+    },
+  };
+}

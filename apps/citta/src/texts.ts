@@ -83,6 +83,20 @@ export const T = {
     fileDamaged: 'Non riesco ad aprire questo file. La tua partita non è cambiata.',
     fileNewer: 'Questo file viene da una versione più nuova del gioco. La tua partita non è cambiata.',
   },
+  /** Anteprima della città nuova in stile «gioco» (C4, `?mappa=gioco`): solo la mappa, senza partita. */
+  newMap: {
+    label: 'Mappa di Taranto in stile gioco: terreno, mare e confine della zona giocabile',
+    loading: 'Costruisco Taranto…',
+    title: 'Anteprima della città nuova',
+    help: {
+      pc: 'Trascina per spostarti · rotellina per avvicinarti · tasto destro per ruotare · W A S D · Q E ruota · R F inclina',
+      phone: 'Un dito per spostarti · due dita per avvicinarti e ruotare',
+    },
+    failure: 'Non riesco a disegnare la mappa in questo browser.',
+    portrait: 'La mappa si vede in orizzontale.',
+    credits:
+      '© OpenStreetMap contributors, ODbL 1.0 · Contains modified Copernicus Sentinel data 2026 · Terreno produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved',
+  },
   credits: {
     title: 'Crediti',
     map: 'Mappa: dati © OpenStreetMap contributors, licenza ODbL 1.0',

@@ -7,6 +7,7 @@
  *
  *   pnpm --filter @taranto2127/citta verifica                (costruisce i due giochi)
  *   pnpm --filter @taranto2127/citta verifica -- --senza-costruire
+ *   pnpm --filter @taranto2127/citta verifica -- --solo-citta-nuova   (solo le prove di C4)
  */
 import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
@@ -619,6 +620,215 @@ async function checkBorders(browser: Browser, url: string): Promise<void> {
   }
 }
 
+// ---------- Città nuova in stile «gioco» (C4b, ?mappa=gioco) ----------
+
+interface NewView {
+  x: number;
+  y: number;
+  distance: number;
+  tilt: number;
+  azimuth: number;
+}
+interface NewInfo {
+  fps: number;
+  p95: number;
+  view: NewView;
+  cameraHeight: number;
+  groundBelowCamera: number;
+  limits: { minX: number; minY: number; maxX: number; maxY: number };
+  play: { minX: number; minY: number; maxX: number; maxY: number };
+  detail: string;
+}
+/** Le stesse inquadrature a ogni verifica, per confrontare le schermate da una parte all'altra di C4. */
+const NEW_VIEWS: Record<string, NewView> = {
+  partenza: { x: 2489, y: -2409, distance: 1400, tilt: 0.95, azimuth: 2.4 },
+  'citta-vecchia': { x: 2300, y: -2450, distance: 700, tilt: 1.05, azimuth: 2.6 },
+  tamburi: { x: 600, y: -600, distance: 2500, tilt: 1.15, azimuth: 2.0 },
+  'mar-piccolo': { x: 4500, y: -500, distance: 3500, tilt: 1.15, azimuth: 0.4 },
+  lungomare: { x: 3100, y: -3200, distance: 600, tilt: 1.2, azimuth: 3.6 },
+  'dall-alto': { x: 1000, y: -1000, distance: 4200, tilt: 0.12, azimuth: 0 },
+};
+
+/** Apre la città nuova e aspetta che sia disegnata. */
+async function openNewMap(page: Page, url: string, detail?: string): Promise<(fn: string, ...args: unknown[]) => Promise<unknown>> {
+  await page.goto(`${url}?mappa=gioco${detail !== undefined ? `&dettaglio=${detail}` : ''}`);
+  await page.waitForFunction(() => (window as unknown as { taranto2127Gioco?: unknown }).taranto2127Gioco !== undefined, undefined, { timeout: 90_000 });
+  await page.waitForTimeout(1500);
+  return (fn, ...args) =>
+    page.evaluate(([f, a]) => {
+      const m = (window as unknown as { taranto2127Gioco: Record<string, (...x: unknown[]) => unknown> }).taranto2127Gioco;
+      return m[f as string]!(...(a as unknown[]));
+    }, [fn, args] as const);
+}
+
+const insideRect = (x: number, y: number, r: { minX: number; minY: number; maxX: number; maxY: number }) => x >= r.minX - 1e-6 && x <= r.maxX + 1e-6 && y >= r.minY - 1e-6 && y <= r.maxY + 1e-6;
+
+/**
+ * Città nuova (C4b): si apre senza errori, la sentinella d'avvio non la copre, i crediti si vedono;
+ * sul PC tastiera, trascinamento, tasto destro e rotellina muovono la telecamera; il punto guardato
+ * non esce dalla zona più 1,5 km e la telecamera resta sopra il terreno; sul telefono un dito sposta,
+ * due dita avvicinano, in verticale compare «Gira il telefono». Schermate delle stesse inquadrature.
+ */
+async function checkNewMap(browser: Browser, url: string): Promise<void> {
+  // ---- PC ----
+  const desk = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await prepare(desk);
+  const page = await desk.newPage();
+  const errors = errorsOf(page);
+  const call = await openNewMap(page, url);
+  const info = () => call('info') as Promise<NewInfo>;
+  check('città nuova, PC: dettaglio «PC» scelto da solo con il mouse', (await info()).detail === 'pc');
+  const credits = await page.locator('.new-map-credits').innerText();
+  check('città nuova: i crediti obbligatori si vedono interi', /OpenStreetMap/.test(credits) && /Sentinel/.test(credits) && /all rights reserved/.test(credits) && (await page.locator('.new-map-credits').isVisible()));
+
+  const hold = async (keys: string[], ms: number) => {
+    for (const k of keys) await page.keyboard.down(k);
+    await page.waitForTimeout(ms);
+    for (const k of keys.reverse()) await page.keyboard.up(k);
+    await page.waitForTimeout(300);
+  };
+  const v0 = (await info()).view;
+  await hold(['KeyW'], 600);
+  const vW = (await info()).view;
+  const forward = (vW.x - v0.x) * -Math.sin(v0.azimuth) + (vW.y - v0.y) * Math.cos(v0.azimuth);
+  await hold(['KeyQ'], 400);
+  const vQ = (await info()).view;
+  await hold(['KeyR'], 400);
+  const vR = (await info()).view;
+  await hold(['Minus'], 400);
+  const vM = (await info()).view;
+  check('città nuova: W va avanti, Q ruota, R inclina verso l’alto, − allontana', forward > 50 && vQ.azimuth > vW.azimuth + 0.2 && vR.tilt < vQ.tilt - 0.1 && vM.distance > vR.distance * 1.1, `avanti ${Math.round(forward)} m, azimut ${vW.azimuth.toFixed(2)}→${vQ.azimuth.toFixed(2)}, inclinazione ${vQ.tilt.toFixed(2)}→${vR.tilt.toFixed(2)}, distanza ${Math.round(vR.distance)}→${Math.round(vM.distance)}`);
+
+  const drag = async (button: 'left' | 'right', dx: number, dy: number) => {
+    await page.mouse.move(700, 400);
+    await page.mouse.down({ button });
+    for (let s = 1; s <= 12; s++) await page.mouse.move(700 + (dx * s) / 12, 400 + (dy * s) / 12);
+    await page.mouse.up({ button });
+    await page.waitForTimeout(800);
+  };
+  const before = (await info()).view;
+  await drag('left', -250, 0);
+  const afterDrag = (await info()).view;
+  await drag('right', 200, 0);
+  const afterRotate = (await info()).view;
+  await page.mouse.move(640, 360);
+  await page.mouse.wheel(0, -600);
+  await page.waitForTimeout(900);
+  const afterWheel = (await info()).view;
+  check(
+    'città nuova: trascinare sposta, il tasto destro ruota, la rotellina avvicina',
+    Math.hypot(afterDrag.x - before.x, afterDrag.y - before.y) > 30 && Math.abs(afterRotate.azimuth - afterDrag.azimuth) > 0.1 && afterWheel.distance < afterRotate.distance * 0.9,
+    `spostamento ${Math.round(Math.hypot(afterDrag.x - before.x, afterDrag.y - before.y))} m, rotazione ${(afterRotate.azimuth - afterDrag.azimuth).toFixed(2)}, distanza ${Math.round(afterRotate.distance)}→${Math.round(afterWheel.distance)}`,
+  );
+
+  // Spinta verso ogni bordo, di corsa: il punto guardato si ferma alla zona più 1,5 km.
+  const escapes: string[] = [];
+  for (const [name, keys] of [
+    ['nord', ['KeyW']],
+    ['est', ['KeyD']],
+    ['sud', ['KeyS']],
+    ['ovest', ['KeyA']],
+  ] as const) {
+    await call('look', { distance: 4200, azimuth: 0, tilt: 1 });
+    await hold(['ShiftLeft', ...keys], 5000);
+    const i = await info();
+    const play = { minX: i.play.minX - 1500, minY: i.play.minY - 1500, maxX: i.play.maxX + 1500, maxY: i.play.maxY + 1500 };
+    if (!insideRect(i.view.x, i.view.y, i.limits) || !insideRect(i.view.x, i.view.y, play)) escapes.push(`${name}: ${Math.round(i.view.x)}, ${Math.round(i.view.y)}`);
+  }
+  check('città nuova: spingendo verso ogni bordo, il punto guardato resta nella zona giocabile più 1,5 km', escapes.length === 0, escapes.join('; '));
+
+  // Da vicino e radenti, sopra le colline e sopra il mare: la telecamera resta sopra il suolo.
+  const low: string[] = [];
+  for (const [x, y] of [
+    [-2500, 3500],
+    [5500, 1500],
+    [2000, -3500],
+  ] as const) {
+    await call('look', { x, y, distance: 45, tilt: 1.32, azimuth: 1 });
+    await hold(['KeyF', 'KeyS'], 800);
+    const i = await info();
+    if (i.cameraHeight < i.groundBelowCamera + 5.9) low.push(`${x}, ${y}: ${i.cameraHeight.toFixed(1)} sopra ${i.groundBelowCamera.toFixed(1)}`);
+  }
+  check('città nuova: da vicino e radente la telecamera resta sopra il terreno', low.length === 0, low.join('; '));
+
+  for (const [name, v] of Object.entries(NEW_VIEWS)) {
+    await call('look', v);
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: `${shots}citta-gioco-${name}-1280.png` });
+  }
+  await page.waitForTimeout(9500); // oltre i 10 secondi della sentinella d'avvio
+  const sentinel = await page.locator('#sentinella').count();
+  check('città nuova, PC: nessun errore in console e nessuna sentinella d’avvio', errors.length === 0 && sentinel === 0, [...errors, sentinel > 0 ? 'sentinella' : ''].filter((e) => e !== '').join(' | '));
+  await desk.close();
+
+  // ---- Telefono in orizzontale ----
+  const phone = await browser.newContext(PHONE);
+  await prepare(phone);
+  const tel = await phone.newPage();
+  const phoneErrors = errorsOf(tel);
+  const tcall = await openNewMap(tel, url);
+  const tinfo = () => tcall('info') as Promise<NewInfo>;
+  check('città nuova, telefono: dettaglio «telefono» scelto da solo con le dita', (await tinfo()).detail === 'telefono');
+  const cdp = await phone.newCDPSession(tel);
+  const t0 = (await tinfo()).view;
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 320, y: 160, id: 1 }] });
+  for (let s = 1; s <= 10; s++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 320 - s * 12, y: 160, id: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await tel.waitForTimeout(800);
+  const t1 = (await tinfo()).view;
+  await pinch(phone, tel);
+  await tel.waitForTimeout(800);
+  const t2 = (await tinfo()).view;
+  check('città nuova, telefono: un dito sposta, due dita che si allargano avvicinano', Math.hypot(t1.x - t0.x, t1.y - t0.y) > 30 && t2.distance < t1.distance * 0.95, `spostamento ${Math.round(Math.hypot(t1.x - t0.x, t1.y - t0.y))} m, distanza ${Math.round(t1.distance)}→${Math.round(t2.distance)}`);
+  await tcall('look', NEW_VIEWS['partenza']);
+  await tel.waitForTimeout(1200);
+  await tel.screenshot({ path: `${shots}citta-gioco-partenza-640.png` });
+  await tel.setViewportSize({ width: 300, height: 640 });
+  const turned = await tel.waitForSelector(id('gira-telefono'), { timeout: 3000 }).then(
+    () => true,
+    () => false,
+  );
+  await tel.screenshot({ path: `${shots}citta-gioco-verticale.png` });
+  await tel.setViewportSize({ width: 640, height: 300 });
+  const back = await gone(tel, 'gira-telefono');
+  check('città nuova, telefono: in verticale compare «Gira il telefono», in orizzontale sparisce', turned && back);
+  check('città nuova, telefono: nessun errore in console', phoneErrors.length === 0, phoneErrors.join(' | '));
+  await phone.close();
+}
+
+/**
+ * Fluidità della città nuova sul PC (C4b): 1280 × 720, dettaglio «PC», distanza massima sopra i
+ * Tamburi (la vista con più terreno), processore rallentato 4× come per la mappa di oggi; si trascina
+ * per 4 secondi di riscaldamento e 8 di misura. Limite: 95° percentile sotto 33 ms.
+ */
+async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await prepare(context);
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  const call = await openNewMap(page, url, 'pc');
+  await call('look', { ...NEW_VIEWS['tamburi'], distance: 4200 });
+  await page.waitForTimeout(1500);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const drag = async (ms: number) => {
+    const end = Date.now() + ms;
+    for (let k = 0; Date.now() < end; k++) {
+      const sign = k % 2 === 0 ? 1 : -1;
+      await page.mouse.move(800, 420);
+      await page.mouse.down();
+      for (let s = 1; s <= 10; s++) await page.mouse.move(800 + sign * s * 14, 420 + sign * s * 6);
+      await page.mouse.up();
+    }
+  };
+  await drag(4000);
+  await call('resetTimes');
+  await drag(8000);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  const i = (await call('info')) as NewInfo;
+  check('città nuova, PC: alla distanza massima, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', i.p95 < 33 && i.detail === 'pc', `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo, distanza ${Math.round(i.view.distance)} m`);
+  await context.close();
+}
+
 async function checkTwoGames(browser: Browser, root: string): Promise<void> {
   for (const [game, url, other] of [
     ['nuovo', `${root}anteprima/`, 'taranto2127:partita'],
@@ -649,14 +859,19 @@ if (!process.argv.includes('--senza-costruire')) {
   execSync('corepack pnpm --filter @taranto2127/game build', { cwd: repo, stdio: 'inherit' });
   execSync('corepack pnpm --filter @taranto2127/citta build', { cwd: repo, stdio: 'inherit' });
 }
-rmSync(shots, { recursive: true, force: true });
+const onlyNewMap = process.argv.includes('--solo-citta-nuova');
+// Con le sole prove della città nuova, le altre schermate restano.
+if (!onlyNewMap) rmSync(shots, { recursive: true, force: true });
 mkdirSync(shots, { recursive: true });
 const server = await serve({ '/': `${repo}apps/game/dist`, '/anteprima/': `${app}dist` });
 const url = `${server.url}anteprima/`;
 let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
-  for (const part of [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders]) {
+  const parts = onlyNewMap
+    ? [checkNewMap, checkNewMapSmooth]
+    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapSmooth];
+  for (const part of parts) {
     try {
       await part(browser, url);
     } catch (e) {

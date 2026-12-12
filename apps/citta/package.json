@@ -12,7 +12,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "immagini": "tsx scripts/immagini.ts",
-    "verifica": "tsx scripts/verifica.ts"
+    "verifica": "tsx scripts/verifica.ts",
+    "giro": "tsx scripts/giro.ts"
   },
   "dependencies": {
     "@taranto2127/city-map": "workspace:*",
