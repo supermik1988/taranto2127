@@ -1346,7 +1346,8 @@ ciascuna fase.
 
      Tutto a regole fisse dal punto: stesso aspetto a ogni apertura.
   5. **C4e — Luoghi simbolo**, rifatti nello stile gioco: Castello, Ponte Girevole, Duomo, Palazzo
-     del Governo, Concattedrale, Monumento al Marinaio.
+     del Governo, Concattedrale, Monumento ai Marinai (due marinai stilizzati: sagome sottili di
+     metallo scuro, braccia aperte, su una base scura sul lungomare; foto di riferimento di Michele).
 - **Non cambia:** motore, contratto, regole, testi già approvati e gioco attuale (`apps/game`,
   `packages/city-map/src/iso/`). La verifica del gioco attuale deve restare verde.
 - **Prove di ogni parte:**

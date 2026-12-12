@@ -141,7 +141,7 @@ describe('strade, costa e luoghi simbolo', () => {
   it('i sei luoghi simbolo, ognuno con la sua fonte, dentro la zona giocabile', () => {
     const d = json('simboli.json');
     expect(d.simboli.map((s: { chiave: string }) => s.chiave).sort()).toEqual(
-      ['castello', 'concattedrale', 'duomo', 'governo', 'marinaio', 'ponte_girevole'],
+      ['castello', 'concattedrale', 'duomo', 'governo', 'marinai', 'ponte_girevole'],
     );
     for (const s of d.simboli) {
       expect(s.fonte.length).toBeGreaterThan(10);

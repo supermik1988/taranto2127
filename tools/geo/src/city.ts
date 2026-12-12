@@ -55,8 +55,8 @@ const LANDMARKS: Landmark[] = [
   { chiave: 'governo', nome: 'Palazzo del Governo', osm: 5724435 },
   { chiave: 'concattedrale', nome: 'Concattedrale Gran Madre di Dio', osm: 397709744 },
   {
-    chiave: 'marinaio',
-    nome: 'Monumento al Marinaio',
+    chiave: 'marinai',
+    nome: 'Monumento ai Marinai',
     lat: 40.47188,
     lon: 17.23564,
     fonte: 'Posizione stimata dall\'architetto sulla mappa di OpenStreetMap (© OpenStreetMap contributors), circa ±20 m: il monumento non è tra gli oggetti estratti dall\'analista',
