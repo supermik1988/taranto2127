@@ -92,7 +92,11 @@ export function NewMapPreview() {
     const update = () => setPortrait(vertical.matches && coarse.matches);
     update();
     vertical.addEventListener('change', update);
-    return () => vertical.removeEventListener('change', update);
+    coarse.addEventListener('change', update);
+    return () => {
+      vertical.removeEventListener('change', update);
+      coarse.removeEventListener('change', update);
+    };
   }, []);
 
   return (

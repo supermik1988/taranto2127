@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 import { createBorder } from './border-mesh.js';
-import { CAMERA_KEYS, cameraPosition, clampTarget, dampingFactor, keyboardStep, targetLimits, type View } from './camera.js';
+import { CAMERA_KEYS, cameraPosition, clampTarget, dampingFactor, keyName, keyboardStep, targetLimits, type View } from './camera.js';
 import type { CityData } from './data.js';
 import { DETAILS, type Detail } from './detail.js';
 import { createGround } from './ground.js';
@@ -42,9 +42,11 @@ export interface GameSceneInfo {
   triangles: number;
   calls: number;
   view: View;
-  /** Quota della telecamera e del terreno sotto di lei, in metri. */
+  /** Quota della telecamera e di ciò che c'è sotto di lei (terreno, o acqua a zero), in metri. */
   cameraHeight: number;
   groundBelowCamera: number;
+  /** Immagini registrate dall'ultimo azzeramento (al più 600). */
+  frames: number;
   limits: Rect;
   play: Rect;
   /** Millisecondi per costruire la scena. */
@@ -84,7 +86,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(HORIZON.clone(), FOG_DENSITY);
   const environment = skyEnvironment(renderer);
-  scene.environment = environment;
+  scene.environment = environment.texture;
   scene.environmentIntensity = LIGHT.environment;
 
   // Terreno e mare.
@@ -101,6 +103,8 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     anisotropy: settings.anisotropy,
   });
   const heightAt = (x: number, y: number) => mesh.heightAt(x, y);
+  /** Quota di ciò che si vede: il terreno, o l'acqua a zero sopra il fondale. */
+  const surfaceAt = (x: number, y: number) => Math.max(0, heightAt(x, y));
   const border = createBorder(data.play, heightAt);
   const sky = createSky();
   scene.add(ground.group, border.mesh, sky);
@@ -137,7 +141,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     return { x: controls.target.x, y: -controls.target.z, distance: spherical.radius, tilt: spherical.phi, azimuth: spherical.theta };
   };
   const writeView = (v: View) => {
-    const h = heightAt(v.x, v.y);
+    const h = surfaceAt(v.x, v.y);
     controls.target.set(v.x, h, -v.y);
     camera.position.set(...cameraPosition(v, h));
   };
@@ -146,12 +150,12 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     if (free) return;
     const t = controls.target;
     const [x, y] = clampTarget(t.x, -t.z, limits);
-    const shift = new THREE.Vector3(x - t.x, heightAt(x, y) - t.y, -y - t.z);
+    const shift = new THREE.Vector3(x - t.x, surfaceAt(x, y) - t.y, -y - t.z);
     if (shift.lengthSq() > 1e-6) {
       t.add(shift);
       camera.position.add(shift);
     }
-    const floor = heightAt(camera.position.x, -camera.position.z) + ABOVE_GROUND;
+    const floor = surfaceAt(camera.position.x, -camera.position.z) + ABOVE_GROUND;
     if (camera.position.y < floor) camera.position.y = floor;
   };
   writeView({ ...START });
@@ -166,20 +170,31 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
 
   // Tastiera (PC): W A S D o frecce, Q E, R F, + e −, Maiuscolo per andare più veloci.
   const keys = new Set<string>();
+  /** Per + e −: il nome registrato alla pressione, da togliere al rilascio dello stesso tasto. */
+  const named = new Map<string, string>();
   const typing = (e: KeyboardEvent) => {
     const t = e.target;
     return t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName));
   };
   const onKeyDown = (e: KeyboardEvent) => {
     if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (CAMERA_KEYS.has(e.code)) {
+    const name = keyName(e.code, e.key);
+    if (CAMERA_KEYS.has(name)) {
       endFree();
       e.preventDefault(); // le frecce non fanno scorrere la pagina
     }
-    keys.add(e.code);
+    named.set(e.code, name);
+    keys.add(name);
   };
-  const onKeyUp = (e: KeyboardEvent) => keys.delete(e.code);
-  const onBlur = () => keys.clear();
+  const onKeyUp = (e: KeyboardEvent) => {
+    keys.delete(named.get(e.code) ?? e.code);
+    keys.delete(e.code);
+    named.delete(e.code);
+  };
+  const onBlur = () => {
+    keys.clear();
+    named.clear();
+  };
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', onBlur);
@@ -201,6 +216,9 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const start = last;
   const shadowCamera = sun.shadow.camera;
   const snapped = new THREE.Vector3();
+  // Assi della mappa delle ombre, perpendicolari alla luce: l'aggancio ai texel si fa lungo questi.
+  const lightRight = new THREE.Vector3(0, 1, 0).cross(SUN_DIRECTION).normalize();
+  const lightUp = SUN_DIRECTION.clone().cross(lightRight).normalize();
   const frame = () => {
     const now = performance.now();
     times.push(now - last);
@@ -224,7 +242,12 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     }
     const texel = (2 * shadowCamera.right) / settings.shadowMap;
     const t = controls.target;
-    snapped.set(Math.round(t.x / texel) * texel, t.y, Math.round(t.z / texel) * texel);
+    const r = t.dot(lightRight);
+    const u = t.dot(lightUp);
+    snapped
+      .copy(t)
+      .addScaledVector(lightRight, Math.round(r / texel) * texel - r)
+      .addScaledVector(lightUp, Math.round(u / texel) * texel - u);
     sun.target.position.copy(snapped);
     sun.position.copy(snapped).addScaledVector(SUN_DIRECTION, 4000);
     sky.position.copy(camera.position);
@@ -246,7 +269,8 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
         calls: renderer.info.render.calls,
         view: readView(),
         cameraHeight: camera.position.y,
-        groundBelowCamera: heightAt(camera.position.x, -camera.position.z),
+        groundBelowCamera: surfaceAt(camera.position.x, -camera.position.z),
+        frames: times.length,
         limits,
         play: data.play,
         buildMs,
@@ -270,7 +294,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       controls.minPolarAngle = 0;
       controls.maxDistance = 20_000;
       const distance = side / 2 / Math.tan((camera.fov / 2) * (Math.PI / 180)) / Math.min(1, camera.aspect);
-      const h = heightAt(x, y);
+      const h = surfaceAt(x, y);
       controls.target.set(x, h, -y);
       camera.position.set(x, h + distance, -y + 0.01);
       controls.update();
@@ -299,6 +323,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       sky.geometry.dispose();
       (sky.material as THREE.Material).dispose();
       environment.dispose();
+      sun.shadow.dispose();
       renderer.dispose();
     },
   };

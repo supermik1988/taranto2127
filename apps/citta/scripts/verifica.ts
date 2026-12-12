@@ -631,6 +631,7 @@ interface NewView {
 }
 interface NewInfo {
   fps: number;
+  frames: number;
   p95: number;
   view: NewView;
   cameraHeight: number;
@@ -695,9 +696,10 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   const vQ = (await info()).view;
   await hold(['KeyR'], 400);
   const vR = (await info()).view;
-  await hold(['Minus'], 400);
+  await hold(['NumpadSubtract'], 400);
   const vM = (await info()).view;
-  check('città nuova: W va avanti, Q ruota, R inclina verso l’alto, − allontana', forward > 50 && vQ.azimuth > vW.azimuth + 0.2 && vR.tilt < vQ.tilt - 0.1 && vM.distance > vR.distance * 1.1, `avanti ${Math.round(forward)} m, azimut ${vW.azimuth.toFixed(2)}→${vQ.azimuth.toFixed(2)}, inclinazione ${vQ.tilt.toFixed(2)}→${vR.tilt.toFixed(2)}, distanza ${Math.round(vR.distance)}→${Math.round(vM.distance)}`);
+  const rotation = Math.atan2(Math.sin(vQ.azimuth - vW.azimuth), Math.cos(vQ.azimuth - vW.azimuth)); // l'azimut ricomincia dopo π
+  check('città nuova: W va avanti, Q ruota, R inclina verso l’alto, − allontana', forward > 50 && rotation > 0.2 && vR.tilt < vQ.tilt - 0.1 && vM.distance > vR.distance * 1.1, `avanti ${Math.round(forward)} m, azimut ${vW.azimuth.toFixed(2)}→${vQ.azimuth.toFixed(2)}, inclinazione ${vQ.tilt.toFixed(2)}→${vR.tilt.toFixed(2)}, distanza ${Math.round(vR.distance)}→${Math.round(vM.distance)}`);
 
   const drag = async (button: 'left' | 'right', dx: number, dy: number) => {
     await page.mouse.move(700, 400);
@@ -721,21 +723,38 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
     `spostamento ${Math.round(Math.hypot(afterDrag.x - before.x, afterDrag.y - before.y))} m, rotazione ${(afterRotate.azimuth - afterDrag.azimuth).toFixed(2)}, distanza ${Math.round(afterRotate.distance)}→${Math.round(afterWheel.distance)}`,
   );
 
-  // Spinta verso ogni bordo, di corsa: il punto guardato si ferma alla zona più 1,5 km.
+  // Spinta verso ogni bordo, con la tastiera e trascinando col mouse: il punto guardato arriva al
+  // limite (la zona più 1,5 km, dentro le mappe) e non lo supera.
   const escapes: string[] = [];
+  const onEdge = (i: NewInfo) => {
+    const outer = { minX: i.play.minX - 1500, minY: i.play.minY - 1500, maxX: i.play.maxX + 1500, maxY: i.play.maxY + 1500 };
+    const inside = insideRect(i.view.x, i.view.y, outer) && insideRect(i.view.x, i.view.y, i.limits);
+    const gap = Math.min(i.view.x - i.limits.minX, i.limits.maxX - i.view.x, i.view.y - i.limits.minY, i.limits.maxY - i.view.y);
+    return inside && gap < 1;
+  };
   for (const [name, keys] of [
     ['nord', ['KeyW']],
     ['est', ['KeyD']],
     ['sud', ['KeyS']],
     ['ovest', ['KeyA']],
   ] as const) {
-    await call('look', { distance: 4200, azimuth: 0, tilt: 1 });
+    await call('look', { x: 1000, y: -1000, distance: 4200, azimuth: 0, tilt: 1 });
     await hold(['ShiftLeft', ...keys], 5000);
     const i = await info();
-    const play = { minX: i.play.minX - 1500, minY: i.play.minY - 1500, maxX: i.play.maxX + 1500, maxY: i.play.maxY + 1500 };
-    if (!insideRect(i.view.x, i.view.y, i.limits) || !insideRect(i.view.x, i.view.y, play)) escapes.push(`${name}: ${Math.round(i.view.x)}, ${Math.round(i.view.y)}`);
+    if (!onEdge(i)) escapes.push(`tastiera ${name}: ${Math.round(i.view.x)}, ${Math.round(i.view.y)}`);
   }
-  check('città nuova: spingendo verso ogni bordo, il punto guardato resta nella zona giocabile più 1,5 km', escapes.length === 0, escapes.join('; '));
+  for (const [name, dx, dy] of [
+    ['su', 0, 300],
+    ['destra', -300, 0],
+    ['giù', 0, -300],
+    ['sinistra', 300, 0],
+  ] as const) {
+    await call('look', { x: 1000, y: -1000, distance: 4200, azimuth: 0, tilt: 1 });
+    for (let k = 0; k < 15; k++) await drag('left', dx, dy);
+    const i = await info();
+    if (!onEdge(i)) escapes.push(`mouse ${name}: ${Math.round(i.view.x)}, ${Math.round(i.view.y)}`);
+  }
+  check('città nuova: spingendo verso ogni bordo, con tastiera e mouse, il punto guardato si ferma alla zona giocabile più 1,5 km', escapes.length === 0, escapes.join('; '));
 
   // Da vicino e radenti, sopra le colline e sopra il mare: la telecamera resta sopra il suolo.
   const low: string[] = [];
@@ -825,7 +844,8 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
   await drag(8000);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   const i = (await call('info')) as NewInfo;
-  check('città nuova, PC: alla distanza massima, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', i.p95 < 33 && i.detail === 'pc', `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo, distanza ${Math.round(i.view.distance)} m`);
+  // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
+  check('città nuova, PC: alla distanza massima, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m`);
   await context.close();
 }
 

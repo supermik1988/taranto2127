@@ -49,8 +49,11 @@ export function createSky(): THREE.Mesh {
   return m;
 }
 
-/** Mappa dell'ambiente (riflessi del mare, luce diffusa) dallo stesso cielo, con un suolo scuro sotto. */
-export function skyEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+/**
+ * Mappa dell'ambiente (riflessi del mare, luce diffusa) dallo stesso cielo, con un suolo scuro sotto.
+ * Si libera con il bersaglio che la contiene.
+ */
+export function skyEnvironment(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
   const scene = new THREE.Scene();
   const dome = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), skyMaterial(0.3));
   const ground = new THREE.Mesh(new THREE.CircleGeometry(90, 32), new THREE.MeshBasicMaterial({ color: '#5a5446' }));
@@ -58,11 +61,11 @@ export function skyEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   ground.position.y = -5;
   scene.add(dome, ground);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const texture = pmrem.fromScene(scene, 0, 0.1, 500).texture;
+  const target = pmrem.fromScene(scene, 0, 0.1, 500);
   pmrem.dispose();
   for (const m of [dome, ground]) {
     m.geometry.dispose();
     (m.material as THREE.Material).dispose();
   }
-  return texture;
+  return target;
 }

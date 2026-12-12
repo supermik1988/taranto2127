@@ -50,10 +50,23 @@ export function cameraPosition(v: View, h: number): [number, number, number] {
 /** Frazione di avvicinamento a ogni immagine: uguale a ogni ritmo di immagini. */
 export const dampingFactor = (dt: number): number => 1 - Math.exp(-DAMPING_RATE * dt);
 
-/** I tasti che muovono la telecamera (codici di KeyboardEvent.code). */
+/**
+ * + e − si riconoscono dal carattere, non dalla posizione: sulla tastiera italiana stanno su tasti
+ * diversi da quella inglese. Chi ascolta la tastiera li registra con questi due nomi.
+ */
+export const ZOOM_IN = 'ZoomIn';
+export const ZOOM_OUT = 'ZoomOut';
+/** Il nome con cui registrare un tasto premuto: il carattere per + e −, altrimenti KeyboardEvent.code. */
+export function keyName(code: string, key: string): string {
+  if (key === '+') return ZOOM_IN;
+  if (key === '-') return ZOOM_OUT;
+  return code;
+}
+
+/** I tasti che muovono la telecamera (codici di KeyboardEvent.code, più + e −). */
 export const CAMERA_KEYS = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-  'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'Equal', 'NumpadAdd', 'Minus', 'NumpadSubtract',
+  'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'Equal', 'NumpadAdd', 'Minus', 'NumpadSubtract', ZOOM_IN, ZOOM_OUT,
 ]);
 
 /**
@@ -81,7 +94,7 @@ export function keyboardStep(v: View, keys: ReadonlySet<string>, dt: number, lim
   if (has('KeyR')) tilt -= KEYS.tilt * fast * dt;
   if (has('KeyF')) tilt += KEYS.tilt * fast * dt;
   let distance = v.distance;
-  if (has('Equal', 'NumpadAdd')) distance *= 1 - Math.min(0.9, dt * KEYS.zoom);
-  if (has('Minus', 'NumpadSubtract')) distance *= 1 + dt * KEYS.zoom;
+  if (has('Equal', 'NumpadAdd', ZOOM_IN)) distance *= 1 - Math.min(0.9, dt * KEYS.zoom);
+  if (has('Minus', 'NumpadSubtract', ZOOM_OUT)) distance *= 1 + dt * KEYS.zoom;
   return { x, y, azimuth, tilt: clampTilt(tilt), distance: clampDistance(distance) };
 }

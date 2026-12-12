@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { borderBuffers, borderWidth } from './border.js';
-import { cameraPosition, clampTarget, dampingFactor, groundAxes, keyboardStep, targetLimits, type View } from './camera.js';
+import { ZOOM_IN, ZOOM_OUT, cameraPosition, clampTarget, dampingFactor, groundAxes, keyName, keyboardStep, targetLimits, type View } from './camera.js';
 import { ARABLE_PATCH, cropColor, cropColors, patchHash } from './crops.js';
 import { chooseDetail } from './detail.js';
 import { gridOver, metersFromByte, seaMask, signedDistanceBytes } from './sea.js';
@@ -127,6 +127,14 @@ describe('telecamera', () => {
     expect(keyboardStep(base, new Set(['Minus']), 100, limits).distance).toBe(DISTANCE_MAX);
     expect(keyboardStep(base, new Set(['KeyW']), 100, limits).y).toBe(limits.maxY);
     expect(keyboardStep(base, new Set(), 1, limits)).toEqual(base);
+  });
+
+  it('+ e − valgono per carattere, su ogni tastiera (italiana: + sta su BracketRight, − su Slash)', () => {
+    expect(keyName('BracketRight', '+')).toBe(ZOOM_IN);
+    expect(keyName('Slash', '-')).toBe(ZOOM_OUT);
+    expect(keyName('KeyW', 'w')).toBe('KeyW');
+    expect(keyboardStep(base, new Set([ZOOM_IN]), 0.1, limits).distance).toBeLessThan(base.distance);
+    expect(keyboardStep(base, new Set([ZOOM_OUT]), 0.1, limits).distance).toBeGreaterThan(base.distance);
   });
 
   it('lo smorzamento non dipende dalle immagini al secondo', () => {
