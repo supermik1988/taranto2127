@@ -4,7 +4,7 @@
  * dalle coordinate della facciata: niente triangoli in più. Da lontano le facciate diventano pulite.
  */
 import * as THREE from 'three';
-import { FACADE, PART, type Tile, type TileGroup } from './buildings.js';
+import { FACADE, PART, type TileBuilder, type TileGroup } from './buildings.js';
 import { GLSL_COMMON, linear } from './glsl.js';
 import { BUILDING_FILL } from './settings.js';
 
@@ -108,25 +108,30 @@ export interface BuildingLayer {
   group: THREE.Group;
   /**
    * Accende i riquadri entro `range` metri dal punto guardato (x est, y nord) e costruisce quelli che
-   * mancano, dal più vicino, finché restano `budgetMs` millesimi di secondo.
+   * mancano, dal più vicino, finché restano `budgetMs` millesimi di secondo. Fanno ombra solo i
+   * riquadri entro `shadows` metri: da lontano le ombre non si vedono e costano.
    */
-  update(x: number, y: number, range: number, budgetMs: number): void;
+  update(x: number, y: number, range: number, budgetMs: number, shadows?: number): void;
   /** Triangoli costruiti finora e riquadri ancora da costruire. */
   stats(): { triangles: number; pending: number };
   dispose(): void;
 }
 
-export function createBuildings(groups: readonly TileGroup[], build: (g: TileGroup) => Tile, s: FacadeStyle): BuildingLayer {
+export function createBuildings(groups: readonly TileGroup[], builder: (g: TileGroup) => TileBuilder, s: FacadeStyle): BuildingLayer {
   const material = buildingMaterial(s);
   const group = new THREE.Group();
   group.name = 'edifici';
-  const slots = groups.map((g) => ({ g, mesh: null as THREE.Mesh | null, built: false }));
+  const slots = groups.map((g) => ({ g, mesh: null as THREE.Mesh | null, built: false, work: null as TileBuilder | null }));
   let triangles = 0;
-  const make = (slot: (typeof slots)[number]) => {
+  /** Costruisce un pezzo del riquadro; quando è finito, ne fa l'oggetto. Vero se è finito. */
+  const advance = (slot: (typeof slots)[number], deadline: number): boolean => {
+    slot.work ??= builder(slot.g);
+    if (!slot.work.step(deadline, () => performance.now())) return false;
+    const t = slot.work.result();
+    slot.work = null;
     slot.built = true;
-    const t = build(slot.g);
     const b = t.buffers;
-    if (b.positions.length === 0) return;
+    if (b.positions.length === 0) return true;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(b.positions.view(), 3));
     g.setAttribute('normal', new THREE.BufferAttribute(b.normals.view(), 3));
@@ -141,21 +146,25 @@ export function createBuildings(groups: readonly TileGroup[], build: (g: TileGro
     group.add(mesh);
     slot.mesh = mesh;
     triangles += b.positions.length / 9;
+    return true;
   };
   return {
     group,
-    update: (x, y, range, budgetMs) => {
+    update: (x, y, range, budgetMs, shadows = Infinity) => {
       const start = performance.now();
       const missing: { slot: (typeof slots)[number]; d: number }[] = [];
       for (const slot of slots) {
         const d = Math.hypot(slot.g.x - x, slot.g.y - y);
-        if (slot.mesh) slot.mesh.visible = d < range;
+        if (slot.mesh) {
+          slot.mesh.visible = d < range;
+          slot.mesh.castShadow = d < shadows;
+        }
         else if (!slot.built && d < range) missing.push({ slot, d });
       }
       missing.sort((a, b) => a.d - b.d);
       for (const m of missing) {
         if (performance.now() - start > budgetMs) break;
-        make(m.slot);
+        if (!advance(m.slot, start + budgetMs)) break;
       }
     },
     stats: () => ({ triangles, pending: slots.filter((x) => !x.built).length }),

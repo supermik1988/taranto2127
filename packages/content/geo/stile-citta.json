@@ -102,7 +102,7 @@
     "verde": "#7fbf4d"
   },
   "dettaglio": {
-    "pc": { "riquadriFinoA": 9000, "lampioniFinoA": 1500, "cisterneFinoA": 2500 },
-    "telefono": { "riquadriFinoA": 4500, "lampioniFinoA": 800, "cisterneFinoA": 1200 }
+    "pc": { "riquadriFinoA": 9000, "stradeFinoA": 5000, "lampioniFinoA": 1500, "ombreFinoA": 1600 },
+    "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000 }
   }
 }

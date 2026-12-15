@@ -9,7 +9,7 @@ import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 import { createBorder } from './border-mesh.js';
 import { CAMERA_KEYS, cameraPosition, clampTarget, dampingFactor, keyName, keyboardStep, targetLimits, type View } from './camera.js';
 import { createBuildings, type FacadeStyle } from './building-mesh.js';
-import { buildTile, groupBuildings, zoneOf, type CityStyle, type ZoneMap } from './buildings.js';
+import { TileBuilder, groupBuildings, zoneOf, type CityStyle, type ZoneMap } from './buildings.js';
 import { paintRings } from './crops.js';
 import { CITY_STYLE, type CityData } from './data.js';
 import { buildRoads, type RoadStyle } from './roads.js';
@@ -77,8 +77,11 @@ export interface GameSceneApi {
 }
 
 const MAX_TIMES = 600;
-/** Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano. */
-const BUILD_BUDGET_MS = 6;
+/**
+ * Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano: pochi
+ * mentre la telecamera si muove (il movimento resta fluido), di più quando è ferma.
+ */
+const BUILD_BUDGET_MS = { moving: 0.5, still: 4 } as const;
 
 export function createGameScene({ canvas, data, detail }: GameSceneOptions): GameSceneApi {
   const started = performance.now();
@@ -110,7 +113,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       strade: RoadStyle;
       mare: WaterfrontStyle & { lungomare: string[] };
       suolo: { costruitoCitta: string; costruitoIndustria: string; usiGrigi: string[]; usiVerdi: string[]; verde: string };
-      dettaglio: Record<Detail, { riquadriFinoA: number; lampioniFinoA: number; cisterneFinoA: number }>;
+      dettaglio: Record<Detail, { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number }>;
     };
   const usesOf = (names: string[]) => names.flatMap((k) => data.areas.uses[k] ?? []);
   const zones: ZoneMap = { quarters: data.areas.quarters, places: data.areas.places, industrial: data.areas.uses['aree_industriali'] ?? [] };
@@ -135,7 +138,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   // Edifici, strade, banchine e palme.
   const isUrban = (p: Pt) => zoneOf(p, zones, style) !== 'campagna';
   const buildInput = { zones, style, heightAt: surfaceAt, tankColor: style.colori.cisterne };
-  const buildings = createBuildings(groupBuildings(data.buildings, style.riquadro), (g) => buildTile(g, buildInput), style);
+  const buildings = createBuildings(groupBuildings(data.buildings, style.riquadro), (g) => new TileBuilder(g, buildInput), style);
   const streets = createStreets(
     buildRoads({ roads: data.roads, rails: data.rails, style: style.strade, heightAt: surfaceAt, urban: (x, y) => isUrban([x, y]), tile: style.riquadro }),
     buildWaterfront({
@@ -152,6 +155,12 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   // All'avvio, tutti i riquadri vicini al punto di partenza; poi pochi millesimi per immagine.
   buildings.update(START.x, START.y, Math.min(ranges.riquadriFinoA, START.distance * 1.5), Infinity);
   scene.add(ground.group, border.mesh, sky, buildings.group, streets.group);
+  // Suolo, edifici e strade non si muovono: le loro matrici restano quelle di partenza (identità)
+  // e three.js non le ricalcola a ogni immagine.
+  for (const still of [ground.group, border.mesh, buildings.group, streets.group]) {
+    still.updateMatrixWorld(true);
+    still.matrixWorldAutoUpdate = false;
+  }
 
   // Luce: sole caldo del pomeriggio con le ombre, cielo azzurro sopra e terra verde sotto.
   const sun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunIntensity);
@@ -260,6 +269,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const start = last;
   const shadowCamera = sun.shadow.camera;
   const snapped = new THREE.Vector3();
+  const lastCamera = new THREE.Vector3();
   // Assi della mappa delle ombre, perpendicolari alla luce: l'aggancio ai texel si fa lungo questi.
   const lightRight = new THREE.Vector3(0, 1, 0).cross(SUN_DIRECTION).normalize();
   const lightUp = SUN_DIRECTION.clone().cross(lightRight).normalize();
@@ -296,8 +306,10 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     sun.position.copy(snapped).addScaledVector(SUN_DIRECTION, 4000);
     sky.position.copy(camera.position);
     border.update(distance);
-    buildings.update(t.x, -t.z, ranges.riquadriFinoA, BUILD_BUDGET_MS);
-    streets.update(t.x, -t.z, ranges.riquadriFinoA, ranges.lampioniFinoA);
+    const moving = camera.position.distanceToSquared(lastCamera) > 0.01;
+    lastCamera.copy(camera.position);
+    buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? BUILD_BUDGET_MS.moving : BUILD_BUDGET_MS.still, ranges.ombreFinoA);
+    streets.update(t.x, -t.z, ranges.stradeFinoA, ranges.lampioniFinoA);
     renderer.render(scene, camera);
   };
   renderer.setAnimationLoop(frame);

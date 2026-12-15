@@ -572,6 +572,37 @@ export function buildTile(group: TileGroup, input: Omit<BuildInput, 'buildings' 
   return { key: group.key, x: group.x, y: group.y, buffers: out, buildings: group.items.length };
 }
 
+/**
+ * Costruzione di un riquadro a pezzi: ogni chiamata di `step` aggiunge edifici finché non scade il
+ * tempo, così nessuna immagine resta ferma a lungo.
+ */
+export class TileBuilder {
+  private next = 0;
+  private readonly out = newBuffers();
+  private readonly tank: [number, number, number];
+
+  constructor(
+    readonly group: TileGroup,
+    private readonly input: Omit<BuildInput, 'buildings' | 'skip'>,
+  ) {
+    this.tank = linearRgb(input.tankColor);
+  }
+
+  /** Aggiunge edifici fino all'istante `deadline` (performance.now()); vero quando il riquadro è finito. */
+  step(deadline: number, now: () => number): boolean {
+    const items = this.group.items;
+    while (this.next < items.length) {
+      addBuilding(items[this.next++]!, this.out, this.input, this.tank);
+      if ((this.next & 7) === 0 && now() > deadline) break;
+    }
+    return this.next >= items.length;
+  }
+
+  result(): Tile {
+    return { key: this.group.key, x: this.group.x, y: this.group.y, buffers: this.out, buildings: this.group.items.length };
+  }
+}
+
 /** Tutti gli edifici, a riquadri. */
 export function buildTiles(input: BuildInput): Tile[] {
   return groupBuildings(input.buildings, input.style.riquadro, input.skip).map((g) => buildTile(g, input));
