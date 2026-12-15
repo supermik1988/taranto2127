@@ -183,6 +183,8 @@ export interface RoadTile {
   x: number;
   y: number;
   ribbons: RibbonBuffers;
+  /** Marciapiedi a parte: da lontano non si vedono e non si disegnano. */
+  sidewalks: RibbonBuffers;
   lamps: { x: number; y: number; angle: number }[];
 }
 
@@ -198,7 +200,7 @@ export function buildRoads(input: RoadInput): RoadTile[] {
     const key = `${tx}:${ty}`;
     let t = tiles.get(key);
     if (!t) {
-      t = { key, x: (tx + 0.5) * input.tile, y: (ty + 0.5) * input.tile, ribbons: emptyRibbons(), lamps: [] };
+      t = { key, x: (tx + 0.5) * input.tile, y: (ty + 0.5) * input.tile, ribbons: emptyRibbons(), sidewalks: emptyRibbons(), lamps: [] };
       tiles.set(key, t);
     }
     return t;
@@ -221,7 +223,7 @@ export function buildRoads(input: RoadInput): RoadTile[] {
     for (const sign of [1, -1]) {
       const a = (w / 2) * sign;
       const b = (w / 2 + s.marciapiede) * sign;
-      addRibbon(t.ribbons, line, heightAt, {
+      addRibbon(t.sidewalks, line, heightAt, {
         from: Math.min(a, b),
         to: Math.max(a, b),
         lift: lift + s.cordolo,

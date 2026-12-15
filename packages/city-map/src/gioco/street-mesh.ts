@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GLSL_COMMON, linear } from './glsl.js';
-import type { RoadTile } from './roads.js';
+import type { RibbonBuffers, RoadTile } from './roads.js';
 import { BUILDING_FILL } from './settings.js';
 import type { Waterfront } from './waterfront.js';
 
@@ -69,7 +69,7 @@ function lampGeometry(height: number): THREE.BufferGeometry {
 export interface StreetLayer {
   group: THREE.Group;
   triangles: number;
-  /** Accende i riquadri di strade entro `roads` metri e i lampioni entro `lamps` metri. */
+  /** Accende i riquadri di strade entro `roads` metri, marciapiedi e lampioni entro `lamps` metri. */
   update(x: number, y: number, roads: number, lamps: number): void;
   dispose(): void;
 }
@@ -81,29 +81,32 @@ export function createStreets(tiles: readonly RoadTile[], water: Waterfront, s: 
   const lampMaterial = new THREE.MeshLambertMaterial({ color: s.strade.lampione });
   const lamp = lampGeometry(s.strade.lampioneAlto);
   const disposables: { dispose(): void }[] = [material, lampMaterial, lamp];
-  const items: { road: THREE.Mesh | null; lamps: THREE.InstancedMesh | null; x: number; y: number }[] = [];
+  const items: { road: THREE.Mesh | null; walks: THREE.Mesh | null; lamps: THREE.InstancedMesh | null; x: number; y: number }[] = [];
+  const ribbonMesh = (r: RibbonBuffers, name: string): THREE.Mesh | null => {
+    if (r.indices.length === 0) return null;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(r.positions, 3));
+    g.setAttribute('strip', new THREE.Float32BufferAttribute(r.strip, 4));
+    g.setAttribute('kind', new THREE.Float32BufferAttribute(r.kind, 4));
+    g.setIndex(r.indices);
+    g.computeVertexNormals();
+    g.computeBoundingSphere();
+    const mesh = new THREE.Mesh(g, material);
+    mesh.name = name;
+    mesh.receiveShadow = true;
+    mesh.renderOrder = 1;
+    group.add(mesh);
+    disposables.push(g);
+    triangles += r.indices.length / 3;
+    return mesh;
+  };
   let triangles = 0;
   const m4 = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const up = new THREE.Vector3(0, 1, 0);
   for (const t of tiles) {
-    let road: THREE.Mesh | null = null;
-    if (t.ribbons.indices.length > 0) {
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(t.ribbons.positions, 3));
-      g.setAttribute('strip', new THREE.Float32BufferAttribute(t.ribbons.strip, 4));
-      g.setAttribute('kind', new THREE.Float32BufferAttribute(t.ribbons.kind, 4));
-      g.setIndex(t.ribbons.indices);
-      g.computeVertexNormals();
-      g.computeBoundingSphere();
-      road = new THREE.Mesh(g, material);
-      road.name = `strade-${t.key}`;
-      road.receiveShadow = true;
-      road.renderOrder = 1;
-      group.add(road);
-      disposables.push(g);
-      triangles += t.ribbons.indices.length / 3;
-    }
+    const road = ribbonMesh(t.ribbons, `strade-${t.key}`);
+    const walks = ribbonMesh(t.sidewalks, `marciapiedi-${t.key}`);
     let lamps: THREE.InstancedMesh | null = null;
     if (t.lamps.length > 0) {
       lamps = new THREE.InstancedMesh(lamp, lampMaterial, t.lamps.length);
@@ -118,7 +121,7 @@ export function createStreets(tiles: readonly RoadTile[], water: Waterfront, s: 
       group.add(lamps);
       triangles += (lamp.index ? lamp.index.count / 3 : 0) * t.lamps.length;
     }
-    items.push({ road, lamps, x: t.x, y: t.y });
+    items.push({ road, walks, lamps, x: t.x, y: t.y });
   }
 
   // Banchine, muri e balaustre: un solo oggetto.
@@ -187,6 +190,7 @@ diffuseColor.rgb = col;`,
         const d = Math.hypot(it.x - x, it.y - y);
         if (it.road) it.road.visible = d < roads;
         if (it.lamps) it.lamps.visible = d < lamps;
+        if (it.walks) it.walks.visible = d < lamps;
       }
     },
     dispose: () => {

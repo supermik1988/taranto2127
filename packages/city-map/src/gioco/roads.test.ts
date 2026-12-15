@@ -104,12 +104,16 @@ describe('strade', () => {
     });
     const town = tiles.find((t) => t.key === '0:0')!;
     const country = tiles.find((t) => t.key === '2:0')!;
-    const kinds = (t: typeof town) => new Set(t.ribbons.kind.filter((_, i) => i % 4 === 0));
+    const kinds = (t: typeof town) => new Set([...t.ribbons.kind, ...t.sidewalks.kind].filter((_, i) => i % 4 === 0));
     expect(kinds(town)).toEqual(new Set([STRIP.asphalt, STRIP.sidewalk, STRIP.rail]));
+    expect(new Set(town.sidewalks.kind.filter((_, i) => i % 4 === 0))).toEqual(new Set([STRIP.sidewalk]));
     expect(kinds(country)).toEqual(new Set([STRIP.asphalt]));
     expect(town.lamps.length).toBe(9);
     expect(country.lamps.length).toBe(0);
-    for (const t of tiles) expect(upsideDown(t.ribbons.positions, t.ribbons.indices)).toBe(0);
+    for (const t of tiles) {
+      expect(upsideDown(t.ribbons.positions, t.ribbons.indices)).toBe(0);
+      expect(upsideDown(t.sidewalks.positions, t.sidewalks.indices)).toBe(0);
+    }
   });
 });
 

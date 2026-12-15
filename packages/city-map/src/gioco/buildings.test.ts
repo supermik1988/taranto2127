@@ -3,7 +3,8 @@ import style from '../../../content/geo/stile-citta.json';
 import { FACADE, PART, buildTiles, convexHull, lookOf, orientedBox, signedArea, synthesizedCourt, zoneOf, type BuildingData, type CityStyle, type ZoneMap } from './buildings.js';
 import type { Pt } from './sea.js';
 
-const s = style as unknown as CityStyle;
+// Riquadri da 1 km nelle prove: i conti restano semplici qualunque sia il valore nei dati.
+const s = { ...(style as unknown as CityStyle), riquadro: 1000 };
 const square = (x: number, y: number, side: number): Pt[] => [
   [x, y],
   [x + side, y],

@@ -2,7 +2,7 @@
   "fonte": "Regole di stile della città nuova (C4c): CATALOGO.md della prova di stile approvata da Michele (D43, 11 dicembre 2026), scritto guardando le sue foto di Taranto; colori dello stile «gioco» della stessa prova. Piani per zona e misure sono stime dichiarate, non dati: valgono solo dove l'altezza non viene dal censimento o da OpenStreetMap.",
   "licenza": "come i contenuti (CC BY-SA 4.0)",
   "stima": true,
-  "riquadro": 1000,
+  "riquadro": 2000,
   "piano": 3.2,
   "pianoOttocento": 4,
   "parapetto": 0.9,
@@ -102,7 +102,7 @@
     "verde": "#7fbf4d"
   },
   "dettaglio": {
-    "pc": { "riquadriFinoA": 9000, "stradeFinoA": 5000, "lampioniFinoA": 1500, "ombreFinoA": 1600 },
+    "pc": { "riquadriFinoA": 6000, "stradeFinoA": 3500, "lampioniFinoA": 1500, "ombreFinoA": 1600 },
     "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000 }
   }
 }

@@ -161,6 +161,7 @@ export function createBuildings(groups: readonly TileGroup[], builder: (g: TileG
         }
         else if (!slot.built && d < range) missing.push({ slot, d });
       }
+      if (budgetMs <= 0) return;
       missing.sort((a, b) => a.d - b.d);
       for (const m of missing) {
         if (performance.now() - start > budgetMs) break;

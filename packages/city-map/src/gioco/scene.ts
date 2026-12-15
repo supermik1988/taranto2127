@@ -78,10 +78,11 @@ export interface GameSceneApi {
 
 const MAX_TIMES = 600;
 /**
- * Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano: pochi
- * mentre la telecamera si muove (il movimento resta fluido), di più quando è ferma.
+ * Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano: niente
+ * mentre la telecamera si muove (caricare un riquadro finito nella scheda grafica fa uno scatto),
+ * di più quando è ferma.
  */
-const BUILD_BUDGET_MS = { moving: 0.5, still: 4 } as const;
+const BUILD_BUDGET_MS = { moving: 0, still: 4 } as const;
 
 export function createGameScene({ canvas, data, detail }: GameSceneOptions): GameSceneApi {
   const started = performance.now();
@@ -308,7 +309,9 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     border.update(distance);
     const moving = camera.position.distanceToSquared(lastCamera) > 0.01;
     lastCamera.copy(camera.position);
-    buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? BUILD_BUDGET_MS.moving : BUILD_BUDGET_MS.still, ranges.ombreFinoA);
+    // Le ombre degli edifici solo con la telecamera vicina: da lontano non si vedono e costano.
+    const shadowRange = distance < ranges.ombreFinoA ? ranges.ombreFinoA : 0;
+    buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? BUILD_BUDGET_MS.moving : BUILD_BUDGET_MS.still, shadowRange);
     streets.update(t.x, -t.z, ranges.stradeFinoA, ranges.lampioniFinoA);
     renderer.render(scene, camera);
   };
