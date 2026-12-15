@@ -54,7 +54,12 @@ try {
     // Si fotografa la città costruita tutta: i riquadri di edifici si fanno a telecamera ferma.
     await page.waitForTimeout(300);
     await page
-      .waitForFunction(() => (window as unknown as { taranto2127Gioco: { info(): { buildingTiles: { pending: number } } } }).taranto2127Gioco.info().buildingTiles.pending === 0, undefined, { timeout: 60_000 })
+      .waitForFunction(
+        () => {
+          const i = (window as unknown as { taranto2127Gioco: { info(): { buildingTiles: { pending: number }; treeTiles: { pending: number } } } }).taranto2127Gioco.info();
+          return i.buildingTiles.pending === 0 && i.treeTiles.pending === 0;
+        },
+        undefined, { timeout: 60_000 })
       .catch(() => errors.push(`${t.name}: edifici non finiti di costruire`));
     await page.waitForTimeout(400);
     await page.screenshot({ path: `${out}/${t.name}` });

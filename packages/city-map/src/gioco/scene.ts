@@ -15,6 +15,8 @@ import { CITY_STYLE, type CityData } from './data.js';
 import { buildRoads, type RoadStyle } from './roads.js';
 import type { Pt } from './sea.js';
 import { createStreets, type StreetColors } from './street-mesh.js';
+import { createTrees, type TreeLook } from './tree-mesh.js';
+import { TreePlanner, type TreeStyle } from './trees.js';
 import { buildWaterfront, type WaterfrontStyle } from './waterfront.js';
 import { DETAILS, type Detail } from './detail.js';
 import { createGround } from './ground.js';
@@ -103,13 +105,18 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   // Regole di stile della città (C4c): zone, suolo di città, edifici, strade, lungomare.
   const style = CITY_STYLE as unknown as CityStyle &
     FacadeStyle &
-    StreetColors & {
+    StreetColors &
+    TreeLook & {
+      alberi: TreeStyle;
       colori: { cisterne: string };
       strade: RoadStyle;
       mare: WaterfrontStyle & { lungomare: string[] };
       suolo: { costruitoCitta: string; costruitoIndustria: string; usiGrigi: string[]; usiVerdi: string[]; verde: string };
       costruzione: { ferma: number; inMovimento: number; liberaOltre: number };
-      dettaglio: Record<Detail, { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number }>;
+      dettaglio: Record<
+        Detail,
+        { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number; alberiPieni: number; alberiFinoA: number; alberiOmbre: number }
+      >;
     };
   const usesOf = (names: string[]) => names.flatMap((k) => data.areas.uses[k] ?? []);
   const zones: ZoneMap = { quarters: data.areas.quarters, places: data.areas.places, industrial: data.areas.uses['aree_industriali'] ?? [] };
@@ -147,10 +154,26 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     style,
     surfaceAt,
   );
+  // Alberi (C4d): uliveti, boschi, parchi, viali e cortili, costruiti a passi come gli edifici.
+  const trees = createTrees(
+    new TreePlanner({
+      crops: data.crops,
+      parks: usesOf(['parchi']),
+      roads: data.roads,
+      buildings: data.buildings,
+      style: style.alberi,
+      roadStyle: style.strade,
+      urban: (x, y) => isUrban([x, y]),
+      tile: style.alberi.riquadro,
+    }),
+    style,
+    surfaceAt,
+  );
   const ranges = style.dettaglio[detail];
+  const treeRanges = { pieni: ranges.alberiPieni, finoA: ranges.alberiFinoA, ombre: ranges.alberiOmbre };
   // All'avvio, tutti i riquadri vicini al punto di partenza; poi pochi millesimi per immagine.
   buildings.update(START.x, START.y, Math.min(ranges.riquadriFinoA, START.distance * 1.5), Infinity);
-  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group);
+  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group, trees.group);
   // Suolo, edifici e strade non si muovono: le loro matrici restano quelle di partenza (identità)
   // e three.js non le ricalcola a ogni immagine.
   for (const still of [ground.group, border.mesh, buildings.group, streets.group]) {
@@ -309,6 +332,11 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     const work = style.costruzione;
     buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? work.inMovimento : work.ferma, shadowRange, work.liberaOltre);
     streets.update(t.x, -t.z, ranges.stradeFinoA, ranges.lampioniFinoA);
+    // Gli alberi solo con il tempo che gli edifici lasciano: prima le case.
+    const treeBudget = moving || buildings.stats().pending > 0 ? 0 : work.ferma;
+    const camX = camera.position.x;
+    const camY = -camera.position.z;
+    trees.update(camX, camY, camera.position.y - surfaceAt(camX, camY), treeRanges, treeBudget, work.liberaOltre);
     renderer.render(scene, camera);
   };
   renderer.setAnimationLoop(frame);
@@ -332,6 +360,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
         play: data.play,
         buildMs,
         buildingTiles: buildings.stats(),
+        treeTiles: trees.stats(),
       };
     },
     times: () => [...times],
@@ -379,6 +408,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       ground.dispose();
       buildings.dispose();
       streets.dispose();
+      trees.dispose();
       border.dispose();
       sky.geometry.dispose();
       (sky.material as THREE.Material).dispose();

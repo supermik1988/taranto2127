@@ -641,6 +641,7 @@ interface NewInfo {
   detail: string;
   triangles: number;
   buildingTiles: { triangles: number; pending: number };
+  treeTiles: { pending: number; trees: number };
 }
 /** Le stesse inquadrature a ogni verifica, per confrontare le schermate da una parte all'altra di C4. */
 const NEW_VIEWS: Record<string, NewView> = {
@@ -665,13 +666,14 @@ async function openNewMap(page: Page, url: string, detail?: string): Promise<(fn
 }
 
 /**
- * Aspetta che la città sia costruita tutta attorno al punto guardato: i riquadri di edifici si
+ * Aspetta che la città sia costruita tutta attorno al punto guardato: i riquadri di edifici e alberi si
  * costruiscono a telecamera ferma, pochi millesimi per immagine. Vero se ci riesce in `ms`.
  */
 async function settled(call: (fn: string, ...args: unknown[]) => Promise<unknown>, ms = 60_000): Promise<boolean> {
   const end = Date.now() + ms;
   while (Date.now() < end) {
-    if (((await call('info')) as NewInfo).buildingTiles.pending === 0) return true;
+    const i = (await call('info')) as NewInfo;
+    if (i.buildingTiles.pending === 0 && i.treeTiles.pending === 0) return true;
     await new Promise((r) => setTimeout(r, 250));
   }
   return false;
@@ -793,7 +795,7 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
     await page.waitForTimeout(500);
     await page.screenshot({ path: `${shots}citta-gioco-${name}-1280.png` });
   }
-  check('città nuova, PC: a telecamera ferma gli edifici attorno a ogni inquadratura si costruiscono entro un minuto', unfinished.length === 0, unfinished.join(', '));
+  check('città nuova, PC: a telecamera ferma edifici e alberi attorno a ogni inquadratura si costruiscono entro un minuto', unfinished.length === 0, unfinished.join(', '));
   await page.waitForTimeout(9500); // oltre i 10 secondi della sentinella d'avvio
   const sentinel = await page.locator('#sentinella').count();
   check('città nuova, PC: nessun errore in console e nessuna sentinella d’avvio', errors.length === 0 && sentinel === 0, [...errors, sentinel > 0 ? 'sentinella' : ''].filter((e) => e !== '').join(' | '));
@@ -820,7 +822,7 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   check('città nuova, telefono: un dito sposta, due dita che si allargano avvicinano', Math.hypot(t1.x - t0.x, t1.y - t0.y) > 30 && t2.distance < t1.distance * 0.95, `spostamento ${Math.round(Math.hypot(t1.x - t0.x, t1.y - t0.y))} m, distanza ${Math.round(t1.distance)}→${Math.round(t2.distance)}`);
   await tcall('look', NEW_VIEWS['partenza']);
   await tel.waitForTimeout(300);
-  check('città nuova, telefono: a telecamera ferma gli edifici attorno alla partenza si costruiscono entro un minuto', await settled(tcall));
+  check('città nuova, telefono: a telecamera ferma edifici e alberi attorno alla partenza si costruiscono entro un minuto', await settled(tcall));
   await tel.waitForTimeout(500);
   await tel.screenshot({ path: `${shots}citta-gioco-partenza-640.png` });
   await tel.setViewportSize({ width: 300, height: 640 });
@@ -871,7 +873,7 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     return (await call('info')) as NewInfo;
   };
-  const said = (i: NewInfo) => `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici`;
+  const said = (i: NewInfo) => `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici, ${Math.round(i.treeTiles.trees / 1000)} mila alberi costruiti`;
   const i = await measure(1);
   // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
   check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', ready && i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `${ready ? '' : 'città non finita di costruire; '}${said(i)}`);
