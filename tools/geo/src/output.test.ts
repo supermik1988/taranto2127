@@ -20,7 +20,7 @@ const zona = json('zona.json') as { mappe: { minX: number; minY: number; maxX: n
 describe('i file della città', () => {
   it('ci sono tutti, e solo questi', () => {
     expect(names).toEqual([
-      'colture.json', 'colture.png', 'costa.json', 'edifici.json', 'mare.json', 'simboli.json',
+      'aree.json', 'colture.json', 'colture.png', 'costa.json', 'edifici.json', 'mare.json', 'simboli.json',
       'strade.json', 'terreno.json', 'terreno.png', 'zona.json',
     ]);
   });
@@ -34,6 +34,23 @@ describe('i file della città', () => {
       expect(d.proiezione.lat0, n).toBe(40.495);
       expect(d.proiezione.lon0, n).toBe(17.206);
     }
+  });
+
+  it('aree: i quartieri di città ci sono, gli usi sono anelli antiorari dentro le mappe', () => {
+    const a = json('aree.json');
+    const names = a.luoghi.map((l: { nome: string }) => l.nome);
+    for (const n of ['Tamburi', 'Borgo Umbertino', 'Isola del Borgo Antico', 'Quartiere Paolo VI', 'Tre Carrare', 'Talsano']) expect(names).toContain(n);
+    let bad = 0;
+    for (const rings of Object.values(a.usi) as [number, number][][][]) {
+      for (const r of rings) {
+        let s = 0;
+        for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j]![0] + r[i]![0]) * (r[i]![1] - r[j]![1]);
+        if (s <= 0 || r.some(([x, y]) => !Number.isInteger(x) || !Number.isInteger(y))) bad++;
+      }
+    }
+    expect(bad).toBe(0);
+    expect(a.usi.aree_industriali.length).toBeGreaterThan(5);
+    expect(Object.keys(a.quartieri).sort()).toEqual(['borgo', 'citta-vecchia', 'tamburi']);
   });
 
   it('pesano in tutto meno di 8 MB compressi', () => {

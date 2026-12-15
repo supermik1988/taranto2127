@@ -1,0 +1,196 @@
+/**
+ * Strade, lampioni, banchine e palme in three.js (C4c). Le strade sono un oggetto per riquadro con
+ * un materiale leggero: mezzeria, strisce pedonali, lastre dei marciapiedi e traversine dei binari
+ * le disegna lo shader. Lampioni e palme sono istanze: pochi disegni anche se sono migliaia.
+ */
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { GLSL_COMMON, linear } from './glsl.js';
+import type { RoadTile } from './roads.js';
+import { BUILDING_FILL } from './settings.js';
+import type { Waterfront } from './waterfront.js';
+
+export interface StreetColors {
+  strade: { asfalto: string; marciapiedi: string; strisce: string; lampione: string; lampioneAlto: number; binari: string };
+  mare: { banchina: { colore: string; muro: string }; balaustra: { colore: string; colonnineOgni: number }; palme: { chioma: string; tronco: string } };
+  facciate: { sfumaDa: number; sfumaA: number };
+}
+
+const f = (v: number) => v.toFixed(4);
+const fill = `#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * ${linear(BUILDING_FILL.color)} * ${BUILDING_FILL.intensity.toFixed(3)};`;
+
+function roadMaterial(s: StreetColors): THREE.MeshLambertMaterial {
+  const m = new THREE.MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  m.customProgramCacheKey = () => 'gioco-strade';
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 strip;\nattribute vec4 kind;\nvarying vec4 vStrip;\nvarying vec4 vKind;\nvarying vec3 vWorldS;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvStrip = strip;\nvKind = kind;')
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWorldS = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying vec4 vStrip;\nvarying vec4 vKind;\nvarying vec3 vWorldS;\n${GLSL_COMMON}`)
+      .replace(
+        '#include <color_fragment>',
+        /* glsl */ `#include <color_fragment>
+float k = vKind.x, cls = vKind.y;
+float along = vStrip.x, across = vStrip.y, width = vStrip.z, left = vStrip.w;
+float detail = 1.0 - smoothstep(${f(s.facciate.sfumaDa)}, ${f(s.facciate.sfumaA)}, length(vViewPosition));
+vec3 col;
+if (k < 0.5) {
+  col = ${linear(s.strade.asfalto)} * (0.95 + 0.08 * noise(vWorldS.xz * 0.5));
+  float centre = step(abs(across - 0.5) * width, 0.12) * step(cls, 2.5) * step(0.5, fract(along / 6.0));
+  float ends = max(step(2.0, along) * step(along, 5.0) * vKind.z, step(2.0, left) * step(left, 5.0) * vKind.w);
+  float zebra = ends * step(1.5, cls) * step(cls, 4.5) * step(0.5, fract(across * width / 1.0));
+  col = mix(col, ${linear(s.strade.strisce)}, max(centre, zebra) * detail);
+} else if (k < 1.5) {
+  col = ${linear(s.strade.marciapiedi)} * (0.95 + 0.08 * step(0.5, fract(along / 1.5)) * detail);
+} else {
+  col = ${linear(s.strade.binari)};
+  col = mix(col, col * 0.7, step(0.55, fract(along / 0.7)) * detail);
+  col = mix(col, vec3(0.55), step(abs(abs(across - 0.5) - 0.22), 0.03) * detail);
+}
+diffuseColor.rgb = col;`,
+      )
+      .replace('#include <emissivemap_fragment>', fill);
+  };
+  return m;
+}
+
+/** Il lampione: palo, braccio e lanterna, in piedi sull'origine, braccio verso +x. */
+function lampGeometry(height: number): THREE.BufferGeometry {
+  const pole = new THREE.BoxGeometry(0.16, height, 0.16).translate(0, height / 2, 0);
+  const arm = new THREE.BoxGeometry(1.2, 0.1, 0.1).translate(0.6, height - 0.1, 0);
+  const head = new THREE.BoxGeometry(0.5, 0.18, 0.3).translate(1.15, height - 0.25, 0);
+  const g = mergeGeometries([pole, arm, head])!;
+  for (const x of [pole, arm, head]) x.dispose();
+  return g;
+}
+
+export interface StreetLayer {
+  group: THREE.Group;
+  triangles: number;
+  /** Accende i riquadri di strade entro `roads` metri e i lampioni entro `lamps` metri. */
+  update(x: number, y: number, roads: number, lamps: number): void;
+  dispose(): void;
+}
+
+export function createStreets(tiles: readonly RoadTile[], water: Waterfront, s: StreetColors, heightAt: (x: number, y: number) => number): StreetLayer {
+  const group = new THREE.Group();
+  group.name = 'strade';
+  const material = roadMaterial(s);
+  const lampMaterial = new THREE.MeshLambertMaterial({ color: s.strade.lampione });
+  const lamp = lampGeometry(s.strade.lampioneAlto);
+  const disposables: { dispose(): void }[] = [material, lampMaterial, lamp];
+  const items: { road: THREE.Mesh | null; lamps: THREE.InstancedMesh | null; x: number; y: number }[] = [];
+  let triangles = 0;
+  const m4 = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const up = new THREE.Vector3(0, 1, 0);
+  for (const t of tiles) {
+    let road: THREE.Mesh | null = null;
+    if (t.ribbons.indices.length > 0) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(t.ribbons.positions, 3));
+      g.setAttribute('strip', new THREE.Float32BufferAttribute(t.ribbons.strip, 4));
+      g.setAttribute('kind', new THREE.Float32BufferAttribute(t.ribbons.kind, 4));
+      g.setIndex(t.ribbons.indices);
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+      road = new THREE.Mesh(g, material);
+      road.name = `strade-${t.key}`;
+      road.receiveShadow = true;
+      road.renderOrder = 1;
+      group.add(road);
+      disposables.push(g);
+      triangles += t.ribbons.indices.length / 3;
+    }
+    let lamps: THREE.InstancedMesh | null = null;
+    if (t.lamps.length > 0) {
+      lamps = new THREE.InstancedMesh(lamp, lampMaterial, t.lamps.length);
+      t.lamps.forEach((l, i) => {
+        q.setFromAxisAngle(up, l.angle);
+        m4.compose(new THREE.Vector3(l.x, heightAt(l.x, l.y), -l.y), q, new THREE.Vector3(1, 1, 1));
+        lamps!.setMatrixAt(i, m4);
+      });
+      lamps.computeBoundingSphere();
+      lamps.castShadow = true;
+      lamps.name = `lampioni-${t.key}`;
+      group.add(lamps);
+      triangles += (lamp.index ? lamp.index.count / 3 : 0) * t.lamps.length;
+    }
+    items.push({ road, lamps, x: t.x, y: t.y });
+  }
+
+  // Banchine, muri e balaustre: un solo oggetto.
+  if (water.quay.positions.length > 0) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(water.quay.positions, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(water.quay.normals, 3));
+    g.setAttribute('quay', new THREE.Float32BufferAttribute(water.quay.kind, 2));
+    g.computeBoundingSphere();
+    const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    m.customProgramCacheKey = () => 'gioco-banchine';
+    m.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute vec2 quay;\nvarying vec2 vQuay;\nvarying vec3 vWorldQ;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvQuay = quay;')
+        .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWorldQ = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vQuay;\nvarying vec3 vWorldQ;')
+        .replace(
+          '#include <color_fragment>',
+          /* glsl */ `#include <color_fragment>
+vec3 col = vQuay.x < 0.5 ? ${linear(s.mare.banchina.muro)} * (0.9 + 0.1 * step(0.5, fract(vWorldQ.y / 0.6))) :
+           vQuay.x < 1.5 ? ${linear(s.mare.banchina.colore)} * (0.94 + 0.08 * step(0.5, fract((vWorldQ.x + vWorldQ.z) / 1.8))) :
+           ${linear(s.mare.balaustra.colore)} * (0.86 + 0.14 * step(0.35, fract(length(vWorldQ.xz) / ${f(s.mare.balaustra.colonnineOgni)})));
+diffuseColor.rgb = col;`,
+        )
+        .replace('#include <emissivemap_fragment>', fill);
+    };
+    const mesh = new THREE.Mesh(g, m);
+    mesh.name = 'banchine';
+    mesh.receiveShadow = true;
+    mesh.castShadow = true;
+    group.add(mesh);
+    disposables.push(g, m);
+    triangles += water.quay.positions.length / 9;
+  }
+
+  // Palme: tronco e chioma come istanze.
+  if (water.palms.length > 0) {
+    const trunk = new THREE.CylinderGeometry(0.18, 0.28, 1, 6).translate(0, 0.5, 0);
+    const crown = new THREE.IcosahedronGeometry(1, 0).scale(2.4, 1.1, 2.4);
+    const trunkMat = new THREE.MeshLambertMaterial({ color: s.mare.palme.tronco });
+    const crownMat = new THREE.MeshLambertMaterial({ color: s.mare.palme.chioma, flatShading: true });
+    const trunks = new THREE.InstancedMesh(trunk, trunkMat, water.palms.length);
+    const crowns = new THREE.InstancedMesh(crown, crownMat, water.palms.length);
+    water.palms.forEach((p, i) => {
+      trunks.setMatrixAt(i, m4.compose(new THREE.Vector3(p.x, p.h, -p.y), q.identity(), new THREE.Vector3(1, p.tall, 1)));
+      crowns.setMatrixAt(i, m4.compose(new THREE.Vector3(p.x, p.h + p.tall, -p.y), q.setFromAxisAngle(up, p.x * 0.7), new THREE.Vector3(1, 1, 1)));
+    });
+    for (const x of [trunks, crowns]) {
+      x.computeBoundingSphere();
+      x.castShadow = true;
+      group.add(x);
+    }
+    trunks.name = 'palme-tronchi';
+    crowns.name = 'palme-chiome';
+    disposables.push(trunk, crown, trunkMat, crownMat);
+    triangles += water.palms.length * ((trunk.index?.count ?? 0) / 3 + (crown.index?.count ?? crown.attributes['position']!.count) / 3);
+  }
+
+  return {
+    group,
+    triangles,
+    update: (x, y, roads, lamps) => {
+      for (const it of items) {
+        const d = Math.hypot(it.x - x, it.y - y);
+        if (it.road) it.road.visible = d < roads;
+        if (it.lamps) it.lamps.visible = d < lamps;
+      }
+    },
+    dispose: () => {
+      for (const d of disposables) d.dispose();
+    },
+  };
+}

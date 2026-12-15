@@ -8,7 +8,14 @@ import * as THREE from 'three';
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 import { createBorder } from './border-mesh.js';
 import { CAMERA_KEYS, cameraPosition, clampTarget, dampingFactor, keyName, keyboardStep, targetLimits, type View } from './camera.js';
-import type { CityData } from './data.js';
+import { createBuildings, type FacadeStyle } from './building-mesh.js';
+import { buildTile, groupBuildings, zoneOf, type CityStyle, type ZoneMap } from './buildings.js';
+import { paintRings } from './crops.js';
+import { CITY_STYLE, type CityData } from './data.js';
+import { buildRoads, type RoadStyle } from './roads.js';
+import type { Pt } from './sea.js';
+import { createStreets, type StreetColors } from './street-mesh.js';
+import { buildWaterfront, type WaterfrontStyle } from './waterfront.js';
 import { DETAILS, type Detail } from './detail.js';
 import { createGround } from './ground.js';
 import { gridOver, seaMask, signedDistanceBytes } from './sea.js';
@@ -70,6 +77,8 @@ export interface GameSceneApi {
 }
 
 const MAX_TIMES = 600;
+/** Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano. */
+const BUILD_BUDGET_MS = 6;
 
 export function createGameScene({ canvas, data, detail }: GameSceneOptions): GameSceneApi {
   const started = performance.now();
@@ -93,7 +102,23 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const mesh = TerrainMesh.forArea(data.heights, data.maps, data.play);
   const nearGrid = gridOver(data.maps, SEA_CELL);
   const farGrid = gridOver(mesh.box, SEA_CELL_FAR);
+  // Regole di stile della città (C4c): zone, suolo di città, edifici, strade, lungomare.
+  const style = CITY_STYLE as unknown as CityStyle &
+    FacadeStyle &
+    StreetColors & {
+      colori: { cisterne: string };
+      strade: RoadStyle;
+      mare: WaterfrontStyle & { lungomare: string[] };
+      suolo: { costruitoCitta: string; costruitoIndustria: string; usiGrigi: string[]; usiVerdi: string[]; verde: string };
+      dettaglio: Record<Detail, { riquadriFinoA: number; lampioniFinoA: number; cisterneFinoA: number }>;
+    };
+  const usesOf = (names: string[]) => names.flatMap((k) => data.areas.uses[k] ?? []);
+  const zones: ZoneMap = { quarters: data.areas.quarters, places: data.areas.places, industrial: data.areas.uses['aree_industriali'] ?? [] };
+  const urbanUses = new Uint8Array(data.crops.codes.length);
+  paintRings(urbanUses, data.crops.grid, usesOf(style.suolo.usiGrigi), 1);
+  paintRings(urbanUses, data.crops.grid, usesOf(style.suolo.usiVerdi), 2);
   const ground = createGround({
+    urban: { uses: urbanUses, built: style.suolo.costruitoCitta, grey: style.suolo.costruitoIndustria, green: style.suolo.verde },
     mesh,
     play: data.play,
     crops: data.crops,
@@ -107,7 +132,26 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const surfaceAt = (x: number, y: number) => Math.max(0, heightAt(x, y));
   const border = createBorder(data.play, heightAt);
   const sky = createSky();
-  scene.add(ground.group, border.mesh, sky);
+  // Edifici, strade, banchine e palme.
+  const isUrban = (p: Pt) => zoneOf(p, zones, style) !== 'campagna';
+  const buildInput = { zones, style, heightAt: surfaceAt, tankColor: style.colori.cisterne };
+  const buildings = createBuildings(groupBuildings(data.buildings, style.riquadro), (g) => buildTile(g, buildInput), style);
+  const streets = createStreets(
+    buildRoads({ roads: data.roads, rails: data.rails, style: style.strade, heightAt: surfaceAt, urban: (x, y) => isUrban([x, y]), tile: style.riquadro }),
+    buildWaterfront({
+      rings: data.sea.flat(),
+      style: style.mare,
+      heightAt: surfaceAt,
+      urban: isUrban,
+      promenade: (p) => style.mare.lungomare.includes(zoneOf(p, zones, style)),
+    }),
+    style,
+    surfaceAt,
+  );
+  const ranges = style.dettaglio[detail];
+  // All'avvio, tutti i riquadri vicini al punto di partenza; poi pochi millesimi per immagine.
+  buildings.update(START.x, START.y, Math.min(ranges.riquadriFinoA, START.distance * 1.5), Infinity);
+  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group);
 
   // Luce: sole caldo del pomeriggio con le ombre, cielo azzurro sopra e terra verde sotto.
   const sun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunIntensity);
@@ -252,6 +296,8 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     sun.position.copy(snapped).addScaledVector(SUN_DIRECTION, 4000);
     sky.position.copy(camera.position);
     border.update(distance);
+    buildings.update(t.x, -t.z, ranges.riquadriFinoA, BUILD_BUDGET_MS);
+    streets.update(t.x, -t.z, ranges.riquadriFinoA, ranges.lampioniFinoA);
     renderer.render(scene, camera);
   };
   renderer.setAnimationLoop(frame);
@@ -274,6 +320,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
         limits,
         play: data.play,
         buildMs,
+        buildingTiles: buildings.stats(),
       };
     },
     times: () => [...times],
@@ -319,6 +366,8 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       controls.removeEventListener('start', endFree);
       controls.dispose();
       ground.dispose();
+      buildings.dispose();
+      streets.dispose();
       border.dispose();
       sky.geometry.dispose();
       (sky.material as THREE.Material).dispose();

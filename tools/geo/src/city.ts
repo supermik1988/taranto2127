@@ -4,6 +4,7 @@
  * Stessi dati in ingresso danno gli stessi file: niente caso, niente date, ordine fisso.
  */
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { areaCentroid, inside, orient, piecesInside, roundLine, roundRing, signedArea, vertexMean, type Rect } from './geometry.js';
 import { decodePng, encodePng } from './png.js';
@@ -62,6 +63,15 @@ const LANDMARKS: Landmark[] = [
     fonte: 'Posizione stimata dall\'architetto sulla mappa di OpenStreetMap (© OpenStreetMap contributors), circa ±20 m: il monumento non è tra gli oggetti estratti dall\'analista',
   },
 ];
+/** Usi del suolo che servono allo stile degli edifici e del suolo (C4c), e la superficie minima in m². */
+const LAND_USES = ['aree_industriali', 'aree_militari', 'aree_ferroviarie', 'aree_commerciali', 'aree_residenziali', 'parchi', 'cimiteri', 'sport', 'parcheggi', 'spiagge'];
+const MIN_LAND_USE_AREA = 400;
+/** Il plastico del gioco attuale: se ne copiano i quartieri. */
+const PLASTICO = fileURLToPath(new URL('../../../packages/content/geo/plastico.json', import.meta.url));
+/** I centri abitati si tengono anche poco fuori dalla zona delle mappe: decidono lo stile vicino al bordo. */
+const PLACE_MARGIN = 3000;
+const GROW = (r: typeof MAP_AREA, d: number) => ({ minX: r.minX - d, minY: r.minY - d, maxX: r.maxX + d, maxY: r.maxY + d });
+
 /** Il Ponte Girevole: il tratto di strada su ponte più vicino a questo punto. */
 const SWING_BRIDGE_NEAR: Pt = [2489, -2409];
 
@@ -69,6 +79,9 @@ const SWING_BRIDGE_NEAR: Pt = [2489, -2409];
 
 interface AnalystObject {
   id?: number;
+  nome?: string;
+  x?: number;
+  y?: number;
   tipo?: string;
   classe?: string;
   forma?: string;
@@ -296,6 +309,36 @@ export function buildCity(dir: string): CityFiles {
   };
   summary['pontili'] = coast.pontili.length + coast.pontiliAree.length;
   summary['frangiflutti'] = coast.frangiflutti.length + coast.frangifluttiAree.length;
+
+  // Aree: centri abitati e usi del suolo che decidono lo stile degli edifici (C4c).
+  const places: { nome: string; tipo: string; x: number; y: number }[] = [];
+  for (const o of objects(dir, 'osm/luoghi.json')) {
+    if (!o.nome || !o.tipo || o.x === undefined || o.y === undefined) continue;
+    const [x, y] = analystToGame([o.x, o.y]);
+    if (!inside([x, y], GROW(MAP_AREA, PLACE_MARGIN))) continue;
+    places.push({ nome: o.nome, tipo: o.tipo, x: Math.round(x), y: Math.round(y) });
+  }
+  places.sort((a, b) => a.nome.localeCompare(b.nome));
+  const uses: Record<string, Pt[][]> = {};
+  for (const o of objects(dir, 'osm/suolo.json')) {
+    if (!o.classe || !LAND_USES.includes(o.classe) || !o.pianta?.[0]) continue;
+    const ring = roundRing(toGame(o.pianta[0]));
+    if (ring.length < 3 || Math.abs(signedArea(ring)) < MIN_LAND_USE_AREA || !inside(vertexMean(ring), MAP_AREA)) continue;
+    (uses[o.classe] ??= []).push(orient(ring, true));
+  }
+  // I tre quartieri disegnati nel plastico del gioco attuale: stesse coordinate, si copiano.
+  const plastico = JSON.parse(readFileSync(PLASTICO, 'utf8')) as { quartieri: Record<string, Pt[]> };
+  const quarters = Object.fromEntries(Object.entries(plastico.quartieri).map(([k, ring]) => [k, orient(roundRing(ring), true)]));
+  json['aree.json'] = {
+    ...header(`${OSM} (osm/luoghi.json, osm/suolo.json; quartieri da packages/content/geo/plastico.json)`, ODBL),
+    formato:
+      'quartieri: tamburi, citta-vecchia, borgo come disegnati nel plastico (anelli antiorari); luoghi: nome, tipo (city, suburb, quarter, neighbourhood, town, village, hamlet, locality, island, islet), x e y in metri interi; usi: per classe, anelli antiorari in metri interi (solo il contorno)',
+    quartieri: quarters,
+    luoghi: places,
+    usi: Object.fromEntries(LAND_USES.filter((k) => uses[k]).map((k) => [k, uses[k]!])),
+  };
+  summary['luoghi'] = places.length;
+  summary['aree di uso del suolo'] = Object.values(uses).reduce((n, r) => n + r.length, 0);
 
   // Luoghi simbolo.
   const landmarks: Record<string, unknown>[] = [];

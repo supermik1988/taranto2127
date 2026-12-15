@@ -6,11 +6,20 @@ import crops from '../../../content/geo/citta/colture.json';
 import sea from '../../../content/geo/citta/mare.json';
 import terrain from '../../../content/geo/citta/terreno.json';
 import zone from '../../../content/geo/citta/zona.json';
-import type { Polygon } from './sea.js';
+import cityStyle from '../../../content/geo/stile-citta.json';
+import type { BuildingData, Place } from './buildings.js';
+import type { RailData, RoadData } from './roads.js';
+import type { Polygon, Pt } from './sea.js';
 import { HeightGrid, decimetersFromRgba, type CellGrid, type Rect } from './terrain.js';
 
 const TERRAIN_PNG = new URL('../../../content/geo/citta/terreno.png', import.meta.url).href;
 const CROPS_PNG = new URL('../../../content/geo/citta/colture.png', import.meta.url).href;
+const BUILDINGS_JSON = new URL('../../../content/geo/citta/edifici.json', import.meta.url).href;
+const ROADS_JSON = new URL('../../../content/geo/citta/strade.json', import.meta.url).href;
+const AREAS_JSON = new URL('../../../content/geo/citta/aree.json', import.meta.url).href;
+
+/** Le regole di stile della città (C4c, `stile-citta.json`). */
+export const CITY_STYLE = cityStyle;
 
 export interface CityData {
   /** Zona delle mappe e zona giocabile (D43). */
@@ -20,6 +29,17 @@ export interface CityData {
   /** Codici della carta delle colture, riga 0 a nord. */
   crops: { codes: Uint8Array; grid: CellGrid };
   sea: Polygon[];
+  buildings: BuildingData[];
+  roads: RoadData[];
+  rails: RailData[];
+  /** Quartieri del plastico, centri abitati e usi del suolo (C4c, `aree.json`). */
+  areas: { quarters: Record<string, Pt[]>; places: Place[]; uses: Record<string, Pt[][]> };
+}
+
+async function json<T>(url: string): Promise<T> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Non riesco a scaricare ${url}: ${response.status}`);
+  return (await response.json()) as T;
 }
 
 interface GridMeta {
@@ -52,9 +72,12 @@ async function pixels(url: string, width: number, height: number): Promise<Uint8
 export async function loadCityData(): Promise<CityData> {
   const terrainGrid = cellGrid(terrain);
   const cropGrid = cellGrid(crops);
-  const [terrainRgba, cropRgba] = await Promise.all([
+  const [terrainRgba, cropRgba, buildings, roads, areas] = await Promise.all([
     pixels(TERRAIN_PNG, terrainGrid.cols, terrainGrid.rows),
     pixels(CROPS_PNG, cropGrid.cols, cropGrid.rows),
+    json<{ edifici: BuildingData[] }>(BUILDINGS_JSON),
+    json<{ strade: RoadData[]; ferrovie: RailData[] }>(ROADS_JSON),
+    json<{ quartieri: Record<string, Pt[]>; luoghi: Place[]; usi: Record<string, Pt[][]> }>(AREAS_JSON),
   ]);
   const codes = new Uint8Array(cropGrid.cols * cropGrid.rows);
   for (let k = 0; k < codes.length; k++) codes[k] = cropRgba[4 * k]!;
@@ -64,5 +87,9 @@ export async function loadCityData(): Promise<CityData> {
     heights: new HeightGrid(terrainGrid, decimetersFromRgba(terrainRgba)),
     crops: { codes, grid: cropGrid },
     sea: sea.mare as Polygon[],
+    buildings: buildings.edifici,
+    roads: roads.strade,
+    rails: roads.ferrovie,
+    areas: { quarters: areas.quartieri, places: areas.luoghi, uses: areas.usi },
   };
 }

@@ -40,6 +40,11 @@ export const LIGHT = { sun: '#ffeccc', sunIntensity: 2.6, sky: '#d8ecff', ground
  * prendeva dal cielo, tarato sulle schermate della prova approvata.
  */
 export const GROUND_FILL = { color: '#7cafe9', intensity: 0.9 } as const;
+/**
+ * Riempimento su edifici e strade: neutro e caldo, così i muri in ombra tengono la loro tinta
+ * pastello invece di diventare grigio-azzurri.
+ */
+export const BUILDING_FILL = { color: '#fff1df', intensity: 0.42 } as const;
 
 /** Colori sRGB del suolo per classe della carta delle colture (C4a, `colture.json`). */
 export const GROUND_COLORS = {

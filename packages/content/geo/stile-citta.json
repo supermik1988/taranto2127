@@ -1,0 +1,108 @@
+{
+  "fonte": "Regole di stile della città nuova (C4c): CATALOGO.md della prova di stile approvata da Michele (D43, 11 dicembre 2026), scritto guardando le sue foto di Taranto; colori dello stile «gioco» della stessa prova. Piani per zona e misure sono stime dichiarate, non dati: valgono solo dove l'altezza non viene dal censimento o da OpenStreetMap.",
+  "licenza": "come i contenuti (CC BY-SA 4.0)",
+  "stima": true,
+  "riquadro": 1000,
+  "piano": 3.2,
+  "pianoOttocento": 4,
+  "parapetto": 0.9,
+  "pendenzaCoppi": 0.45,
+  "zone": {
+    "nota": "La zona di un edificio: prima i quartieri del plastico (tamburi, citta-vecchia, borgo), poi il centro abitato più vicino entro il suo raggio (raggio per tipo di luogo, in metri), altrimenti campagna.",
+    "quartieri": { "tamburi": "tamburi", "citta-vecchia": "vecchia", "borgo": "borgo" },
+    "luoghi": {
+      "Tamburi": "tamburi",
+      "Borgo Umbertino": "borgo",
+      "Taranto": "borgo",
+      "Isola del Borgo Antico": "vecchia",
+      "Quartiere Paolo VI": "paolo6",
+      "Tre Carrare": "densi",
+      "Italia": "densi",
+      "Montegranaro": "densi",
+      "Solito-Corvisea": "densi",
+      "Salinella": "densi",
+      "Lama": "periferia",
+      "San Vito": "periferia",
+      "Talsano": "periferia",
+      "Lido Azzurro": "periferia",
+      "Statte": "paese",
+      "Crispiano": "paese",
+      "Buffoluto": "paese",
+      "Leporano": "paese",
+      "San Giorgio Ionico": "paese"
+    },
+    "raggi": { "city": 1300, "suburb": 1100, "quarter": 800, "neighbourhood": 700, "town": 1600, "village": 900, "hamlet": 500, "islet": 500 }
+  },
+  "stili": {
+    "tamburi": { "piani": [3, 8], "facciata": "nastri", "nastriDa": 5, "coppi": 0.3, "coppiFinoA": 3, "pareti": ["#ecc48c", "#f3dcab", "#bcd7a2", "#eeab8c", "#dcd7cf", "#f4c391", "#acd2c4", "#e7b3a6"] },
+    "borgo": { "piani": [4, 6], "facciata": "ottocento", "coppi": 0.6, "coppiSopraM2": 250, "cortiSopraM2": 1800, "pareti": ["#f2d9a6", "#f7ecd6", "#e9b87c", "#d4835f", "#f3e1c0", "#e6c99c", "#dc9a6c", "#c96b4f"], "moderni": { "sopraPiani": 6, "pareti": ["#efe4d2", "#dfe6ea", "#f1dab8", "#e6e0d6", "#d9cbb6"] } },
+    "vecchia": { "piani": [3, 5], "facciata": "semplice", "coppi": 0.2, "cortiSopraM2": 2500, "pareti": ["#f7f2e8", "#f1e8d6", "#fcf9f1", "#eadfc9", "#f3ead9"] },
+    "paolo6": { "piani": [6, 11], "facciata": "nastri", "nastriDa": 5, "coppi": 0, "pareti": ["#e8bb78", "#d4a06e", "#efd5a3", "#d9bfa0", "#f3e6cc"] },
+    "densi": { "piani": [6, 10], "facciata": "nastri", "nastriDa": 5, "coppi": 0, "pareti": ["#f6f3ec", "#e9e5dd", "#dfdad0", "#f4eee2", "#dce7ed", "#efe2d2"] },
+    "periferia": { "piani": [1, 2], "facciata": "semplice", "nastriDa": 6, "coppi": 0.25, "coppiFinoA": 2, "pareti": ["#fcf9f3", "#f5f0e6", "#fbf6ec", "#ebe3d4"] },
+    "paese": { "piani": [2, 4], "facciata": "semplice", "coppi": 0.25, "coppiFinoA": 2, "pareti": ["#f7f1e6", "#efe4ce", "#faf5ec"] },
+    "campagna": { "piani": [1, 2], "facciata": "semplice", "coppi": 0.2, "coppiFinoA": 2, "pareti": ["#f0e9da", "#e9dfc6", "#f6f1e5"] }
+  },
+  "tipi": {
+    "nota": "Tipo dell'analista (edifici.json, campo t): capannone per l'industria, piani fissi per gli edifici bassi.",
+    "capannoni": ["industriale", "impianto", "agricolo", "serra"],
+    "bassi": ["basso"],
+    "pubblici": ["pubblico", "scuola", "chiesa"]
+  },
+  "colori": {
+    "tetti": ["#d2ccc1", "#bfc5c6", "#ddd7cc", "#c9bfb0"],
+    "coppi": ["#cf5b3d", "#d96a43", "#c4553a"],
+    "capannoni": ["#b5714f", "#a06c55", "#c48d64", "#8f8b85", "#d0c7b8", "#9aa3a8"],
+    "pareteCapannone": ["#a9b2b7", "#9c948a", "#c9c3b5", "#d6d6cf"],
+    "vetri": "#8fc8e8",
+    "cornici": "#f7f4ee",
+    "persiane": ["#5f8a5a", "#7a8c8f", "#6b7f5d"],
+    "tende": ["#d9534f", "#3f8fbf", "#e9a23b", "#5aa469", "#ffffff"],
+    "zoccolo": 0.82,
+    "cisterne": "#e9edf0"
+  },
+  "facciate": {
+    "finestraOgni": 3.6,
+    "finestraLarga": 1.3,
+    "finestraAlta": [0.45, 0.82],
+    "ottocentoAlta": [0.3, 0.85],
+    "nastroAlto": 0.95,
+    "pianoTerraNegozi": ["tamburi", "borgo", "densi", "paolo6"],
+    "sfumaDa": 300,
+    "sfumaA": 800
+  },
+  "tetti": { "cisterneOgniM2": 180, "cisterneMassimo": 4, "cisterneDa": 2 },
+  "corti": { "rientro": 13, "latoMinimo": 42, "pienezza": 0.9 },
+  "strade": {
+    "larghezze": [0, 13, 9.5, 7.5, 5.5, 4],
+    "marciapiede": 2.5,
+    "cordolo": 0.15,
+    "sopraIlSuolo": 0.12,
+    "asfalto": "#7d8792",
+    "marciapiedi": "#d9d3c7",
+    "strisce": "#f4f4f0",
+    "lampioniOgni": 32,
+    "lampione": "#4b5560",
+    "lampioneAlto": 6.5,
+    "binari": "#6e6259",
+    "binarioLargo": 3.2
+  },
+  "mare": {
+    "banchina": { "larga": 5, "colore": "#e6dfcf", "muro": "#cfc4ad", "altaMinimo": 1.2 },
+    "balaustra": { "alta": 1.1, "colore": "#f2ede3", "colonnineOgni": 1.2 },
+    "palme": { "ogni": 14, "alte": [7, 10], "chioma": "#4f9a3c", "tronco": "#9b7a55" },
+    "lungomare": ["borgo"]
+  },
+  "suolo": {
+    "nota": "Colori del suolo dove la carta delle colture dice «costruito»: verde negli spazi aperti di città (D43), grigio nelle aree industriali, militari e ferroviarie.",
+    "costruitoCitta": "#a8c97c",
+    "costruitoIndustria": "#c9c5bc",
+    "usiGrigi": ["aree_industriali", "aree_militari", "aree_ferroviarie", "parcheggi"],
+    "usiVerdi": ["parchi", "cimiteri", "sport"],
+    "verde": "#7fbf4d"
+  },
+  "dettaglio": {
+    "pc": { "riquadriFinoA": 9000, "lampioniFinoA": 1500, "cisterneFinoA": 2500 },
+    "telefono": { "riquadriFinoA": 4500, "lampioniFinoA": 800, "cisterneFinoA": 1200 }
+  }
+}

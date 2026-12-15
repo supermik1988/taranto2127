@@ -4,6 +4,7 @@
  * da lontano. Il quarto canale dice dove è costruito (lì la riva resta dritta).
  */
 import { GROUND_COLORS } from './settings.js';
+import type { Pt } from './sea.js';
 import type { CellGrid } from './terrain.js';
 
 /** Lato dei riquadri in cui i seminativi cambiano tinta (grano, verde, stoppie), in metri. */
@@ -47,15 +48,57 @@ export function cropColor(code: number, x: number, y: number): [number, number, 
   }
 }
 
+/**
+ * Celle della griglia (riga 0 a nord) il cui centro sta dentro gli anelli (regola pari-dispari):
+ * vi scrive `value`, sopra quello che c'era.
+ */
+export function paintRings(target: Uint8Array, g: CellGrid, rings: readonly (readonly Pt[])[], value: number): void {
+  const xs: number[] = [];
+  for (const ring of rings) {
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const [, y] of ring) [minY, maxY] = [Math.min(minY, y), Math.max(maxY, y)];
+    const r0 = Math.max(0, Math.ceil((g.y0 - maxY) / g.stepY));
+    const r1 = Math.min(g.rows - 1, Math.floor((g.y0 - minY) / g.stepY));
+    for (let r = r0; r <= r1; r++) {
+      const y = g.y0 - g.stepY * r;
+      xs.length = 0;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i]!;
+        const [xj, yj] = ring[j]!;
+        if (yi > y !== yj > y) xs.push(xi + ((y - yi) * (xj - xi)) / (yj - yi));
+      }
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) {
+        const c0 = Math.max(0, Math.ceil((xs[k]! - g.x0) / g.stepX));
+        const c1 = Math.min(g.cols - 1, Math.floor((xs[k + 1]! - g.x0) / g.stepX));
+        for (let c = c0; c <= c1; c++) target[r * g.cols + c] = value;
+      }
+    }
+  }
+}
+
+/** Colori del suolo di città dove la carta dice «costruito» (C4c, `stile-citta.json`, suolo). */
+export interface UrbanGround {
+  /** Per cella (riga 0 a nord): 0 nessuna area, 1 area grigia (industria), 2 area verde (parchi). */
+  uses: Uint8Array;
+  built: string;
+  grey: string;
+  green: string;
+}
+
 /** Pixel RGBA sRGB, riga 0 a sud come vuole una texture; alfa 255 dove è costruito. */
-export function cropColors(codes: Uint8Array, g: CellGrid): Uint8Array<ArrayBuffer> {
+export function cropColors(codes: Uint8Array, g: CellGrid, urban?: UrbanGround): Uint8Array<ArrayBuffer> {
+  const town = urban && { built: rgb(urban.built), grey: rgb(urban.grey), green: rgb(urban.green) };
   const out = new Uint8Array(g.cols * g.rows * 4);
   for (let r = 0; r < g.rows; r++) {
     const y = g.y0 - g.stepY * r;
     const row = g.rows - 1 - r;
     for (let c = 0; c < g.cols; c++) {
       const code = codes[r * g.cols + c]!;
-      const [red, green, blue] = cropColor(code, g.x0 + g.stepX * c, y);
+      const use = urban ? urban.uses[r * g.cols + c]! : 0;
+      const [red, green, blue] =
+        town && use === 2 ? town.green : town && code === 6 ? (use === 1 ? town.grey : town.built) : cropColor(code, g.x0 + g.stepX * c, y);
       const k = 4 * (row * g.cols + c);
       out[k] = red;
       out[k + 1] = green;

@@ -4,7 +4,7 @@
  * (C4a), il mare passa dall'azzurro di riva al blu del largo secondo la distanza dalla riva.
  */
 import * as THREE from 'three';
-import { cropColors } from './crops.js';
+import { cropColors, type UrbanGround } from './crops.js';
 import { GLSL_COMMON, linear } from './glsl.js';
 import type { SquareGrid } from './sea.js';
 import { GROUND_COLORS as G, GROUND_FILL, OUTSIDE_PLAY, SEA_COLORS as S, SEA_DEPTH_METERS } from './settings.js';
@@ -25,6 +25,8 @@ export interface GroundInput {
   seaNear: ByteMap;
   seaFar: ByteMap;
   grain: boolean;
+  /** Colori del suolo di città dove è costruito (C4c). */
+  urban?: UrbanGround;
   /** Filtro anisotropo dei colori delle colture (campi nitidi in obliquo). */
   anisotropy: number;
 }
@@ -120,7 +122,7 @@ export interface Ground {
 export function createGround(input: GroundInput): Ground {
   const { crops, seaNear, seaFar, mesh, play } = input;
   // Colori delle colture con le versioni ridotte: una lettura sola, ferma anche da lontano.
-  const cropTexture = new THREE.DataTexture(cropColors(crops.codes, crops.grid), crops.grid.cols, crops.grid.rows, THREE.RGBAFormat, THREE.UnsignedByteType);
+  const cropTexture = new THREE.DataTexture(cropColors(crops.codes, crops.grid, input.urban), crops.grid.cols, crops.grid.rows, THREE.RGBAFormat, THREE.UnsignedByteType);
   cropTexture.colorSpace = THREE.SRGBColorSpace;
   cropTexture.magFilter = THREE.LinearFilter;
   cropTexture.minFilter = THREE.LinearMipmapLinearFilter;
