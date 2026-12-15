@@ -8,6 +8,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { boundsDistance } from './buildings.js';
 import { patchHash } from './crops.js';
 import type { Flat, Harbour, HarbourStyle, PoleTile } from './harbour.js';
+import { shownShare, shuffledOrder } from './tree-mesh.js';
 
 export interface HarbourLayer {
   group: THREE.Group;
@@ -74,7 +75,7 @@ export function createHarbour(h: Harbour, poleTiles: readonly PoleTile[], s: Har
     disposables.push(g, m);
   }
   if (h.piles.length > 0) {
-    const tall = s.pontili.alto + 2;
+    const tall = s.pontili.alto + s.pontili.paliSotto;
     const g = new THREE.BoxGeometry(0.25, tall, 0.25).translate(0, s.pontili.alto - tall / 2, 0);
     const m = new THREE.MeshLambertMaterial({ color: s.pontili.pali });
     const mesh = new THREE.InstancedMesh(g, m, h.piles.length);
@@ -133,7 +134,7 @@ export function createHarbour(h: Harbour, poleTiles: readonly PoleTile[], s: Har
 
   // Pali delle cozze: un oggetto a istanze per riquadro.
   const c = s.cozze;
-  const pole = new THREE.BoxGeometry(c.grosso, c.alti + 3, c.grosso).translate(0, c.alti - (c.alti + 3) / 2, 0);
+  const pole = new THREE.BoxGeometry(c.grosso, c.alti + c.sotto, c.grosso).translate(0, c.alti - (c.alti + c.sotto) / 2, 0);
   pole.deleteAttribute('uv');
   const poleMat = new THREE.MeshLambertMaterial({ color: c.colore });
   disposables.push(pole, poleMat);
@@ -144,24 +145,34 @@ export function createHarbour(h: Harbour, poleTiles: readonly PoleTile[], s: Har
   disposables.push(rope, ropeMat);
   const size = new THREE.Vector3();
   const poleMeshes = poleTiles.map((t) => {
+    const meshes: { mesh: THREE.InstancedMesh; n: number }[] = [];
+    // Ordine mescolato fisso: da lontano se ne disegna solo la prima parte, sparsa sul riquadro.
     const n = t.poles.length / 2;
-    const poles = new THREE.InstancedMesh(pole, poleMat, n);
-    for (let i = 0; i < n; i++) poles.setMatrixAt(i, m4.compose(pos.set(t.poles[2 * i]!, 0, -t.poles[2 * i + 1]!), q.identity(), one));
+    if (n > 0) {
+      const poles = new THREE.InstancedMesh(pole, poleMat, n);
+      const order = shuffledOrder(n, `pali:${t.key}`);
+      for (let i = 0; i < n; i++) poles.setMatrixAt(i, m4.compose(pos.set(t.poles[2 * order[i]!]!, 0, -t.poles[2 * order[i]! + 1]!), q.identity(), one));
+      poles.name = `cozze-pali-${t.key}`;
+      meshes.push({ mesh: poles, n });
+    }
     const r = t.rows.length / 4;
-    const ropes = new THREE.InstancedMesh(rope, ropeMat, r);
-    for (let i = 0; i < r; i++) {
-      q.setFromAxisAngle(up, t.rows[4 * i + 2]!);
-      ropes.setMatrixAt(i, m4.compose(pos.set(t.rows[4 * i]!, 0, -t.rows[4 * i + 1]!), q, size.set(t.rows[4 * i + 3]!, 1, 1)));
+    if (r > 0) {
+      const ropes = new THREE.InstancedMesh(rope, ropeMat, r);
+      const order = shuffledOrder(r, `filari:${t.key}`);
+      for (let i = 0; i < r; i++) {
+        const o = order[i]! * 4;
+        q.setFromAxisAngle(up, t.rows[o + 2]!);
+        ropes.setMatrixAt(i, m4.compose(pos.set(t.rows[o]!, 0, -t.rows[o + 1]!), q, size.set(t.rows[o + 3]!, 1, 1)));
+      }
+      ropes.name = `cozze-filari-${t.key}`;
+      meshes.push({ mesh: ropes, n: r });
     }
-    const meshes = [poles, ropes];
-    for (const m of meshes) {
-      m.computeBoundingSphere();
-      m.visible = false;
-      group.add(m);
-      disposables.push(m);
+    for (const { mesh } of meshes) {
+      mesh.computeBoundingSphere();
+      mesh.visible = false;
+      group.add(mesh);
+      disposables.push(mesh);
     }
-    poles.name = `cozze-pali-${t.key}`;
-    ropes.name = `cozze-filari-${t.key}`;
     return { meshes, bounds: t.bounds };
   });
 
@@ -170,9 +181,13 @@ export function createHarbour(h: Harbour, poleTiles: readonly PoleTile[], s: Har
   return {
     group,
     update: (x, y, height, poles) => {
+      const share = { pieni: poles / 2, finoA: poles, ombre: 0 };
       for (const p of poleMeshes) {
-        const on = Math.hypot(boundsDistance(p.bounds, x, y), Math.max(0, height)) < poles;
-        for (const m of p.meshes) m.visible = on;
+        const part = shownShare(Math.hypot(boundsDistance(p.bounds, x, y), Math.max(0, height)), share, s.cozze.lontani);
+        for (const { mesh, n } of p.meshes) {
+          mesh.count = Math.ceil(n * part);
+          mesh.visible = mesh.count > 0;
+        }
       }
     },
     dispose: () => {

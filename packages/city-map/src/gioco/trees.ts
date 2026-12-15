@@ -6,6 +6,7 @@
  */
 import { insideRing, signedArea, type Bounds, type BuildingData } from './buildings.js';
 import { paintRings, patchHash } from './crops.js';
+import { RoadIndex } from './road-index.js';
 import type { RoadData, RoadStyle } from './roads.js';
 import type { Pt } from './sea.js';
 import type { CellGrid } from './terrain.js';
@@ -25,9 +26,9 @@ export interface TreeStyle {
   boschi: { passo: number; spostamento: number; pini: number; alti: number[] };
   parchi: { passo: number; spostamento: number; pini: number; alti: number[] };
   /** Viali: classi delle strade di città alberate, quota delle strade che lo sono, passo, posto sul marciapiede. */
-  viali: { classi: number[]; quota: number; ogni: number; posto: number; margine: number; alti: number[] };
+  viali: { classi: number[]; quota: number; ogni: number; posto: number; margine: number; lontanoDaIncroci: number; alti: number[] };
   /** Cortili veri dei dati: superficie minima, metri quadri per albero, massimo per cortile. */
-  cortili: { minimoM2: number; m2PerAlbero: number; massimo: number; alti: number[] };
+  cortili: { minimoM2: number; m2PerAlbero: number; massimo: number; daiMuri: number; alti: number[] };
   /** Nessun albero di campagna così vicino al bordo delle strade, in metri. */
   lontanoDaStrade: number;
   /** Tinta di ogni albero: moltiplica il colore, tra questi due valori. */
@@ -36,6 +37,8 @@ export interface TreeStyle {
 
 /** Strade segnate a ogni passo della costruzione: così nessun passo dura più di pochi millesimi. */
 const ROADS_PER_STEP = 40;
+/** Edifici con cortili per passo. */
+const COURTS_PER_STEP = 20;
 
 /** Codici della carta delle colture (C4a, `colture.json`). */
 const CROP = { olives: 2, woods: 5 } as const;
@@ -72,11 +75,14 @@ export function cellIndex(g: CellGrid, x: number, y: number): number {
   return c < 0 || r < 0 || c >= g.cols || r >= g.rows ? -1 : r * g.cols + c;
 }
 
-/** Segna le celle a meno di `reach` metri dal bordo di ogni strada (più la sua mezza larghezza). */
+/** Segna le celle che arrivano a meno di `reach` metri dal bordo di ogni strada. */
 export function markRoads(target: Uint8Array, g: CellGrid, roads: readonly RoadData[], widths: readonly number[], reach: number, value: number, clip?: Bounds): void {
   const step = Math.min(g.stepX, g.stepY) / 2;
+  // Mezza diagonale della cella in più: ogni punto di una cella segnata, non solo il centro, resta
+  // ad almeno `reach` metri dal bordo della strada.
+  const slack = Math.hypot(g.stepX, g.stepY) / 2;
   for (const road of roads) {
-    const r = (widths[road.c] ?? 0) / 2 + reach;
+    const r = (widths[road.c] ?? 0) / 2 + reach + slack;
     const r2 = r * r;
     const nc = Math.ceil(r / g.stepX);
     const nr = Math.ceil(r / g.stepY);
@@ -130,7 +136,7 @@ const tintOf = (s: TreeStyle, t: number) => between(s.variaColore, t);
  * Viali: alberi su entrambi i marciapiedi di una parte delle vie di città, a passo fisso, lontani
  * dagli incroci e dai lampioni (che stanno a metà di ogni tratto di `lampioniOgni` metri).
  */
-export function avenueTrees(input: TreeInput, out: Collector, indices: Iterable<number>): void {
+export function avenueTrees(input: TreeInput, out: Collector, indices: Iterable<number>, roadIndex: RoadIndex): void {
   const s = input.style.viali;
   const rs = input.roadStyle;
   for (const index of indices) {
@@ -159,6 +165,8 @@ export function avenueTrees(input: TreeInput, out: Collector, indices: Iterable<
         for (const side of [1, -1]) {
           const px = x - uy * offset * side;
           const py = y + ux * offset * side;
+          // Le vie dei dati passano dritte negli incroci: niente alberi sull'asfalto di un'altra via.
+          if (roadIndex.onOtherRoad(px, py, index, s.lontanoDaIncroci)) continue;
           const r = h2(Math.round(px), Math.round(py), 3);
           out.add(TREE.broadleaf, px, py, between(s.alti, r), tintOf(input.style, h2(Math.round(px), Math.round(py), 5)), r * 6.283);
         }
@@ -186,7 +194,7 @@ export function courtyardTrees(input: TreeInput, out: Collector, buildings: Iter
       for (let attempt = 0; attempt < wanted * 6 && placed < wanted; attempt++) {
         const x = minX + (maxX - minX) * patchHash(b.id, attempt * 2 + 101);
         const y = minY + (maxY - minY) * patchHash(b.id, attempt * 2 + 102);
-        if (!insideRing([x, y], ring) || !clearOf(ring, x, y, 3)) continue;
+        if (!insideRing([x, y], ring) || !clearOf(ring, x, y, s.daiMuri)) continue;
         const r = patchHash(b.id, attempt + 509);
         out.add(TREE.broadleaf, x, y, between(s.alti, r), tintOf(input.style, patchHash(b.id, attempt + 613)), r * 6.283);
         placed++;
@@ -223,7 +231,9 @@ export class TreePlanner {
   private readonly courtsOf = new Map<string, BuildingData[]>();
   private readonly roadsDone = new Set<number>();
   private readonly courtsDone = new Set<number>();
+  private readonly roadIndex: RoadIndex;
   constructor(private readonly input: TreeInput) {
+    this.roadIndex = new RoadIndex(input.roads, input.roadStyle.larghezze, input.style.viali.lontanoDaIncroci);
     this.marks = new Uint8Array(input.crops.codes.length);
     paintRings(this.marks, input.crops.grid, input.parks, 1);
     this.fixed = new Collector(input.tile);
@@ -284,14 +294,17 @@ export class TreePlanner {
     for (let i = 0; i < roads.length; i += ROADS_PER_STEP) {
       const chunk = roads.slice(i, i + ROADS_PER_STEP);
       markRoads(this.marks, this.input.crops.grid, chunk.map((r) => this.input.roads[r]!), this.input.roadStyle.larghezze, this.input.style.lontanoDaStrade, 2, bounds);
-      avenueTrees(this.input, this.fixed, chunk.filter((r) => !this.roadsDone.has(r)));
+      avenueTrees(this.input, this.fixed, chunk.filter((r) => !this.roadsDone.has(r)), this.roadIndex);
       for (const r of chunk) this.roadsDone.add(r);
       yield;
     }
     const courts = (this.courtsOf.get(key) ?? []).filter((b) => !this.courtsDone.has(b.id));
-    courtyardTrees(this.input, this.fixed, courts);
-    for (const b of courts) this.courtsDone.add(b.id);
-    yield;
+    for (let i = 0; i < courts.length; i += COURTS_PER_STEP) {
+      const chunk = courts.slice(i, i + COURTS_PER_STEP);
+      courtyardTrees(this.input, this.fixed, chunk);
+      for (const b of chunk) this.courtsDone.add(b.id);
+      yield;
+    }
     const fixed = this.fixed.lists.get(key);
     if (fixed) for (const k of TREE_KINDS) for (let i = 0; i < fixed.trees[k].length; i += 5) out.add(k, ...(fixed.trees[k].slice(i, i + 5) as [number, number, number, number, number]));
     yield* this.olives(tx, ty, out);
@@ -345,20 +358,24 @@ export class TreePlanner {
     }
   }
 
-  /** Boschi e parchi: una griglia spostata a caso fisso, pini e latifoglie misti. */
+  /**
+   * Boschi e parchi: una griglia spostata a caso fisso, pini e latifoglie misti. Ogni albero va al
+   * riquadro dove cade dopo lo spostamento: si guardano anche le colonne vicine, così nessun albero
+   * si perde o si ripete ai bordi.
+   */
   private *scattered(tx: number, ty: number, out: Collector): Generator<void, void, void> {
     const side = this.input.tile;
     const { boschi, parchi } = this.input.style;
     for (const [rule, isWood] of [[boschi, true], [parchi, false]] as const) {
-      const n = Math.round(side / rule.passo);
-      for (let i = 0; i < n; i++) {
+      const salt = isWood ? 0 : 50;
+      const [i0, i1] = [Math.floor((tx * side) / rule.passo) - 1, Math.ceil(((tx + 1) * side) / rule.passo)];
+      const [j0, j1] = [Math.floor((ty * side) / rule.passo) - 1, Math.ceil(((ty + 1) * side) / rule.passo)];
+      for (let gi = i0; gi <= i1; gi++) {
         yield;
-        for (let j = 0; j < n; j++) {
-          const gi = Math.round((tx * side) / rule.passo) + i;
-          const gj = Math.round((ty * side) / rule.passo) + j;
-          const salt = isWood ? 0 : 50;
+        for (let gj = j0; gj <= j1; gj++) {
           const x = (gi + 0.5) * rule.passo + (patchHash(gi, gj + salt) - 0.5) * 2 * rule.spostamento;
           const y = (gj + 0.5) * rule.passo + (patchHash(gj + 11, gi + salt) - 0.5) * 2 * rule.spostamento;
+          if (Math.floor(x / side) !== tx || Math.floor(y / side) !== ty) continue;
           const here = this.codeAt(x, y);
           if (here.mark === 2) continue;
           if (isWood ? here.code !== CROP.woods || here.mark === 1 : here.mark !== 1) continue;

@@ -121,7 +121,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       costruzione: { ferma: number; inMovimento: number; liberaOltre: number };
       dettaglio: Record<
         Detail,
-        { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number; alberiPieni: number; alberiFinoA: number; alberiOmbre: number; paliFinoA: number; autoFinoA: number; autoInMovimento: number }
+        { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number; alberiPieni: number; alberiFinoA: number; alberiOmbre: number; alberiSemplici: boolean; paliFinoA: number; autoPiene: number; autoFinoA: number; autoInMovimento: number }
       >;
     };
   const nearBytes = signedDistanceBytes(seaMask(nearGrid, data.sea), nearGrid, SEA_DISTANCE_MAX);
@@ -184,6 +184,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     }),
     style,
     surfaceAt,
+    style.dettaglio[detail].alberiSemplici,
   );
   // Porti (C4d): pontili con le barche, frangiflutti e pali delle cozze nel Mar Piccolo.
   const harbour = createHarbour(buildHarbour(data.coast, style.porti, shore), musselPoles(style.porti.cozze, shore), style.porti);
@@ -197,7 +198,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     ranges.autoInMovimento,
     (x, y, c) => surfaceAt(x, y) + roadLift(c),
   );
-  const carRanges = { finoA: ranges.autoFinoA, inMovimento: ranges.autoInMovimento };
+  const carRanges = { finoA: ranges.autoFinoA, piene: ranges.autoPiene, lontane: style.auto.lontane, inMovimento: ranges.autoInMovimento };
   const treeRanges = { pieni: ranges.alberiPieni, finoA: ranges.alberiFinoA, ombre: ranges.alberiOmbre };
   // All'avvio, tutti i riquadri vicini al punto di partenza; poi pochi millesimi per immagine.
   buildings.update(START.x, START.y, Math.min(ranges.riquadriFinoA, START.distance * 1.5), Infinity);

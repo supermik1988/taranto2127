@@ -120,7 +120,7 @@
     "lungomare": ["borgo"]
   },
   "suolo": {
-    "nota": "Colori del suolo dove la carta delle colture dice «costruito»: verde negli spazi aperti di città (D43), grigio nelle aree industriali, militari e ferroviarie.",
+    "nota": "Colori del suolo dove la carta delle colture dice «costruito»: verde negli spazi aperti di città (D43), grigio nelle aree industriali, militari e ferroviarie. C4d: a terra, entro «acqueLontanoDalMare» metri dal mare, le acque interne della carta satellitare non contano: lungo la riva sono quasi sempre riva bagnata od ombre, non pozze (stima dichiarata, controllata sulle schermate del lungomare).",
     "costruitoCitta": "#a8c97c",
     "costruitoIndustria": "#c9c5bc",
     "usiGrigi": ["aree_industriali", "aree_militari", "aree_ferroviarie", "parcheggi"],
@@ -134,26 +134,29 @@
     "uliveti": { "passo": 10, "spostamento": 1, "campo": 125, "alti": [4, 6] },
     "boschi": { "passo": 8, "spostamento": 3, "pini": 0.6, "alti": [8, 14] },
     "parchi": { "passo": 13, "spostamento": 4, "pini": 0.35, "alti": [7, 12] },
-    "viali": { "classi": [2, 3], "quota": 0.45, "ogni": 9, "posto": 0.35, "margine": 12, "alti": [7, 10] },
-    "cortili": { "minimoM2": 120, "m2PerAlbero": 150, "massimo": 6, "alti": [6, 9] },
+    "viali": { "classi": [2, 3], "quota": 0.45, "ogni": 9, "posto": 0.35, "margine": 12, "lontanoDaIncroci": 1, "alti": [7, 10] },
+    "cortili": { "minimoM2": 120, "m2PerAlbero": 150, "massimo": 6, "daiMuri": 3, "alti": [6, 9] },
     "lontanoDaStrade": 3,
     "variaColore": [0.82, 1.12],
     "lontani": 0.2,
+    "sottoTerra": 0.3,
+    "istanzePerPasso": 1500,
     "colori": { "ulivo": "#8ea865", "pino": "#3d7536", "latifoglia": "#4f9639", "tronco": "#6f5640" }
   },
   "auto": {
-    "nota": "C4d. Stima dichiarata: auto di 4,3 × 1,8 m; parcheggiate ai bordi delle vie di quartiere e locali di città (un posto ogni 5,5 m, poco più di metà pieni); in movimento sulle vie maggiori, un'auto ogni 90 m per corsia, a velocità di città (metri al secondo per classe di via). Colori comuni delle auto.",
+    "nota": "C4d. Stima dichiarata: auto di 4,3 × 1,8 m; parcheggiate ai bordi delle vie di quartiere e locali di città (un posto ogni 5,5 m, poco più di metà pieni); in movimento sulle vie maggiori (mai su quelle con i parcheggi), un'auto ogni 90 m per corsia, a velocità di città (metri al secondo per classe di via). Colori comuni delle auto.",
     "riquadro": 1000,
     "lunga": 4.3,
     "larga": 1.8,
+    "lontane": 0.25,
     "colori": ["#f2f2f0", "#c9ccd0", "#2b2e33", "#8a1f24", "#2f5f9e", "#9aa1a8", "#e8e2d0", "#3d5c3a"],
-    "parcheggi": { "classi": [3, 4], "posto": 5.5, "pieni": 0.55, "margine": 10 },
-    "traffico": { "classi": [1, 2, 3], "ogni": 90, "velocita": [0, 14, 11, 8, 6, 4] }
+    "parcheggi": { "classi": [3, 4], "posto": 5.5, "pieni": 0.55, "margine": 10, "dalBordo": 0.2, "lontanoDaIncroci": 2.5 },
+    "traffico": { "classi": [1, 2], "ogni": 90, "corsia": 0.25, "velocita": [0, 14, 11, 8, 6, 4] }
   },
   "porti": {
     "nota": "C4d. Pontili e frangiflutti dai dati di C4a (costa.json); barche, scogli e pali delle cozze a regole fisse. Stima dichiarata: barche da diporto e da pesca lunghe 5-11 m, ormeggiate di traverso ogni 4,5 m.",
-    "pontili": { "largo": 2.4, "alto": 0.9, "paliOgni": 4, "colore": "#b08a5e", "pali": "#6b5440" },
-    "barche": { "ogni": 4.5, "lunghe": [5, 11], "larghe": 0.34, "daRiva": 4, "piene": 0.7, "scafi": ["#f4f4f0", "#f4f4f0", "#f4f4f0", "#2f6fb0", "#c94b3c", "#e8d9b0"], "coperta": "#c9b48a" },
+    "pontili": { "largo": 2.4, "alto": 0.9, "paliOgni": 4, "paliSotto": 2, "colore": "#b08a5e", "pali": "#6b5440" },
+    "barche": { "ogni": 4.5, "lunghe": [5, 11], "larghe": 0.34, "stacco": 0.6, "daRiva": 4, "piene": 0.7, "scafi": ["#f4f4f0", "#f4f4f0", "#f4f4f0", "#2f6fb0", "#c94b3c", "#e8d9b0"], "coperta": "#c9b48a" },
     "frangiflutti": { "largo": 14, "alto": 2.2, "sotto": 4, "colore": "#c4bfb4" },
     "cozze": {
       "nota": "Stima dichiarata: nel Mar Piccolo i filari delle cozze stanno su pali in campi sparsi lontani dalla riva. L'anello del Mar Piccolo è tracciato a mano sulla carta del mare (C4a), senza il canale e il Mar Grande.",
@@ -164,7 +167,9 @@
       "filariOgni": 12,
       "paliOgni": 8,
       "alti": 2.2,
+      "sotto": 3,
       "grosso": 0.22,
+      "lontani": 0.3,
       "colore": "#4a3f36",
       "corde": "#6b747c",
       "riquadro": 1000
@@ -177,7 +182,8 @@
     "liberaOltre": 1.3
   },
   "dettaglio": {
-    "pc": { "riquadriFinoA": 6000, "stradeFinoA": 3500, "lampioniFinoA": 1500, "ombreFinoA": 1600, "alberiPieni": 1000, "alberiFinoA": 2600, "alberiOmbre": 1100, "paliFinoA": 1500, "autoFinoA": 1300, "autoInMovimento": 1200 },
-    "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000, "alberiPieni": 600, "alberiFinoA": 1700, "alberiOmbre": 700, "paliFinoA": 900, "autoFinoA": 700, "autoInMovimento": 400 }
+    "nota": "Distanze in metri per livello di dettaglio. Riquadri, strade, lampioni e ombre degli edifici si misurano dal punto guardato; alberi, auto e pali delle cozze dalla telecamera. «…Pieni» e «…Piene»: fin qui tutti gli oggetti, poi una quota che scende fino al limite «…FinoA». «alberiSemplici»: chiome a 8 facce invece di 20. «autoInMovimento»: tetto delle auto in movimento disegnate. Valori scelti con le misure sul PC e sul telefono di Michele.",
+    "pc": { "riquadriFinoA": 6000, "stradeFinoA": 3500, "lampioniFinoA": 1500, "ombreFinoA": 1600, "alberiPieni": 1000, "alberiFinoA": 2600, "alberiOmbre": 1100, "alberiSemplici": false, "paliFinoA": 1500, "autoPiene": 500, "autoFinoA": 1300, "autoInMovimento": 1200 },
+    "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000, "alberiPieni": 350, "alberiFinoA": 1500, "alberiOmbre": 500, "alberiSemplici": true, "paliFinoA": 600, "autoPiene": 300, "autoFinoA": 700, "autoInMovimento": 400 }
   }
 }

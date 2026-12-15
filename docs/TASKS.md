@@ -1345,6 +1345,12 @@ ciascuna fase.
      - porticcioli con le barche, frangiflutti, pali delle cozze.
 
      Tutto a regole fisse dal punto: stesso aspetto a ogni apertura.
+
+     Misure (15 dicembre): alberi, auto e pali delle cozze pesano di più con la telecamera bassa.
+     La verifica li misura anche da vicino, sopra gli uliveti e sul lungomare. Sul PC è solo un avviso,
+     perché lì il 95° percentile oscilla tra 25 e 60 ms da una misura all'altra; conta anche i
+     triangoli del livello «telefono». Il giudice è la misura di Michele sul telefono, anche su
+     queste due viste vicine.
   5. **C4e — Luoghi simbolo**, rifatti nello stile gioco: Castello, Ponte Girevole, Duomo, Palazzo
      del Governo, Concattedrale, Monumento ai Marinai (due marinai stilizzati: sagome sottili di
      metallo scuro, braccia aperte, su una base scura sul lungomare; foto di riferimento di Michele).

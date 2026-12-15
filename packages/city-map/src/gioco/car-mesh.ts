@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { boundsDistance, type Bounds } from './buildings.js';
 import { carOnLane, type CarStyle, type CarTile, type Lane } from './cars.js';
+import { shownShare, shuffledOrder } from './tree-mesh.js';
 
 /** Scocca e abitacolo, lunga `long` sull'asse x, con la base sull'origine: 24 triangoli. */
 export function carGeometry(long: number, wide: number): THREE.BufferGeometry {
@@ -30,6 +31,9 @@ export function carGeometry(long: number, wide: number): THREE.BufferGeometry {
 export interface CarRanges {
   /** Auto parcheggiate e in movimento fin qui dalla telecamera. */
   finoA: number;
+  /** Fin qui tutte le parcheggiate; oltre se ne disegna una quota che scende fino a `lontane`. */
+  piene: number;
+  lontane: number;
   /** Tetto delle auto in movimento disegnate. */
   inMovimento: number;
 }
@@ -63,12 +67,15 @@ export function createCars(
   const disposables: { dispose(): void }[] = [geometry, material];
 
   const parkedMeshes = parked.map((t) => {
-    const n = t.cars.length / 4;
+    const n = t.cars.length / 5;
     const mesh = new THREE.InstancedMesh(geometry, material, n);
+    // Ordine mescolato fisso: da lontano se ne disegna solo la prima parte, sparsa su tutto il riquadro.
+    const order = shuffledOrder(n, `auto:${t.key}`);
     for (let i = 0; i < n; i++) {
-      const [x, y, angle, color] = [t.cars[4 * i]!, t.cars[4 * i + 1]!, t.cars[4 * i + 2]!, t.cars[4 * i + 3]!];
+      const o = order[i]! * 5;
+      const [x, y, angle, color, roadClass] = [t.cars[o]!, t.cars[o + 1]!, t.cars[o + 2]!, t.cars[o + 3]!, t.cars[o + 4]!];
       q.setFromAxisAngle(up, angle);
-      mesh.setMatrixAt(i, m4.compose(pos.set(x, roadHeight(x, y, 4), -y), q, one));
+      mesh.setMatrixAt(i, m4.compose(pos.set(x, roadHeight(x, y, roadClass), -y), q, one));
       mesh.setColorAt(i, palette[color]!);
     }
     mesh.computeBoundingSphere();
@@ -77,34 +84,62 @@ export function createCars(
     mesh.matrixAutoUpdate = false;
     group.add(mesh);
     disposables.push(mesh);
-    return { mesh, bounds: t.bounds };
+    return { mesh, bounds: t.bounds, n };
   });
 
   const traffic = new THREE.InstancedMesh(geometry, material, Math.max(1, maxMoving));
   traffic.name = 'auto-in-movimento';
   traffic.count = 0;
   traffic.frustumCulled = false; // le auto cambiano posto a ogni immagine
+  // Posizioni e colori cambiano mentre la telecamera si muove: buffer dinamici. Un buffer statico
+  // aggiornato spesso fa aspettare la scheda grafica (scatti misurati trascinando la mappa).
   traffic.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  traffic.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, maxMoving) * 3), 3).setUsage(THREE.DynamicDrawUsage);
   group.add(traffic);
   disposables.push(traffic);
   // Una volta sola: il colore di ogni posto si riscrive solo quando cambia l'auto che ci sta.
   const slotColor = new Int16Array(Math.max(1, maxMoving)).fill(-1);
   let moving = 0;
+  // Vie vicine alla telecamera, ricalcolate ogni `RECOUNT` metri di spostamento.
+  const RECOUNT = 40;
+  const near: number[] = [];
+  const laneDist = new Float64Array(lanes.length);
+  let [lastX, lastY, lastH, lastRange] = [Infinity, Infinity, Infinity, -1];
+  const spot = { x: 0, y: 0, angle: 0 };
 
   return {
     group,
     update: (x, y, height, time, r) => {
-      const near = (b: Bounds) => Math.hypot(boundsDistance(b, x, y), Math.max(0, height)) < r.finoA;
-      for (const p of parkedMeshes) p.mesh.visible = near(p.bounds);
+      const dist = (b: Bounds) => Math.hypot(boundsDistance(b, x, y), Math.max(0, height));
+      const share = { pieni: r.piene, finoA: r.finoA, ombre: 0 };
+      for (const p of parkedMeshes) {
+        p.mesh.count = Math.ceil(p.n * shownShare(dist(p.bounds), share, r.lontane));
+        p.mesh.visible = p.mesh.count > 0;
+      }
+      // Le vie vicine, dalla più vicina: se si arriva al tetto, restano le auto più vicine. L'elenco
+      // si rifà solo quando la telecamera si è spostata di un tratto: a ogni immagine niente oggetti nuovi.
+      if (Math.hypot(x - lastX, y - lastY, height - lastH) > RECOUNT || r.finoA !== lastRange) {
+        [lastX, lastY, lastH, lastRange] = [x, y, height, r.finoA];
+        near.length = 0;
+        for (let k = 0; k < lanes.length; k++) {
+          const d = dist(lanes[k]!.bounds);
+          laneDist[k] = d;
+          if (d < r.finoA + RECOUNT) near.push(k);
+        }
+        near.sort((a, b) => laneDist[a]! - laneDist[b]!);
+      }
       let n = 0;
       const cap = Math.min(r.inMovimento, maxMoving);
       let colorsChanged = false;
-      for (const lane of lanes) {
+      const reach2 = r.finoA * r.finoA - height * height;
+      for (const k of near) {
         if (n >= cap) break;
-        if (!near(lane.bounds)) continue;
+        const lane = lanes[k]!;
         for (let i = 0; i < lane.starts.length && n < cap; i++) {
-          const c = carOnLane(lane, i, time);
-          if (Math.hypot(c.x - x, c.y - y, height) > r.finoA) continue;
+          const c = carOnLane(lane, i, time, spot);
+          const dx = c.x - x;
+          const dy = c.y - y;
+          if (dx * dx + dy * dy > reach2) continue;
           q.setFromAxisAngle(up, c.angle);
           traffic.setMatrixAt(n, m4.compose(pos.set(c.x, roadHeight(c.x, c.y, lane.roadClass), -c.y), q, one));
           const color = lane.colors[i]!;
@@ -118,6 +153,9 @@ export function createCars(
       }
       traffic.count = n;
       moving = n;
+      // Alla scheda grafica solo le matrici usate.
+      traffic.instanceMatrix.clearUpdateRanges();
+      traffic.instanceMatrix.addUpdateRange(0, n * 16);
       traffic.instanceMatrix.needsUpdate = true;
       if (colorsChanged && traffic.instanceColor) traffic.instanceColor.needsUpdate = true;
     },

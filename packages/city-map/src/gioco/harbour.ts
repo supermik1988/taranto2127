@@ -4,15 +4,17 @@
  * regole fisse dal punto: stesse barche e stessi pali a ogni apertura.
  * Coordinate: x verso est e y verso nord, in metri dal centro del plastico.
  */
-import { insideRing, type Bounds } from './buildings.js';
+import * as THREE from 'three';
+import { insideRing, signedArea, type Bounds } from './buildings.js';
 import { patchHash } from './crops.js';
 import type { Pt } from './sea.js';
 
 /** Le regole di `stile-citta.json` per il mare che si usa. */
 export interface HarbourStyle {
-  pontili: { largo: number; alto: number; paliOgni: number; colore: string; pali: string };
-  /** Barche: una ogni `ogni` metri per lato, lontane dalla riva, una parte dei posti vuota. */
-  barche: { ogni: number; lunghe: number[]; larghe: number; daRiva: number; piene: number; scafi: string[]; coperta: string };
+  /** Pontili: larghezza, quota dell'impalcato, pali (passo, metri sott'acqua). */
+  pontili: { largo: number; alto: number; paliOgni: number; paliSotto: number; colore: string; pali: string };
+  /** Barche: una ogni `ogni` metri per lato, `stacco` metri dal pontile, lontane dalla riva, una parte dei posti vuota. */
+  barche: { ogni: number; lunghe: number[]; larghe: number; stacco: number; daRiva: number; piene: number; scafi: string[]; coperta: string };
   /** Frangiflutti: argine di scogli con la cima sopra l'acqua. */
   frangiflutti: { largo: number; alto: number; sotto: number; colore: string };
   /** Pali delle cozze: campi a filari dentro l'anello del Mar Piccolo, lontani dalla riva. */
@@ -27,7 +29,11 @@ export interface HarbourStyle {
     filariOgni: number;
     paliOgni: number;
     alti: number;
+    /** Metri di palo sott'acqua. */
+    sotto: number;
     grosso: number;
+    /** Da lontano: quota di pali e filari disegnati al limite della distanza. */
+    lontani: number;
     colore: string;
     riquadro: number;
   };
@@ -147,6 +153,47 @@ export function mound(out: Flat, line: readonly Pt[], width: number, top: number
   }
 }
 
+/** Riempie un anello alla quota `z` (triangoli con la normale in su). */
+export function fillRing(out: Flat, ring: readonly Pt[], z: number): void {
+  const pts = signedArea(ring) < 0 ? [...ring].reverse() : [...ring];
+  const tris = THREE.ShapeUtils.triangulateShape(pts.map(([x, y]) => new THREE.Vector2(x, y)), []);
+  for (const t of tris) {
+    for (const k of t) {
+      const [x, y] = pts[k]!;
+      out.positions.push(x, z, -y);
+      out.normals.push(0, 1, 0);
+    }
+  }
+}
+
+/**
+ * Scarpata di scogli verso fuori lungo un anello: dal bordo alla quota `top` fino a `width` metri
+ * fuori, `below` metri sott'acqua. Il verso di «fuori» viene dal giro dell'anello.
+ */
+export function apron(out: Flat, ring: readonly Pt[], width: number, top: number, below: number): void {
+  const ccw = signedArea(ring) > 0;
+  const closed = [...ring, ring[0]!];
+  for (let i = 1; i < closed.length; i++) {
+    const a = closed[i - 1]!;
+    const b = closed[i]!;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len < 1e-6) continue;
+    const [ux, uy] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+    // In un anello antiorario la destra del verso di giro è fuori.
+    const [ox, oy] = ccw ? [uy, -ux] : [-uy, ux];
+    const v = (p: Pt, w: number, z: number, s: number) => [p[0] + ox * w + ux * s, z, -(p[1] + oy * w + uy * s)];
+    const ext = width / 4;
+    const quad = [v(a, 0, top, -ext), v(a, width, -below, -ext), v(b, width, -below, ext), v(b, 0, top, ext)];
+    const slope = width / (top + below);
+    const n = [ox, slope, -oy];
+    const l = Math.hypot(n[0]!, n[1]!, n[2]!);
+    for (const k of [0, 1, 2, 0, 2, 3]) {
+      out.positions.push(...quad[k]!);
+      out.normals.push(n[0]! / l, n[1]! / l, n[2]! / l);
+    }
+  }
+}
+
 /** Il punto è nel poligono (contorno e buchi, regola pari-dispari). */
 export function insideAny(p: Pt, rings: readonly (readonly Pt[])[]): boolean {
   let inside = false;
@@ -177,7 +224,7 @@ export function buildHarbour(data: HarbourData, s: HarbourStyle, shore: (x: numb
         if (r >= b.piene) continue;
         const length = between(b.lunghe, patchHash(si * 13 + side, li * 7 + 1));
         // La barca sta di traverso al pontile, con la poppa al pontile e la prua verso l'acqua.
-        const off = p.largo / 2 + length / 2 + 0.6;
+        const off = p.largo / 2 + length / 2 + b.stacco;
         const x = st.x - st.uy * off * side;
         const y = st.y + st.ux * off * side;
         if (shore(x, y) < b.daRiva || shore(st.x, st.y) <= 0) continue;
@@ -185,11 +232,15 @@ export function buildHarbour(data: HarbourData, s: HarbourStyle, shore: (x: numb
       }
     });
   });
-  for (const ring of data.pontiliAree) ribbon(decks, [...ring, ring[0]!], p.largo, p.alto);
+  // Le aree dei pontili sono piattaforme: si riempiono.
+  for (const ring of data.pontiliAree) fillRing(decks, ring, p.alto);
   const f = s.frangiflutti;
   for (const line of data.frangiflutti) mound(rocks, line, f.largo, f.alto, f.sotto);
-  // Le aree dei frangiflutti hanno già la terra nei dati del mare: si disegna la scogliera sul bordo.
-  for (const ring of data.frangifluttiAree) mound(rocks, [...ring, ring[0]!], f.largo, f.alto, f.sotto);
+  // Le aree dei frangiflutti: cima piena e scogli in pendio solo verso fuori.
+  for (const ring of data.frangifluttiAree) {
+    fillRing(rocks, ring, f.alto);
+    apron(rocks, ring, f.largo / 2, f.alto, f.sotto);
+  }
   return { decks, piles, boats, rocks };
 }
 

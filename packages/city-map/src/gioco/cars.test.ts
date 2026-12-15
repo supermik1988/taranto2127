@@ -19,10 +19,11 @@ describe('auto', () => {
   it('le parcheggiate stanno al bordo della via, nel suo verso, lontane dagli incroci, solo in città', () => {
     const roads: RoadData[] = [{ c: 3, l: [[0, 0], [300, 0]] }, { c: 1, l: [[0, 100], [300, 100]] }];
     const tiles = parkedCars(roads, cs, rs, () => true);
-    const cars = tiles.flatMap((t) => Array.from({ length: t.cars.length / 4 }, (_, i) => Array.from(t.cars.slice(4 * i, 4 * i + 4))));
+    const cars = tiles.flatMap((t) => Array.from({ length: t.cars.length / 5 }, (_, i) => Array.from(t.cars.slice(5 * i, 5 * i + 5))));
     expect(cars.length).toBeGreaterThan(20);
-    const edge = rs.larghezze[3]! / 2 - cs.larga / 2 - 0.2;
-    for (const [x, y, angle, color] of cars) {
+    const edge = rs.larghezze[3]! / 2 - cs.larga / 2 - cs.parcheggi.dalBordo;
+    for (const [x, y, angle, color, roadClass] of cars) {
+      expect(roadClass).toBe(3);
       expect(Math.abs(Math.abs(y!) - edge)).toBeLessThan(1e-4); // solo la via di quartiere, al bordo
       expect(x).toBeGreaterThanOrEqual(cs.parcheggi.margine - 1e-6);
       expect(x).toBeLessThanOrEqual(300 - cs.parcheggi.margine + 1e-6);
@@ -38,6 +39,7 @@ describe('auto', () => {
 
   it('nel traffico ogni via ha due corsie, a destra del verso di marcia, e le auto avanzano col tempo', () => {
     const lanes = trafficLanes([{ c: 2, l: [[0, 0], [1000, 0]] }], cs, rs);
+    expect(trafficLanes([{ c: 3, l: [[0, 0], [1000, 0]] }], cs, rs)).toEqual([]); // le vie con i parcheggi no
     expect(lanes.length).toBe(2);
     const forward = lanes[0]!;
     const a = carOnLane(forward, 0, 0);
@@ -55,12 +57,48 @@ describe('auto', () => {
   it('in three.js mette in movimento solo le auto vicine, fino al tetto', () => {
     const roads: RoadData[] = [{ c: 2, l: [[0, 0], [1000, 0]] }, { c: 2, l: [[20_000, 0], [21_000, 0]] }];
     const layer = createCars(parkedCars(roads, cs, rs, () => true), trafficLanes(roads, cs, rs), cs, 5, () => 0);
-    layer.update(500, 0, 100, 0, { finoA: 2000, inMovimento: 100 });
+    layer.update(500, 0, 100, 0, { finoA: 2000, piene: 1000, lontane: 0.25, inMovimento: 100 });
     expect(layer.moving()).toBe(5);
-    layer.update(500, 0, 100, 0, { finoA: 2000, inMovimento: 3 });
+    layer.update(500, 0, 100, 0, { finoA: 2000, piene: 1000, lontane: 0.25, inMovimento: 3 });
     expect(layer.moving()).toBe(3);
-    layer.update(10_000, 0, 100, 0, { finoA: 2000, inMovimento: 100 });
+    layer.update(10_000, 0, 100, 0, { finoA: 2000, piene: 1000, lontane: 0.25, inMovimento: 100 });
     expect(layer.moving()).toBe(0);
+    layer.dispose();
+  });
+
+  it('la corsia del traffico non tocca mai la fascia dei parcheggi', () => {
+    for (let c = 1; c < rs.larghezze.length; c++) {
+      if (!cs.traffico.classi.includes(c)) continue;
+      // Una classe con il traffico non ha parcheggi; e la corsia sta dentro la via.
+      expect(cs.parcheggi.classi).not.toContain(c);
+      const w = rs.larghezze[c]!;
+      expect(w * cs.traffico.corsia + cs.larga / 2).toBeLessThanOrEqual(w / 2);
+    }
+  });
+
+  it('nessuna auto parcheggiata sull\'asfalto di una via che incrocia', () => {
+    const roads: RoadData[] = [{ c: 3, l: [[0, 0], [300, 0]] }, { c: 3, l: [[150, -100], [150, 100]] }];
+    const tiles = parkedCars(roads, cs, rs, () => true);
+    let inside = 0;
+    // Le auto della via orizzontale (verso est o ovest) non stanno sull'asfalto di quella verticale.
+    for (const t of tiles)
+      for (let i = 0; i < t.cars.length; i += 5)
+        if (Math.abs(Math.sin(t.cars[i + 2]!)) < 0.1 && Math.abs(t.cars[i]! - 150) < rs.larghezze[3]! / 2 + cs.lunga / 2) inside++;
+    expect(inside).toBe(0);
+    expect(tiles.reduce((n, t) => n + t.cars.length / 5, 0)).toBeGreaterThan(20);
+  });
+
+  it('le parcheggiate si diradano con la distanza', () => {
+    const roads: RoadData[] = Array.from({ length: 10 }, (_, i) => ({ c: 3, l: [[0, i * 40], [900, i * 40]] }));
+    const layer = createCars(parkedCars(roads, cs, rs, () => true), [], cs, 1, () => 0);
+    const mesh = layer.group.children.find((c) => c.name.startsWith('auto-ferme')) as unknown as { count: number; visible: boolean };
+    layer.update(450, 200, 50, 0, { finoA: 2000, piene: 300, lontane: 0.25, inMovimento: 0 });
+    const near = mesh.count;
+    layer.update(450, 200, 1500, 0, { finoA: 2000, piene: 300, lontane: 0.25, inMovimento: 0 });
+    expect(mesh.count).toBeLessThan(near);
+    expect(mesh.count).toBeGreaterThan(0);
+    layer.update(450, 200, 2500, 0, { finoA: 2000, piene: 300, lontane: 0.25, inMovimento: 0 });
+    expect(mesh.visible).toBe(false);
     layer.dispose();
   });
 });

@@ -7,6 +7,7 @@
  */
 import type { Bounds } from './buildings.js';
 import { patchHash } from './crops.js';
+import { RoadIndex } from './road-index.js';
 import type { RoadData, RoadStyle } from './roads.js';
 import type { Pt } from './sea.js';
 
@@ -16,14 +17,19 @@ export interface CarStyle {
   riquadro: number;
   lunga: number;
   larga: number;
+  /** Da lontano: quota di auto parcheggiate disegnate al limite della distanza. */
+  lontane: number;
   colori: string[];
   /** Parcheggiate: classi delle vie, un posto ogni `posto` metri per lato, quota di posti pieni, niente vicino agli incroci. */
-  parcheggi: { classi: number[]; posto: number; pieni: number; margine: number };
-  /** In movimento: classi, metri tra un'auto e l'altra per corsia, velocità in metri al secondo per classe. */
-  traffico: { classi: number[]; ogni: number; velocita: number[] };
+  parcheggi: { classi: number[]; posto: number; pieni: number; margine: number; dalBordo: number; lontanoDaIncroci: number };
+  /**
+   * In movimento: classi (mai quelle con i parcheggi), metri tra un'auto e l'altra per corsia,
+   * posto della corsia (frazione della larghezza dall'asse), velocità in metri al secondo per classe.
+   */
+  traffico: { classi: number[]; ogni: number; corsia: number; velocita: number[] };
 }
 
-/** Auto parcheggiate di un riquadro: x, y, verso, colore. */
+/** Auto parcheggiate di un riquadro: x, y, verso, colore, classe della via. */
 export interface CarTile {
   key: string;
   bounds: Bounds;
@@ -54,8 +60,16 @@ const lengthsOf = (line: readonly Pt[]): Float64Array => {
   return at;
 };
 
-/** Il punto a `s` metri dall'inizio della linea, con il verso. */
-export function pointAt(line: readonly Pt[], at: Float64Array, s: number): { x: number; y: number; ux: number; uy: number } {
+/** Punto e verso su una linea (riusabile: le funzioni che lo ricevono lo riempiono). */
+export interface Spot {
+  x: number;
+  y: number;
+  ux: number;
+  uy: number;
+}
+
+/** Il punto a `s` metri dall'inizio della linea, con il verso (scritto in `out`, se c'è). */
+export function pointAt(line: readonly Pt[], at: Float64Array, s: number, out: Spot = { x: 0, y: 0, ux: 0, uy: 0 }): Spot {
   // Ricerca binaria del tratto.
   let lo = 0;
   let hi = line.length - 1;
@@ -68,7 +82,11 @@ export function pointAt(line: readonly Pt[], at: Float64Array, s: number): { x: 
   const b = line[hi]!;
   const len = at[hi]! - at[lo]! || 1;
   const t = Math.min(1, Math.max(0, (s - at[lo]!) / len));
-  return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, ux: (b[0] - a[0]) / len, uy: (b[1] - a[1]) / len };
+  out.x = a[0] + (b[0] - a[0]) * t;
+  out.y = a[1] + (b[1] - a[1]) * t;
+  out.ux = (b[0] - a[0]) / len;
+  out.uy = (b[1] - a[1]) / len;
+  return out;
 }
 
 /**
@@ -78,13 +96,14 @@ export function pointAt(line: readonly Pt[], at: Float64Array, s: number): { x: 
 export function parkedCars(roads: readonly RoadData[], s: CarStyle, rs: RoadStyle, urban: (x: number, y: number) => boolean): CarTile[] {
   const p = s.parcheggi;
   const tiles = new Map<string, number[]>();
+  const index = new RoadIndex(roads, rs.larghezze, p.lontanoDaIncroci);
   roads.forEach((road, ri) => {
     if (!p.classi.includes(road.c) || road.p === 1) return;
     const mid = road.l[Math.floor(road.l.length / 2)]!;
     if (!urban(mid[0], mid[1])) return;
     const at = lengthsOf(road.l);
     const total = at[at.length - 1]!;
-    const offset = (rs.larghezze[road.c] ?? 0) / 2 - s.larga / 2 - 0.2;
+    const offset = (rs.larghezze[road.c] ?? 0) / 2 - s.larga / 2 - p.dalBordo;
     let k = 0;
     for (let d = p.margine; d <= total - p.margine; d += p.posto, k++) {
       for (const side of [1, -1]) {
@@ -92,9 +111,11 @@ export function parkedCars(roads: readonly RoadData[], s: CarStyle, rs: RoadStyl
         const q = pointAt(road.l, at, d);
         const x = q.x + q.uy * offset * side;
         const y = q.y - q.ux * offset * side;
+        // Le vie dei dati passano dritte negli incroci: niente auto sull'asfalto di un'altra via.
+        if (index.onOtherRoad(x, y, ri, p.lontanoDaIncroci)) continue;
         const key = `${Math.floor(x / s.riquadro)}:${Math.floor(y / s.riquadro)}`;
         const list = tiles.get(key);
-        const car = [x, y, Math.atan2(q.uy * side, q.ux * side), Math.floor(patchHash(k, ri * 3 + side) * s.colori.length) % s.colori.length];
+        const car = [x, y, Math.atan2(q.uy * side, q.ux * side), Math.floor(patchHash(k, ri * 3 + side) * s.colori.length) % s.colori.length, road.c];
         if (list) list.push(...car);
         else tiles.set(key, car);
       }
@@ -113,7 +134,8 @@ export function trafficLanes(roads: readonly RoadData[], s: CarStyle, rs: RoadSt
   const t = s.traffico;
   const lanes: Lane[] = [];
   roads.forEach((road, ri) => {
-    if (!t.classi.includes(road.c) || road.p === 1 || road.l.length < 2) return;
+    const speed = t.velocita[road.c];
+    if (!t.classi.includes(road.c) || road.p === 1 || road.l.length < 2 || speed === undefined) return;
     const width = rs.larghezze[road.c] ?? 0;
     for (const dir of [1, -1]) {
       const line = dir > 0 ? road.l : [...road.l].reverse();
@@ -130,16 +152,31 @@ export function trafficLanes(roads: readonly RoadData[], s: CarStyle, rs: RoadSt
       }
       let b: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
       for (const [x, y] of line) b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)];
-      lanes.push({ line, at, length, offset: width / 4, speed: t.velocita[road.c] ?? 10, starts, colors, bounds: b, roadClass: road.c });
+      lanes.push({ line, at, length, offset: width * t.corsia, speed, starts, colors, bounds: b, roadClass: road.c });
     }
   });
   return lanes;
 }
 
-/** Dove sta l'auto `i` della corsia al tempo `time` (secondi): x, y e verso. */
-export function carOnLane(lane: Lane, i: number, time: number): { x: number; y: number; angle: number } {
+/** Dove sta un'auto: x, y e verso (riusabile). */
+export interface CarSpot {
+  x: number;
+  y: number;
+  angle: number;
+}
+
+const scratch: Spot = { x: 0, y: 0, ux: 0, uy: 0 };
+
+/**
+ * Dove sta l'auto `i` della corsia al tempo `time` (secondi): x, y e verso, scritti in `out` se c'è.
+ * Si chiama per centinaia di auto a ogni immagine: non crea oggetti nuovi.
+ */
+export function carOnLane(lane: Lane, i: number, time: number, out: CarSpot = { x: 0, y: 0, angle: 0 }): CarSpot {
   const s = (((lane.starts[i]! + lane.speed * time) % lane.length) + lane.length) % lane.length;
-  const q = pointAt(lane.line, lane.at, s);
+  const q = pointAt(lane.line, lane.at, s, scratch);
   // A destra del verso di marcia.
-  return { x: q.x + q.uy * lane.offset, y: q.y - q.ux * lane.offset, angle: Math.atan2(q.uy, q.ux) };
+  out.x = q.x + q.uy * lane.offset;
+  out.y = q.y - q.ux * lane.offset;
+  out.angle = Math.atan2(q.uy, q.ux);
+  return out;
 }

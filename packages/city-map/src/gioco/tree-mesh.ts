@@ -16,6 +16,10 @@ export interface TreeLook {
     colori: { ulivo: string; pino: string; latifoglia: string; tronco: string };
     /** Da lontano: quota di alberi disegnati al limite della distanza. */
     lontani: number;
+    /** Metri di tronco sotto terra: sul pendio l'albero non resta sospeso. */
+    sottoTerra: number;
+    /** Alberi scritti nella scheda grafica a ogni passo della costruzione. */
+    istanzePerPasso: number;
   };
 }
 
@@ -69,20 +73,22 @@ function painted(g: THREE.BufferGeometry, hex: string): THREE.BufferGeometry {
 
 /**
  * Le tre sagome, alte 1 (l'istanza le scala all'altezza vera), con la base sull'origine: tronco a
- * tre facce e chioma a venti facce, in tutto 26 triangoli.
+ * tre facce e chioma a venti facce, in tutto 26 triangoli; `simple` (telefono) chioma a otto facce,
+ * in tutto 14.
  */
-export function treeGeometry(kind: TreeKind, c: TreeLook['alberi']['colori']): THREE.BufferGeometry {
+export function treeGeometry(kind: TreeKind, c: TreeLook['alberi']['colori'], simple = false): THREE.BufferGeometry {
+  const crown = () => (simple ? new THREE.OctahedronGeometry(1, 0) : new THREE.IcosahedronGeometry(1, 0));
   const trunkOf = (r: number, h: number) => painted(new THREE.CylinderGeometry(r * 0.75, r, h, 3, 1, true).translate(0, h / 2, 0), c.tronco);
   let parts: THREE.BufferGeometry[];
   if (kind === 0) {
     // Ulivo: basso e largo, chioma grigioverde schiacciata.
-    parts = [trunkOf(0.07, 0.45), painted(new THREE.IcosahedronGeometry(1, 0).scale(0.5, 0.3, 0.5).translate(0, 0.68, 0), c.ulivo)];
+    parts = [trunkOf(0.07, 0.45), painted(crown().scale(0.5, 0.3, 0.5).translate(0, 0.68, 0), c.ulivo)];
   } else if (kind === 1) {
     // Pino a ombrello: tronco alto e chioma piatta e larga in cima.
-    parts = [trunkOf(0.035, 0.8), painted(new THREE.IcosahedronGeometry(1, 0).scale(0.42, 0.14, 0.42).translate(0, 0.84, 0), c.pino)];
+    parts = [trunkOf(0.035, 0.8), painted(crown().scale(0.42, 0.14, 0.42).translate(0, 0.84, 0), c.pino)];
   } else {
     // Latifoglia: chioma tonda.
-    parts = [trunkOf(0.045, 0.45), painted(new THREE.IcosahedronGeometry(1, 0).scale(0.36, 0.36, 0.36).translate(0, 0.64, 0), c.latifoglia)];
+    parts = [trunkOf(0.045, 0.45), painted(crown().scale(0.36, 0.36, 0.36).translate(0, 0.64, 0), c.latifoglia)];
   }
   const g = mergeGeometries(parts)!;
   for (const p of parts) p.dispose();
@@ -106,17 +112,17 @@ interface Slot {
   key: string;
   bounds: Bounds;
   meshes: THREE.InstancedMesh[] | null;
-  /** Costruzione in corso, a passi. */
-  steps: Generator<void, TreeTile, void> | null;
+  /** Costruzione in corso, a passi: prima gli alberi, poi le istanze a blocchi. */
+  steps: Generator<void, { meshes: THREE.InstancedMesh[]; count: number }, void> | null;
   d: number;
   trees: number;
 }
 
-export function createTrees(planner: TreePlanner, look: TreeLook, heightAt: (x: number, y: number) => number): TreeLayer {
+export function createTrees(planner: TreePlanner, look: TreeLook, heightAt: (x: number, y: number) => number, simple = false): TreeLayer {
   const group = new THREE.Group();
   group.name = 'alberi';
   const material = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  const geometries = TREE_KINDS.map((k) => treeGeometry(k, look.alberi.colori));
+  const geometries = TREE_KINDS.map((k) => treeGeometry(k, look.alberi.colori, simple));
   const slots: Slot[] = planner.keys().map(({ key, bounds }) => ({ key, bounds, meshes: null, steps: null, d: Infinity, trees: 0 }));
   const m4 = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -126,8 +132,11 @@ export function createTrees(planner: TreePlanner, look: TreeLook, heightAt: (x: 
   const tint = new THREE.Color();
   let lastRange = 0;
 
-  const meshesOf = (t: TreeTile): THREE.InstancedMesh[] => {
+  /** Un riquadro intero a passi: gli alberi dal pianificatore, poi le istanze a blocchi. */
+  function* build(key: string): Generator<void, { meshes: THREE.InstancedMesh[]; count: number }, void> {
+    const t: TreeTile = yield* planner.steps(key);
     const out: THREE.InstancedMesh[] = [];
+    const block = look.alberi.istanzePerPasso;
     for (const kind of TREE_KINDS) {
       const list = t.trees[kind];
       const n = list.length / 5;
@@ -135,10 +144,10 @@ export function createTrees(planner: TreePlanner, look: TreeLook, heightAt: (x: 
       const mesh = new THREE.InstancedMesh(geometries[kind]!, material, n);
       const order = shuffledOrder(n, `${t.key}:${kind}`);
       for (let i = 0; i < n; i++) {
+        if (i > 0 && i % block === 0) yield;
         const o = order[i]! * 5;
         const [x, y, tall, shade, angle] = [list[o]!, list[o + 1]!, list[o + 2]!, list[o + 3]!, list[o + 4]!];
-        // Un poco sotto terra: sul pendio il tronco non resta sospeso.
-        pos.set(x, heightAt(x, y) - 0.3, -y);
+        pos.set(x, heightAt(x, y) - look.alberi.sottoTerra, -y);
         q.setFromAxisAngle(up, angle);
         scale.set(tall, tall, tall);
         mesh.setMatrixAt(i, m4.compose(pos, q, scale));
@@ -152,11 +161,13 @@ export function createTrees(planner: TreePlanner, look: TreeLook, heightAt: (x: 
       mesh.matrixAutoUpdate = false;
       mesh.updateMatrixWorld(true);
       mesh.matrixWorldAutoUpdate = false;
-      group.add(mesh);
+      mesh.visible = false;
       out.push(mesh);
+      yield;
     }
-    return out;
-  };
+    for (const m of out) group.add(m);
+    return { meshes: out, count: t.count };
+  }
 
   const release = (s: Slot) => {
     for (const m of s.meshes ?? []) {
@@ -177,12 +188,12 @@ export function createTrees(planner: TreePlanner, look: TreeLook, heightAt: (x: 
         const start = performance.now();
         const waiting = slots.filter((s) => s.meshes === null && s.d < ranges.finoA).sort((a, b) => a.d - b.d);
         for (const s of waiting) {
-          s.steps ??= planner.steps(s.key);
+          s.steps ??= build(s.key);
           let r = s.steps.next();
           while (!r.done && performance.now() - start < budgetMs) r = s.steps.next();
           if (!r.done) break;
           s.steps = null;
-          s.meshes = meshesOf(r.value);
+          s.meshes = r.value.meshes;
           s.trees = r.value.count;
           if (performance.now() - start >= budgetMs) break;
         }
@@ -208,7 +219,11 @@ export function createTrees(planner: TreePlanner, look: TreeLook, heightAt: (x: 
       trees: slots.reduce((n, s) => n + s.trees, 0),
     }),
     dispose: () => {
-      for (const s of slots) release(s);
+      for (const s of slots) {
+        // Un riquadro a metà: le istanze già fatte non sono nel gruppo, si chiude il generatore.
+        s.steps?.return({ meshes: [], count: 0 });
+        release(s);
+      }
       for (const g of geometries) g.dispose();
       material.dispose();
     },

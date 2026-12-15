@@ -640,6 +640,7 @@ interface NewInfo {
   play: { minX: number; minY: number; maxX: number; maxY: number };
   detail: string;
   triangles: number;
+  calls: number;
   buildingTiles: { triangles: number; pending: number };
   treeTiles: { pending: number; trees: number };
 }
@@ -845,6 +846,12 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
  * - Con il processore rallentato 4× la stessa misura è solo un avviso (scelta di Michele del 15
  *   dicembre, scheda C4): con edifici e strade non regge e su un PC carico oscilla troppo.
  */
+/** Inquadrature vicine per la fluidità (C4d): sopra gli uliveti più fitti e sul lungomare. */
+const CLOSE_VIEWS: Record<string, NewView> = {
+  uliveti: { x: 2710, y: 2050, distance: 250, tilt: 1.1, azimuth: 1 },
+  lungomare: { x: 3100, y: -3200, distance: 400, tilt: 1.2, azimuth: 3.6 },
+};
+
 async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   await prepare(context);
@@ -873,14 +880,41 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     return (await call('info')) as NewInfo;
   };
-  const said = (i: NewInfo) => `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici, ${Math.round(i.treeTiles.trees / 1000)} mila alberi costruiti`;
+  const said = (i: NewInfo) =>
+    `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli disegnati, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici, ${Math.round(i.treeTiles.trees / 1000)} mila alberi costruiti`;
   const i = await measure(1);
   // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
   check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', ready && i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `${ready ? '' : 'città non finita di costruire; '}${said(i)}`);
   const slow = await measure(4);
   const ok = slow.frames >= 100 && slow.p95 < 33;
   console.log(`${ok ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: con il processore rallentato 4× la mappa si trascina a 30 immagini al secondo o più — ${said(slow)}`);
+  // Da vicino (C4d): alberi, auto e pali delle cozze pesano di più con la telecamera bassa.
+  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
+    await call('look', view);
+    await page.waitForTimeout(300);
+    const built = await settled(call);
+    const near = await measure(1);
+    // Solo avviso (C4d): da vicino, sul PC di Michele già carico, il 95° percentile oscilla tra 25 e
+    // 60 ms da una misura all'altra; il giudice è la misura sul telefono, proprio su queste viste.
+    check(`città nuova, PC: da vicino (${name}) la città è costruita prima della misura`, built);
+    const fine = near.frames >= 100 && near.p95 < 33;
+    console.log(`${fine ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: da vicino (${name}) la mappa si trascina a 30 immagini al secondo o più — ${said(near)}`);
+  }
   await context.close();
+  // Sul telefono la misura vera la fa Michele; qui si contano i triangoli del livello «telefono».
+  const phone = await browser.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await prepare(phone);
+  const tpage = await phone.newPage();
+  const tcall = await openNewMap(tpage, url, 'telefono');
+  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
+    await tcall('look', view);
+    await tpage.waitForTimeout(300);
+    await settled(tcall);
+    await tpage.waitForTimeout(500);
+    const t = (await tcall('info')) as NewInfo;
+    console.log(`INFO città nuova, telefono, da vicino (${name}): ${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni (da confrontare con la misura di Michele)`);
+  }
+  await phone.close();
 }
 
 async function checkTwoGames(browser: Browser, root: string): Promise<void> {
