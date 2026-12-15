@@ -50,7 +50,7 @@ describe('porti', () => {
 
   it('i pali delle cozze stanno solo nel Mar Piccolo, lontani dalla riva, sempre gli stessi', () => {
     // Tutto mare tranne una striscia di terra a x < 3000.
-    const shore = (x: number, _y = 0) => x - 3000;
+    const shore = (x: number) => x - 3000;
     const tiles = musselPoles(hs.cozze, shore);
     const ring = hs.cozze.anello.map(([x, y]) => [x!, y!] as Pt);
     let n = 0;
