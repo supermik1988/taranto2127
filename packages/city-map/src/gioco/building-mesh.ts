@@ -95,13 +95,14 @@ if (part < 0.5) {
     }
   }
 } else if (part < 1.5) {
-  // Tetto piano: guaina chiara con le macchie dell'uso.
-  col *= 0.94 + 0.1 * noise(vec2(vWorldB.x, vWorldB.z) * 0.35);
+  // Tetto piano: guaina chiara con le macchie dell'uso (da lontano non si vedono: niente conto).
+  if (detail > 0.0) col *= 0.94 + 0.1 * noise(vec2(vWorldB.x, vWorldB.z) * 0.35);
 } else if (part < 2.5) {
   col = mix(col, ${linear(c.cornici)}, 0.35);
 } else if (part < 3.5) {
   // Coppi: file orizzontali lungo la falda.
-  col *= 0.88 + 0.14 * step(0.5, fract(vWorldB.y * 4.0)) * detail + 0.04 * noise(vWorldB.xz * 0.8);
+  col *= 0.88 + 0.14 * step(0.5, fract(vWorldB.y * 4.0)) * detail;
+  if (detail > 0.0) col *= 1.0 + 0.04 * noise(vWorldB.xz * 0.8);
 } else if (part < 4.5) {
   // Tetto del capannone: lamiera a greche.
   col *= 0.9 + 0.1 * step(0.5, fract((vWorldB.x + vWorldB.z) / 1.6)) * detail;
@@ -172,6 +173,8 @@ export function createBuildings(groups: readonly TileGroup[], builder: (g: TileG
     mesh.name = `edifici-${t.key}`;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
+    // Prima del terreno (0): dove un edificio lo copre, la profondità scarta il terreno senza colorarlo.
+    mesh.renderOrder = -0.5;
     group.add(mesh);
     slot.mesh = mesh;
     slot.triangles = b.positions.length / 9;

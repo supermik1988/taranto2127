@@ -52,7 +52,8 @@ float along = vStrip.x, across = vStrip.y, width = vStrip.z, left = vStrip.w;
 float detail = 1.0 - smoothstep(${f(s.facciate.sfumaDa)}, ${f(s.facciate.sfumaA)}, length(vViewPosition));
 vec3 col;
 if (k < 0.5) {
-  col = ${linear(s.strade.asfalto)} * (0.95 + 0.08 * noise(vWorldS.xz * 0.5));
+  col = ${linear(s.strade.asfalto)};
+  if (detail > 0.0) col *= 0.95 + 0.08 * noise(vWorldS.xz * 0.5);
   float centre = step(abs(across - 0.5) * width, ${f(g.mezzeriaLarga)}) * step(cls, 2.5) * step(0.5, fract(along / ${f(g.mezzeriaOgni)}));
   float ends = max(step(${f(g.strisceDa)}, along) * step(along, ${f(g.strisceA)}) * vKind.z, step(${f(g.strisceDa)}, left) * step(left, ${f(g.strisceA)}) * vKind.w);
   float zebra = ends * step(1.5, cls) * step(cls, 4.5) * step(0.5, fract(across * width / ${f(g.strisciaOgni)}));
@@ -111,7 +112,8 @@ export function createStreets(tiles: readonly RoadTile[], water: Waterfront, s: 
     const mesh = new THREE.Mesh(g, material);
     mesh.name = name;
     mesh.receiveShadow = true;
-    mesh.renderOrder = 1;
+    // Prima del terreno (0), come gli edifici: la strada sta sopra il suolo e lo nasconde.
+    mesh.renderOrder = -0.4;
     group.add(mesh);
     disposables.push(g);
     triangles += r.indices.length / 3;
