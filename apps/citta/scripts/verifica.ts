@@ -816,9 +816,11 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
 }
 
 /**
- * Fluidità della città nuova sul PC (C4b): 1280 × 720, dettaglio «PC», distanza massima sopra i
- * Tamburi (la vista con più terreno), processore rallentato 4× come per la mappa di oggi; si trascina
- * per 4 secondi di riscaldamento e 8 di misura. Limite: 95° percentile sotto 33 ms.
+ * Fluidità della città nuova sul PC: 1280 × 720, dettaglio «PC», distanza massima sopra i Tamburi
+ * (la vista con più terreno); si trascina per 4 secondi di riscaldamento e 8 di misura.
+ * - A velocità normale il 95° percentile deve stare sotto i 33 ms: questa prova decide.
+ * - Con il processore rallentato 4× la stessa misura è solo un avviso (scelta di Michele del 15
+ *   dicembre, scheda C4): con edifici e strade non regge e su un PC carico oscilla troppo.
  */
 async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
@@ -828,7 +830,6 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
   const call = await openNewMap(page, url, 'pc');
   await call('look', { ...NEW_VIEWS['tamburi'], distance: 4200 });
   await page.waitForTimeout(1500);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const drag = async (ms: number) => {
     const end = Date.now() + ms;
     for (let k = 0; Date.now() < end; k++) {
@@ -839,13 +840,21 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
       await page.mouse.up();
     }
   };
-  await drag(4000);
-  await call('resetTimes');
-  await drag(8000);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-  const i = (await call('info')) as NewInfo;
+  const measure = async (rate: number): Promise<NewInfo> => {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate });
+    await drag(4000);
+    await call('resetTimes');
+    await drag(8000);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    return (await call('info')) as NewInfo;
+  };
+  const said = (i: NewInfo) => `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m`;
+  const i = await measure(1);
   // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
-  check('città nuova, PC: alla distanza massima, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m`);
+  check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', said(i));
+  const slow = await measure(4);
+  const ok = slow.frames >= 100 && slow.p95 < 33;
+  console.log(`${ok ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: con il processore rallentato 4× la mappa si trascina a 30 immagini al secondo o più — ${said(slow)}`);
   await context.close();
 }
 

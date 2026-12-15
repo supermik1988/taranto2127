@@ -1333,7 +1333,7 @@ ciascuna fase.
      - linea tratteggiata della zona giocabile;
      - livello di dettaglio «PC» e «telefono».
   3. **C4c — Edifici e strade.**
-     - edifici a riquadri di 1 km, con lo stile per zona di `CATALOGO.md`: cornicioni, terrazzi,
+     - edifici a riquadri di 2 km (erano 1 km: meno disegni per immagine), con lo stile per zona di `CATALOGO.md`: cornicioni, terrazzi,
        vetri, tende, tetti di coppi, isolati a corte, capannoni;
      - strade con marciapiedi, strisce pedonali e lampioni;
      - banchine, balaustra e palme lungo il mare di città.
@@ -1353,8 +1353,10 @@ ciascuna fase.
 - **Prove di ogni parte:**
   - test, controllo dei tipi e verifica del nuovo gioco verdi su clone pulito;
   - nella verifica: nessun errore in console; il punto guardato non esce dalla zona più 1,5 km;
-    i tasti muovono la telecamera; sul PC al livello «PC» almeno 30 immagini al secondo, misurate
-    con la verifica rallentata come oggi;
+    i tasti muovono la telecamera; sul PC al livello «PC» almeno 30 immagini al secondo a velocità
+    normale. Dal 15 dicembre (scelta di Michele durante C4c) la misura con il processore rallentato
+    4× resta nella verifica solo come avviso: con edifici e strade non regge, e su un PC già
+    carico oscilla troppo per decidere. Il giudice finale è la misura sul telefono;
   - il giro di controllo dall'alto sulla zona giocabile, con i fogli da guardare;
   - schermate delle stesse inquadrature della prova, da mostrare a Michele;
   - misura di Michele sul telefono prima del sì.
