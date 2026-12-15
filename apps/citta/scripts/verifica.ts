@@ -639,6 +639,8 @@ interface NewInfo {
   limits: { minX: number; minY: number; maxX: number; maxY: number };
   play: { minX: number; minY: number; maxX: number; maxY: number };
   detail: string;
+  triangles: number;
+  buildingTiles: { triangles: number; pending: number };
 }
 /** Le stesse inquadrature a ogni verifica, per confrontare le schermate da una parte all'altra di C4. */
 const NEW_VIEWS: Record<string, NewView> = {
@@ -660,6 +662,19 @@ async function openNewMap(page: Page, url: string, detail?: string): Promise<(fn
       const m = (window as unknown as { taranto2127Gioco: Record<string, (...x: unknown[]) => unknown> }).taranto2127Gioco;
       return m[f as string]!(...(a as unknown[]));
     }, [fn, args] as const);
+}
+
+/**
+ * Aspetta che la città sia costruita tutta attorno al punto guardato: i riquadri di edifici si
+ * costruiscono a telecamera ferma, pochi millesimi per immagine. Vero se ci riesce in `ms`.
+ */
+async function settled(call: (fn: string, ...args: unknown[]) => Promise<unknown>, ms = 60_000): Promise<boolean> {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (((await call('info')) as NewInfo).buildingTiles.pending === 0) return true;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return false;
 }
 
 const insideRect = (x: number, y: number, r: { minX: number; minY: number; maxX: number; maxY: number }) => x >= r.minX - 1e-6 && x <= r.maxX + 1e-6 && y >= r.minY - 1e-6 && y <= r.maxY + 1e-6;
@@ -770,11 +785,15 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   }
   check('città nuova: da vicino e radente la telecamera resta sopra il terreno', low.length === 0, low.join('; '));
 
+  const unfinished: string[] = [];
   for (const [name, v] of Object.entries(NEW_VIEWS)) {
     await call('look', v);
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(300);
+    if (!(await settled(call))) unfinished.push(name);
+    await page.waitForTimeout(500);
     await page.screenshot({ path: `${shots}citta-gioco-${name}-1280.png` });
   }
+  check('città nuova, PC: a telecamera ferma gli edifici attorno a ogni inquadratura si costruiscono entro un minuto', unfinished.length === 0, unfinished.join(', '));
   await page.waitForTimeout(9500); // oltre i 10 secondi della sentinella d'avvio
   const sentinel = await page.locator('#sentinella').count();
   check('città nuova, PC: nessun errore in console e nessuna sentinella d’avvio', errors.length === 0 && sentinel === 0, [...errors, sentinel > 0 ? 'sentinella' : ''].filter((e) => e !== '').join(' | '));
@@ -800,7 +819,9 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   const t2 = (await tinfo()).view;
   check('città nuova, telefono: un dito sposta, due dita che si allargano avvicinano', Math.hypot(t1.x - t0.x, t1.y - t0.y) > 30 && t2.distance < t1.distance * 0.95, `spostamento ${Math.round(Math.hypot(t1.x - t0.x, t1.y - t0.y))} m, distanza ${Math.round(t1.distance)}→${Math.round(t2.distance)}`);
   await tcall('look', NEW_VIEWS['partenza']);
-  await tel.waitForTimeout(1200);
+  await tel.waitForTimeout(300);
+  check('città nuova, telefono: a telecamera ferma gli edifici attorno alla partenza si costruiscono entro un minuto', await settled(tcall));
+  await tel.waitForTimeout(500);
   await tel.screenshot({ path: `${shots}citta-gioco-partenza-640.png` });
   await tel.setViewportSize({ width: 300, height: 640 });
   const turned = await tel.waitForSelector(id('gira-telefono'), { timeout: 3000 }).then(
@@ -829,7 +850,9 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
   const cdp = await context.newCDPSession(page);
   const call = await openNewMap(page, url, 'pc');
   await call('look', { ...NEW_VIEWS['tamburi'], distance: 4200 });
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(300);
+  // Si misura la città intera: durante il trascinamento non si costruisce niente.
+  const ready = await settled(call);
   const drag = async (ms: number) => {
     const end = Date.now() + ms;
     for (let k = 0; Date.now() < end; k++) {
@@ -848,10 +871,10 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     return (await call('info')) as NewInfo;
   };
-  const said = (i: NewInfo) => `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m`;
+  const said = (i: NewInfo) => `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici`;
   const i = await measure(1);
   // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
-  check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', said(i));
+  check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', ready && i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `${ready ? '' : 'città non finita di costruire; '}${said(i)}`);
   const slow = await measure(4);
   const ok = slow.frames >= 100 && slow.p95 < 33;
   console.log(`${ok ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: con il processore rallentato 4× la mappa si trascina a 30 immagini al secondo o più — ${said(slow)}`);

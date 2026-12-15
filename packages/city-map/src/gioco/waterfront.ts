@@ -6,9 +6,11 @@
 import type { Pt } from './sea.js';
 
 export interface WaterfrontStyle {
-  banchina: { larga: number; altaMinimo: number };
-  balaustra: { alta: number; colonnineOgni: number };
-  palme: { ogni: number; alte: number[] };
+  /** `sondeTerra`: a quanti metri dalla riva si legge il terreno; `muroSotto`: il muro scende sotto l'acqua. */
+  banchina: { larga: number; altaMinimo: number; sondeTerra: number[]; muroSotto: number };
+  balaustra: { alta: number; colonnineOgni: number; dalBordo: number };
+  /** `posto`: a che frazione della banchina, dal mare. */
+  palme: { ogni: number; alte: number[]; posto: number };
 }
 
 export interface QuayBuffers {
@@ -74,23 +76,29 @@ export function buildWaterfront(input: WaterfrontInput): Waterfront {
         // Il mare a sinistra: la terra è a destra, cioè lungo (dy, −dx).
         const rx = (y2 - y1) / len;
         const ry = -(x2 - x1) / len;
-        const land = (x: number, y: number) => Math.max(s.banchina.altaMinimo, input.heightAt(x + rx * 6, y + ry * 6), input.heightAt(x + rx * 15, y + ry * 15));
+        const land = (x: number, y: number) => Math.max(s.banchina.altaMinimo, ...s.banchina.sondeTerra.map((d) => input.heightAt(x + rx * d, y + ry * d)));
         const h1 = land(x1, y1);
         const h2 = land(x2, y2);
         const w = s.banchina.larga;
         // Muro verso il mare (normale verso il mare, cioè a sinistra: −r), da sotto l'acqua alla banchina.
         const n = [-rx, 0, ry];
-        quad(quay, [x1, -1, -y1], [x1, h1, -y1], [x2, h2, -y2], [x2, -1, -y2], n, 0, along);
+        const under = -s.banchina.muroSotto;
+        quad(quay, [x1, under, -y1], [x1, h1, -y1], [x2, h2, -y2], [x2, under, -y2], n, 0, along);
         // Piano della banchina, largo `w` verso terra.
         const a = [x1, h1, -y1];
         const b = [x2, h2, -y2];
         const c = [x2 + rx * w, h2, -(y2 + ry * w)];
         const d = [x1 + rx * w, h1, -(y1 + ry * w)];
         quad(quay, a, d, c, b, [0, 1, 0], 1, along);
+        // Muro verso terra (normale verso terra, +r), dal bordo interno fino al terreno: dove il
+        // terreno è più basso della banchina non resta una fessura.
+        const g1 = Math.min(h1, input.heightAt(d[0]!, -d[2]!)) - s.banchina.muroSotto;
+        const g2 = Math.min(h2, input.heightAt(c[0]!, -c[2]!)) - s.banchina.muroSotto;
+        quad(quay, [c[0]!, g2, c[2]!], c, d, [d[0]!, g1, d[2]!], [rx, 0, -ry], 0, along);
         const mid: Pt = [(x1 + x2) / 2, (y1 + y2) / 2];
         if (input.promenade(mid)) {
-          // Balaustra a 0,4 m dal bordo, faccia verso il mare e faccia verso terra.
-          const o = 0.4;
+          // Balaustra vicino al bordo, faccia verso il mare e faccia verso terra.
+          const o = s.balaustra.dalBordo;
           const p1 = [x1 + rx * o, h1, -(y1 + ry * o)];
           const p2 = [x2 + rx * o, h2, -(y2 + ry * o)];
           const t1 = [p1[0]!, h1 + s.balaustra.alta, p1[2]!];
@@ -101,8 +109,8 @@ export function buildWaterfront(input: WaterfrontInput): Waterfront {
           let t = palmCarry;
           while (t <= len) {
             const k = t / len;
-            const px = x1 + (x2 - x1) * k + rx * w * 0.6;
-            const py = y1 + (y2 - y1) * k + ry * w * 0.6;
+            const px = x1 + (x2 - x1) * k + rx * w * s.palme.posto;
+            const py = y1 + (y2 - y1) * k + ry * w * s.palme.posto;
             const [lo, hi] = [s.palme.alte[0]!, s.palme.alte[1]!];
             palms.push({ x: px, y: py, h: h1 + (h2 - h1) * k, tall: lo + (hi - lo) * (0.5 + 0.5 * Math.sin(px * 0.37 + py * 0.11)) });
             t += s.palme.ogni;

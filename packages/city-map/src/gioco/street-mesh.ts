@@ -6,13 +6,27 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GLSL_COMMON, linear } from './glsl.js';
+import { boundsDistance } from './buildings.js';
 import type { RibbonBuffers, RoadTile } from './roads.js';
 import { BUILDING_FILL } from './settings.js';
 import type { Waterfront } from './waterfront.js';
 
 export interface StreetColors {
-  strade: { asfalto: string; marciapiedi: string; strisce: string; lampione: string; lampioneAlto: number; binari: string };
-  mare: { banchina: { colore: string; muro: string }; balaustra: { colore: string; colonnineOgni: number }; palme: { chioma: string; tronco: string } };
+  strade: {
+    asfalto: string;
+    marciapiedi: string;
+    strisce: string;
+    lampione: string;
+    lampioneAlto: number;
+    lampioneMisure: { palo: number; braccio: number; lanterna: number[] };
+    binari: string;
+    segni: { mezzeriaOgni: number; mezzeriaLarga: number; strisceDa: number; strisceA: number; strisciaOgni: number; lastreOgni: number; traversineOgni: number };
+  };
+  mare: {
+    banchina: { colore: string; muro: string };
+    balaustra: { colore: string; colonnineOgni: number };
+    palme: { chioma: string; tronco: string; troncoRaggi: number[]; chiomaLarga: number; chiomaAlta: number };
+  };
   facciate: { sfumaDa: number; sfumaA: number };
 }
 
@@ -20,6 +34,7 @@ const f = (v: number) => v.toFixed(4);
 const fill = `#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * ${linear(BUILDING_FILL.color)} * ${BUILDING_FILL.intensity.toFixed(3)};`;
 
 function roadMaterial(s: StreetColors): THREE.MeshLambertMaterial {
+  const g = s.strade.segni;
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   m.customProgramCacheKey = () => 'gioco-strade';
   m.onBeforeCompile = (sh) => {
@@ -38,15 +53,15 @@ float detail = 1.0 - smoothstep(${f(s.facciate.sfumaDa)}, ${f(s.facciate.sfumaA)
 vec3 col;
 if (k < 0.5) {
   col = ${linear(s.strade.asfalto)} * (0.95 + 0.08 * noise(vWorldS.xz * 0.5));
-  float centre = step(abs(across - 0.5) * width, 0.12) * step(cls, 2.5) * step(0.5, fract(along / 6.0));
-  float ends = max(step(2.0, along) * step(along, 5.0) * vKind.z, step(2.0, left) * step(left, 5.0) * vKind.w);
-  float zebra = ends * step(1.5, cls) * step(cls, 4.5) * step(0.5, fract(across * width / 1.0));
+  float centre = step(abs(across - 0.5) * width, ${f(g.mezzeriaLarga)}) * step(cls, 2.5) * step(0.5, fract(along / ${f(g.mezzeriaOgni)}));
+  float ends = max(step(${f(g.strisceDa)}, along) * step(along, ${f(g.strisceA)}) * vKind.z, step(${f(g.strisceDa)}, left) * step(left, ${f(g.strisceA)}) * vKind.w);
+  float zebra = ends * step(1.5, cls) * step(cls, 4.5) * step(0.5, fract(across * width / ${f(g.strisciaOgni)}));
   col = mix(col, ${linear(s.strade.strisce)}, max(centre, zebra) * detail);
 } else if (k < 1.5) {
-  col = ${linear(s.strade.marciapiedi)} * (0.95 + 0.08 * step(0.5, fract(along / 1.5)) * detail);
+  col = ${linear(s.strade.marciapiedi)} * (0.95 + 0.08 * step(0.5, fract(along / ${f(g.lastreOgni)})) * detail);
 } else {
   col = ${linear(s.strade.binari)};
-  col = mix(col, col * 0.7, step(0.55, fract(along / 0.7)) * detail);
+  col = mix(col, col * 0.7, step(0.55, fract(along / ${f(g.traversineOgni)})) * detail);
   col = mix(col, vec3(0.55), step(abs(abs(across - 0.5) - 0.22), 0.03) * detail);
 }
 diffuseColor.rgb = col;`,
@@ -57,10 +72,12 @@ diffuseColor.rgb = col;`,
 }
 
 /** Il lampione: palo, braccio e lanterna, in piedi sull'origine, braccio verso +x. */
-function lampGeometry(height: number): THREE.BufferGeometry {
-  const pole = new THREE.BoxGeometry(0.16, height, 0.16).translate(0, height / 2, 0);
-  const arm = new THREE.BoxGeometry(1.2, 0.1, 0.1).translate(0.6, height - 0.1, 0);
-  const head = new THREE.BoxGeometry(0.5, 0.18, 0.3).translate(1.15, height - 0.25, 0);
+function lampGeometry(height: number, m: StreetColors['strade']['lampioneMisure']): THREE.BufferGeometry {
+  const [lw, lh, ld] = [m.lanterna[0]!, m.lanterna[1]!, m.lanterna[2]!];
+  const arm0 = m.palo * 0.6;
+  const pole = new THREE.BoxGeometry(m.palo, height, m.palo).translate(0, height / 2, 0);
+  const arm = new THREE.BoxGeometry(m.braccio, arm0, arm0).translate(m.braccio / 2, height - arm0, 0);
+  const head = new THREE.BoxGeometry(lw, lh, ld).translate(m.braccio - lw / 10, height - arm0 - lh, 0);
   const g = mergeGeometries([pole, arm, head])!;
   for (const x of [pole, arm, head]) x.dispose();
   return g;
@@ -79,9 +96,9 @@ export function createStreets(tiles: readonly RoadTile[], water: Waterfront, s: 
   group.name = 'strade';
   const material = roadMaterial(s);
   const lampMaterial = new THREE.MeshLambertMaterial({ color: s.strade.lampione });
-  const lamp = lampGeometry(s.strade.lampioneAlto);
+  const lamp = lampGeometry(s.strade.lampioneAlto, s.strade.lampioneMisure);
   const disposables: { dispose(): void }[] = [material, lampMaterial, lamp];
-  const items: { road: THREE.Mesh | null; walks: THREE.Mesh | null; lamps: THREE.InstancedMesh | null; x: number; y: number }[] = [];
+  const items: { road: THREE.Mesh | null; walks: THREE.Mesh | null; lamps: THREE.InstancedMesh | null; bounds: RoadTile['bounds'] }[] = [];
   const ribbonMesh = (r: RibbonBuffers, name: string): THREE.Mesh | null => {
     if (r.indices.length === 0) return null;
     const g = new THREE.BufferGeometry();
@@ -119,9 +136,10 @@ export function createStreets(tiles: readonly RoadTile[], water: Waterfront, s: 
       lamps.castShadow = true;
       lamps.name = `lampioni-${t.key}`;
       group.add(lamps);
+      disposables.push(lamps);
       triangles += (lamp.index ? lamp.index.count / 3 : 0) * t.lamps.length;
     }
-    items.push({ road, walks, lamps, x: t.x, y: t.y });
+    items.push({ road, walks, lamps, bounds: t.bounds });
   }
 
   // Banchine, muri e balaustre: un solo oggetto.
@@ -161,8 +179,9 @@ diffuseColor.rgb = col;`,
 
   // Palme: tronco e chioma come istanze.
   if (water.palms.length > 0) {
-    const trunk = new THREE.CylinderGeometry(0.18, 0.28, 1, 6).translate(0, 0.5, 0);
-    const crown = new THREE.IcosahedronGeometry(1, 0).scale(2.4, 1.1, 2.4);
+    const p = s.mare.palme;
+    const trunk = new THREE.CylinderGeometry(p.troncoRaggi[0]!, p.troncoRaggi[1]!, 1, 6).translate(0, 0.5, 0);
+    const crown = new THREE.IcosahedronGeometry(1, 0).scale(p.chiomaLarga, p.chiomaAlta, p.chiomaLarga);
     const trunkMat = new THREE.MeshLambertMaterial({ color: s.mare.palme.tronco });
     const crownMat = new THREE.MeshLambertMaterial({ color: s.mare.palme.chioma, flatShading: true });
     const trunks = new THREE.InstancedMesh(trunk, trunkMat, water.palms.length);
@@ -178,7 +197,7 @@ diffuseColor.rgb = col;`,
     }
     trunks.name = 'palme-tronchi';
     crowns.name = 'palme-chiome';
-    disposables.push(trunk, crown, trunkMat, crownMat);
+    disposables.push(trunk, crown, trunkMat, crownMat, trunks, crowns);
     triangles += water.palms.length * ((trunk.index?.count ?? 0) / 3 + (crown.index?.count ?? crown.attributes['position']!.count) / 3);
   }
 
@@ -187,7 +206,7 @@ diffuseColor.rgb = col;`,
     triangles,
     update: (x, y, roads, lamps) => {
       for (const it of items) {
-        const d = Math.hypot(it.x - x, it.y - y);
+        const d = boundsDistance(it.bounds, x, y);
         if (it.road) it.road.visible = d < roads;
         if (it.lamps) it.lamps.visible = d < lamps;
         if (it.walks) it.walks.visible = d < lamps;

@@ -1,7 +1,7 @@
 /**
  * Gli edifici della città nuova (C4c): ogni sagoma vera (C4a, `edifici.json`) riceve un aspetto
  * secondo la sua zona (`stile-citta.json`, regole scritte da CATALOGO.md) e diventa geometria,
- * raccolta a riquadri di 1 km. Qui solo numeri: niente three.js tranne la triangolazione dei tetti.
+ * raccolta a riquadri (lato in `riquadro`, oggi 2 km). Qui solo numeri: niente three.js tranne la triangolazione dei tetti.
  * Tutto è ripetibile: il caso viene dall'id dell'edificio.
  */
 import * as THREE from 'three';
@@ -45,6 +45,27 @@ export interface CityStyle {
   facciate: { pianoTerraNegozi: string[] };
   tetti: { cisterneOgniM2: number; cisterneMassimo: number; cisterneDa: number };
   corti: { rientro: number; latoMinimo: number; pienezza: number };
+  misure: BuildingMeasures;
+}
+
+/** Misure stimate degli edifici (`stile-citta.json`, `misure`). */
+export interface BuildingMeasures {
+  capannoniGrandiSopraM2: number;
+  pianiCapannoniGrandi: number[];
+  pianiCapannoniPiccoli: number[];
+  capannoneStimaMinima: number;
+  pianiPubblici: number[];
+  unPianoSottoM2: number;
+  duePianiSottoM2: number;
+  pocoAltiSottoM2: number;
+  altezzaMinima: number;
+  sopraUltimoPiano: number;
+  piedeSottoTerra: number;
+  variaColore: number[];
+  padiglioneSePieno: number;
+  corteMinimaM2: number;
+  verticiPiuVicini: number;
+  cisterna: { lato: number; alta: number; sparse: number };
 }
 
 export interface Place {
@@ -58,7 +79,7 @@ export interface Place {
 export interface ZoneMap {
   quarters: Record<string, Pt[]>;
   places: Place[];
-  /** Aree industriali, militari e ferroviarie: lì gli edifici sono capannoni. */
+  /** Aree industriali: lì gli edifici sono capannoni (non le chiese). */
   industrial: Pt[][];
 }
 
@@ -158,13 +179,15 @@ export function lookOf(b: BuildingData, zones: ZoneMap, s: CityStyle): Look {
   const industrial = zones.industrial.some((ring) => insideRing(c, ring));
   // L'altezza vera (censimento o OpenStreetMap) vince sempre; la stima per tipo dell'analista no.
   const measured = b.h !== undefined && b.m !== undefined && b.m !== 't';
+  const k = s.misure;
+  const between = (r: number[], salt: number) => r[0]! + rand(b.id, salt) * (r[1]! - r[0]!);
   if (s.tipi.capannoni.includes(b.t) || (industrial && b.t !== 'chiesa')) {
-    const floors = area > 4000 ? 5 + rand(b.id, 1) * 5 : 2 + rand(b.id, 1) * 4;
+    const floors = between(area > k.capannoniGrandiSopraM2 ? k.pianiCapannoniGrandi : k.pianiCapannoniPiccoli, 1);
     const roof = pick(s.colori.capannoni, b.id, 3);
     return {
       style,
       shed: true,
-      height: measured ? b.h! : b.h !== undefined ? Math.max(b.h, floors * s.piano * 0.6) : floors * s.piano,
+      height: measured ? b.h! : b.h !== undefined ? Math.max(b.h, floors * s.piano * k.capannoneStimaMinima) : floors * s.piano,
       floor: s.piano,
       facade: FACADE.shed,
       wall: pick(s.colori.pareteCapannone, b.id, 2),
@@ -176,13 +199,13 @@ export function lookOf(b: BuildingData, zones: ZoneMap, s: CityStyle): Look {
   }
   const [lo, hi] = [z.piani[0]!, z.piani[1]!];
   let floors: number;
-  if (s.tipi.pubblici.includes(b.t)) floors = 3 + Math.floor(rand(b.id, 1) * 3);
+  if (s.tipi.pubblici.includes(b.t)) floors = k.pianiPubblici[0]! + Math.floor(rand(b.id, 1) * (k.pianiPubblici[1]! - k.pianiPubblici[0]! + 1));
   else if (s.tipi.bassi.includes(b.t) || b.t === 'casa') floors = 1 + Math.floor(rand(b.id, 1) * Math.min(3, lo));
-  else if (area < 60) floors = 1 + Math.floor(rand(b.id, 1) * 2);
-  else if (area < 140) floors = 1 + Math.floor(rand(b.id, 1) * Math.min(3, hi));
+  else if (area < k.duePianiSottoM2) floors = 1 + Math.floor(rand(b.id, 1) * 2);
+  else if (area < k.pocoAltiSottoM2) floors = 1 + Math.floor(rand(b.id, 1) * Math.min(3, hi));
   else floors = lo + Math.floor(rand(b.id, 1) * (hi - lo + 1));
-  if (area < 40) floors = 1;
-  let height = measured ? Math.max(3, b.h!) : floors * s.piano + 0.6;
+  if (area < k.unPianoSottoM2) floors = 1;
+  let height = measured ? Math.max(k.altezzaMinima, b.h!) : floors * s.piano + k.sopraUltimoPiano;
   floors = Math.max(1, Math.round(height / s.piano));
   let walls = z.pareti;
   let facade: number = z.facciata === 'nastri' && floors >= (z.nastriDa ?? 99) ? FACADE.bands : FACADE.plain;
@@ -266,7 +289,7 @@ export function orientedBox(hull: readonly Pt[]): { c: Pt; u: Pt; v: Pt; hu: num
 }
 
 /** Rientro di un poligono convesso antiorario di `d` metri; null se sparisce. */
-export function inset(p: readonly Pt[], d: number): Pt[] | null {
+export function inset(p: readonly Pt[], d: number, minArea: number): Pt[] | null {
   const n = p.length;
   const out: Pt[] = [];
   const line = (i: number) => {
@@ -288,7 +311,7 @@ export function inset(p: readonly Pt[], d: number): Pt[] | null {
     const t = ((B.x - A.x) * B.dy - (B.y - A.y) * B.dx) / den;
     out.push([A.x + A.dx * t, A.y + A.dy * t]);
   }
-  return signedArea(out) > 50 ? out : null;
+  return signedArea(out) > minArea ? out : null;
 }
 
 /** Toglie i vertici più vicini di `min` metri al precedente. */
@@ -304,12 +327,12 @@ function thin(p: readonly Pt[], min: number): Pt[] {
 
 /** Isolato a corte da costruire: contorno (inviluppo) e corte (rientro), se la sagoma è quasi convessa e larga. */
 export function synthesizedCourt(outer: readonly Pt[], s: CityStyle): { outer: Pt[]; court: Pt[] } | null {
-  const hull = thin(convexHull(outer), 3);
+  const hull = thin(convexHull(outer), s.misure.verticiPiuVicini);
   if (hull.length < 3) return null;
   if (Math.abs(signedArea(outer)) / signedArea(hull) < s.corti.pienezza) return null;
   const box = orientedBox(hull);
   if (Math.min(box.hu, box.hv) * 2 <= s.corti.latoMinimo) return null;
-  const court = inset(hull, s.corti.rientro);
+  const court = inset(hull, s.corti.rientro, s.misure.corteMinimaM2);
   return court ? { outer: hull, court } : null;
 }
 
@@ -352,6 +375,10 @@ export class Floats {
   view(): Float32Array<ArrayBuffer> {
     return this.data.subarray(0, this.length) as Float32Array<ArrayBuffer>;
   }
+  /** I numeri scritti, in un array nuovo della misura giusta: il buffer raddoppiato si può buttare. */
+  copy(): Float32Array<ArrayBuffer> {
+    return this.data.slice(0, this.length);
+  }
 }
 
 /** Le liste di un riquadro, pronte per una BufferGeometry. */
@@ -383,6 +410,8 @@ interface Ctx {
   info: [number, number, number, number];
   top: number;
   floor: number;
+  /** Quanto le pareti scendono sotto la base, per non lasciare fessure sui pendii. */
+  foot: number;
 }
 
 function vertex(c: Ctx, x: number, h: number, y: number, n: readonly number[], u: number, v: number): void {
@@ -394,7 +423,7 @@ function vertex(c: Ctx, x: number, h: number, y: number, n: readonly number[], u
   o.info.push4(c.info[0], c.info[1], c.info[2], c.info[3]);
 }
 
-/** Pareti di un anello: antiorario guarda fuori, orario guarda una corte. Partono 1,5 m sotto la base. */
+/** Pareti di un anello: antiorario guarda fuori, orario guarda una corte. Partono `foot` metri sotto la base. */
 function walls(c: Ctx, ring: readonly Pt[], base: number, top: number): void {
   let u = 0;
   for (let i = 0; i < ring.length; i++) {
@@ -406,11 +435,11 @@ function walls(c: Ctx, ring: readonly Pt[], base: number, top: number): void {
     if (len < 0.01) continue;
     const n = [dy / len, 0, dx / len]; // fuori dall'anello antiorario, in three (z = −y)
     const h = top - base;
-    const low = base - 1.5;
-    vertex(c, x1, low, y1, n, u, -1.5);
-    vertex(c, x2, low, y2, n, u + len, -1.5);
+    const low = base - c.foot;
+    vertex(c, x1, low, y1, n, u, -c.foot);
+    vertex(c, x2, low, y2, n, u + len, -c.foot);
     vertex(c, x2, top, y2, n, u + len, h);
-    vertex(c, x1, low, y1, n, u, -1.5);
+    vertex(c, x1, low, y1, n, u, -c.foot);
     vertex(c, x2, top, y2, n, u + len, h);
     vertex(c, x1, top, y1, n, u, h);
     u += len;
@@ -509,7 +538,7 @@ function box(c: Ctx, x: number, y: number, h: number, size: number, tall: number
     [x + s, y + s],
     [x - s, y + s],
   ];
-  walls(c, ring, h + 1.5, h + tall);
+  walls(c, ring, h + c.foot, h + tall);
   roofTriangle(c, [x - s, y - s, h + tall], [x + s, y - s, h + tall], [x + s, y + s, h + tall]);
   roofTriangle(c, [x - s, y - s, h + tall], [x + s, y + s, h + tall], [x - s, y + s, h + tall]);
 }
@@ -535,12 +564,22 @@ export interface Tile {
   buildings: number;
 }
 
+/** Rettangolo in metri: ovest, sud, est, nord. */
+export type Bounds = [number, number, number, number];
+
+/** Distanza di un punto da un rettangolo (zero dentro). */
+export function boundsDistance(b: Bounds, x: number, y: number): number {
+  return Math.hypot(Math.max(0, b[0] - x, x - b[2]), Math.max(0, b[1] - y, y - b[3]));
+}
+
 /** Gli edifici di un riquadro, prima di costruirne la geometria. */
 export interface TileGroup {
   key: string;
   /** Centro del riquadro, in metri. */
   x: number;
   y: number;
+  /** Il rettangolo che contiene davvero le sagome: gli edifici grandi escono dal riquadro. */
+  bounds: Bounds;
   items: BuildingData[];
 }
 
@@ -556,10 +595,12 @@ export function groupBuildings(buildings: readonly BuildingData[], side: number,
     const key = `${tx}:${ty}`;
     let g = groups.get(key);
     if (!g) {
-      g = { key, x: (tx + 0.5) * side, y: (ty + 0.5) * side, items: [] };
+      g = { key, x: (tx + 0.5) * side, y: (ty + 0.5) * side, bounds: [Infinity, Infinity, -Infinity, -Infinity], items: [] };
       groups.set(key, g);
     }
     g.items.push(b);
+    const r = boxOf(outer);
+    g.bounds = [Math.min(g.bounds[0], r[0]), Math.min(g.bounds[1], r[1]), Math.max(g.bounds[2], r[2]), Math.max(g.bounds[3], r[3])];
   }
   return [...groups.values()].sort((a, b) => a.key.localeCompare(b.key));
 }
@@ -615,11 +656,11 @@ function addBuilding(b: BuildingData, out: TileBuffers, input: Omit<BuildInput, 
   let base = Infinity;
   for (const [x, y] of outer) base = Math.min(base, heightAt(x, y));
   const top = base + look.height;
+  const k = s.misure;
   const seed = rand(b.id, 11);
-  const vary = 0.92 + rand(b.id, 7) * 0.12;
+  const vary = k.variaColore[0]! + rand(b.id, 7) * (k.variaColore[1]! - k.variaColore[0]!);
   const wall = linearRgb(look.wall).map((v) => v * vary) as [number, number, number];
-  const roof = linearRgb(look.roof).map((v) => v * vary) as [number, number, number];
-  const c: Ctx = { out, color: wall, info: [PART.wall, look.facade, seed, look.shops ? 1 : 0], top: look.height, floor: look.floor };
+  const c: Ctx = { out, color: wall, info: [PART.wall, look.facade, seed, look.shops ? 1 : 0], top: look.height, floor: look.floor, foot: k.piedeSottoTerra };
 
   let shellOuter: readonly Pt[] = outer;
   let holes: Pt[][] = b.a.slice(1);
@@ -630,7 +671,15 @@ function addBuilding(b: BuildingData, out: TileBuffers, input: Omit<BuildInput, 
       holes = [[...made.court].reverse()];
     }
   }
-  const flat = !look.tiles && !look.shed;
+  // Coppi solo dove il tetto a padiglione ci sta: sagoma senza cortili e quasi rettangolare.
+  // Altrimenti il tetto è piano, con il suo colore e il parapetto.
+  let hip: ReturnType<typeof orientedBox> | null = null;
+  if (look.tiles && holes.length === 0) {
+    const bx = orientedBox(convexHull(shellOuter));
+    if (Math.abs(signedArea(shellOuter)) / (4 * bx.hu * bx.hv) > k.padiglioneSePieno) hip = bx;
+  }
+  const roof = linearRgb(look.tiles && !hip ? pick(s.colori.tetti, b.id, 3) : look.roof).map((v) => v * vary) as [number, number, number];
+  const flat = !hip && !look.shed;
   const parapetTop = flat ? top + s.parapetto : top;
   walls(c, shellOuter, base, parapetTop);
   for (const h of holes) walls(c, h, base, parapetTop);
@@ -641,19 +690,14 @@ function addBuilding(b: BuildingData, out: TileBuffers, input: Omit<BuildInput, 
     flatRoof(c, shellOuter, holes, top);
     return;
   }
-  const area = Math.abs(signedArea(shellOuter));
-  if (look.tiles && holes.length === 0) {
-    const hull = convexHull(shellOuter);
-    const bx = orientedBox(hull);
-    if (area / (4 * bx.hu * bx.hv) > 0.85) {
-      c.info = [PART.tiles, look.facade, seed, 0];
-      hipRoof(c, bx, top, s.pendenzaCoppi);
-      return;
-    }
+  if (hip) {
+    c.info = [PART.tiles, look.facade, seed, 0];
+    hipRoof(c, hip, top, s.pendenzaCoppi);
+    return;
   }
-  c.info = [look.tiles ? PART.tiles : PART.roof, look.facade, seed, 0];
+  const area = Math.abs(signedArea(shellOuter));
+  c.info = [PART.roof, look.facade, seed, 0];
   flatRoof(c, shellOuter, holes, top);
-  if (!flat) return;
   c.info = [PART.parapet, look.facade, seed, 0];
   parapet(c, shellOuter, top, parapetTop);
   for (const h of holes) parapet(c, h, top, parapetTop);
@@ -665,13 +709,13 @@ function addBuilding(b: BuildingData, out: TileBuffers, input: Omit<BuildInput, 
     const bx = orientedBox(hull);
     c.color = tank;
     c.info = [PART.tank, look.facade, seed, 0];
-    for (let k = 0; k < n; k++) {
-      const su = (rand(b.id, 20 + k) - 0.5) * 1.4 * bx.hu;
-      const sv = (rand(b.id, 40 + k) - 0.5) * 1.4 * bx.hv;
+    for (let i = 0; i < n; i++) {
+      const su = (rand(b.id, 20 + i) - 0.5) * k.cisterna.sparse * bx.hu;
+      const sv = (rand(b.id, 40 + i) - 0.5) * k.cisterna.sparse * bx.hv;
       const x = bx.c[0] + bx.u[0] * su + bx.v[0] * sv;
       const y = bx.c[1] + bx.u[1] * su + bx.v[1] * sv;
       if (!insideRing([x, y], shellOuter) || holes.some((h) => insideRing([x, y], h))) continue;
-      box(c, x, y, top, 1.6, 1.3);
+      box(c, x, y, top, k.cisterna.lato, k.cisterna.alta);
     }
   }
 }

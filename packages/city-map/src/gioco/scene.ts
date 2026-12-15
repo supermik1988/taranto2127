@@ -77,12 +77,6 @@ export interface GameSceneApi {
 }
 
 const MAX_TIMES = 600;
-/**
- * Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano: niente
- * mentre la telecamera si muove (caricare un riquadro finito nella scheda grafica fa uno scatto),
- * di più quando è ferma.
- */
-const BUILD_BUDGET_MS = { moving: 0, still: 4 } as const;
 
 export function createGameScene({ canvas, data, detail }: GameSceneOptions): GameSceneApi {
   const started = performance.now();
@@ -114,6 +108,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       strade: RoadStyle;
       mare: WaterfrontStyle & { lungomare: string[] };
       suolo: { costruitoCitta: string; costruitoIndustria: string; usiGrigi: string[]; usiVerdi: string[]; verde: string };
+      costruzione: { ferma: number; inMovimento: number; liberaOltre: number };
       dettaglio: Record<Detail, { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number }>;
     };
   const usesOf = (names: string[]) => names.flatMap((k) => data.areas.uses[k] ?? []);
@@ -311,7 +306,8 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     lastCamera.copy(camera.position);
     // Le ombre degli edifici solo con la telecamera vicina: da lontano non si vedono e costano.
     const shadowRange = distance < ranges.ombreFinoA ? ranges.ombreFinoA : 0;
-    buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? BUILD_BUDGET_MS.moving : BUILD_BUDGET_MS.still, shadowRange);
+    const work = style.costruzione;
+    buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? work.inMovimento : work.ferma, shadowRange, work.liberaOltre);
     streets.update(t.x, -t.z, ranges.stradeFinoA, ranges.lampioniFinoA);
     renderer.render(scene, camera);
   };

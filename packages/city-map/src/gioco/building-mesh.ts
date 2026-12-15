@@ -1,10 +1,10 @@
 /**
- * Gli edifici in three.js: un oggetto per riquadro di 1 km, un solo materiale leggero. Finestre,
+ * Gli edifici in three.js: un oggetto per riquadro, un solo materiale leggero. Finestre,
  * cornici, balconi a nastro, persiane, negozi con le tende, coppi e lamiere li disegna lo shader
  * dalle coordinate della facciata: niente triangoli in più. Da lontano le facciate diventano pulite.
  */
 import * as THREE from 'three';
-import { FACADE, PART, type TileBuilder, type TileGroup } from './buildings.js';
+import { FACADE, PART, boundsDistance, type Floats, type TileBuilder, type TileGroup } from './buildings.js';
 import { GLSL_COMMON, linear } from './glsl.js';
 import { BUILDING_FILL } from './settings.js';
 
@@ -12,6 +12,31 @@ import { BUILDING_FILL } from './settings.js';
 export interface FacadeStyle {
   colori: { vetri: string; cornici: string; persiane: string[]; tende: string[]; zoccolo: number };
   facciate: { finestraOgni: number; finestraLarga: number; finestraAlta: number[]; ottocentoAlta: number[]; nastroAlto: number; sfumaDa: number; sfumaA: number };
+  misure: { lamieraOgni: number; tendeOgni: number };
+}
+
+/** Normali in byte con segno (−127…127 = −1…1): un quarto della memoria dei float. */
+function toNormalBytes(v: Floats): Int8Array<ArrayBuffer> {
+  const src = v.view();
+  const out = new Int8Array(src.length);
+  for (let i = 0; i < src.length; i++) out[i] = Math.round(Math.max(-1, Math.min(1, src[i]!)) * 127);
+  return out;
+}
+
+/** Colori in byte (0…255 = 0…1). */
+function toColorBytes(v: Floats): Uint8Array<ArrayBuffer> {
+  const src = v.view();
+  const out = new Uint8Array(src.length);
+  for (let i = 0; i < src.length; i++) out[i] = Math.round(Math.max(0, Math.min(1, src[i]!)) * 255);
+  return out;
+}
+
+/** Parte, facciata, caso (0…1 → 0…255) e negozi in un byte ciascuno: lo shader divide il caso per 255. */
+function toInfoBytes(v: Floats): Uint8Array<ArrayBuffer> {
+  const src = v.view();
+  const out = new Uint8Array(src.length);
+  for (let i = 0; i < src.length; i++) out[i] = i % 4 === 2 ? Math.round(src[i]! * 255) : src[i]!;
+  return out;
 }
 
 const f = (v: number) => v.toFixed(4);
@@ -25,7 +50,7 @@ function fragment(s: FacadeStyle): string {
     list.map((v, i) => (i === list.length - 1 ? v : `${seed} < ${f((i + 1) / list.length)} ? ${v} : `)).join('');
   return /* glsl */ `
 vec3 col = diffuseColor.rgb;
-float part = vInfo.x, fstyle = vInfo.y, seed = vInfo.z, shops = vInfo.w;
+float part = vInfo.x, fstyle = vInfo.y, seed = vInfo.z / 255.0, shops = vInfo.w;
 float dist = length(vViewPosition);
 float detail = 1.0 - smoothstep(${f(k.sfumaDa)}, ${f(k.sfumaA)}, dist);
 if (part < 0.5) {
@@ -33,7 +58,7 @@ if (part < 0.5) {
   col *= mix(1.0, ${f(c.zoccolo)}, step(v, 0.9));
   if (fstyle > 2.5) {
     // Capannone: lamiera ondulata.
-    col *= 1.0 - 0.08 * detail * step(0.5, fract(u / 0.9));
+    col *= 1.0 - 0.08 * detail * step(0.5, fract(u / ${f(s.misure.lamieraOgni)}));
   } else if (detail > 0.0) {
     float fl = floor(v / fh), fv = fract(v / fh);
     float cu = fract(u / ${f(k.finestraOgni)});
@@ -64,7 +89,7 @@ if (part < 0.5) {
       // Piano terra con i negozi: vetrine e tende colorate.
       float shop = step(abs(cu - 0.5), 0.36) * step(0.08, fv) * step(fv, 0.66);
       col = mix(col, ${linear(c.vetri)} * 0.75, shop * detail);
-      vec3 awning = ${choose(awnings, 'fract(seed * 7.0 + floor(u / 7.2) * 0.37)')};
+      vec3 awning = ${choose(awnings, `fract(seed * 7.0 + floor(u / ${f(s.misure.tendeOgni)}) * 0.37)`)};
       float tent = step(abs(cu - 0.5), 0.42) * step(0.7, fv) * step(fv, 0.86);
       col = mix(col, mix(awning, vec3(1.0), step(0.5, fract(u * 1.4)) * 0.6), tent * detail);
     }
@@ -109,10 +134,12 @@ export interface BuildingLayer {
   /**
    * Accende i riquadri entro `range` metri dal punto guardato (x est, y nord) e costruisce quelli che
    * mancano, dal più vicino, finché restano `budgetMs` millesimi di secondo. Fanno ombra solo i
-   * riquadri entro `shadows` metri: da lontano le ombre non si vedono e costano.
+   * riquadri entro `shadows` metri: da lontano le ombre non si vedono e costano. Oltre `range ×
+   * release` i riquadri si liberano dalla memoria e, se si torna, si ricostruiscono. Le distanze si
+   * misurano dal rettangolo che contiene davvero gli edifici del riquadro.
    */
-  update(x: number, y: number, range: number, budgetMs: number, shadows?: number): void;
-  /** Triangoli costruiti finora e riquadri ancora da costruire. */
+  update(x: number, y: number, range: number, budgetMs: number, shadows?: number, release?: number): void;
+  /** Triangoli caricati e riquadri entro il raggio ancora da costruire. */
   stats(): { triangles: number; pending: number };
   dispose(): void;
 }
@@ -121,8 +148,9 @@ export function createBuildings(groups: readonly TileGroup[], builder: (g: TileG
   const material = buildingMaterial(s);
   const group = new THREE.Group();
   group.name = 'edifici';
-  const slots = groups.map((g) => ({ g, mesh: null as THREE.Mesh | null, built: false, work: null as TileBuilder | null }));
+  const slots = groups.map((g) => ({ g, mesh: null as THREE.Mesh | null, built: false, work: null as TileBuilder | null, d: Infinity, triangles: 0 }));
   let triangles = 0;
+  let lastRange = 0;
   /** Costruisce un pezzo del riquadro; quando è finito, ne fa l'oggetto. Vero se è finito. */
   const advance = (slot: (typeof slots)[number], deadline: number): boolean => {
     slot.work ??= builder(slot.g);
@@ -133,11 +161,12 @@ export function createBuildings(groups: readonly TileGroup[], builder: (g: TileG
     const b = t.buffers;
     if (b.positions.length === 0) return true;
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(b.positions.view(), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(b.normals.view(), 3));
-    g.setAttribute('color', new THREE.BufferAttribute(b.colors.view(), 3));
-    g.setAttribute('facade', new THREE.BufferAttribute(b.facade.view(), 4));
-    g.setAttribute('info', new THREE.BufferAttribute(b.info.view(), 4));
+    // Copie della misura giusta: i buffer della costruzione, raddoppiati, si buttano.
+    g.setAttribute('position', new THREE.BufferAttribute(b.positions.copy(), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(toNormalBytes(b.normals), 3, true));
+    g.setAttribute('color', new THREE.BufferAttribute(toColorBytes(b.colors), 3, true));
+    g.setAttribute('facade', new THREE.BufferAttribute(b.facade.copy(), 4));
+    g.setAttribute('info', new THREE.BufferAttribute(toInfoBytes(b.info), 4));
     g.computeBoundingSphere();
     const mesh = new THREE.Mesh(g, material);
     mesh.name = `edifici-${t.key}`;
@@ -145,30 +174,45 @@ export function createBuildings(groups: readonly TileGroup[], builder: (g: TileG
     mesh.receiveShadow = true;
     group.add(mesh);
     slot.mesh = mesh;
-    triangles += b.positions.length / 9;
+    slot.triangles = b.positions.length / 9;
+    triangles += slot.triangles;
     return true;
+  };
+  const release = (slot: (typeof slots)[number]) => {
+    slot.work = null;
+    slot.built = false;
+    if (!slot.mesh) return;
+    group.remove(slot.mesh);
+    slot.mesh.geometry.dispose();
+    slot.mesh = null;
+    triangles -= slot.triangles;
+    slot.triangles = 0;
   };
   return {
     group,
-    update: (x, y, range, budgetMs, shadows = Infinity) => {
+    update: (x, y, range, budgetMs, shadows = Infinity, releaseAt = Infinity) => {
       const start = performance.now();
-      const missing: { slot: (typeof slots)[number]; d: number }[] = [];
+      lastRange = range;
+      const missing: (typeof slots)[number][] = [];
       for (const slot of slots) {
-        const d = Math.hypot(slot.g.x - x, slot.g.y - y);
-        if (slot.mesh) {
-          slot.mesh.visible = d < range;
-          slot.mesh.castShadow = d < shadows;
+        slot.d = boundsDistance(slot.g.bounds, x, y);
+        if (slot.d > range * releaseAt) {
+          if (slot.built || slot.work) release(slot);
+          continue;
         }
-        else if (!slot.built && d < range) missing.push({ slot, d });
+        if (slot.mesh) {
+          slot.mesh.visible = slot.d < range;
+          slot.mesh.castShadow = slot.d < shadows;
+        } else if (!slot.built && slot.d < range) missing.push(slot);
       }
       if (budgetMs <= 0) return;
       missing.sort((a, b) => a.d - b.d);
       for (const m of missing) {
         if (performance.now() - start > budgetMs) break;
-        if (!advance(m.slot, start + budgetMs)) break;
+        if (!advance(m, start + budgetMs)) break;
       }
     },
-    stats: () => ({ triangles, pending: slots.filter((x) => !x.built).length }),
+    stats: () => ({ triangles, pending: slots.filter((x) => !x.built && x.d < lastRange).length }),
     dispose: () => {
       for (const slot of slots) slot.mesh?.geometry.dispose();
       material.dispose();

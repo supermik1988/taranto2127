@@ -1,7 +1,9 @@
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import style from '../../../content/geo/stile-citta.json';
-import { STRIP, addRibbon, buildRoads, densify, emptyRibbons, junctions, lampPoints, type RoadStyle } from './roads.js';
+import { STRIP, addRibbon, buildRoads, densify, emptyRibbons, junctions, lampPoints, pieces, type RoadStyle } from './roads.js';
 import type { Pt } from './sea.js';
+import { createStreets, type StreetColors } from './street-mesh.js';
 import { buildWaterfront, urbanStretches, type WaterfrontStyle } from './waterfront.js';
 
 const rs = style.strade as unknown as RoadStyle;
@@ -117,6 +119,35 @@ describe('strade', () => {
   });
 });
 
+describe('strade a riquadri', () => {
+  it('una linea lunga si divide tra i riquadri che attraversa', () => {
+    const line = densify([[100, 10], [2900, 10]], 15);
+    const p = pieces(line, (x, y) => `${Math.floor(x / 1000)}:${Math.floor(y / 1000)}`);
+    expect(p.map((x) => x.key)).toEqual(['0:0', '1:0', '2:0']);
+    // I pezzi si toccano: l'ultimo punto di uno è il primo del successivo.
+    expect(p[0]!.range[0]).toBe(0);
+    expect(p[1]!.range[0]).toBe(p[0]!.range[1]);
+    expect(p[2]!.range[1]).toBe(line.length - 1);
+  });
+
+  it('strade, marciapiedi e lampioni stanno nel riquadro dove cadono; i metri restano quelli della linea', () => {
+    const tiles = buildRoads({ roads: [{ c: 3, l: [[100, 10], [2900, 10]] }], rails: [], style: rs, heightAt: () => 1, urban: () => true, tile: 1000 });
+    expect(tiles.map((t) => t.key)).toEqual(['0:0', '1:0', '2:0']);
+    for (const t of tiles) {
+      for (let i = 0; i < t.ribbons.positions.length; i += 3) {
+        expect(t.ribbons.positions[i]!).toBeGreaterThanOrEqual(t.bounds[0]);
+        expect(t.ribbons.positions[i]!).toBeLessThanOrEqual(t.bounds[2]);
+      }
+      for (const l of t.lamps) expect(Math.floor(l.x / 1000)).toBe(Number(t.key.split(':')[0]));
+      expect(t.lamps.length).toBeGreaterThan(0);
+      expect(t.sidewalks.indices.length).toBeGreaterThan(0);
+    }
+    // Il secondo riquadro comincia a metri già percorsi, non da zero.
+    const along = tiles[1]!.ribbons.strip.filter((_, i) => i % 4 === 0);
+    expect(Math.min(...along)).toBeGreaterThan(800);
+  });
+});
+
 describe('mare di città', () => {
   const ws = style.mare as unknown as WaterfrontStyle;
   // Un quadrato di mare (antiorario): la terra sta fuori.
@@ -145,6 +176,37 @@ describe('mare di città', () => {
     expect(Math.min(...floor)).toBeCloseTo(-ws.banchina.larga, 6);
     expect(Math.max(...floor)).toBeLessThanOrEqual(1e-9);
     expect(w.palms.length).toBe(Math.floor(100 / ws.palme.ogni) + 1);
+    // Due muri: uno verso il mare (+y, cioè z negativo in three) e uno verso terra.
+    const walls = new Set<number>();
+    for (let i = 0; i < w.quay.kind.length / 2; i++) if (w.quay.kind[2 * i] === 0) walls.add(Math.sign(w.quay.normals[3 * i + 2]!));
+    expect(walls).toEqual(new Set([1, -1]));
     for (const p of w.palms) expect(p.y).toBeLessThan(0);
+  });
+});
+
+/** Il testo degli shader dopo le sostituzioni: niente segnaposto rimasti, niente numeri mancanti. */
+function shaderText(m: THREE.Material): string {
+  const sh = {
+    vertexShader: '#include <common>\n#include <begin_vertex>\n#include <worldpos_vertex>',
+    fragmentShader: '#include <common>\n#include <color_fragment>\n#include <emissivemap_fragment>',
+  };
+  m.onBeforeCompile(sh as unknown as THREE.WebGLProgramParametersWithUniforms, undefined as unknown as THREE.WebGLRenderer);
+  return sh.vertexShader + sh.fragmentShader;
+}
+
+describe('shader', () => {
+  it('strade e banchine: gli shader non hanno segnaposto né numeri mancanti', () => {
+    const tiles = buildRoads({ roads: [{ c: 3, l: [[10, 10], [300, 10]] }], rails: [{ l: [[10, 50], [300, 50]] }], style: rs, heightAt: () => 1, urban: () => true, tile: 1000 });
+    const sea: Pt[] = [[0, 0], [100, 0], [100, 100], [0, 100]];
+    const water = buildWaterfront({ rings: [sea], style: style.mare as unknown as WaterfrontStyle, heightAt: () => 3, urban: () => true, promenade: () => true });
+    const layer = createStreets(tiles, water, style as unknown as StreetColors, () => 1);
+    const texts = new Set<string>();
+    layer.group.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+      if (m && m.onBeforeCompile.toString() !== THREE.Material.prototype.onBeforeCompile.toString()) texts.add(shaderText(m));
+    });
+    expect(texts.size).toBe(2);
+    for (const t of texts) expect(t).not.toMatch(/\$\{|undefined|NaN/);
+    layer.dispose();
   });
 });

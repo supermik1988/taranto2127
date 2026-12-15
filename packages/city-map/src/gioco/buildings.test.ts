@@ -1,7 +1,9 @@
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import style from '../../../content/geo/stile-citta.json';
-import { FACADE, PART, buildTiles, convexHull, lookOf, orientedBox, signedArea, synthesizedCourt, zoneOf, type BuildingData, type CityStyle, type ZoneMap } from './buildings.js';
+import { FACADE, PART, boundsDistance, buildTiles, convexHull, groupBuildings, lookOf, orientedBox, signedArea, synthesizedCourt, zoneOf, type BuildingData, type CityStyle, type ZoneMap } from './buildings.js';
 import type { Pt } from './sea.js';
+import { buildingMaterial, type FacadeStyle } from './building-mesh.js';
 
 // Riquadri da 1 km nelle prove: i conti restano semplici qualunque sia il valore nei dati.
 const s = { ...(style as unknown as CityStyle), riquadro: 1000 };
@@ -89,6 +91,15 @@ describe('geometria', () => {
     { id: 5, t: 'altro', a: [square(1500, 100, 20)] }, // altro riquadro
   ];
   const tiles = buildTiles({ buildings, zones, style: s, heightAt: (x) => x / 1000, tankColor: '#ffffff' });
+  const alone = (b: BuildingData) => buildTiles({ buildings: [b], zones, style: s, heightAt: (x) => x / 1000, tankColor: '#ffffff' })[0]!.buffers;
+  /** Le quote dei vertici di una parte. */
+  const heightsOf = (t: ReturnType<typeof alone>, part: number) => {
+    const p = t.positions.view();
+    const info = t.info.view();
+    const out: number[] = [];
+    for (let k = 0; k < p.length / 3; k++) if (info[4 * k] === part) out.push(p[3 * k + 1]!);
+    return out;
+  };
 
   it('raccoglie gli edifici nel riquadro del primo vertice', () => {
     expect(tiles.map((t) => t.key)).toEqual(['-2:0', '0:0', '1:0']);
@@ -117,14 +128,68 @@ describe('geometria', () => {
   });
 
   it('le pareti partono sotto il terreno e il corpo è alto quanto dice l’aspetto', () => {
-    const t = tiles.find((x) => x.key === '0:0')!;
-    const ys = [...t.buffers.positions.view()].filter((_, i) => i % 3 === 1);
+    const t = alone(buildings[0]!);
+    const ys = [...t.positions.view()].filter((_, i) => i % 3 === 1);
     const base = 0.1; // il terreno di prova sale di 1 m per km: l'edificio 1 parte a 0,1 m
-    expect(Math.min(...ys)).toBeCloseTo(base - 1.5, 6);
-    // edificio 1: tetto a 12 m sopra la base più basso, più il parapetto
-    const parts = [...t.buffers.info.view()].filter((_, i) => i % 4 === 0);
-    expect(parts).toContain(PART.parapet);
-    expect(parts).toContain(PART.roof);
+    expect(Math.min(...ys)).toBeCloseTo(base - s.misure.piedeSottoTerra, 5);
+    // Edificio 1: tetto piano a 12 m sopra la base, parapetto sopra il tetto.
+    const roofs = heightsOf(t, PART.roof);
+    expect(Math.min(...roofs)).toBeCloseTo(base + 12, 5);
+    expect(Math.max(...roofs)).toBeCloseTo(base + 12, 5);
+    expect(Math.max(...heightsOf(t, PART.parapet))).toBeCloseTo(base + 12 + s.parapetto, 5);
+  });
+
+  it('le pareti esterne guardano fuori dall’edificio', () => {
+    const t = alone(buildings[0]!);
+    const p = t.positions.view();
+    const n = t.normals.view();
+    const info = t.info.view();
+    let walls = 0;
+    for (let k = 0; k < p.length / 3; k++) {
+      if (info[4 * k] !== PART.wall) continue;
+      walls++;
+      // Il centro dell'edificio 1 è (115, 115), cioè z = −115 in three.
+      expect((p[3 * k]! - 115) * n[3 * k]! + (p[3 * k + 2]! + 115) * n[3 * k + 2]!).toBeGreaterThan(0);
+    }
+    expect(walls).toBeGreaterThan(0);
+  });
+
+  it('nel Borgo un isolato largo senza cortili nei dati riceve la sua corte', () => {
+    const t = alone(buildings[1]!);
+    const p = t.positions.view();
+    const n = t.normals.view();
+    const info = t.info.view();
+    let inward = 0;
+    for (let k = 0; k < p.length / 3; k++) {
+      if (info[4 * k] !== PART.wall) continue;
+      // Centro (345, 345): le pareti della corte guardano verso il centro.
+      if ((p[3 * k]! - 345) * n[3 * k]! + (p[3 * k + 2]! + 345) * n[3 * k + 2]! < 0) inward++;
+    }
+    expect(inward).toBeGreaterThan(0);
+  });
+
+  it('coppi solo sui tetti a padiglione: una sagoma a L con i coppi ha il tetto piano e il parapetto', () => {
+    const ell: Pt[] = [
+      [100, 100],
+      [140, 100],
+      [140, 110],
+      [110, 110],
+      [110, 140],
+      [100, 140],
+    ];
+    const id = [...Array(200).keys()].find((i) => lookOf({ id: i, t: 'altro', a: [ell] }, zones, s).tiles)!;
+    expect(id).toBeDefined();
+    const parts = new Set([...alone({ id, t: 'altro', a: [ell] }).info.view()].filter((_, i) => i % 4 === 0));
+    expect(parts.has(PART.tiles)).toBe(false);
+    expect(parts.has(PART.parapet)).toBe(true);
+  });
+
+  it('il rettangolo del riquadro contiene gli edifici che escono dal riquadro', () => {
+    const g = groupBuildings([{ id: 9, t: 'altro', a: [square(900, 100, 400)] }], 1000);
+    expect(g[0]!.bounds).toEqual([900, 100, 1300, 500]);
+    expect(boundsDistance(g[0]!.bounds, 1200, 300)).toBe(0);
+    expect(boundsDistance(g[0]!.bounds, 1400, 500)).toBeCloseTo(100, 9);
+    expect(boundsDistance(g[0]!.bounds, 1600, 900)).toBeCloseTo(500, 9);
   });
 
   it('i capannoni hanno il tetto da capannone e nessun parapetto', () => {
@@ -137,5 +202,21 @@ describe('geometria', () => {
   it('stessi dati, stessa geometria', () => {
     const again = buildTiles({ buildings, zones, style: s, heightAt: (x) => x / 1000, tankColor: '#ffffff' });
     expect(again.map((t) => [...t.buffers.positions.view()])).toEqual(tiles.map((t) => [...t.buffers.positions.view()]));
+  });
+});
+
+/** Il testo degli shader dopo le sostituzioni. */
+function shaderText(m: THREE.Material): string {
+  const sh = {
+    vertexShader: '#include <common>\n#include <begin_vertex>\n#include <worldpos_vertex>',
+    fragmentShader: '#include <common>\n#include <color_fragment>\n#include <emissivemap_fragment>',
+  };
+  m.onBeforeCompile(sh as unknown as THREE.WebGLProgramParametersWithUniforms, undefined as unknown as THREE.WebGLRenderer);
+  return sh.vertexShader + sh.fragmentShader;
+}
+
+describe('shader degli edifici', () => {
+  it('nessun segnaposto rimasto né numeri mancanti', () => {
+    expect(shaderText(buildingMaterial(style as unknown as FacadeStyle))).not.toMatch(/\$\{|undefined|NaN/);
   });
 });
