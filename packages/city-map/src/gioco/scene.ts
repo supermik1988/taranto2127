@@ -10,17 +10,19 @@ import { createBorder } from './border-mesh.js';
 import { CAMERA_KEYS, cameraPosition, clampTarget, dampingFactor, keyName, keyboardStep, targetLimits, type View } from './camera.js';
 import { createBuildings, type FacadeStyle } from './building-mesh.js';
 import { TileBuilder, groupBuildings, zoneOf, type CityStyle, type ZoneMap } from './buildings.js';
-import { paintRings } from './crops.js';
+import { dropShoreWater, paintRings } from './crops.js';
 import { CITY_STYLE, type CityData } from './data.js';
 import { buildRoads, type RoadStyle } from './roads.js';
 import type { Pt } from './sea.js';
 import { createStreets, type StreetColors } from './street-mesh.js';
+import { createHarbour } from './harbour-mesh.js';
+import { buildHarbour, musselPoles, type HarbourStyle } from './harbour.js';
 import { createTrees, type TreeLook } from './tree-mesh.js';
 import { TreePlanner, type TreeStyle } from './trees.js';
 import { buildWaterfront, type WaterfrontStyle } from './waterfront.js';
 import { DETAILS, type Detail } from './detail.js';
 import { createGround } from './ground.js';
-import { gridOver, seaMask, signedDistanceBytes } from './sea.js';
+import { gridOver, metersFromByte, seaMask, signedDistanceBytes } from './sea.js';
 import {
   ABOVE_GROUND,
   DISTANCE_MAX,
@@ -108,16 +110,27 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     StreetColors &
     TreeLook & {
       alberi: TreeStyle;
+      porti: HarbourStyle;
       colori: { cisterne: string };
       strade: RoadStyle;
       mare: WaterfrontStyle & { lungomare: string[] };
-      suolo: { costruitoCitta: string; costruitoIndustria: string; usiGrigi: string[]; usiVerdi: string[]; verde: string };
+      suolo: { costruitoCitta: string; costruitoIndustria: string; usiGrigi: string[]; usiVerdi: string[]; verde: string; acqueLontanoDalMare: number };
       costruzione: { ferma: number; inMovimento: number; liberaOltre: number };
       dettaglio: Record<
         Detail,
-        { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number; alberiPieni: number; alberiFinoA: number; alberiOmbre: number }
+        { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number; alberiPieni: number; alberiFinoA: number; alberiOmbre: number; paliFinoA: number }
       >;
     };
+  const nearBytes = signedDistanceBytes(seaMask(nearGrid, data.sea), nearGrid, SEA_DISTANCE_MAX);
+  /** Metri dalla riva: positivi in mare, negativi a terra (fino a ±`SEA_DISTANCE_MAX`). */
+  const shore = (x: number, y: number) => {
+    const c = Math.floor((x - nearGrid.x0) / nearGrid.cell);
+    const r = Math.floor((y - nearGrid.y0) / nearGrid.cell);
+    if (c < 0 || r < 0 || c >= nearGrid.cols || r >= nearGrid.rows) return -SEA_DISTANCE_MAX;
+    return metersFromByte(nearBytes[r * nearGrid.cols + c]!);
+  };
+  // La carta delle colture senza le false pozze lungo la riva.
+  const crops = { codes: dropShoreWater(data.crops.codes, data.crops.grid, shore, style.suolo.acqueLontanoDalMare), grid: data.crops.grid };
   const usesOf = (names: string[]) => names.flatMap((k) => data.areas.uses[k] ?? []);
   const zones: ZoneMap = { quarters: data.areas.quarters, places: data.areas.places, industrial: data.areas.uses['aree_industriali'] ?? [] };
   const urbanUses = new Uint8Array(data.crops.codes.length);
@@ -127,8 +140,8 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     urban: { uses: urbanUses, built: style.suolo.costruitoCitta, grey: style.suolo.costruitoIndustria, green: style.suolo.verde },
     mesh,
     play: data.play,
-    crops: data.crops,
-    seaNear: { grid: nearGrid, bytes: signedDistanceBytes(seaMask(nearGrid, data.sea), nearGrid, SEA_DISTANCE_MAX) },
+    crops,
+    seaNear: { grid: nearGrid, bytes: nearBytes },
     seaFar: { grid: farGrid, bytes: signedDistanceBytes(seaMask(farGrid, data.sea), farGrid, SEA_DISTANCE_MAX) },
     grain: settings.groundGrain,
     anisotropy: settings.anisotropy,
@@ -157,7 +170,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   // Alberi (C4d): uliveti, boschi, parchi, viali e cortili, costruiti a passi come gli edifici.
   const trees = createTrees(
     new TreePlanner({
-      crops: data.crops,
+      crops,
       parks: usesOf(['parchi']),
       roads: data.roads,
       buildings: data.buildings,
@@ -169,11 +182,13 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     style,
     surfaceAt,
   );
+  // Porti (C4d): pontili con le barche, frangiflutti e pali delle cozze nel Mar Piccolo.
+  const harbour = createHarbour(buildHarbour(data.coast, style.porti, shore), musselPoles(style.porti.cozze, shore), style.porti);
   const ranges = style.dettaglio[detail];
   const treeRanges = { pieni: ranges.alberiPieni, finoA: ranges.alberiFinoA, ombre: ranges.alberiOmbre };
   // All'avvio, tutti i riquadri vicini al punto di partenza; poi pochi millesimi per immagine.
   buildings.update(START.x, START.y, Math.min(ranges.riquadriFinoA, START.distance * 1.5), Infinity);
-  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group, trees.group);
+  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group, trees.group, harbour.group);
   // Suolo, edifici e strade non si muovono: le loro matrici restano quelle di partenza (identità)
   // e three.js non le ricalcola a ogni immagine.
   for (const still of [ground.group, border.mesh, buildings.group, streets.group]) {
@@ -336,7 +351,9 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     const treeBudget = moving || buildings.stats().pending > 0 ? 0 : work.ferma;
     const camX = camera.position.x;
     const camY = -camera.position.z;
-    trees.update(camX, camY, camera.position.y - surfaceAt(camX, camY), treeRanges, treeBudget, work.liberaOltre);
+    const camHeight = camera.position.y - surfaceAt(camX, camY);
+    trees.update(camX, camY, camHeight, treeRanges, treeBudget, work.liberaOltre);
+    harbour.update(camX, camY, camHeight, ranges.paliFinoA);
     renderer.render(scene, camera);
   };
   renderer.setAnimationLoop(frame);
@@ -409,6 +426,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       buildings.dispose();
       streets.dispose();
       trees.dispose();
+      harbour.dispose();
       border.dispose();
       sky.geometry.dispose();
       (sky.material as THREE.Material).dispose();

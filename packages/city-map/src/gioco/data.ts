@@ -2,12 +2,14 @@
  * I dati della città intera (C4a, `packages/content/geo/citta/`), letti nel browser. Le PNG
  * arrivano come file a parte; i JSON piccoli entrano nel codice della mappa.
  */
+import coast from '../../../content/geo/citta/costa.json';
 import crops from '../../../content/geo/citta/colture.json';
 import sea from '../../../content/geo/citta/mare.json';
 import terrain from '../../../content/geo/citta/terreno.json';
 import zone from '../../../content/geo/citta/zona.json';
 import cityStyle from '../../../content/geo/stile-citta.json';
 import type { BuildingData, Place } from './buildings.js';
+import type { HarbourData } from './harbour.js';
 import type { RailData, RoadData } from './roads.js';
 import type { Polygon, Pt } from './sea.js';
 import { HeightGrid, decimetersFromRgba, type CellGrid, type Rect } from './terrain.js';
@@ -32,6 +34,8 @@ export interface CityData {
   buildings: BuildingData[];
   roads: RoadData[];
   rails: RailData[];
+  /** Pontili e frangiflutti (C4a, `costa.json`). */
+  coast: HarbourData;
   /** Quartieri del plastico, centri abitati e usi del suolo (C4c, `aree.json`). */
   areas: { quarters: Record<string, Pt[]>; places: Place[]; uses: Record<string, Pt[][]> };
 }
@@ -90,6 +94,7 @@ export async function loadCityData(): Promise<CityData> {
     buildings: buildings.edifici,
     roads: roads.strade,
     rails: roads.ferrovie,
+    coast: coast as unknown as HarbourData,
     areas: { quarters: areas.quartieri, places: areas.luoghi, uses: areas.usi },
   };
 }

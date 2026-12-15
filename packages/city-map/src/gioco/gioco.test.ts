@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { borderBuffers, borderWidth } from './border.js';
 import { ZOOM_IN, ZOOM_OUT, cameraPosition, clampTarget, dampingFactor, groundAxes, keyName, keyboardStep, targetLimits, type View } from './camera.js';
-import { ARABLE_PATCH, cropColor, cropColors, patchHash } from './crops.js';
+import { ARABLE_PATCH, cropColor, cropColors, dropShoreWater, patchHash } from './crops.js';
 import { chooseDetail } from './detail.js';
 import { gridOver, metersFromByte, seaMask, signedDistanceBytes } from './sea.js';
 import { BEYOND_PLAY_AREA, DISTANCE_MAX, DISTANCE_MIN, GROUND_COLORS, SEABED, TILT_MAX, TILT_MIN } from './settings.js';
@@ -192,5 +192,20 @@ describe('colori delle colture', () => {
     expect(hex([px[4]!, px[5]!, px[6]!])).toBe(GROUND_COLORS.greenhouses);
     expect(hex([px[8]!, px[9]!, px[10]!])).toBe(GROUND_COLORS.built);
     expect([px[3], px[7], px[11], px[15]]).toEqual([0, 0, 255, 0]);
+  });
+});
+
+describe('acque interne lungo la riva', () => {
+  it('a terra vicino al mare diventano terreno, lontano restano, in mare non cambia niente', () => {
+    const grid = { x0: 0, y0: 0, stepX: 10, stepY: 10, cols: 30, rows: 1 };
+    const codes = new Uint8Array(30).fill(7);
+    // Riva a x = 100: mare a ovest.
+    const out = dropShoreWater(codes, grid, (x) => 100 - x, 40);
+    expect(Array.from(out.slice(0, 10))).toEqual(Array(10).fill(8)); // in mare
+    expect(out[13]).toBe(8); // a terra a 30 m
+    expect(out[14]).toBe(8); // a 40 m: ancora dentro
+    expect(out[15]).toBe(7); // a 50 m resta acqua
+    expect(out[29]).toBe(7);
+    expect(codes[13]).toBe(7); // la carta originale non cambia
   });
 });

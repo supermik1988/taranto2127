@@ -78,6 +78,28 @@ export function paintRings(target: Uint8Array, g: CellGrid, rings: readonly (rea
   }
 }
 
+/** Codice della carta per le acque interne e per «non classificato». */
+const INLAND_WATER = 7;
+const UNCLASSIFIED = 8;
+
+/**
+ * Toglie le acque interne a terra entro `within` metri dal mare: lì la carta satellitare scambia per
+ * acqua la riva bagnata e le ombre, e sulla mappa restano pozze sulla terraferma. Restituisce una
+ * copia; `shore` dà i metri dalla riva (positivi in mare, negativi a terra).
+ */
+export function dropShoreWater(codes: Uint8Array, g: CellGrid, shore: (x: number, y: number) => number, within: number): Uint8Array {
+  const out = codes.slice();
+  for (let r = 0; r < g.rows; r++) {
+    for (let c = 0; c < g.cols; c++) {
+      const k = r * g.cols + c;
+      if (out[k] !== INLAND_WATER) continue;
+      const d = shore(g.x0 + g.stepX * c, g.y0 - g.stepY * r);
+      if (d >= -within) out[k] = UNCLASSIFIED;
+    }
+  }
+  return out;
+}
+
 /** Colori del suolo di città dove la carta dice «costruito» (C4c, `stile-citta.json`, suolo). */
 export interface UrbanGround {
   /** Per cella (riga 0 a nord): 0 nessuna area, 1 area grigia (industria), 2 area verde (parchi). */

@@ -125,6 +125,7 @@
     "costruitoIndustria": "#c9c5bc",
     "usiGrigi": ["aree_industriali", "aree_militari", "aree_ferroviarie", "parcheggi"],
     "usiVerdi": ["parchi", "cimiteri", "sport"],
+    "acqueLontanoDalMare": 40,
     "verde": "#7fbf4d"
   },
   "alberi": {
@@ -140,6 +141,26 @@
     "lontani": 0.2,
     "colori": { "ulivo": "#8ea865", "pino": "#3d7536", "latifoglia": "#4f9639", "tronco": "#6f5640" }
   },
+  "porti": {
+    "nota": "C4d. Pontili e frangiflutti dai dati di C4a (costa.json); barche, scogli e pali delle cozze a regole fisse. Stima dichiarata: barche da diporto e da pesca lunghe 5-11 m, ormeggiate di traverso ogni 4,5 m.",
+    "pontili": { "largo": 2.4, "alto": 0.9, "paliOgni": 4, "colore": "#b08a5e", "pali": "#6b5440" },
+    "barche": { "ogni": 4.5, "lunghe": [5, 11], "larghe": 0.34, "daRiva": 4, "piene": 0.7, "scafi": ["#f4f4f0", "#f4f4f0", "#f4f4f0", "#2f6fb0", "#c94b3c", "#e8d9b0"], "coperta": "#c9b48a" },
+    "frangiflutti": { "largo": 14, "alto": 2.2, "sotto": 4, "colore": "#c4bfb4" },
+    "cozze": {
+      "nota": "Stima dichiarata: nel Mar Piccolo i filari delle cozze stanno su pali in campi sparsi lontani dalla riva. L'anello del Mar Piccolo è tracciato a mano sulla carta del mare (C4a), senza il canale e il Mar Grande.",
+      "anello": [[1900, -1400], [2700, -2150], [4500, -2200], [5500, -2400], [7000, -2350], [10200, -2350], [10200, 800], [1900, 800]],
+      "campo": 160,
+      "pieni": 0.5,
+      "daRiva": 60,
+      "filariOgni": 12,
+      "paliOgni": 8,
+      "alti": 2.2,
+      "grosso": 0.22,
+      "colore": "#4a3f36",
+      "corde": "#33383d",
+      "riquadro": 1000
+    }
+  },
   "costruzione": {
     "nota": "Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano: niente mentre la telecamera si muove (caricare un riquadro nella scheda grafica fa uno scatto), di più quando è ferma. Oltre «liberaOltre» volte il raggio dei riquadri, quelli costruiti si liberano dalla memoria.",
     "ferma": 4,
@@ -147,7 +168,7 @@
     "liberaOltre": 1.3
   },
   "dettaglio": {
-    "pc": { "riquadriFinoA": 6000, "stradeFinoA": 3500, "lampioniFinoA": 1500, "ombreFinoA": 1600, "alberiPieni": 1000, "alberiFinoA": 2600, "alberiOmbre": 1100 },
-    "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000, "alberiPieni": 600, "alberiFinoA": 1700, "alberiOmbre": 700 }
+    "pc": { "riquadriFinoA": 6000, "stradeFinoA": 3500, "lampioniFinoA": 1500, "ombreFinoA": 1600, "alberiPieni": 1000, "alberiFinoA": 2600, "alberiOmbre": 1100, "paliFinoA": 1500 },
+    "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000, "alberiPieni": 600, "alberiFinoA": 1700, "alberiOmbre": 700, "paliFinoA": 900 }
   }
 }
