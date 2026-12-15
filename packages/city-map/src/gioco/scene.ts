@@ -15,6 +15,8 @@ import { CITY_STYLE, type CityData } from './data.js';
 import { buildRoads, type RoadStyle } from './roads.js';
 import type { Pt } from './sea.js';
 import { createStreets, type StreetColors } from './street-mesh.js';
+import { createCars } from './car-mesh.js';
+import { parkedCars, trafficLanes, type CarStyle } from './cars.js';
 import { createHarbour } from './harbour-mesh.js';
 import { buildHarbour, musselPoles, type HarbourStyle } from './harbour.js';
 import { createTrees, type TreeLook } from './tree-mesh.js';
@@ -111,6 +113,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     TreeLook & {
       alberi: TreeStyle;
       porti: HarbourStyle;
+      auto: CarStyle;
       colori: { cisterne: string };
       strade: RoadStyle;
       mare: WaterfrontStyle & { lungomare: string[] };
@@ -118,7 +121,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       costruzione: { ferma: number; inMovimento: number; liberaOltre: number };
       dettaglio: Record<
         Detail,
-        { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number; alberiPieni: number; alberiFinoA: number; alberiOmbre: number; paliFinoA: number }
+        { riquadriFinoA: number; stradeFinoA: number; lampioniFinoA: number; ombreFinoA: number; alberiPieni: number; alberiFinoA: number; alberiOmbre: number; paliFinoA: number; autoFinoA: number; autoInMovimento: number }
       >;
     };
   const nearBytes = signedDistanceBytes(seaMask(nearGrid, data.sea), nearGrid, SEA_DISTANCE_MAX);
@@ -185,10 +188,20 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   // Porti (C4d): pontili con le barche, frangiflutti e pali delle cozze nel Mar Piccolo.
   const harbour = createHarbour(buildHarbour(data.coast, style.porti, shore), musselPoles(style.porti.cozze, shore), style.porti);
   const ranges = style.dettaglio[detail];
+  // Auto (C4d): parcheggiate ai bordi delle vie di quartiere, in movimento sulle vie maggiori.
+  const roadLift = (c: number) => style.strade.sopraIlSuolo + (5 - c) * style.strade.salitaPerClasse + style.strade.cordolo / 2;
+  const cars = createCars(
+    parkedCars(data.roads, style.auto, style.strade, (x, y) => isUrban([x, y])),
+    trafficLanes(data.roads, style.auto, style.strade),
+    style.auto,
+    ranges.autoInMovimento,
+    (x, y, c) => surfaceAt(x, y) + roadLift(c),
+  );
+  const carRanges = { finoA: ranges.autoFinoA, inMovimento: ranges.autoInMovimento };
   const treeRanges = { pieni: ranges.alberiPieni, finoA: ranges.alberiFinoA, ombre: ranges.alberiOmbre };
   // All'avvio, tutti i riquadri vicini al punto di partenza; poi pochi millesimi per immagine.
   buildings.update(START.x, START.y, Math.min(ranges.riquadriFinoA, START.distance * 1.5), Infinity);
-  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group, trees.group, harbour.group);
+  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group, trees.group, harbour.group, cars.group);
   // Suolo, edifici e strade non si muovono: le loro matrici restano quelle di partenza (identità)
   // e three.js non le ricalcola a ogni immagine.
   for (const still of [ground.group, border.mesh, buildings.group, streets.group]) {
@@ -354,6 +367,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     const camHeight = camera.position.y - surfaceAt(camX, camY);
     trees.update(camX, camY, camHeight, treeRanges, treeBudget, work.liberaOltre);
     harbour.update(camX, camY, camHeight, ranges.paliFinoA);
+    cars.update(camX, camY, camHeight, (now - start) / 1000, carRanges);
     renderer.render(scene, camera);
   };
   renderer.setAnimationLoop(frame);
@@ -427,6 +441,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       streets.dispose();
       trees.dispose();
       harbour.dispose();
+      cars.dispose();
       border.dispose();
       sky.geometry.dispose();
       (sky.material as THREE.Material).dispose();
