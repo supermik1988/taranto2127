@@ -897,6 +897,8 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
     // Solo avviso (C4d): da vicino, sul PC di Michele già carico, il 95° percentile oscilla tra 25 e
     // 60 ms da una misura all'altra; il giudice è la misura sul telefono, proprio su queste viste.
     check(`città nuova, PC: da vicino (${name}) la città è costruita prima della misura`, built);
+    // Bloccante solo per un crollo grave: la media sotto 20 immagini al secondo.
+    check(`città nuova, PC: da vicino (${name}) la media resta sopra 20 immagini al secondo`, near.frames >= 100 && near.fps >= 20, said(near));
     const fine = near.frames >= 100 && near.p95 < 33;
     console.log(`${fine ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: da vicino (${name}) la mappa si trascina a 30 immagini al secondo o più — ${said(near)}`);
   }
@@ -912,7 +914,8 @@ async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
     await settled(tcall);
     await tpage.waitForTimeout(500);
     const t = (await tcall('info')) as NewInfo;
-    console.log(`INFO città nuova, telefono, da vicino (${name}): ${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni (da confrontare con la misura di Michele)`);
+    // Tetto largo: il telefono di Michele regge 0,86 milioni a 12 ms; oltre 1,5 milioni qualcosa è sfuggito.
+    check(`città nuova, telefono: da vicino (${name}) al più 1,5 milioni di triangoli`, t.triangles <= 1.5e6, `${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni (da confrontare con la misura di Michele)`);
   }
   await phone.close();
 }

@@ -34,6 +34,8 @@ export interface HarbourStyle {
     grosso: number;
     /** Da lontano: quota di pali e filari disegnati al limite della distanza. */
     lontani: number;
+    /** Tutti i pali fino a questa frazione della distanza massima, poi si diradano. */
+    pieniFinoA: number;
     colore: string;
     riquadro: number;
   };

@@ -181,7 +181,7 @@ export function createHarbour(h: Harbour, poleTiles: readonly PoleTile[], s: Har
   return {
     group,
     update: (x, y, height, poles) => {
-      const share = { pieni: poles / 2, finoA: poles, ombre: 0 };
+      const share = { pieni: poles * s.cozze.pieniFinoA, finoA: poles, ombre: 0 };
       for (const p of poleMeshes) {
         const part = shownShare(Math.hypot(boundsDistance(p.bounds, x, y), Math.max(0, height)), share, s.cozze.lontani);
         for (const { mesh, n } of p.meshes) {

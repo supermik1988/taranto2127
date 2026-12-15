@@ -11,8 +11,8 @@ const rs = style.strade as unknown as RoadStyle;
 const SIDE = style.alberi.riquadro;
 
 /** Una carta di 10 m su 4 × 4 km, centrata sullo zero, tutta con lo stesso codice. */
-function cropsOf(code: number): { codes: Uint8Array; grid: CellGrid } {
-  const grid: CellGrid = { x0: -1995, y0: 1995, stepX: 10, stepY: 10, cols: 400, rows: 400 };
+function cropsOf(code: number, origin = 1995): { codes: Uint8Array; grid: CellGrid } {
+  const grid: CellGrid = { x0: -origin, y0: origin, stepX: 10, stepY: 10, cols: 400, rows: 400 };
   return { codes: new Uint8Array(grid.cols * grid.rows).fill(code), grid };
 }
 
@@ -130,8 +130,11 @@ describe('alberi', () => {
 
   it('stessi alberi anche costruendo i riquadri in un altro ordine (la telecamera può arrivare da ogni parte)', () => {
     const roads: RoadData[] = Array.from({ length: 8 }, (_, i) => ({ c: 3, l: [[-1900, -1500 + i * 400], [1900, -1500 + i * 400]] }));
+    // Vie grandi appena fuori dal bordo di un riquadro (a 13-15 m): segnano celle del vicino.
+    for (const off of [13, 14, 15]) roads.push({ c: 1, l: [[1000 + off, -1900], [1000 + off, 1900]] }, { c: 1, l: [[-1900, -off], [1900, -off]] });
     const park = [[-300, -300], [300, -300], [300, 300], [-300, 300]] as [number, number][];
-    const make = () => new TreePlanner(input({ crops: cropsOf(5), roads, parks: [park] }));
+    // Centri delle celle a 1 m dai bordi dei riquadri, come può capitare nella carta vera.
+    const make = () => new TreePlanner(input({ crops: cropsOf(5, 1999), roads, parks: [park] }));
     const a = make();
     const b = make();
     const keys = a.keys().map((k) => k.key);

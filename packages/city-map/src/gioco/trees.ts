@@ -237,7 +237,10 @@ export class TreePlanner {
     this.marks = new Uint8Array(input.crops.codes.length);
     paintRings(this.marks, input.crops.grid, input.parks, 1);
     this.fixed = new Collector(input.tile);
-    const pad = Math.max(...input.roadStyle.larghezze) / 2 + input.roadStyle.marciapiede + input.style.lontanoDaStrade;
+    // Lo stesso raggio di `markRoads` (con la mezza diagonale della cella): una via che segna celle
+    // di un riquadro sta sempre nel suo elenco, qualunque riquadro si costruisca prima.
+    const g = input.crops.grid;
+    const pad = Math.max(...input.roadStyle.larghezze) / 2 + input.roadStyle.marciapiede + input.style.lontanoDaStrade + Math.hypot(g.stepX, g.stepY) / 2;
     input.roads.forEach((road, i) => this.index(this.roadsOf, road.l, pad, i));
     for (const b of input.buildings) if (b.a.length > 1) this.index(this.courtsOf, b.a[0]!, 0, b);
   }
