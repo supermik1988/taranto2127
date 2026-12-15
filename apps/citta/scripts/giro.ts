@@ -51,7 +51,12 @@ try {
       ([x, y, side]) => (window as unknown as { taranto2127Gioco: { overhead(x: number, y: number, s: number): void } }).taranto2127Gioco.overhead(x, y, side),
       [t.x, t.y, SIDE] as const,
     );
-    await page.waitForTimeout(900);
+    // Si fotografa la città costruita tutta: i riquadri di edifici si fanno a telecamera ferma.
+    await page.waitForTimeout(300);
+    await page
+      .waitForFunction(() => (window as unknown as { taranto2127Gioco: { info(): { buildingTiles: { pending: number } } } }).taranto2127Gioco.info().buildingTiles.pending === 0, undefined, { timeout: 60_000 })
+      .catch(() => errors.push(`${t.name}: edifici non finiti di costruire`));
+    await page.waitForTimeout(400);
     await page.screenshot({ path: `${out}/${t.name}` });
   }
   const cells = tiles.map((t) => `<figure><img src="${t.name}" alt=""><figcaption>${t.x}, ${t.y}</figcaption></figure>`).join('\n');
