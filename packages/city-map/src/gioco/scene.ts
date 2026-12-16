@@ -379,6 +379,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     const work = style.costruzione;
     buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? work.inMovimento : work.ferma, shadowRange, work.liberaOltre);
     streets.update(t.x, -t.z, ranges.stradeFinoA, ranges.lampioniFinoA);
+    landmarks.update(shadowRange > 0);
     // Gli alberi solo con il tempo che gli edifici lasciano: prima le case.
     const treeBudget = moving || buildings.stats().pending > 0 ? 0 : work.ferma;
     const camX = camera.position.x;

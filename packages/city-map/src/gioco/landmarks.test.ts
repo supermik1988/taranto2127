@@ -295,12 +295,17 @@ describe('luoghi simbolo', () => {
     expect(a.colors).toEqual(b.colors);
   });
 
-  it('in three.js è un oggetto solo, con le ombre e pochi triangoli', () => {
+  it('in three.js è un oggetto solo, con le ombre da vicino e pochi triangoli', () => {
     const r = buildLandmarks(input);
     const layer = createLandmarks(r.buffers);
     expect(layer.group.children).toHaveLength(1);
     const mesh = layer.group.children[0] as unknown as { castShadow: boolean; geometry: { attributes: Record<string, { count: number }> } };
+    // L'ombra si accende solo da vicino, come per gli edifici.
+    expect(mesh.castShadow).toBe(false);
+    layer.update(true);
     expect(mesh.castShadow).toBe(true);
+    layer.update(false);
+    expect(mesh.castShadow).toBe(false);
     expect(mesh.geometry.attributes['position']!.count).toBe(r.buffers.positions.length / 3);
     expect(layer.triangles).toBeLessThan(8_000);
     layer.dispose();

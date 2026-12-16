@@ -11,6 +11,8 @@ export interface LandmarkLayer {
   group: THREE.Group;
   /** Triangoli dei luoghi simbolo. */
   triangles: number;
+  /** Fanno ombra solo con la telecamera vicina, come gli edifici: `shadows` è vero se lo si vuole. */
+  update(shadows: boolean): void;
   dispose(): void;
 }
 
@@ -33,7 +35,7 @@ export function createLandmarks(b: LandmarkBuffers): LandmarkLayer {
     );
   };
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.castShadow = true;
+  mesh.castShadow = false;
   mesh.receiveShadow = true;
   group.add(mesh);
   group.updateMatrixWorld(true);
@@ -41,6 +43,9 @@ export function createLandmarks(b: LandmarkBuffers): LandmarkLayer {
   return {
     group,
     triangles: b.positions.length / 9,
+    update: (shadows) => {
+      mesh.castShadow = shadows;
+    },
     dispose: () => {
       geometry.dispose();
       material.dispose();
