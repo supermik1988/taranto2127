@@ -5,11 +5,13 @@
 import coast from '../../../content/geo/citta/costa.json';
 import crops from '../../../content/geo/citta/colture.json';
 import sea from '../../../content/geo/citta/mare.json';
+import landmarks from '../../../content/geo/citta/simboli.json';
 import terrain from '../../../content/geo/citta/terreno.json';
 import zone from '../../../content/geo/citta/zona.json';
 import cityStyle from '../../../content/geo/stile-citta.json';
 import type { BuildingData, Place } from './buildings.js';
 import type { HarbourData } from './harbour.js';
+import type { LandmarkData } from './landmarks.js';
 import type { RailData, RoadData } from './roads.js';
 import type { Polygon, Pt } from './sea.js';
 import { HeightGrid, decimetersFromRgba, type CellGrid, type Rect } from './terrain.js';
@@ -38,6 +40,8 @@ export interface CityData {
   coast: HarbourData;
   /** Quartieri del plastico, centri abitati e usi del suolo (C4c, `aree.json`). */
   areas: { quarters: Record<string, Pt[]>; places: Place[]; uses: Record<string, Pt[][]> };
+  /** Luoghi simbolo (C4a, `simboli.json`). */
+  landmarks: LandmarkData[];
 }
 
 async function json<T>(url: string): Promise<T> {
@@ -96,5 +100,6 @@ export async function loadCityData(): Promise<CityData> {
     rails: roads.ferrovie,
     coast: coast as unknown as HarbourData,
     areas: { quarters: areas.quartieri, places: areas.luoghi, uses: areas.usi },
+    landmarks: landmarks.simboli as LandmarkData[],
   };
 }

@@ -1351,9 +1351,23 @@ ciascuna fase.
      perché lì il 95° percentile oscilla tra 25 e 60 ms da una misura all'altra; conta anche i
      triangoli del livello «telefono». Il giudice è la misura di Michele sul telefono, anche su
      queste due viste vicine.
+
+     Chiusa il 16 dicembre con la misura di Michele sul telefono: da 84 a 90 immagini al secondo,
+     95° percentile da 12,1 a 13,0 ms, al più 1,04 milioni di triangoli (da vicino sul lungomare).
+     C4c era chiusa il 15 dicembre: 90 e 99 immagini al secondo, 12,4 e 16,8 ms.
   5. **C4e — Luoghi simbolo**, rifatti nello stile gioco: Castello, Ponte Girevole, Duomo, Palazzo
      del Governo, Concattedrale, Monumento ai Marinai (due marinai stilizzati: sagome sottili di
      metallo scuro, braccia aperte, su una base scura sul lungomare; foto di riferimento di Michele).
+
+     Come si fa (16 dicembre): un modulo `packages/city-map/src/gioco/landmarks.ts` (numeri) e
+     `landmark-mesh.ts` (three.js), un oggetto solo sempre acceso. Posizioni e sagome da C4a
+     (`simboli.json`, `edifici.json`); i quattro edifici veri escono dagli edifici normali. Misure,
+     raggi delle torri e colori in `stile-citta.json` (`simboli`), stime dichiarate dalle foto di
+     Michele, che restano fuori dal repository e non vanno ai generatori (D24). Il ponte segue la
+     strada su ponte di C4a: travata scura ad arco ribassato, ringhiera, torrette chiare ai capi.
+     La verifica fotografa ogni luogo da vicino. File: `landmarks.ts`, `landmark-mesh.ts`,
+     `landmarks.test.ts`, `data.ts`, `scene.ts`, `stile-citta.json`, `apps/citta/src/texts.ts`
+     (etichetta della mappa, da approvare), `apps/citta/scripts/verifica.ts`.
 - **Non cambia:** motore, contratto, regole, testi già approvati e gioco attuale (`apps/game`,
   `packages/city-map/src/iso/`). La verifica del gioco attuale deve restare verde.
 - **Prove di ogni parte:**

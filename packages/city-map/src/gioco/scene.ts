@@ -22,6 +22,8 @@ import { buildHarbour, musselPoles, type HarbourStyle } from './harbour.js';
 import { createTrees, type TreeLook } from './tree-mesh.js';
 import { TreePlanner, type TreeStyle } from './trees.js';
 import { buildWaterfront, type WaterfrontStyle } from './waterfront.js';
+import { createLandmarks } from './landmark-mesh.js';
+import { buildLandmarks, type LandmarkStyle } from './landmarks.js';
 import { DETAILS, type Detail } from './detail.js';
 import { createGround } from './ground.js';
 import { gridOver, metersFromByte, seaMask, signedDistanceBytes } from './sea.js';
@@ -113,6 +115,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     TreeLook & {
       alberi: TreeStyle;
       porti: HarbourStyle;
+      simboli: LandmarkStyle;
       auto: CarStyle;
       colori: { cisterne: string };
       strade: RoadStyle;
@@ -157,7 +160,18 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   // Edifici, strade, banchine e palme.
   const isUrban = (p: Pt) => zoneOf(p, zones, style) !== 'campagna';
   const buildInput = { zones, style, heightAt: surfaceAt, tankColor: style.colori.cisterne };
-  const buildings = createBuildings(groupBuildings(data.buildings, style.riquadro), (g) => new TileBuilder(g, buildInput), style);
+  // Luoghi simbolo (C4e): rifatti a parte; i loro edifici non si disegnano tra quelli normali.
+  const roadLift = (c: number) => style.strade.sopraIlSuolo + (5 - c) * style.strade.salitaPerClasse + style.strade.cordolo / 2;
+  const symbols = buildLandmarks({
+    landmarks: data.landmarks,
+    buildings: data.buildings,
+    style: style.simboli,
+    heightAt: surfaceAt,
+    roadWidths: style.strade.larghezze,
+    roadLift: (c) => style.strade.sopraIlSuolo + (5 - c) * style.strade.salitaPerClasse,
+  });
+  const landmarks = createLandmarks(symbols.buffers);
+  const buildings = createBuildings(groupBuildings(data.buildings, style.riquadro, symbols.replaced), (g) => new TileBuilder(g, buildInput), style);
   const streets = createStreets(
     buildRoads({ roads: data.roads, rails: data.rails, style: style.strade, heightAt: surfaceAt, urban: (x, y) => isUrban([x, y]), tile: style.riquadro }),
     buildWaterfront({
@@ -190,7 +204,6 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const harbour = createHarbour(buildHarbour(data.coast, style.porti, shore), musselPoles(style.porti.cozze, shore), style.porti);
   const ranges = style.dettaglio[detail];
   // Auto (C4d): parcheggiate ai bordi delle vie di quartiere, in movimento sulle vie maggiori.
-  const roadLift = (c: number) => style.strade.sopraIlSuolo + (5 - c) * style.strade.salitaPerClasse + style.strade.cordolo / 2;
   const cars = createCars(
     parkedCars(data.roads, style.auto, style.strade, (x, y) => isUrban([x, y])),
     trafficLanes(data.roads, style.auto, style.strade),
@@ -202,7 +215,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const treeRanges = { pieni: ranges.alberiPieni, finoA: ranges.alberiFinoA, ombre: ranges.alberiOmbre };
   // All'avvio, tutti i riquadri vicini al punto di partenza; poi pochi millesimi per immagine.
   buildings.update(START.x, START.y, Math.min(ranges.riquadriFinoA, START.distance * 1.5), Infinity);
-  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group, trees.group, harbour.group, cars.group);
+  scene.add(ground.group, border.mesh, sky, buildings.group, streets.group, trees.group, harbour.group, cars.group, landmarks.group);
   // Suolo, edifici e strade non si muovono: le loro matrici restano quelle di partenza (identità)
   // e three.js non le ricalcola a ogni immagine.
   for (const still of [ground.group, border.mesh, buildings.group, streets.group]) {
@@ -443,6 +456,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       trees.dispose();
       harbour.dispose();
       cars.dispose();
+      landmarks.dispose();
       border.dispose();
       sky.geometry.dispose();
       (sky.material as THREE.Material).dispose();

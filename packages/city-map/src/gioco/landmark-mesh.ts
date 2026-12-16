@@ -1,0 +1,49 @@
+/**
+ * I luoghi simbolo in three.js (C4e): un oggetto solo, sempre acceso. Sono pochi triangoli e
+ * sono i punti di riferimento della città: si vedono da ogni distanza.
+ */
+import * as THREE from 'three';
+import { linear } from './glsl.js';
+import type { LandmarkBuffers } from './landmarks.js';
+import { BUILDING_FILL } from './settings.js';
+
+export interface LandmarkLayer {
+  group: THREE.Group;
+  /** Triangoli dei luoghi simbolo. */
+  triangles: number;
+  dispose(): void;
+}
+
+export function createLandmarks(b: LandmarkBuffers): LandmarkLayer {
+  const group = new THREE.Group();
+  group.name = 'simboli';
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(b.positions, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(b.normals, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(b.colors, 3));
+  geometry.computeBoundingSphere();
+  // Due facce: ogni triangolo porta la normale del suo verso (vedi `landmarks.ts`).
+  const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  // La stessa luce di riempimento degli edifici: i luoghi simbolo non devono sembrare più scuri.
+  material.customProgramCacheKey = () => 'gioco-simboli';
+  material.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <emissivemap_fragment>',
+      `#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * ${linear(BUILDING_FILL.color)} * ${BUILDING_FILL.intensity.toFixed(3)};`,
+    );
+  };
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  group.add(mesh);
+  group.updateMatrixWorld(true);
+  group.matrixWorldAutoUpdate = false;
+  return {
+    group,
+    triangles: b.positions.length / 9,
+    dispose: () => {
+      geometry.dispose();
+      material.dispose();
+    },
+  };
+}

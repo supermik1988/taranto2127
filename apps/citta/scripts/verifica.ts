@@ -652,6 +652,12 @@ const NEW_VIEWS: Record<string, NewView> = {
   'mar-piccolo': { x: 4500, y: -500, distance: 3500, tilt: 1.15, azimuth: 0.4 },
   lungomare: { x: 3100, y: -3200, distance: 600, tilt: 1.2, azimuth: 3.6 },
   'dall-alto': { x: 1000, y: -1000, distance: 4200, tilt: 0.12, azimuth: 0 },
+  // Luoghi simbolo (C4e).
+  'castello-ponte': { x: 2410, y: -2440, distance: 280, tilt: 1.05, azimuth: 0.5 },
+  duomo: { x: 1912, y: -2094, distance: 170, tilt: 1.0, azimuth: -1.4 },
+  governo: { x: 2680, y: -2740, distance: 300, tilt: 1.0, azimuth: -0.7 },
+  concattedrale: { x: 5456, y: -3666, distance: 240, tilt: 1.1, azimuth: 0.4 },
+  marinai: { x: 2509, y: -2556, distance: 55, tilt: 1.25, azimuth: 0.3 },
 };
 
 /** Apre la città nuova e aspetta che sia disegnata. */

@@ -85,7 +85,7 @@ export const T = {
   },
   /** Anteprima della città nuova in stile «gioco» (C4, `?mappa=gioco`): solo la mappa, senza partita. */
   newMap: {
-    label: 'Mappa di Taranto in stile gioco: terreno, mare, edifici, strade, alberi, auto, porti e confine della zona giocabile',
+    label: 'Mappa di Taranto in stile gioco: terreno, mare, edifici, strade, alberi, auto, porti, luoghi simbolo e confine della zona giocabile',
     loading: 'Costruisco Taranto…',
     title: 'Anteprima della città nuova',
     help: {
