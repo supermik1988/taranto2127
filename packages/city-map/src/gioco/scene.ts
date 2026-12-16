@@ -161,14 +161,18 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const isUrban = (p: Pt) => zoneOf(p, zones, style) !== 'campagna';
   const buildInput = { zones, style, heightAt: surfaceAt, tankColor: style.colori.cisterne };
   // Luoghi simbolo (C4e): rifatti a parte; i loro edifici non si disegnano tra quelli normali.
-  const roadLift = (c: number) => style.strade.sopraIlSuolo + (5 - c) * style.strade.salitaPerClasse + style.strade.cordolo / 2;
+  /** Quota dell'asfalto sopra il suolo per classe di strada, come in `roads.ts`. */
+  const roadHeight = (c: number) => style.strade.sopraIlSuolo + (5 - c) * style.strade.salitaPerClasse;
+  /** Quota delle auto: sull'asfalto, a metà del cordolo. */
+  const roadLift = (c: number) => roadHeight(c) + style.strade.cordolo / 2;
   const symbols = buildLandmarks({
     landmarks: data.landmarks,
     buildings: data.buildings,
     style: style.simboli,
     heightAt: surfaceAt,
     roadWidths: style.strade.larghezze,
-    roadLift: (c) => style.strade.sopraIlSuolo + (5 - c) * style.strade.salitaPerClasse,
+    roadLift: roadHeight,
+    quay: style.mare.banchina,
   });
   const landmarks = createLandmarks(symbols.buffers);
   const buildings = createBuildings(groupBuildings(data.buildings, style.riquadro, symbols.replaced), (g) => new TileBuilder(g, buildInput), style);

@@ -2,14 +2,14 @@
  * I luoghi simbolo della città nuova (C4e): Castello Aragonese, Ponte Girevole, Duomo di San
  * Cataldo, Palazzo del Governo, Concattedrale e Monumento ai Marinai. Ognuno è geometria fatta a
  * regole fisse, con posizioni e sagome da C4a (`simboli.json`, `edifici.json`) e misure in
- * `stile-citta.json` (`simboli`). Qui solo numeri: niente three.js tranne la triangolazione.
+ * `stile-citta.json` (`simboli`). Qui solo numeri: di three.js solo la triangolazione e i colori.
  *
  * Le coordinate dei calcoli sono quelle della mappa (x verso est, y verso nord, z in alto); i
  * vertici escono già nel sistema di three.js (x, z, −y). Ogni triangolo porta la normale del suo
  * verso: con il materiale a due facce la luce è giusta qualunque sia l'ordine dei vertici.
  */
 import * as THREE from 'three';
-import type { BuildingData } from './buildings.js';
+import { insideRing, type BuildingData } from './buildings.js';
 import type { Pt } from './sea.js';
 
 /** Un luogo simbolo come lo scrive C4a (`simboli.json`). */
@@ -53,26 +53,27 @@ export interface LandmarkStyle {
   duomo: {
     facciata: Pt;
     corpo: number;
-    fronte: { alto: number; spesso: number; timpano: number };
-    campanile: { lato: number; alto: number; punta: number; dalFronte: number };
-    cupola: { dalFronte: number; raggio: number; tamburo: number; lanterna: number; lati: number };
+    fronte: { alto: number; spesso: number; timpano: number; entro: number };
+    campanile: { lato: number; alto: number; punta: number; dalFronte: number; verso: 'destra' | 'sinistra'; appoggio: number };
+    cupola: { dalFronte: number; raggio: number; tamburo: number; dentro: number; fasce: number; lati: number; lanterna: { raggio: number; da: number; alta: number; lati: number } };
     colore: string;
     tetto: string;
     cupolaColore: string;
   };
   governo: {
     corpo: number;
+    cornice: number;
     fronte: [Pt, Pt];
-    torri: { lato: number; sopra: number; rientro: number };
-    belvedere: { raggio: number; davanti: number; parapetto: number; lati: number };
+    torri: { lato: number; sopra: number; rientro: number; dentro: number };
+    belvedere: { raggio: number; davanti: number; parapetto: number; lati: number; sopraBanchina: number };
     colore: string;
-    cornice: string;
+    corniceColore: string;
     selciato: string;
   };
   concattedrale: {
     corpo: number;
     fascia: number;
-    vela: { alta: number; larga: number; spessa: number; montanti: number; traversiOgni: number; barra: number };
+    vela: { alta: number; larga: number; spessa: number; montanti: number; traversiOgni: number; barra: number; dentro: number };
     bianco: string;
     fasciaColore: string;
   };
@@ -80,6 +81,7 @@ export interface LandmarkStyle {
     verso: number;
     base: { lunga: number; larga: number; alta: number };
     scosta: number;
+    sfalsa: number;
     spessore: number;
     sagoma: Pt[][];
     metallo: string;
@@ -219,6 +221,15 @@ export class Kit implements LandmarkBuffers {
       }
     }
   }
+
+  /** Merli in cerchio (le torri): un dente ogni `ogni` metri di circonferenza, girato lungo il bordo. */
+  merlonRing(cx: number, cy: number, r: number, z: number, m: { ogni: number; largo: number; alto: number; spesso: number }, color: string): void {
+    const n = Math.floor((2 * Math.PI * r) / m.ogni);
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2;
+      this.box(cx + r * Math.cos(a), cy + r * Math.sin(a), Math.min(m.largo, (2 * Math.PI * r) / n), m.spesso, a + Math.PI / 2, z, z + m.alto, color);
+    }
+  }
 }
 
 /** Rettangolo centrato, lato lungo lungo `angle`. Anello antiorario. */
@@ -305,6 +316,8 @@ export interface LandmarkInput {
   /** Larghezze delle strade per classe e quota della strada sopra il suolo per classe (per il ponte). */
   roadWidths: readonly number[];
   roadLift: (roadClass: number) => number;
+  /** La regola delle banchine (`mare.banchina`): il belvedere sul mare sta alla loro quota. */
+  quay: { altaMinimo: number; sondeTerra: number[] };
 }
 
 export interface Landmarks {
@@ -345,7 +358,7 @@ function castle(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: number,
     k.cylinder(t.x, t.y, t.r, tz0, top, c.lati, c.pietra, c.camminamento);
     const band = g + c.torriAlte * c.cordone.a;
     k.cylinder(t.x, t.y, t.r + c.cordone.sporge, band, band + c.cordone.alto, c.lati, c.cordoneColore);
-    k.merlons(circle(t.x, t.y, t.r - c.merli.spesso / 2, c.lati), top, c.merli, c.pietra);
+    k.merlonRing(t.x, t.y, t.r - c.merli.spesso / 2, top, c.merli, c.pietra);
   }
 }
 
@@ -359,33 +372,32 @@ function bridge(k: Kit, l: LandmarkData, s: LandmarkStyle, input: LandmarkInput)
   const nx = -uy;
   const ny = ux;
   const { heightAt } = input;
-  const lift = input.roadLift(p.classe);
-  // La strada sul ponte va dritta tra le quote dei capi (come in `roads.ts`).
-  const h0 = heightAt(ax, ay) + lift;
-  const h1 = heightAt(bx, by) + lift;
-  const deck = (t: number) => h0 + (h1 - h0) * t;
-  const half = (input.roadWidths[p.classe] ?? 9) / 2 + p.trave.scosta;
+  const width = input.roadWidths[p.classe];
+  if (width === undefined) throw new Error(`Ponte: manca la larghezza delle strade di classe ${p.classe}`);
+  const deck = bridgeDeck(l, input);
+  const half = width / 2 + p.trave.scosta;
   const n = p.trave.segmenti;
   // Travata in acciaio scuro ad arco ribassato: alta ai capi, sottile in mezzo.
   const depth = (t: number) => p.trave.mezzo + (p.trave.capi - p.trave.mezzo) * (2 * t - 1) ** 2;
   const at = (t: number, side: number): Pt => [ax + (bx - ax) * t + nx * side, ay + (by - ay) * t + ny * side];
+  const z = (t: number, side: number) => deck(t, Math.sign(side));
   for (let i = 0; i < n; i++) {
     const t0 = i / n;
     const t1 = (i + 1) / n;
     for (const side of [-half, half]) {
       const [x0, y0] = at(t0, side);
       const [x1, y1] = at(t1, side);
-      k.quad([x0, y0, deck(t0) - depth(t0)], [x1, y1, deck(t1) - depth(t1)], [x1, y1, deck(t1)], [x0, y0, deck(t0)], p.acciaio);
+      k.quad([x0, y0, z(t0, side) - depth(t0)], [x1, y1, z(t1, side) - depth(t1)], [x1, y1, z(t1, side)], [x0, y0, z(t0, side)], p.acciaio);
       // Corrimano della ringhiera.
       const r = p.ringhiera;
-      k.quad([x0, y0, deck(t0) + r.alta - r.spessa], [x1, y1, deck(t1) + r.alta - r.spessa], [x1, y1, deck(t1) + r.alta], [x0, y0, deck(t0) + r.alta], p.acciaio);
+      k.quad([x0, y0, z(t0, side) + r.alta - r.spessa], [x1, y1, z(t1, side) + r.alta - r.spessa], [x1, y1, z(t1, side) + r.alta], [x0, y0, z(t0, side) + r.alta], p.acciaio);
     }
     // Il fondo della travata, tra le due travi.
     const [l0x, l0y] = at(t0, -half);
     const [l1x, l1y] = at(t1, -half);
     const [r0x, r0y] = at(t0, half);
     const [r1x, r1y] = at(t1, half);
-    k.quad([l0x, l0y, deck(t0) - depth(t0)], [l1x, l1y, deck(t1) - depth(t1)], [r1x, r1y, deck(t1) - depth(t1)], [r0x, r0y, deck(t0) - depth(t0)], p.acciaio);
+    k.quad([l0x, l0y, z(t0, -1) - depth(t0)], [l1x, l1y, z(t1, -1) - depth(t1)], [r1x, r1y, z(t1, 1) - depth(t1)], [r0x, r0y, z(t0, 1) - depth(t0)], p.acciaio);
   }
   // Montanti della ringhiera.
   const posts = Math.max(2, Math.round(len / p.ringhiera.montantiOgni));
@@ -394,7 +406,7 @@ function bridge(k: Kit, l: LandmarkData, s: LandmarkStyle, input: LandmarkInput)
     const t = i / posts;
     for (const side of [-half, half]) {
       const [x, y] = at(t, side);
-      k.box(x, y, p.ringhiera.spessa, p.ringhiera.spessa, angle, deck(t), deck(t) + p.ringhiera.alta, p.acciaio);
+      k.box(x, y, p.ringhiera.spessa, p.ringhiera.spessa, angle, z(t, side), z(t, side) + p.ringhiera.alta, p.acciaio);
     }
   }
   // Torrette in pietra chiara ai due capi, ai lati della strada, appena fuori dal ponte.
@@ -408,23 +420,83 @@ function bridge(k: Kit, l: LandmarkData, s: LandmarkStyle, input: LandmarkInput)
       const cx = x + ux * out * tw.rientro;
       const cy = y + uy * out * tw.rientro;
       const ring = rectangle(cx, cy, tw.lato, tw.lato, angle);
-      k.prism(ring, [], footOf(ring, heightAt, s.piede), deck(t) + tw.sopra, p.pietra, p.pietra);
+      k.prism(ring, [], footOf(ring, heightAt, s.piede), z(t, side) + tw.sopra, p.pietra, p.pietra);
     }
   }
 }
 
-/** Centro del lato corto del rettangolo più vicino a `front`, e versi: dentro il corpo e di lato. */
-function frontOf(box: ReturnType<typeof orientedBox>, front: Pt): { fx: number; fy: number; ux: number; uy: number; vx: number; vy: number } {
+/**
+ * La quota della strada sul ponte, come la disegna `roads.ts` (`addRibbon` con `bridge`): il più alto
+ * tra il terreno al bordo e la retta tra le quote dei capi, più la quota della strada della sua
+ * classe. `t` va da 0 a 1 lungo il ponte; `side` −1 è il bordo destro, +1 il sinistro.
+ */
+export function bridgeDeck(l: LandmarkData, input: LandmarkInput): (t: number, side: number) => number {
+  const p = input.style.ponte;
+  const [[ax, ay], [bx, by]] = l.capi!;
+  const len = Math.hypot(bx - ax, by - ay);
+  const nx = -(by - ay) / len;
+  const ny = (bx - ax) / len;
+  const w = (input.roadWidths[p.classe] ?? 0) / 2;
+  const lift = input.roadLift(p.classe);
+  const h0 = input.heightAt(ax, ay);
+  const h1 = input.heightAt(bx, by);
+  return (t, side) => {
+    const x = ax + (bx - ax) * t + nx * w * side;
+    const y = ay + (by - ay) * t + ny * w * side;
+    return Math.max(input.heightAt(x, y), h0 + (h1 - h0) * t) + lift;
+  };
+}
+
+/** L'estremità del rettangolo più vicina a `front`, e versi: `u` dentro il corpo, `r` a destra di chi guarda la facciata. */
+function frontOf(box: ReturnType<typeof orientedBox>, front: Pt): { fx: number; fy: number; ux: number; uy: number; rx: number; ry: number } {
   const c = Math.cos(box.angle);
   const s = Math.sin(box.angle);
   const sign = (front[0] - box.cx) * c + (front[1] - box.cy) * s >= 0 ? 1 : -1;
+  const ux = -sign * c;
+  const uy = -sign * s;
+  // Chi guarda la facciata da fuori ha davanti `u`: la sua destra è `u` girato di −90°.
+  return { fx: box.cx + (sign * c * box.long) / 2, fy: box.cy + (sign * s * box.long) / 2, ux, uy, rx: uy, ry: -ux };
+}
+
+/** Quanto si estende la sagoma verso `(dx, dy)` (massimo e minimo), contando solo i vertici con `u` tra `u0` e `u1`. */
+function extent(ring: readonly Pt[], f: { fx: number; fy: number; ux: number; uy: number }, dx: number, dy: number, u0: number, u1: number): [number, number] {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const [x, y] of ring) {
+    const u = (x - f.fx) * f.ux + (y - f.fy) * f.uy;
+    if (u < u0 || u > u1) continue;
+    const v = (x - f.fx) * dx + (y - f.fy) * dy;
+    lo = Math.min(lo, v);
+    hi = Math.max(hi, v);
+  }
+  return [lo, hi];
+}
+
+/** Facciata e campanile del Duomo: dove stanno, misurati sulla sagoma vera. */
+export function cathedralLayout(outer: readonly Pt[], d: LandmarkStyle['duomo']): {
+  front: { x: number; y: number; width: number; angle: number };
+  tower: { x: number; y: number };
+  dome: { x: number; y: number };
+  inward: Pt;
+  right: Pt;
+} {
+  const box = orientedBox(outer);
+  const f = frontOf(box, d.facciata);
+  // La facciata è larga quanto la sagoma vicino al fronte, non quanto il rettangolo (che conta i bracci).
+  const [lo, hi] = extent(outer, f, f.rx, f.ry, -1, d.fronte.entro);
+  const mid = (lo + hi) / 2;
+  const cp = d.campanile;
+  // Il campanile si appoggia al muro della sagoma, dal lato scritto nei dati.
+  const side = cp.verso === 'destra' ? 1 : -1;
+  const [, shi] = extent(outer, f, f.rx * side, f.ry * side, cp.dalFronte - cp.lato, cp.dalFronte + cp.lato);
+  const wall = Number.isFinite(shi) ? shi : (hi - lo) / 2;
+  const off = wall + cp.lato / 2 - cp.appoggio;
   return {
-    fx: box.cx + (sign * c * box.long) / 2,
-    fy: box.cy + (sign * s * box.long) / 2,
-    ux: -sign * c,
-    uy: -sign * s,
-    vx: -s,
-    vy: c,
+    front: { x: f.fx + f.rx * mid, y: f.fy + f.ry * mid, width: hi - lo, angle: Math.atan2(f.ry, f.rx) },
+    tower: { x: f.fx + f.ux * cp.dalFronte + f.rx * side * off, y: f.fy + f.uy * cp.dalFronte + f.ry * side * off },
+    dome: { x: f.fx + f.ux * box.long * d.cupola.dalFronte + f.rx * mid, y: f.fy + f.uy * box.long * d.cupola.dalFronte + f.ry * mid },
+    inward: [f.ux, f.uy],
+    right: [f.rx, f.ry],
   };
 }
 
@@ -434,49 +506,49 @@ function cathedral(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: numb
   const z0 = footOf(outer!, heightAt, s.piede);
   const g = groundOf(outer!, heightAt);
   k.prism(outer!, holes, z0, g + d.corpo, d.colore, d.tetto);
-  const box = orientedBox(outer!);
-  const f = frontOf(box, d.facciata);
-  const across = Math.atan2(f.vy, f.vx);
+  const lay = cathedralLayout(outer!, d);
+  const [ux, uy] = lay.inward;
+  const [rx, ry] = lay.right;
   // La facciata: più alta del corpo, con il timpano.
   const fr = d.fronte;
-  const fx = f.fx + (f.ux * fr.spesso) / 2;
-  const fy = f.fy + (f.uy * fr.spesso) / 2;
-  k.box(fx, fy, box.wide, fr.spesso, across, z0, g + fr.alto, d.colore);
-  const w = box.wide / 2;
+  const fx = lay.front.x + (ux * fr.spesso) / 2;
+  const fy = lay.front.y + (uy * fr.spesso) / 2;
+  const w = lay.front.width / 2;
+  k.box(fx, fy, lay.front.width, fr.spesso, lay.front.angle, z0, g + fr.alto, d.colore);
   const top = g + fr.alto;
+  const ox = (ux * fr.spesso) / 2;
+  const oy = (uy * fr.spesso) / 2;
   for (const side of [1, -1]) {
-    const ox = (f.ux * fr.spesso) / 2;
-    const oy = (f.uy * fr.spesso) / 2;
-    k.tri([fx + f.vx * w - ox * side, fy + f.vy * w - oy * side, top], [fx - f.vx * w - ox * side, fy - f.vy * w - oy * side, top], [fx - ox * side, fy - oy * side, top + fr.timpano], d.colore);
+    k.tri([fx + rx * w - ox * side, fy + ry * w - oy * side, top], [fx - rx * w - ox * side, fy - ry * w - oy * side, top], [fx - ox * side, fy - oy * side, top + fr.timpano], d.colore);
   }
   for (const side of [1, -1]) {
-    const ex = fx + f.vx * w * side;
-    const ey = fy + f.vy * w * side;
-    k.quad([ex - f.ux * fr.spesso / 2, ey - f.uy * fr.spesso / 2, top], [ex + f.ux * fr.spesso / 2, ey + f.uy * fr.spesso / 2, top], [fx + f.ux * fr.spesso / 2, fy + f.uy * fr.spesso / 2, top + fr.timpano], [fx - f.ux * fr.spesso / 2, fy - f.uy * fr.spesso / 2, top + fr.timpano], d.tetto);
+    const ex = fx + rx * w * side;
+    const ey = fy + ry * w * side;
+    k.quad([ex - ox, ey - oy, top], [ex + ox, ey + oy, top], [fx + ox, fy + oy, top + fr.timpano], [fx - ox, fy - oy, top + fr.timpano], d.tetto);
   }
-  // Il campanile, di fianco alla navata.
+  // Il campanile, appoggiato al fianco della navata.
   const cp = d.campanile;
-  const cx = f.fx + f.ux * cp.dalFronte + f.vx * (w + cp.lato / 2);
-  const cy = f.fy + f.uy * cp.dalFronte + f.vy * (w + cp.lato / 2);
+  const { x: cx, y: cy } = lay.tower;
+  const across = lay.front.angle;
   k.box(cx, cy, cp.lato, cp.lato, across, Math.min(z0, heightAt(cx, cy) - s.piede), g + cp.alto, d.colore);
   k.cone(cx, cy, (cp.lato / 2) * Math.SQRT2, g + cp.alto, g + cp.alto + cp.punta, 4, d.tetto, across + Math.PI / 4);
   // La cupola sull'incrocio: tamburo, calotta e lanterna.
   const cu = d.cupola;
-  const dx = f.fx + f.ux * box.long * cu.dalFronte;
-  const dy = f.fy + f.uy * box.long * cu.dalFronte;
+  const { x: dx, y: dy } = lay.dome;
   const roof = g + d.corpo;
-  k.cylinder(dx, dy, cu.raggio, roof - 0.5, roof + cu.tamburo, cu.lati, d.colore);
-  k.dome(dx, dy, cu.raggio, roof + cu.tamburo, 4, cu.lati, d.cupolaColore);
-  k.cylinder(dx, dy, cu.raggio * 0.18, roof + cu.tamburo + cu.raggio * 0.95, roof + cu.tamburo + cu.raggio + cu.lanterna, 8, d.colore, d.cupolaColore);
+  const ln = cu.lanterna;
+  k.cylinder(dx, dy, cu.raggio, roof - cu.dentro, roof + cu.tamburo, cu.lati, d.colore);
+  k.dome(dx, dy, cu.raggio, roof + cu.tamburo, cu.fasce, cu.lati, d.cupolaColore);
+  k.cylinder(dx, dy, cu.raggio * ln.raggio, roof + cu.tamburo + cu.raggio * ln.da, roof + cu.tamburo + cu.raggio + ln.alta, ln.lati, d.colore, d.cupolaColore);
 }
 
-function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: number, y: number) => number): void {
+function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: number, y: number) => number, quay: LandmarkInput['quay']): void {
   const p = s.governo;
   const [outer, ...holes] = b.a;
   const z0 = footOf(outer!, heightAt, s.piede);
   const g = groundOf(outer!, heightAt);
   k.prism(outer!, holes, z0, g + p.corpo, p.colore, p.colore);
-  k.walls(outer!, g + p.corpo, g + p.corpo + 0.9, p.cornice);
+  k.walls(outer!, g + p.corpo, g + p.corpo + p.cornice, p.corniceColore);
   // Le due torri ai capi della facciata sul mare.
   const [[ax, ay], [bx, by]] = p.fronte;
   const len = Math.hypot(bx - ax, by - ay);
@@ -497,7 +569,7 @@ function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: num
   ] as const) {
     const tx = x + ux * dir * t.rientro - ox * t.lato * 0.5;
     const ty = y + uy * dir * t.rientro - oy * t.lato * 0.5;
-    k.box(tx, ty, t.lato, t.lato, angle, g + p.corpo - 1, g + p.corpo + t.sopra, p.colore, p.cornice);
+    k.box(tx, ty, t.lato, t.lato, angle, g + p.corpo - t.dentro, g + p.corpo + t.sopra, p.colore, p.corniceColore);
   }
   // Il belvedere a mezzo cerchio davanti alla facciata, verso il mare.
   const bv = p.belvedere;
@@ -509,11 +581,12 @@ function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: num
     const a = base + (i / bv.lati) * Math.PI;
     ring.push([bcx + bv.raggio * Math.cos(a), bcy + bv.raggio * Math.sin(a)]);
   }
-  // Il lato dritto della piazza sta sulla riva, alla quota della terra appena dietro; l'arco sporge
-  // sul mare e i muri scendono fino in acqua. In cima, il parapetto lungo l'arco.
-  const top = heightAt(bcx - ox * 5, bcy - oy * 5);
-  k.prism(ring, [], Math.min(footOf(ring, heightAt, s.piede), -s.piede), top, p.cornice, p.selciato);
-  k.fence(ring, top, top + bv.parapetto, p.cornice);
+  // Il lato dritto della piazza sta sulla riva, appena sopra la banchina che `waterfront.ts` disegna
+  // lì (stessa regola: il terreno letto verso terra, mai sotto il minimo); l'arco sporge sul mare e
+  // i muri scendono fino in acqua. In cima, il parapetto lungo l'arco.
+  const top = Math.max(quay.altaMinimo, ...quay.sondeTerra.map((d) => heightAt(bcx - ox * d, bcy - oy * d))) + bv.sopraBanchina;
+  k.prism(ring, [], Math.min(footOf(ring, heightAt, s.piede), -s.piede), top, p.corniceColore, p.selciato);
+  k.fence(ring, top, top + bv.parapetto, p.corniceColore);
 }
 
 function cocathedral(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: number, y: number) => number): void {
@@ -523,25 +596,27 @@ function cocathedral(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: nu
   const g = groundOf(outer!, heightAt);
   k.prism(outer!, holes, z0, g + c.fascia, c.fasciaColore, c.fasciaColore);
   k.prism(outer!, holes, g + c.fascia, g + c.corpo, c.bianco, c.bianco);
-  // La «vela»: un grande traforo bianco, di traverso sulla navata.
+  // La «vela»: un grande traforo bianco, di traverso sulla navata, mai più larga della sagoma.
   const v = c.vela;
   const box = orientedBox(outer!);
   const across = box.angle + Math.PI / 2;
   const [cx, cy] = [box.cx, box.cy];
   const ax = Math.cos(across);
   const ay = Math.sin(across);
-  const bottom = g + c.corpo - 0.5;
+  const wide = Math.min(v.larga, box.wide);
+  const roof = g + c.corpo - v.dentro;
   const top = g + v.alta;
   for (let i = 0; i < v.montanti; i++) {
     const t = v.montanti === 1 ? 0 : i / (v.montanti - 1) - 0.5;
-    const x = cx + ax * t * (v.larga - v.barra);
-    const y = cy + ay * t * (v.larga - v.barra);
-    k.box(x, y, v.barra, v.spessa, across, bottom, top, c.bianco);
+    const x = cx + ax * t * (wide - v.barra);
+    const y = cy + ay * t * (wide - v.barra);
+    // Un montante fuori dal tetto scende fino a terra.
+    k.box(x, y, v.barra, v.spessa, across, insideRing([x, y], outer!) ? roof : z0, top, c.bianco);
   }
-  const rows = Math.max(1, Math.floor((top - bottom) / v.traversiOgni));
+  const rows = Math.max(1, Math.floor((top - roof) / v.traversiOgni));
   for (let r = 0; r <= rows; r++) {
     const z = top - r * v.traversiOgni;
-    k.box(cx, cy, v.larga, v.spessa, across, z - v.barra, z, c.bianco);
+    k.box(cx, cy, wide, v.spessa, across, z - v.barra, z, c.bianco);
   }
 }
 
@@ -560,10 +635,13 @@ function sailors(k: Kit, l: LandmarkData, s: LandmarkStyle, heightAt: (x: number
   const z0 = g + m.base.alta;
   const half = m.spessore / 2;
   for (const side of [-1, 1]) {
-    const ox = l.x + ax * side * m.scosta;
-    const oy = l.y + ay * side * m.scosta;
+    // Le due figure sono un poco sfalsate in avanti e indietro: le braccia tese si incrociano
+    // senza stare sullo stesso piano.
+    const ox = l.x + ax * side * m.scosta + fx * side * m.sfalsa;
+    const oy = l.y + ay * side * m.scosta + fy * side * m.sfalsa;
     for (const part of m.sagoma) {
-      // La seconda figura è la prima allo specchio: le braccia si aprono verso fuori.
+      // La seconda figura è la prima allo specchio: il braccio alzato sta verso fuori, quello teso
+      // attraversa la compagna.
       const pts = part.map(([u, w]) => [u * side, w] as Pt);
       const ccw = signed(pts) >= 0 ? pts : [...pts].reverse();
       const face = (d: number): V3[] => ccw.map(([u, w]) => [ox + ax * u + fx * d, oy + ay * u + fy * d, z0 + w]);
@@ -605,7 +683,7 @@ export function buildLandmarks(input: LandmarkInput): Landmarks {
         if (b) cathedral(kit, b, s, heightAt);
         break;
       case 'governo':
-        if (b) government(kit, b, s, heightAt);
+        if (b) government(kit, b, s, heightAt, input.quay);
         break;
       case 'concattedrale':
         if (b) cocathedral(kit, b, s, heightAt);

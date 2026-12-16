@@ -177,7 +177,7 @@
     }
   },
   "simboli": {
-    "nota": "C4e. I luoghi simbolo rifatti nello stile «gioco». Posizioni e sagome da simboli.json ed edifici.json (C4a, © OpenStreetMap contributors). Stima dichiarata dell'architetto, guardando le foto di riferimento di Michele (fuori dal repository): altezze, raggi delle torri, misure e colori. Le torri del castello sono i cerchi che seguono gli archi della sagoma (la torre di sud-ovest, senza arco nella sagoma, è stimata dalla foto dall'alto). Le altezze di OpenStreetMap di questi quattro edifici non si usano: sono la quota del tetto più alto, non quella dei corpi.",
+    "nota": "C4e. I luoghi simbolo rifatti nello stile «gioco». Posizioni e sagome da simboli.json ed edifici.json (C4a, © OpenStreetMap contributors). Stima dichiarata dell'architetto, guardando le foto di riferimento di Michele (fuori dal repository): altezze, raggi delle torri, misure e colori. Le torri del castello sono i cerchi che seguono gli archi della sagoma (la torre di sud-ovest, senza arco nella sagoma, è stimata dalla foto dall'alto). Le altezze di OpenStreetMap di questi quattro edifici non si usano: sono la quota del tetto più alto, non quella dei corpi. Le altezze dei corpi si contano dal terreno più alto sotto la sagoma; «piede» e «dentro»: quanto un pezzo scende sotto il terreno o dentro il corpo sotto di lui, per non lasciare fessure. Il Duomo: «facciata» è un punto davanti al fronte, «entro» quanti metri di sagoma dietro il fronte ne danno la larghezza, il campanile sta a «destra» o «sinistra» di chi guarda la facciata e si appoggia al fianco per «appoggio» metri. Il belvedere del Palazzo del Governo sta sulla riva, appena sopra la banchina (regola di «mare.banchina»). I marinai guardano verso «verso» gradi, contati da est in senso antiorario; le due figure sono sfalsate di «sfalsa» metri avanti e indietro.",
     "piede": 1,
     "castello": {
       "muri": 13,
@@ -207,26 +207,27 @@
     "duomo": {
       "facciata": [1878, -2068],
       "corpo": 14,
-      "fronte": { "alto": 22, "spesso": 1.6, "timpano": 4.5 },
-      "campanile": { "lato": 6, "alto": 34, "punta": 5, "dalFronte": 16 },
-      "cupola": { "dalFronte": 0.62, "raggio": 6.5, "tamburo": 4, "lanterna": 2.5, "lati": 16 },
+      "fronte": { "alto": 22, "spesso": 1.6, "timpano": 4.5, "entro": 12 },
+      "campanile": { "lato": 6, "alto": 34, "punta": 5, "dalFronte": 16, "verso": "destra", "appoggio": 0.5 },
+      "cupola": { "dalFronte": 0.62, "raggio": 6.5, "tamburo": 4, "dentro": 0.5, "fasce": 4, "lati": 16, "lanterna": { "raggio": 0.18, "da": 0.95, "alta": 2.5, "lati": 8 } },
       "colore": "#e8dab8",
       "tetto": "#d7c49c",
       "cupolaColore": "#d9c8a0"
     },
     "governo": {
       "corpo": 24,
+      "cornice": 0.9,
       "fronte": [[2662, -2672], [2720, -2727]],
-      "torri": { "lato": 10, "sopra": 9, "rientro": 6 },
-      "belvedere": { "raggio": 30, "davanti": 82, "parapetto": 1, "lati": 20 },
+      "torri": { "lato": 10, "sopra": 9, "rientro": 6, "dentro": 1 },
+      "belvedere": { "raggio": 30, "davanti": 82, "parapetto": 1, "lati": 20, "sopraBanchina": 0.15 },
       "colore": "#b3644a",
-      "cornice": "#e3cfb0",
+      "corniceColore": "#e3cfb0",
       "selciato": "#cdb79a"
     },
     "concattedrale": {
       "corpo": 13,
       "fascia": 4,
-      "vela": { "alta": 48, "larga": 26, "spessa": 1.4, "montanti": 9, "traversiOgni": 9, "barra": 0.9 },
+      "vela": { "alta": 48, "larga": 26, "spessa": 1.4, "montanti": 9, "traversiOgni": 9, "barra": 0.9, "dentro": 0.5 },
       "bianco": "#f1f1ec",
       "fasciaColore": "#8f98a1"
     },
@@ -234,6 +235,7 @@
       "verso": 150,
       "base": { "lunga": 7, "larga": 3, "alta": 1.3 },
       "scosta": 1.2,
+      "sfalsa": 0.4,
       "spessore": 0.35,
       "sagoma": [
         [[-0.9, 0], [-0.55, 0], [0, 2.8], [0.55, 0], [0.9, 0], [0.4, 3.2], [0.45, 5], [-0.45, 5], [-0.4, 3.2]],
