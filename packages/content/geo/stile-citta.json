@@ -208,7 +208,7 @@
       "facciata": [1878, -2068],
       "corpo": 14,
       "fronte": { "alto": 22, "spesso": 1.6, "timpano": 4.5, "entro": 12 },
-      "campanile": { "lato": 6, "alto": 34, "punta": 5, "dalFronte": 16, "verso": "destra", "appoggio": 0.5 },
+      "campanile": { "lato": 6, "alto": 34, "punta": 5, "dalFronte": 16, "verso": "sinistra", "appoggio": 0.5 },
       "cupola": { "dalFronte": 0.62, "raggio": 6.5, "tamburo": 4, "dentro": 0.5, "fasce": 4, "lati": 16, "lanterna": { "raggio": 0.18, "da": 0.95, "alta": 2.5, "lati": 8 } },
       "colore": "#e8dab8",
       "tetto": "#d7c49c",

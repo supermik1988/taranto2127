@@ -1370,10 +1370,13 @@ ciascuna fase.
      banchine, ora in una funzione che usa anche il belvedere), `stile-citta.json`,
      `apps/citta/src/texts.ts` (etichetta della mappa, da approvare), `apps/citta/scripts/verifica.ts`.
 
-     Da decidere con Michele: la balaustra del lungomare attraversa il belvedere del Palazzo del
-     Governo (spunta fino a un metro sopra la piazza); il campanile del Duomo è a destra di chi
-     guarda la facciata, da confermare sulla foto; la strada sul Ponte Girevole sale di 5 m da un
-     capo all'altro perché lo dicono le quote del terreno di C4a.
+     Scelte di Michele (16 dicembre): la balaustra del lungomare resta dove attraversa il belvedere
+     del Palazzo del Governo; il campanile del Duomo sta a sinistra di chi guarda la facciata.
+     Resta aperto: la strada sul Ponte Girevole sale di 5 m da un capo all'altro perché lo dicono le
+     quote del terreno di C4a (il ponte vero è in piano).
+
+     Misura di Michele sul telefono (16 dicembre): 90 immagini al secondo in tutte e cinque le viste,
+     95° percentile da 12,1 a 12,6 ms, al più 1,03 milioni di triangoli (da vicino sul ponte).
 - **Non cambia:** motore, contratto, regole, testi già approvati e gioco attuale (`apps/game`,
   `packages/city-map/src/iso/`). La verifica del gioco attuale deve restare verde.
 - **Prove di ogni parte:**
