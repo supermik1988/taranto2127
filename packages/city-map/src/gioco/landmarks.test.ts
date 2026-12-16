@@ -147,21 +147,31 @@ describe('luoghi simbolo', () => {
     const [[ax, ay], [bx, by]] = l.capi!;
     const width = style.strade.larghezze[ls.ponte.classe]!;
     const ribbon: RibbonBuffers = { positions: [], strip: [], kind: [], indices: [] };
-    addRibbon(ribbon, [[ax, ay], [bx, by]], slope, { from: -width / 2, to: width / 2, lift: LIFT, kind: 0, roadClass: ls.ponte.classe, junctionStart: false, junctionEnd: false, bridge: true });
+    // Una linea con molti punti: la quota si confronta anche in mezzo al ponte, non solo ai capi.
+    const line: Pt[] = Array.from({ length: 21 }, (_, i) => [ax + ((bx - ax) * i) / 20, ay + ((by - ay) * i) / 20]);
+    addRibbon(ribbon, line, slope, { from: -width / 2, to: width / 2, lift: LIFT, kind: 0, roadClass: ls.ponte.classe, junctionStart: false, junctionEnd: false, bridge: true });
     const deck = bridgeDeck(l, { ...input, ...over });
     const len = Math.hypot(bx - ax, by - ay);
     const [nx, ny] = [-(by - ay) / len, (bx - ax) / len];
-    expect(ribbon.positions.length).toBe(12);
+    expect(ribbon.positions.length).toBe(21 * 2 * 3);
     for (let i = 0; i < ribbon.positions.length; i += 3) {
       const [x, h, y] = [ribbon.positions[i]!, ribbon.positions[i + 1]!, -ribbon.positions[i + 2]!];
       const t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / len ** 2;
       const side = Math.sign((x - ax) * nx + (y - ay) * ny);
       expect(deck(t, side)).toBeCloseTo(h, 6);
     }
-    // Il piede della ringhiera sta sull'asfalto: nessun vertice della ringhiera sotto la strada.
+    // Il filo alto delle travi sta sull'asfalto: in ogni punto del ponte, la quota della strada è un
+    // vertice del ponte costruito, ai due bordi.
     const vs = vertices('ponte_girevole', over);
-    const top = Math.max(...vs.map(([, , z]) => z));
-    expect(top).toBeGreaterThan(Math.max(deck(0, 1), deck(1, 1)));
+    const half = width / 2 + ls.ponte.trave.scosta;
+    const n = ls.ponte.trave.segmenti;
+    for (const t of [Math.round(n / 4) / n, Math.round(n / 2) / n, Math.round((3 * n) / 4) / n]) {
+      for (const side of [-1, 1]) {
+        const [x, y] = [ax + (bx - ax) * t + nx * half * side, ay + (by - ay) * t + ny * half * side];
+        const match = vs.some(([vx, vy, vz]) => Math.hypot(vx - x, vy - y) < 1e-6 && Math.abs(vz - deck(t, side)) < 1e-6);
+        expect(match, `t ${t}, lato ${side}`).toBe(true);
+      }
+    }
   });
 
   it('il belvedere del Palazzo del Governo sporge verso il mare e sta appena sopra la banchina', () => {
@@ -184,8 +194,21 @@ describe('luoghi simbolo', () => {
     if ((mx - cx) * ox + (my - cy) * oy < 0) [ox, oy] = [-ox, -oy];
     const [bcx, bcy] = [mx + ox * ls.governo.belvedere.davanti, my + oy * ls.governo.belvedere.davanti];
     const q = style.mare.banchina;
-    const quay = Math.max(q.altaMinimo, ...q.sondeTerra.map((d) => slope(bcx - ox * d, bcy - oy * d)));
-    expect(deck).toBeCloseTo(quay + ls.governo.belvedere.sopraBanchina, 6);
+    // La banchina, ovunque la riva passi sotto il lato dritto (anche rientrata verso terra, dove la
+    // riva è curva), non spunta mai sopra il piano della piazza.
+    const bv = ls.governo.belvedere;
+    const quayAt = (x: number, y: number) => Math.max(q.altaMinimo, ...q.sondeTerra.map((d) => slope(x - ox * d, y - oy * d)));
+    let highest = -Infinity;
+    for (let along = -bv.raggio; along <= bv.raggio; along += 1) {
+      for (let back = 0; back <= bv.rientro; back += 1) {
+        highest = Math.max(highest, quayAt(bcx - oy * along - ox * back, bcy + ox * along - oy * back));
+      }
+    }
+    expect(deck).toBeGreaterThanOrEqual(highest + bv.sopraBanchina - 0.05);
+    expect(deck).toBeLessThan(highest + bv.sopraBanchina + 0.5);
+    // Il piano copre la fascia di riva fino al rientro: nessun cuneo d'acqua ai due capi.
+    const inland = vs.filter(([x, y]) => (x - bcx) * ox + (y - bcy) * oy < -bv.rientro + 0.01);
+    expect(inland.length).toBeGreaterThan(0);
   });
 
   it('la facciata del Duomo sta sulla sagoma, il campanile è appoggiato al fianco dal lato dei dati', () => {
@@ -200,9 +223,8 @@ describe('luoghi simbolo', () => {
     expect(ry).toBeCloseTo(-lay.inward[0], 9);
     for (const side of [-1, 1]) {
       const corner: Pt = [lay.front.x + (rx * side * lay.front.width) / 2, lay.front.y + (ry * side * lay.front.width) / 2];
-      // Il fronte vero è un poco storto rispetto al rettangolo: uno spigolo può restare fuori di
-      // poco, mai dei metri dei bracci (erano 16).
-      expect(outside(corner, ring)).toBeLessThan(3);
+      // La facciata segue il tratto vero del fronte: gli spigoli stanno sulla sagoma (erano fuori di 16 m).
+      expect(outside(corner, ring)).toBeLessThan(0.5);
     }
     // Il fronte è l'estremità vicina al punto «facciata», non quella opposta.
     const [ux, uy] = lay.inward;
@@ -210,9 +232,13 @@ describe('luoghi simbolo', () => {
     // Campanile: a destra di chi guarda la facciata, toccando il muro (né staccato né dentro).
     const want = ls.duomo.campanile.verso === 'destra' ? 1 : -1;
     expect(Math.sign((lay.tower.x - lay.front.x) * rx + (lay.tower.y - lay.front.y) * ry)).toBe(want);
-    const gap = outside([lay.tower.x, lay.tower.y], ring);
-    expect(gap).toBeGreaterThan(ls.duomo.campanile.lato / 2 - ls.duomo.campanile.appoggio - 1.5);
-    expect(gap).toBeLessThan(ls.duomo.campanile.lato / 2);
+    // Il lato della torre verso la chiesa sta sul muro: i suoi due spigoli toccano la sagoma.
+    const cp = ls.duomo.campanile;
+    const square = rectangle(lay.tower.x, lay.tower.y, cp.lato, cp.lato, lay.tower.angle);
+    const near = square.map((c) => outside(c, ring)).sort((a, b) => a - b);
+    expect(near[0]).toBeLessThan(0.05);
+    expect(near[1]).toBeLessThan(0.05);
+    expect(near[3]).toBeGreaterThan(cp.lato - cp.appoggio - 0.5);
     // Con i vertici in ordine inverso non cambia niente.
     const back = cathedralLayout([...ring].reverse(), ls.duomo);
     expect(back.tower.x).toBeCloseTo(lay.tower.x, 6);

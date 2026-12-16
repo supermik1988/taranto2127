@@ -65,7 +65,7 @@ export interface LandmarkStyle {
     cornice: number;
     fronte: [Pt, Pt];
     torri: { lato: number; sopra: number; rientro: number; dentro: number };
-    belvedere: { raggio: number; davanti: number; parapetto: number; lati: number; sopraBanchina: number };
+    belvedere: { raggio: number; davanti: number; parapetto: number; lati: number; sopraBanchina: number; rientro: number };
     colore: string;
     corniceColore: string;
     selciato: string;
@@ -458,45 +458,76 @@ function frontOf(box: ReturnType<typeof orientedBox>, front: Pt): { fx: number; 
   return { fx: box.cx + (sign * c * box.long) / 2, fy: box.cy + (sign * s * box.long) / 2, ux, uy, rx: uy, ry: -ux };
 }
 
-/** Quanto si estende la sagoma verso `(dx, dy)` (massimo e minimo), contando solo i vertici con `u` tra `u0` e `u1`. */
-function extent(ring: readonly Pt[], f: { fx: number; fy: number; ux: number; uy: number }, dx: number, dy: number, u0: number, u1: number): [number, number] {
-  let lo = Infinity;
-  let hi = -Infinity;
-  for (const [x, y] of ring) {
-    const u = (x - f.fx) * f.ux + (y - f.fy) * f.uy;
-    if (u < u0 || u > u1) continue;
-    const v = (x - f.fx) * dx + (y - f.fy) * dy;
-    lo = Math.min(lo, v);
-    hi = Math.max(hi, v);
+/** Il primo muro della sagoma lungo un raggio: distanza e verso del tratto colpito (null se nessuno). */
+export function rayHit(ring: readonly Pt[], ox: number, oy: number, dx: number, dy: number): { t: number; ex: number; ey: number } | null {
+  let best: { t: number; ex: number; ey: number } | null = null;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j]!;
+    const [bx, by] = ring[i]!;
+    const sx = bx - ax;
+    const sy = by - ay;
+    const den = dx * sy - dy * sx;
+    if (Math.abs(den) < 1e-12) continue;
+    const t = ((ax - ox) * sy - (ay - oy) * sx) / den;
+    const q = ((ax - ox) * dy - (ay - oy) * dx) / den;
+    if (t <= 1e-9 || q < 0 || q > 1) continue;
+    if (best === null || t < best.t) {
+      const len = Math.hypot(sx, sy);
+      best = { t, ex: sx / len, ey: sy / len };
+    }
   }
-  return [lo, hi];
+  return best;
 }
 
 /** Facciata e campanile del Duomo: dove stanno, misurati sulla sagoma vera. */
 export function cathedralLayout(outer: readonly Pt[], d: LandmarkStyle['duomo']): {
   front: { x: number; y: number; width: number; angle: number };
-  tower: { x: number; y: number };
+  tower: { x: number; y: number; angle: number };
   dome: { x: number; y: number };
   inward: Pt;
   right: Pt;
 } {
   const box = orientedBox(outer);
   const f = frontOf(box, d.facciata);
-  // La facciata è larga quanto la sagoma vicino al fronte, non quanto il rettangolo (che conta i bracci).
-  const [lo, hi] = extent(outer, f, f.rx, f.ry, -1, d.fronte.entro);
-  const mid = (lo + hi) / 2;
+  // La facciata va dal vertice più a sinistra a quello più a destra della sagoma vicino al fronte
+  // (entro «entro» metri): larga quanto la chiesa, non quanto il rettangolo che conta i bracci, e
+  // girata come il fronte vero, che può essere un poco storto.
+  let left: Pt | null = null;
+  let right: Pt | null = null;
+  let [lo, hi] = [Infinity, -Infinity];
+  for (const pt of outer) {
+    const u = (pt[0] - f.fx) * f.ux + (pt[1] - f.fy) * f.uy;
+    if (u > d.fronte.entro) continue;
+    const v = (pt[0] - f.fx) * f.rx + (pt[1] - f.fy) * f.ry;
+    if (v < lo) [lo, left] = [v, pt];
+    if (v > hi) [hi, right] = [v, pt];
+  }
+  if (left === null || right === null) throw new Error('Duomo: nessun vertice della sagoma vicino al fronte');
+  const width = Math.hypot(right[0] - left[0], right[1] - left[1]);
+  const [rx, ry] = [(right[0] - left[0]) / width, (right[1] - left[1]) / width];
+  const [px, py] = [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2];
+  const [ux, uy] = [-ry, rx];
   const cp = d.campanile;
-  // Il campanile si appoggia al muro della sagoma, dal lato scritto nei dati.
+  // Il campanile si appoggia al muro della sagoma, dal lato scritto nei dati, girato come quel muro.
   const side = cp.verso === 'destra' ? 1 : -1;
-  const [, shi] = extent(outer, f, f.rx * side, f.ry * side, cp.dalFronte - cp.lato, cp.dalFronte + cp.lato);
-  const wall = Number.isFinite(shi) ? shi : (hi - lo) / 2;
-  const off = wall + cp.lato / 2 - cp.appoggio;
+  const ax = px + ux * cp.dalFronte;
+  const ay = py + uy * cp.dalFronte;
+  const wall = rayHit(outer, ax, ay, rx * side, ry * side);
+  let tower = { x: ax + rx * side * (width / 2 + cp.lato / 2), y: ay + ry * side * (width / 2 + cp.lato / 2), angle: Math.atan2(ry, rx) };
+  if (wall) {
+    const [wx, wy] = [ax + rx * side * wall.t, ay + ry * side * wall.t];
+    // La normale del muro verso fuori (lontano dal punto di partenza del raggio).
+    let [nx, ny] = [-wall.ey, wall.ex];
+    if (nx * rx * side + ny * ry * side < 0) [nx, ny] = [-nx, -ny];
+    const off = cp.lato / 2 - cp.appoggio;
+    tower = { x: wx + nx * off, y: wy + ny * off, angle: Math.atan2(wall.ey, wall.ex) };
+  }
   return {
-    front: { x: f.fx + f.rx * mid, y: f.fy + f.ry * mid, width: hi - lo, angle: Math.atan2(f.ry, f.rx) },
-    tower: { x: f.fx + f.ux * cp.dalFronte + f.rx * side * off, y: f.fy + f.uy * cp.dalFronte + f.ry * side * off },
-    dome: { x: f.fx + f.ux * box.long * d.cupola.dalFronte + f.rx * mid, y: f.fy + f.uy * box.long * d.cupola.dalFronte + f.ry * mid },
-    inward: [f.ux, f.uy],
-    right: [f.rx, f.ry],
+    front: { x: px, y: py, width, angle: Math.atan2(ry, rx) },
+    tower,
+    dome: { x: px + ux * box.long * d.cupola.dalFronte, y: py + uy * box.long * d.cupola.dalFronte },
+    inward: [ux, uy],
+    right: [rx, ry],
   };
 }
 
@@ -528,8 +559,7 @@ function cathedral(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: numb
   }
   // Il campanile, appoggiato al fianco della navata.
   const cp = d.campanile;
-  const { x: cx, y: cy } = lay.tower;
-  const across = lay.front.angle;
+  const { x: cx, y: cy, angle: across } = lay.tower;
   k.box(cx, cy, cp.lato, cp.lato, across, Math.min(z0, heightAt(cx, cy) - s.piede), g + cp.alto, d.colore);
   k.cone(cx, cy, (cp.lato / 2) * Math.SQRT2, g + cp.alto, g + cp.alto + cp.punta, 4, d.tetto, across + Math.PI / 4);
   // La cupola sull'incrocio: tamburo, calotta e lanterna.
@@ -576,17 +606,30 @@ function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: num
   const bcx = mx + ox * bv.davanti;
   const bcy = my + oy * bv.davanti;
   const base = Math.atan2(oy, ox) - Math.PI / 2;
-  const ring: Pt[] = [];
+  const arc: Pt[] = [];
   for (let i = 0; i <= bv.lati; i++) {
     const a = base + (i / bv.lati) * Math.PI;
-    ring.push([bcx + bv.raggio * Math.cos(a), bcy + bv.raggio * Math.sin(a)]);
+    arc.push([bcx + bv.raggio * Math.cos(a), bcy + bv.raggio * Math.sin(a)]);
   }
-  // Il lato dritto della piazza sta sulla riva, appena sopra la banchina che `waterfront.ts` disegna
-  // lì (stessa regola: il terreno letto verso terra, mai sotto il minimo); l'arco sporge sul mare e
-  // i muri scendono fino in acqua. In cima, il parapetto lungo l'arco.
-  const top = Math.max(quay.altaMinimo, ...quay.sondeTerra.map((d) => heightAt(bcx - ox * d, bcy - oy * d))) + bv.sopraBanchina;
+  // Il lato dritto rientra verso terra di «rientro» metri: copre la riva anche dove è curva, senza
+  // lasciare cunei d'acqua ai due capi.
+  const [e0, e1] = [arc[0]!, arc[arc.length - 1]!];
+  const ring: Pt[] = [...arc, [e1[0] - ox * bv.rientro, e1[1] - oy * bv.rientro], [e0[0] - ox * bv.rientro, e0[1] - oy * bv.rientro]];
+  // La quota: appena sopra la banchina che `waterfront.ts` disegna sulla riva lì sotto (stessa
+  // regola: il terreno letto verso terra, mai sotto il minimo), presa nel punto più alto della
+  // fascia tra il diametro e il rientro. L'arco sporge sul mare e i muri scendono fino in acqua.
+  let quayTop = quay.altaMinimo;
+  for (let i = 0; i <= bv.lati; i++) {
+    const t = i / bv.lati;
+    for (const back of [0, bv.rientro / 2, bv.rientro]) {
+      const x = e0[0] + (e1[0] - e0[0]) * t - ox * back;
+      const y = e0[1] + (e1[1] - e0[1]) * t - oy * back;
+      for (const d of quay.sondeTerra) quayTop = Math.max(quayTop, heightAt(x - ox * d, y - oy * d));
+    }
+  }
+  const top = quayTop + bv.sopraBanchina;
   k.prism(ring, [], Math.min(footOf(ring, heightAt, s.piede), -s.piede), top, p.corniceColore, p.selciato);
-  k.fence(ring, top, top + bv.parapetto, p.corniceColore);
+  k.fence(arc, top, top + bv.parapetto, p.corniceColore);
 }
 
 function cocathedral(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: number, y: number) => number): void {
