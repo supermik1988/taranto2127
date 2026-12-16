@@ -1366,8 +1366,14 @@ ciascuna fase.
      Michele, che restano fuori dal repository e non vanno ai generatori (D24). Il ponte segue la
      strada su ponte di C4a: travata scura ad arco ribassato, ringhiera, torrette chiare ai capi.
      La verifica fotografa ogni luogo da vicino. File: `landmarks.ts`, `landmark-mesh.ts`,
-     `landmarks.test.ts`, `data.ts`, `scene.ts`, `stile-citta.json`, `apps/citta/src/texts.ts`
-     (etichetta della mappa, da approvare), `apps/citta/scripts/verifica.ts`.
+     `landmarks.test.ts`, `data.ts`, `scene.ts`, `waterfront.ts` (solo la regola della quota delle
+     banchine, ora in una funzione che usa anche il belvedere), `stile-citta.json`,
+     `apps/citta/src/texts.ts` (etichetta della mappa, da approvare), `apps/citta/scripts/verifica.ts`.
+
+     Da decidere con Michele: la balaustra del lungomare attraversa il belvedere del Palazzo del
+     Governo (spunta fino a un metro sopra la piazza); il campanile del Duomo è a destra di chi
+     guarda la facciata, da confermare sulla foto; la strada sul Ponte Girevole sale di 5 m da un
+     capo all'altro perché lo dicono le quote del terreno di C4a.
 - **Non cambia:** motore, contratto, regole, testi già approvati e gioco attuale (`apps/game`,
   `packages/city-map/src/iso/`). La verifica del gioco attuale deve restare verde.
 - **Prove di ogni parte:**
