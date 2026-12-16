@@ -60,6 +60,15 @@ export interface WaterfrontInput {
   promenade: (p: Pt) => boolean;
 }
 
+/**
+ * Quota della banchina in un punto della riva: il terreno letto verso terra (`rx`, `ry`) a
+ * `sondeTerra` metri, mai sotto `altaMinimo`. La usano le banchine e il belvedere del Palazzo del
+ * Governo (C4e), che deve stare alla loro quota.
+ */
+export function quayLevel(b: { altaMinimo: number; sondeTerra: number[] }, heightAt: (x: number, y: number) => number, x: number, y: number, rx: number, ry: number): number {
+  return Math.max(b.altaMinimo, ...b.sondeTerra.map((d) => heightAt(x + rx * d, y + ry * d)));
+}
+
 export function buildWaterfront(input: WaterfrontInput): Waterfront {
   const s = input.style;
   const quay: QuayBuffers = { positions: [], normals: [], kind: [] };
@@ -76,7 +85,7 @@ export function buildWaterfront(input: WaterfrontInput): Waterfront {
         // Il mare a sinistra: la terra è a destra, cioè lungo (dy, −dx).
         const rx = (y2 - y1) / len;
         const ry = -(x2 - x1) / len;
-        const land = (x: number, y: number) => Math.max(s.banchina.altaMinimo, ...s.banchina.sondeTerra.map((d) => input.heightAt(x + rx * d, y + ry * d)));
+        const land = (x: number, y: number) => quayLevel(s.banchina, input.heightAt, x, y, rx, ry);
         const h1 = land(x1, y1);
         const h2 = land(x2, y2);
         const w = s.banchina.larga;

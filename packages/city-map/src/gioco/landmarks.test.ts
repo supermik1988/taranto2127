@@ -2,11 +2,12 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import landmarkData from '../../../content/geo/citta/simboli.json';
 import style from '../../../content/geo/stile-citta.json';
-import { groupBuildings, insideRing, type BuildingData } from './buildings.js';
+import { groupBuildings, insideRing, signedArea, type BuildingData } from './buildings.js';
 import { createLandmarks } from './landmark-mesh.js';
 import { Kit, bridgeDeck, buildLandmarks, cathedralLayout, orientedBox, rectangle, type LandmarkData, type LandmarkInput, type LandmarkStyle } from './landmarks.js';
 import { addRibbon, type RibbonBuffers } from './roads.js';
 import type { Pt } from './sea.js';
+import { buildWaterfront, type WaterfrontStyle } from './waterfront.js';
 
 const ls = style.simboli as unknown as LandmarkStyle;
 const landmarks = landmarkData.simboli as LandmarkData[];
@@ -21,6 +22,7 @@ const input: LandmarkInput = {
   roadWidths: style.strade.larghezze,
   roadLift: () => LIFT,
   quay: style.mare.banchina,
+  sea: [],
 };
 const byKey = (k: string) => landmarks.find((l) => l.chiave === k)!;
 const sagoma = (k: string) => buildings.find((b) => b.id === byKey(k).edificio)!.a;
@@ -174,38 +176,47 @@ describe('luoghi simbolo', () => {
     }
   });
 
-  it('il belvedere del Palazzo del Governo sporge verso il mare e sta appena sopra la banchina', () => {
+  it('il belvedere del Palazzo del Governo sporge verso il mare e sta appena sopra la banchina che copre', () => {
     // Terreno che scende verso sud-ovest, come davanti al palazzo.
     const slope = (x: number, y: number) => Math.max(0, 10 + 0.08 * (x - 2700) + 0.08 * (y + 2700));
-    const vs = vertices('governo', { heightAt: slope });
     const ring = sagoma('governo')[0]!;
     const [fa, fb] = ls.governo.fronte;
     const [mx, my] = [(fa[0] + fb[0]) / 2, (fa[1] + fb[1]) / 2];
-    // Il punto più basso (il belvedere che scende in acqua) sta fuori dalla sagoma, dal lato del fronte.
-    const low = vs.reduce((a, b) => (b[2] < a[2] ? b : a));
-    expect(outside([low[0], low[1]], ring)).toBeGreaterThan(ls.governo.belvedere.davanti - ls.governo.belvedere.raggio - 1);
     const [cx, cy] = ring.reduce(([sx, sy], [x, y]) => [sx + x / ring.length, sy + y / ring.length], [0, 0]);
-    expect((low[0] - mx) * (mx - cx) + (low[1] - my) * (my - cy)).toBeGreaterThan(0);
-    // La quota del piano: la regola delle banchine più il poco che la supera.
-    const flat = vs.filter(([x, y]) => outside([x, y], ring) > 20).map(([, , z]) => z);
-    const deck = Math.max(...flat) - ls.governo.belvedere.parapetto;
     const len = Math.hypot(fb[0] - fa[0], fb[1] - fa[1]);
     let [ox, oy] = [(fb[1] - fa[1]) / len, -(fb[0] - fa[0]) / len];
     if ((mx - cx) * ox + (my - cy) * oy < 0) [ox, oy] = [-ox, -oy];
-    const [bcx, bcy] = [mx + ox * ls.governo.belvedere.davanti, my + oy * ls.governo.belvedere.davanti];
-    const q = style.mare.banchina;
-    // La banchina, ovunque la riva passi sotto il lato dritto (anche rientrata verso terra, dove la
-    // riva è curva), non spunta mai sopra il piano della piazza.
     const bv = ls.governo.belvedere;
-    const quayAt = (x: number, y: number) => Math.max(q.altaMinimo, ...q.sondeTerra.map((d) => slope(x - ox * d, y - oy * d)));
-    let highest = -Infinity;
-    for (let along = -bv.raggio; along <= bv.raggio; along += 1) {
-      for (let back = 0; back <= bv.rientro; back += 1) {
-        highest = Math.max(highest, quayAt(bcx - oy * along - ox * back, bcy + ox * along - oy * back));
-      }
+    const [bcx, bcy] = [mx + ox * bv.davanti, my + oy * bv.davanti];
+    const [tx, ty] = [-oy, ox];
+    // Una riva curva sotto il lato dritto: al centro sul diametro, ai capi 5 m verso terra.
+    const shoreLine: Pt[] = [];
+    for (let a = -80; a <= 80; a += 10) {
+      const back = 5 * Math.min(1, (a / bv.raggio) ** 2);
+      shoreLine.push([bcx + tx * a - ox * back, bcy + ty * a - oy * back]);
     }
-    expect(deck).toBeGreaterThanOrEqual(highest + bv.sopraBanchina - 0.05);
-    expect(deck).toBeLessThan(highest + bv.sopraBanchina + 0.5);
+    let seaRing: Pt[] = [...shoreLine, [bcx + tx * 80 + ox * 300, bcy + ty * 80 + oy * 300], [bcx - tx * 80 + ox * 300, bcy - ty * 80 + oy * 300]];
+    if (signedArea(seaRing) < 0) seaRing = [...seaRing].reverse();
+    const vs = vertices('governo', { heightAt: slope, sea: [seaRing] });
+    // Il punto più basso (il belvedere che scende in acqua) sta fuori dalla sagoma, dal lato del fronte.
+    const low = vs.reduce((a, b) => (b[2] < a[2] ? b : a));
+    expect(outside([low[0], low[1]], ring)).toBeGreaterThan(bv.davanti - bv.raggio - 1);
+    expect((low[0] - mx) * (mx - cx) + (low[1] - my) * (my - cy)).toBeGreaterThan(0);
+    // La quota del piano: quella che `waterfront.ts` dà alla banchina coperta dalla piazza, più il poco
+    // che la supera. Né sotto (la banchina spunterebbe) né sopra di un metro (resterebbe un gradino).
+    const flat = vs.filter(([x, y]) => outside([x, y], ring) > 20).map(([, , z]) => z);
+    const deck = Math.max(...flat) - bv.parapetto;
+    const quay = buildWaterfront({ rings: [seaRing], style: style.mare as unknown as WaterfrontStyle, heightAt: slope, urban: () => true, promenade: () => false }).quay.positions;
+    let covered = -Infinity;
+    for (let i = 0; i < quay.length; i += 3) {
+      const [x, y] = [quay[i]!, -quay[i + 2]!];
+      const along = (x - bcx) * tx + (y - bcy) * ty;
+      const back = -((x - bcx) * ox + (y - bcy) * oy);
+      // Solo il bordo verso il mare della banchina (sulla riva), sotto il lato dritto della piazza.
+      if (Math.abs(along) <= bv.raggio + bv.margine && back >= -bv.margine && back <= bv.rientro + bv.margine && shoreLine.some(([sx, sy]) => Math.hypot(sx - x, sy - y) < 1e-6)) covered = Math.max(covered, quay[i + 1]!);
+    }
+    expect(Number.isFinite(covered)).toBe(true);
+    expect(deck).toBeCloseTo(covered + bv.sopraBanchina, 6);
     // Il piano copre la fascia di riva fino al rientro: nessun cuneo d'acqua ai due capi.
     const inland = vs.filter(([x, y]) => (x - bcx) * ox + (y - bcy) * oy < -bv.rientro + 0.01);
     expect(inland.length).toBeGreaterThan(0);

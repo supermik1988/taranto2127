@@ -177,7 +177,7 @@
     }
   },
   "simboli": {
-    "nota": "C4e. I luoghi simbolo rifatti nello stile «gioco». Posizioni e sagome da simboli.json ed edifici.json (C4a, © OpenStreetMap contributors). Stima dichiarata dell'architetto, guardando le foto di riferimento di Michele (fuori dal repository): altezze, raggi delle torri, misure e colori. Le torri del castello sono i cerchi che seguono gli archi della sagoma (la torre di sud-ovest, senza arco nella sagoma, è stimata dalla foto dall'alto). Le altezze di OpenStreetMap di questi quattro edifici non si usano: sono la quota del tetto più alto, non quella dei corpi. Le altezze dei corpi si contano dal terreno più alto sotto la sagoma; «piede» e «dentro»: quanto un pezzo scende sotto il terreno o dentro il corpo sotto di lui, per non lasciare fessure. Il Duomo: «facciata» è un punto davanti al fronte, «entro» quanti metri di sagoma attorno al fronte ne danno la larghezza, il campanile sta a «destra» o «sinistra» di chi guarda la facciata e si appoggia al fianco per «appoggio» metri. Il belvedere del Palazzo del Governo sta sulla riva, appena sopra la banchina (regola di «mare.banchina»), e rientra verso terra di «rientro» metri; la balaustra del lungomare resta come confine tra strada e piazza. I marinai guardano verso «verso» gradi, contati da est in senso antiorario; le due figure sono sfalsate di «sfalsa» metri avanti e indietro.",
+    "nota": "C4e. I luoghi simbolo rifatti nello stile «gioco». Posizioni e sagome da simboli.json ed edifici.json (C4a, © OpenStreetMap contributors). Stima dichiarata dell'architetto, guardando le foto di riferimento di Michele (fuori dal repository): altezze, raggi delle torri, misure e colori. Le torri del castello sono i cerchi che seguono gli archi della sagoma (la torre di sud-ovest, senza arco nella sagoma, è stimata dalla foto dall'alto). Le altezze di OpenStreetMap di questi quattro edifici non si usano: sono la quota del tetto più alto, non quella dei corpi. Le altezze dei corpi si contano dal terreno più alto sotto la sagoma; «piede» e «dentro»: quanto un pezzo scende sotto il terreno o dentro il corpo sotto di lui, per non lasciare fessure. Il Duomo: «facciata» è un punto davanti al fronte, «entro» quanti metri di sagoma attorno al fronte ne danno la larghezza, il campanile sta a «destra» o «sinistra» di chi guarda la facciata e si appoggia al fianco per «appoggio» metri. Il belvedere del Palazzo del Governo sta sulla riva, appena sopra la banchina che copre (regola di «mare.banchina», dai vertici della riva), e rientra verso terra di «rientro» metri per coprire la riva curva. I marinai guardano verso «verso» gradi, contati da est in senso antiorario; le due figure sono sfalsate di «sfalsa» metri avanti e indietro.",
     "piede": 1,
     "castello": {
       "muri": 13,
@@ -219,7 +219,7 @@
       "cornice": 0.9,
       "fronte": [[2662, -2672], [2720, -2727]],
       "torri": { "lato": 10, "sopra": 9, "rientro": 6, "dentro": 1 },
-      "belvedere": { "raggio": 30, "davanti": 82, "parapetto": 1, "lati": 20, "sopraBanchina": 0.15, "rientro": 8 },
+      "belvedere": { "raggio": 30, "davanti": 82, "parapetto": 1, "lati": 20, "sopraBanchina": 0.15, "rientro": 8, "margine": 1 },
       "colore": "#b3644a",
       "corniceColore": "#e3cfb0",
       "selciato": "#cdb79a"

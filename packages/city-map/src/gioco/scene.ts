@@ -173,6 +173,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     roadWidths: style.strade.larghezze,
     roadLift: roadHeight,
     quay: style.mare.banchina,
+    sea: data.sea.flat(),
   });
   const landmarks = createLandmarks(symbols.buffers);
   const buildings = createBuildings(groupBuildings(data.buildings, style.riquadro, symbols.replaced), (g) => new TileBuilder(g, buildInput), style);

@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { insideRing, type BuildingData } from './buildings.js';
 import type { Pt } from './sea.js';
+import { quayLevel } from './waterfront.js';
 
 /** Un luogo simbolo come lo scrive C4a (`simboli.json`). */
 export interface LandmarkData {
@@ -65,7 +66,7 @@ export interface LandmarkStyle {
     cornice: number;
     fronte: [Pt, Pt];
     torri: { lato: number; sopra: number; rientro: number; dentro: number };
-    belvedere: { raggio: number; davanti: number; parapetto: number; lati: number; sopraBanchina: number; rientro: number };
+    belvedere: { raggio: number; davanti: number; parapetto: number; lati: number; sopraBanchina: number; rientro: number; margine: number };
     colore: string;
     corniceColore: string;
     selciato: string;
@@ -318,6 +319,8 @@ export interface LandmarkInput {
   roadLift: (roadClass: number) => number;
   /** La regola delle banchine (`mare.banchina`): il belvedere sul mare sta alla loro quota. */
   quay: { altaMinimo: number; sondeTerra: number[] };
+  /** Gli anelli del mare (C4a), con il mare a sinistra come li legge `waterfront.ts`. */
+  sea: readonly (readonly Pt[])[];
 }
 
 export interface Landmarks {
@@ -572,7 +575,7 @@ function cathedral(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: numb
   k.cylinder(dx, dy, cu.raggio * ln.raggio, roof + cu.tamburo + cu.raggio * ln.da, roof + cu.tamburo + cu.raggio + ln.alta, ln.lati, d.colore, d.cupolaColore);
 }
 
-function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: number, y: number) => number, quay: LandmarkInput['quay']): void {
+function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: number, y: number) => number, quay: LandmarkInput['quay'], sea: LandmarkInput['sea']): void {
   const p = s.governo;
   const [outer, ...holes] = b.a;
   const z0 = footOf(outer!, heightAt, s.piede);
@@ -615,18 +618,27 @@ function government(k: Kit, b: BuildingData, s: LandmarkStyle, heightAt: (x: num
   // lasciare cunei d'acqua ai due capi.
   const [e0, e1] = [arc[0]!, arc[arc.length - 1]!];
   const ring: Pt[] = [...arc, [e1[0] - ox * bv.rientro, e1[1] - oy * bv.rientro], [e0[0] - ox * bv.rientro, e0[1] - oy * bv.rientro]];
-  // La quota: appena sopra la banchina che `waterfront.ts` disegna sulla riva lì sotto (stessa
-  // regola: il terreno letto verso terra, mai sotto il minimo), presa nel punto più alto della
-  // fascia tra il diametro e il rientro. L'arco sporge sul mare e i muri scendono fino in acqua.
-  let quayTop = quay.altaMinimo;
-  for (let i = 0; i <= bv.lati; i++) {
-    const t = i / bv.lati;
-    for (const back of [0, bv.rientro / 2, bv.rientro]) {
-      const x = e0[0] + (e1[0] - e0[0]) * t - ox * back;
-      const y = e0[1] + (e1[1] - e0[1]) * t - oy * back;
-      for (const d of quay.sondeTerra) quayTop = Math.max(quayTop, heightAt(x - ox * d, y - oy * d));
+  // La quota: appena sopra la banchina che `waterfront.ts` disegna sulla riva coperta dalla piazza,
+  // con la sua stessa regola e dagli stessi punti (i vertici della riva, verso terra di traverso al
+  // loro tratto). Se la riva non passa di lì, vale la regola letta dal mezzo del lato dritto.
+  let quayTop = -Infinity;
+  for (const r of sea) {
+    for (let i = 1; i < r.length; i++) {
+      const [x1, y1] = r[i - 1]!;
+      const [x2, y2] = r[i]!;
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      if (len < 0.5) continue;
+      const [rx, ry] = [(y2 - y1) / len, -(x2 - x1) / len];
+      for (const [x, y] of [r[i - 1]!, r[i]!]) {
+        // Nella fascia sotto il lato dritto, allargata di «margine» (i capi stanno sul bordo).
+        const along = (x - bcx) * -oy + (y - bcy) * ox;
+        const back = -((x - bcx) * ox + (y - bcy) * oy);
+        if (Math.abs(along) > bv.raggio + bv.margine || back < -bv.margine || back > bv.rientro + bv.margine) continue;
+        quayTop = Math.max(quayTop, quayLevel(quay, heightAt, x, y, rx, ry));
+      }
     }
   }
+  if (!Number.isFinite(quayTop)) quayTop = quayLevel(quay, heightAt, bcx, bcy, -ox, -oy);
   const top = quayTop + bv.sopraBanchina;
   k.prism(ring, [], Math.min(footOf(ring, heightAt, s.piede), -s.piede), top, p.corniceColore, p.selciato);
   k.fence(arc, top, top + bv.parapetto, p.corniceColore);
@@ -726,7 +738,7 @@ export function buildLandmarks(input: LandmarkInput): Landmarks {
         if (b) cathedral(kit, b, s, heightAt);
         break;
       case 'governo':
-        if (b) government(kit, b, s, heightAt, input.quay);
+        if (b) government(kit, b, s, heightAt, input.quay, input.sea);
         break;
       case 'concattedrale':
         if (b) cocathedral(kit, b, s, heightAt);
