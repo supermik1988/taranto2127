@@ -11,7 +11,7 @@ Analista dei dati, 22 dicembre 2026.
   **8,9 e 10,1 anni**.
 - **Bus rapido:** ho il percorso ufficiale delle due linee, i costi, le date e **103 fermate**. Le fermate vengono da
   Postilva, che ti ha dato il permesso di usarle.
-- **Ponte Girevole:** non ho trovato un'altezza affidabile. Per ora vale la tua stima di **15 metri**.
+- **Ponte Girevole:** non ho trovato un'altezza affidabile. La stima, ricavata da una foto, è di **circa 10 metri** sul mare.
 
 ## 1. I luoghi migliori, quartiere per quartiere
 
@@ -100,9 +100,18 @@ attestati energetici degli edifici.
 Ho trovato solo lunghezza (circa 89 metri) e larghezza (9,3). Nessuna fonte pubblica affidabile dà l'altezza delle
 sponde o del piano stradale, e i nostri rilievi hanno una maglia di 30 metri, troppo larga per un canale stretto.
 
-**Valore da usare, `stima: true`:** 15 metri. **Metodo:** indicazione di Michele del 22 dicembre 2026, provvisoria, senza
-una fonte. **Attenzione:** il nostro rilievo dà circa 8 metri sul lato del Borgo, quindi la strada va raccordata al ponte.
-Una foto del ponte visto di lato basterebbe a correggere la stima.
+**Valore da usare, `stima: true`:** strada a circa 10 metri sul mare, tra 9 e 12, **alla stessa quota sulle due sponde**.
+Approvato da Michele il 22 dicembre 2026; sostituisce la prima stima di 15 metri.
+
+**Metodo:** calcolo a occhio su una foto del ponte presa dall'alto, con la lunghezza delle auto come misura e la
+prospettiva rispetto all'orizzonte. La foto non è nel repository: non ne conosciamo l'autore. Il valore si accorda con
+il nostro rilievo, che dà circa 8 metri sul lato del Borgo. Il mezzo metro sul lato del castello non è la quota della strada.
+
+**Forma, vista nella foto:**
+
+- strada quasi piana e parte inferiore ad arco molto basso, più spessa vicino alle sponde;
+- muri alti e quasi verticali sui due lati del canale, non rive in pendenza;
+- una banchina stretta e bassa lungo l'acqua, su entrambi i lati.
 
 ## 6. Che cosa è incerto
 
