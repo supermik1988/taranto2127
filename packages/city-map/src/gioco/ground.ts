@@ -5,7 +5,7 @@
  */
 import * as THREE from 'three';
 import { cropColors, type UrbanGround } from './crops.js';
-import { GLSL_COMMON, linear } from './glsl.js';
+import { linear } from './glsl.js';
 import type { SquareGrid } from './sea.js';
 import { GROUND_COLORS as G, GROUND_FILL, OUTSIDE_PLAY, SEA_COLORS as S, SEA_DEPTH_METERS } from './settings.js';
 import type { CellGrid, Rect, TerrainMesh } from './terrain.js';
@@ -45,6 +45,35 @@ function byteTexture(bytes: Uint8Array<ArrayBuffer>, width: number, height: numb
 /** Riquadro (ovest, sud, larghezza, altezza) di una griglia a righe da sud. */
 const squareRect = (g: SquareGrid) => new THREE.Vector4(g.x0, g.y0, g.cols * g.cell, g.rows * g.cell);
 
+/** Lato della trama di rumore: si ripete ogni 256 maglie (12,8 km alla scala della riva). */
+export const NOISE_SIZE = 256;
+/** Valori casuali ripetibili, uno per maglia: lo shader li legge invece di ricalcolarli per ogni punto. */
+export function noiseBytes(size = NOISE_SIZE): Uint8Array<ArrayBuffer> {
+  const bytes = new Uint8Array(size * size);
+  let state = 0x9e3779b9;
+  for (let k = 0; k < bytes.length; k++) {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    bytes[k] = (t ^ (t >>> 14)) >>> 24;
+  }
+  return bytes;
+}
+
+/** Quanto il rumore può spostare la riva, in metri per lato: oltre, terra o mare sono già certi. */
+const SHORE_WOBBLE_METERS = 8;
+
+/** Rumore letto dalla trama: una lettura al posto di quattro calcoli per ottava (C5). */
+const GROUND_NOISE = /* glsl */ `
+uniform sampler2D tNoise;
+float gnoise(vec2 p) {
+  vec2 i = floor(p), f = p - i;
+  return texture2D(tNoise, (i + f * f * (3.0 - 2.0 * f) + 0.5) / ${NOISE_SIZE.toFixed(1)}).r;
+}
+float gfbm(vec2 p) {
+  return (0.5 * gnoise(p) + 0.25 * gnoise(p * 2.03 + 17.1) + 0.125 * gnoise(p * 4.1209 + 51.813)) / 0.875;
+}`;
+
 const FRAGMENT = /* glsl */ `
 vec2 p = vec2(vWorld.x, -vWorld.z);
 float fwp = fwidth(p.x);
@@ -58,13 +87,19 @@ float sdfFar = (min(edgeF.x, edgeF.y) > 0.0) ? (texture2D(tSeaFar, uvF).r * 255.
 float sdf = mix(sdfFar, (texture2D(tSeaNear, uvN).r * 255.0 - 128.0) * 2.0, inNear);
 vec2 uvC = vec2((p.x - uCropRect.x) / uCropRect.z, 1.0 - (uCropRect.y - p.y) / uCropRect.w);
 // Da vicino i bordi dei campi sono un po' mossi; da lontano non si vede e non si calcola.
-if (fwp < 3.0) uvC += (vec2(noise(p * 0.05), noise(p * 0.05 + 17.0)) - 0.5) * 1.2 * uCropCell / uCropRect.zw;
+if (fwp < 3.0) uvC += (vec2(gnoise(p * 0.05), gnoise(p * 0.05 + 17.0)) - 0.5) * 1.2 * uCropCell / uCropRect.zw;
 float inCrops = step(0.0, uvC.x) * step(uvC.x, 1.0) * step(0.0, uvC.y) * step(uvC.y, 1.0);
 vec4 crop = texture2D(tCropColors, uvC);
 // La riva un po' mossa, tranne dove è costruito (moli e banchine restano dritti).
 float built = crop.a * inCrops;
-float f02 = fbm(p * 0.02);
-sdf += (f02 - 0.5) * 16.0 * (1.0 - built);
+#ifdef WATER_ONLY
+// Terra certa: il mare qui non si vede, inutile calcolarlo.
+if (sdf < -${(SHORE_WOBBLE_METERS + 1).toFixed(1)}) discard;
+#endif
+// Al largo il rumore si spegne sfumando (di colpo si vedrebbe una linea nell'acqua) e non si calcola.
+float wobble = 1.0 - smoothstep(${(SHORE_WOBBLE_METERS + 1).toFixed(1)}, ${(SHORE_WOBBLE_METERS * 4).toFixed(1)}, sdf);
+float f02 = wobble > 0.0 ? gfbm(p * 0.02) : 0.5;
+sdf += (f02 - 0.5) * ${(SHORE_WOBBLE_METERS * 2).toFixed(1)} * (1.0 - built) * wobble;
 float water = smoothstep(-0.6, 0.6, sdf);
 #ifdef WATER_ONLY
 if (water < 0.02) discard;
@@ -73,7 +108,7 @@ vec3 col = vec3(0.0);
 // La terra si calcola solo dove si vede: sotto il mare pieno la copre l'acqua.
 if (water < 0.999) {
   col = mix(${linear(G.meadow)}, crop.rgb, inCrops) * (0.94 + 0.12 * f02);
-  if (uGrain > 0.5 && fwp < 3.0) col *= 1.0 + (noise(p * 1.7) - 0.5) * 0.12 * (1.0 - smoothstep(0.6, 3.0, fwp));
+  if (uGrain > 0.5 && fwp < 3.0) col *= 1.0 + (gnoise(p * 1.7) - 0.5) * 0.12 * (1.0 - smoothstep(0.6, 3.0, fwp));
   // La terra si scurisce appena prima dell'acqua.
   col = mix(col, col * 0.72, smoothstep(-9.0, 0.0, sdf) * (1.0 - built * 0.6));
 }
@@ -82,8 +117,8 @@ if (water > 0.0) {
   vec3 w = mix(${linear(S.shore)}, ${linear(S.shallow)}, smoothstep(0.0, 0.25, depth));
   w = mix(w, ${linear(S.deep)}, smoothstep(0.25, 1.0, depth));
 #ifdef WATER_ONLY
-  w *= 0.92 + 0.08 * noise(p * 0.01 + uTime * 0.01);
-  float foam = (1.0 - smoothstep(0.0, 3.0 + 2.0 * fwp, sdf)) * smoothstep(0.3, 0.65, noise(p * 0.22 + vec2(uTime * 0.35, 0.0)));
+  w *= 0.92 + 0.08 * gnoise(p * 0.01 + uTime * 0.01);
+  float foam = (1.0 - smoothstep(0.0, 3.0 + 2.0 * fwp, sdf)) * smoothstep(0.3, 0.65, gnoise(p * 0.22 + vec2(uTime * 0.35, 0.0)));
   w = mix(w, ${linear(S.foam)}, foam * 0.75);
 #endif
   col = mix(col, w, water);
@@ -116,6 +151,8 @@ export interface Ground {
   group: THREE.Group;
   /** Da chiamare a ogni immagine con il tempo in secondi: muove onde e schiuma. */
   setTime(seconds: number): void;
+  /** Se terreno e mare ricevono le ombre: da lontano nessuno ne fa, e cercarle per ogni punto costa. */
+  setShadows(on: boolean): void;
   dispose(): void;
 }
 
@@ -132,6 +169,8 @@ export function createGround(input: GroundInput): Ground {
   cropTexture.needsUpdate = true;
   const nearTexture = byteTexture(seaNear.bytes, seaNear.grid.cols, seaNear.grid.rows);
   const farTexture = byteTexture(seaFar.bytes, seaFar.grid.cols, seaFar.grid.rows);
+  const noiseTexture = byteTexture(noiseBytes(), NOISE_SIZE, NOISE_SIZE);
+  noiseTexture.wrapS = noiseTexture.wrapT = THREE.RepeatWrapping;
   const g = crops.grid;
   const uniforms = {
     tCropColors: { value: cropTexture },
@@ -143,6 +182,7 @@ export function createGround(input: GroundInput): Ground {
     tSeaFar: { value: farTexture },
     uSeaFarRect: { value: squareRect(seaFar.grid) },
     uPlay: { value: new THREE.Vector4(play.minX, play.minY, play.maxX, play.maxY) },
+    tNoise: { value: noiseTexture },
     uTime: { value: 0 },
     uGrain: { value: input.grain ? 1 : 0 },
   };
@@ -165,7 +205,7 @@ varying vec3 vWorld;
 uniform sampler2D tCropColors; uniform vec4 uCropRect; uniform vec2 uCropCell;
 uniform sampler2D tSeaNear; uniform vec4 uSeaNearRect; uniform sampler2D tSeaFar; uniform vec4 uSeaFarRect;
 uniform vec4 uPlay; uniform float uTime; uniform float uGrain;
-${GLSL_COMMON}`,
+${GROUND_NOISE}`,
         )
         .replace('#include <color_fragment>', `#include <color_fragment>\n${FRAGMENT}`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(0.95, 0.06, water);')
@@ -219,8 +259,11 @@ totalEmissiveRadiance += diffuseColor.rgb * ${linear(GROUND_FILL.color)} * ${GRO
     setTime: (seconds) => {
       uniforms.uTime.value = seconds;
     },
+    setShadows: (on) => {
+      terrain.receiveShadow = water.receiveShadow = on;
+    },
     dispose: () => {
-      for (const x of [terrainGeometry, backdropGeometry, waterGeometry, groundMaterial, waterMaterial, cropTexture, nearTexture, farTexture]) x.dispose();
+      for (const x of [terrainGeometry, backdropGeometry, waterGeometry, groundMaterial, waterMaterial, cropTexture, nearTexture, farTexture, noiseTexture]) x.dispose();
     },
   };
 }

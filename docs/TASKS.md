@@ -10,7 +10,7 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 | --- | --- | --- |
 | R1 | Regole e documenti | chiusa il 22 dicembre 2026 |
 | M1 | Difetti del motore | chiusa il 22 dicembre 2026 |
-| C5 | Città nuova più leggera e più solida | la prossima |
+| C5 | Città nuova più leggera e più solida | in revisione |
 | T2 | Tappa 2 sulla città nuova | da scrivere quando M1 e C5 sono finite |
 
 ## R1 — Regole e documenti
@@ -88,6 +88,18 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
      versione precisa; prove anche sui rami, non solo dopo l'unione.
 - **Finita quando:** 30 immagini al secondo sulla grafica integrata, da vicino e da lontano; misura
   di Michele sul telefono non peggiore di quella di C4e; ogni punto ha una prova.
+- **Aggiunte in corso d'opera:** `.github/workflows/prove.yml` (prove sui rami); a telecamera ferma da
+  un secondo e mezzo la mappa scende a circa 30 immagini al secondo (`idle.ts`); la verifica misura
+  quanto scheda video e processore sono occupati da altri programmi e in quel caso scrive «non
+  misurabile» invece di «NO»; tolto l'avviso con il processore rallentato di 4 volte, che non diceva
+  nulla sulla scheda video. Skill lette: `router`, `performance-optimization`, `threejs-scene-setup`,
+  `threejs-materials-lighting`.
+- **Che cosa pesava** (Intel HD 630, 1280 × 720, vista più lontana): il terreno, circa 20 ms su 30.
+  Il rumore ora si legge da una trama invece di calcolarsi per ogni punto, e da lontano suolo e mare
+  non cercano ombre che nessuno fa: da 26 a 20 ms.
+- **Misure del 22 dicembre**, a computer libero, livello scelto dal gioco, spostando la mappa: Intel
+  43 immagini al secondo da lontano, 60 sugli uliveti, 48 sul lungomare; GTX 1050 60 in tutte e tre.
+  Manca la misura sul telefono.
 - **Dopo, non qui:** pendenza del Ponte Girevole (servono le quote vere delle sponde, dall'analista),
   superfici che tremolano, altri ritocchi grafici.
 

@@ -12,6 +12,8 @@ export interface ShadowView {
   /** Riassunto di ciò che fa ombra: se cambia, la mappa si ridisegna. */
   content: string;
   moving: boolean;
+  /** Vista lontana: gli edifici non fanno ombra e il suolo non la cerca. */
+  far: boolean;
   /** Tempo in millisecondi. */
   now: number;
 }
@@ -37,6 +39,7 @@ export class ShadowSchedule {
   /** Disegnata mentre la telecamera si muoveva: va rifatta quando si ferma. */
   private rough = false;
   private stale = true;
+  private far = false;
 
   constructor(private readonly rules: ShadowRules = SHADOW_RULES) {}
 
@@ -51,8 +54,11 @@ export class ShadowSchedule {
     const away = Math.max(Math.abs(v.right - this.right), Math.abs(v.up - this.up));
     const covered = away + v.half <= this.half && this.half <= v.half * this.rules.largest;
     const due = v.moving ? v.now - this.at >= this.rules.everyMs : this.rough;
-    if (!this.stale && covered && v.content === this.content && !due) return false;
+    // Da lontano una volta sola, per togliere le ombre della vista vicina; tornando vicino si rifanno.
+    if (!this.stale && v.far && this.far) return false;
+    if (!this.stale && v.far === this.far && covered && v.content === this.content && !due) return false;
     this.stale = false;
+    this.far = v.far;
     this.half = v.half * (1 + this.rules.margin);
     this.right = v.right;
     this.up = v.up;

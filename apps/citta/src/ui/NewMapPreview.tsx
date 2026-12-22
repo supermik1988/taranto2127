@@ -27,7 +27,7 @@ const loadModules = async () => {
 function measureText(i: GameSceneInfo): string {
   const deg = (r: number) => Math.round((r * 180) / Math.PI);
   return [
-    `${Math.round(i.fps)} img/s · 95° percentile ${i.p95.toFixed(1)} ms`,
+    `${Math.round(i.fps)} img/s · 95° percentile ${i.p95.toFixed(1)} ms${i.resting ? ' · a riposo' : ''}`,
     `${(i.triangles / 1e6).toFixed(2)} M triangoli · ${i.calls} disegni`,
     `distanza ${Math.round(i.view.distance)} m · inclinazione ${deg(i.view.tilt)}° · dettaglio ${DETAIL_NAMES[i.detail]}, risoluzione ${Math.round(i.resolution * 100)}%`,
     ...(i.gpu === '' ? [] : [i.gpu.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 60)]),

@@ -144,7 +144,9 @@ export function bareEarth(surface: Float64Array, land: Uint8Array, grid: Grid, o
 export function keepRealWater(codes: Uint8Array, grid: Grid, bodies: Pt[][][], water: number, other: number): Uint8Array {
   const real = new Uint8Array(codes.length);
   // Uno per volta: riempiti insieme, due specchi sovrapposti si annullerebbero (regola pari-dispari).
-  for (const rings of bodies) fillRings(grid, rings).forEach((v, k) => (real[k] |= v));
+  for (const rings of bodies) fillRings(grid, rings).forEach((v, k) => {
+      if (v === 1) real[k] = 1;
+    });
   const near = (c: number, r: number): boolean => {
     for (let dr = -1; dr <= 1; dr++) {
       for (let dc = -1; dc <= 1; dc++) {

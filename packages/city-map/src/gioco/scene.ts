@@ -25,6 +25,7 @@ import { buildWaterfront, type WaterfrontStyle } from './waterfront.js';
 import { createLandmarks } from './landmark-mesh.js';
 import { buildLandmarks, type LandmarkStyle } from './landmarks.js';
 import { DETAILS, type Detail } from './detail.js';
+import { IdlePace } from './idle.js';
 import { AdaptiveQuality } from './quality.js';
 import { ShadowSchedule } from './shadow-schedule.js';
 import { createGround } from './ground.js';
@@ -59,6 +60,8 @@ export interface GameSceneInfo {
   detail: Detail;
   /** La scheda video che disegna, se il browser lo dice. */
   gpu: string;
+  /** A riposo la mappa disegna al massimo 30 immagini al secondo: non è lentezza. */
+  resting: boolean;
   /** Quota della risoluzione piena in uso ora, da 0 a 1. */
   resolution: number;
   /** Quante volte si sono ridisegnate le ombre, e quante immagini si sono viste, dall'ultimo azzeramento. */
@@ -97,6 +100,8 @@ export interface GameSceneApi {
 }
 
 const MAX_TIMES = 600;
+/** Eventi che riportano subito la mappa al ritmo pieno. */
+const WAKING = ['pointerdown', 'pointermove', 'wheel', 'touchstart'] as const;
 
 export function createGameScene({ canvas, data, detail, reducedMotion = false, onError }: GameSceneOptions): GameSceneApi {
   const started = performance.now();
@@ -370,11 +375,18 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
   const lightUp = SUN_DIRECTION.clone().cross(lightRight).normalize();
   /** Nell'immagine prima si costruivano riquadri: il suo tempo non dice quanto è veloce la scheda. */
   let building = true;
+  const pace = new IdlePace();
+  const wake = () => pace.busy(performance.now());
+  for (const type of WAKING) canvas.addEventListener(type, wake, { passive: true });
   const draw = () => {
     const now = performance.now();
+    if (keys.size > 0) pace.busy(now);
+    const resting = pace.resting(now);
+    if (!pace.shouldDraw(now)) return;
     times.push(now - last);
     if (times.length > MAX_TIMES) times.shift();
-    if (quality.add(now - last, building)) applyResolution();
+    // A riposo il ritmo lo decidiamo noi: quei tempi non dicono quanto è veloce la scheda.
+    if (quality.add(now - last, building || resting)) applyResolution();
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
     last = now;
     if (keys.size > 0 && [...keys].some((k) => CAMERA_KEYS.has(k))) writeView(keyboardStep(readView(), keys, dt, limits));
@@ -395,12 +407,14 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
     border.update(distance);
     const moving = camera.position.distanceToSquared(lastCamera) > 0.01;
     lastCamera.copy(camera.position);
+    if (moving) pace.busy(now);
     // Le ombre degli edifici solo con la telecamera vicina: da lontano non si vedono e costano.
     const shadowRange = distance < ranges.ombreFinoA ? ranges.ombreFinoA : 0;
     const work = style.costruzione;
     buildings.update(t.x, -t.z, ranges.riquadriFinoA, moving ? work.inMovimento : work.ferma, shadowRange, work.liberaOltre);
     streets.update(t.x, -t.z, ranges.stradeFinoA, ranges.lampioniFinoA);
     landmarks.update(shadowRange > 0);
+    ground.setShadows(shadowRange > 0);
     // Gli alberi solo con il tempo che gli edifici lasciano: prima le case.
     const treeBudget = moving || buildings.stats().pending > 0 ? 0 : work.ferma;
     const camX = camera.position.x;
@@ -412,10 +426,11 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
     const built = buildings.stats();
     const grown = trees.stats();
     building = built.pending > 0 || (!moving && grown.pending > 0);
+    if (building) pace.busy(now);
     const r = t.dot(lightRight);
     const u = t.dot(lightUp);
-    const content = `${built.triangles}:${grown.built}:${shadowRange > 0}`;
-    if (sun.castShadow && schedule.request({ right: r, up: u, half, content, moving, now })) {
+    const content = `${built.triangles}:${grown.built}`;
+    if (sun.castShadow && schedule.request({ right: r, up: u, half, content, moving, far: shadowRange === 0, now })) {
       const s = schedule.half;
       Object.assign(shadowCamera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 9000 });
       shadowCamera.updateProjectionMatrix();
@@ -451,6 +466,7 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
       return {
         detail,
         gpu,
+        resting: pace.resting(performance.now()),
         resolution: quality.scale,
         shadowPasses,
         fps: mean > 0 ? 1000 / mean : 0,
@@ -474,6 +490,7 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
       shadowPasses = 0;
     },
     look: (v) => {
+      wake();
       endFree();
       const merged = { ...readView(), ...v };
       const [x, y] = clampTarget(merged.x, merged.y, limits);
@@ -483,6 +500,7 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
       controls.update();
     },
     overhead: (x, y, side) => {
+      wake();
       free = true;
       controls.minPolarAngle = 0;
       controls.maxDistance = 20_000;
@@ -511,6 +529,7 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
       canvas.removeEventListener('webglcontextrestored', onRestored);
+      for (const type of WAKING) canvas.removeEventListener(type, wake);
       controls.removeEventListener('start', endFree);
       controls.dispose();
       ground.dispose();

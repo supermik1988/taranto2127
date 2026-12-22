@@ -2,10 +2,13 @@
 import { describe, expect, it } from 'vitest';
 import style from '../../../content/geo/stile-citta.json';
 import { DETAILS, chooseDetail } from './detail.js';
+import { NOISE_SIZE, createGround, noiseBytes } from './ground.js';
+import { IdlePace, IDLE_RULES } from './idle.js';
 import { AdaptiveQuality, QUALITY_RULES } from './quality.js';
 import { SHADOW_RULES, ShadowSchedule, type ShadowView } from './shadow-schedule.js';
+import type { TerrainMesh } from './terrain.js';
 
-const view = (over: Partial<ShadowView> = {}): ShadowView => ({ right: 0, up: 0, half: 100, content: 'a', moving: false, now: 0, ...over });
+const view = (over: Partial<ShadowView> = {}): ShadowView => ({ right: 0, up: 0, half: 100, content: 'a', moving: false, far: false, now: 0, ...over });
 
 describe('ombre: si ridisegnano solo quando serve', () => {
   it('a telecamera ferma una volta sola', () => {
@@ -49,6 +52,81 @@ describe('ombre: si ridisegnano solo quando serve', () => {
     expect(s.request(view({ content: 'c', now: 64 }))).toBe(false);
     s.invalidate();
     expect(s.request(view({ content: 'c', now: 80 }))).toBe(true);
+  });
+});
+
+describe('vista lontana', () => {
+  it('le ombre si rifanno una volta passando alla vista lontana, poi mai fino al ritorno', () => {
+    const s = new ShadowSchedule();
+    s.request(view());
+    expect(s.request(view({ far: true, now: 16 }))).toBe(true);
+    for (let i = 2; i < 300; i++) expect(s.request(view({ far: true, moving: true, right: i * 50, content: `${i}`, now: i * 16 }))).toBe(false);
+    expect(s.request(view({ now: 5000 }))).toBe(true);
+  });
+
+  it('se la grafica è stata riattivata si rifanno anche da lontano', () => {
+    const s = new ShadowSchedule();
+    s.request(view({ far: true }));
+    s.invalidate();
+    expect(s.request(view({ far: true, now: 16 }))).toBe(true);
+  });
+
+  it('terreno e mare smettono di cercare le ombre', () => {
+    const grid = { x0: 0, y0: 0, cell: 10, cols: 2, rows: 2 };
+    const sea = { grid, bytes: new Uint8Array(4) };
+    const ground = createGround({
+      mesh: { buffers: () => ({ positions: new Float32Array(9), indices: new Uint32Array([0, 1, 2]) }), box: { minX: 0, minY: 0, maxX: 20, maxY: 20 } } as unknown as TerrainMesh,
+      play: { minX: 0, minY: 0, maxX: 20, maxY: 20 },
+      crops: { codes: new Uint8Array(4), grid: { x0: 0, y0: 0, stepX: 10, stepY: 10, cols: 2, rows: 2 } },
+      seaNear: sea,
+      seaFar: sea,
+      grain: false,
+      anisotropy: 1,
+    });
+    const receiving = () => ground.group.children.filter((m) => m.receiveShadow).map((m) => m.name);
+    expect(receiving()).toEqual(['terreno', 'mare']);
+    ground.setShadows(false);
+    expect(receiving()).toEqual([]);
+    ground.setShadows(true);
+    expect(receiving()).toEqual(['terreno', 'mare']);
+    ground.dispose();
+  });
+});
+
+describe('trama del rumore del suolo', () => {
+  it('è sempre la stessa, usa tutti i valori ed è equilibrata', () => {
+    const a = noiseBytes();
+    expect(a).toEqual(noiseBytes());
+    expect(a).toHaveLength(NOISE_SIZE * NOISE_SIZE);
+    expect(new Set(a).size).toBe(256);
+    expect(a.reduce((x, y) => x + y, 0) / a.length / 255).toBeCloseTo(0.5, 1);
+  });
+});
+
+describe('ritmo a riposo', () => {
+  /** Quante immagini si disegnano in un secondo su uno schermo da `hz`, da `from` in poi. */
+  const drawn = (p: IdlePace, hz: number, from: number): number => {
+    let n = 0;
+    for (let i = 0; i < hz; i++) if (p.shouldDraw(from + (i * 1000) / hz)) n++;
+    return n;
+  };
+
+  it('mentre ci si muove disegna sempre; dopo un po’ di quiete, circa 30 immagini al secondo su ogni schermo', () => {
+    for (const [hz, rest] of [[60, 30], [90, 30], [120, 30], [144, 28.8]] as const) {
+      const p = new IdlePace();
+      p.busy(0);
+      expect(drawn(p, hz, 0), `${hz} Hz`).toBe(hz);
+      const n = drawn(p, hz, IDLE_RULES.afterMs + 500);
+      expect(Math.abs(n - rest), `${hz} Hz: ${n}`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('al primo tocco torna subito al ritmo pieno', () => {
+    const p = new IdlePace();
+    p.busy(0);
+    drawn(p, 60, 5000);
+    p.busy(6001);
+    expect(drawn(p, 60, 6001)).toBe(60);
   });
 });
 

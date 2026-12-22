@@ -66,13 +66,13 @@ cittadini a regole, primo capitolo con i traguardi.
 | Che cosa | Valore | Quando |
 | --- | --- | --- |
 | Telefono di Michele, città nuova, cinque viste | 90 immagini al secondo, 95° percentile 12,1-12,6 ms | 16 dicembre |
-| PC di Michele, Intel HD 630, vista vicina, livello PC | 24-29 immagini al secondo | 22 dicembre |
-| PC di Michele, GTX 1050, stessa vista | 57 immagini al secondo | 22 dicembre |
-| PC di Michele, Intel HD 630, livello telefono | 33 immagini al secondo | 22 dicembre |
+| PC di Michele, Intel HD 630, livello leggero (C5): lontano, uliveti, lungomare | 43, 60, 48 immagini al secondo | 22 dicembre |
+| PC di Michele, GTX 1050, livello PC (C5), stesse viste | 60 in tutte e tre | 22 dicembre |
 | Test | 812 brevi, 58 lunghi | 22 dicembre |
 
 Il browser di prova usa da solo la scheda integrata; con `--force_high_performance_gpu` usa la
-dedicata.
+dedicata. Le prime misure del 22 dicembre (24-29 e 33 sulla Intel) non valgono: la mappa pubblicata era
+aperta in Chrome e occupava la stessa scheda. La verifica ora controlla prima scheda e processore.
 
 **Obiettivi di bilanciamento**, su 1.000 partite per bot (arrivo al 2127): Blu 40-70%; Red 15-45%;
 casuale 30-60%; ognuna delle quattro strade 40-80%, con non più di 25 punti tra migliore e peggiore;

@@ -216,7 +216,7 @@ export function buildCity(dir: string): CityFiles {
   };
   const cutGrid: Grid = { cols: c1 - c0, rows: r1 - r0, x0: cg.primo_centro.x + c0 * cg.passo_m, y0: cg.primo_centro.y - r0 * cg.passo_m, step: cg.passo_m };
   const ponds = objects(dir, 'osm/acque.json')
-    .filter((o) => o.forma === 'area' && o.pianta && !['mare', 'costa'].includes(o.tipo))
+    .filter((o) => o.forma === 'area' && o.pianta && !['mare', 'costa'].includes(o.tipo ?? ''))
     .map((o) => o.pianta!);
   const inland = code('acque_interne');
   const clean = keepRealWater(cut, cutGrid, ponds, inland, code('non_classificato'));

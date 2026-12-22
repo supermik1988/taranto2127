@@ -12,6 +12,7 @@
  */
 import { execFileSync, execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from 'playwright-core';
 import { serve } from './serve.js';
@@ -864,6 +865,14 @@ const SMOOTH_VIEWS: Record<string, NewView> = {
 };
 /** Se altri programmi usano la stessa scheda più di così, la misura non dice niente della mappa. */
 const BUSY_GPU = 25;
+/** Oltre questa quota di processore occupato, in tutto il PC, la misura non vale: la mappa ne usa molto meno. */
+const BUSY_CPU = 95;
+/** Tempi del processore dall'accensione, in tutto il PC: fermo e totale. */
+const cpuTimes = () =>
+  cpus().reduce(
+    (a, { times: t }) => ({ idle: a.idle + t.idle, all: a.all + t.idle + t.user + t.nice + t.sys + t.irq }),
+    { idle: 0, all: 0 },
+  );
 
 /**
  * Quanto usano adesso le schede video gli altri programmi, in percentuale: la più occupata. Si chiama
@@ -924,11 +933,15 @@ async function checkNewMapSmooth(_: Browser, url: string): Promise<void> {
         check(`città nuova, PC, scheda ${card}, ${name}: a telecamera ferma le ombre non si ridisegnano`, still.frames > 5 && still.shadowPasses <= 1, `${still.shadowPasses} volte su ${still.frames} immagini`);
         await drag(3000); // il tempo di scegliere la risoluzione
         await call('resetTimes');
+        const from = cpuTimes();
         await drag(4000);
         const i = await info();
-        const said = `${Math.round(i.fps)} immagini al secondo su ${i.frames}, 95° percentile ${i.p95.toFixed(1)} ms, risoluzione ${Math.round(i.resolution * 100)}%, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli, ombre ${i.shadowPasses} volte`;
+        const to = cpuTimes();
+        const cpu = 100 * (1 - (to.idle - from.idle) / Math.max(1, to.all - from.all));
+        const said = `${Math.round(i.fps)} immagini al secondo su ${i.frames}, 95° percentile ${i.p95.toFixed(1)} ms, risoluzione ${Math.round(i.resolution * 100)}%, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli, ombre ${i.shadowPasses} volte, processore del PC al ${cpu.toFixed(0)}%`;
         const label = `città nuova, PC, scheda ${card}, ${name}: almeno 30 immagini al secondo`;
         if (i.frames >= 20 && i.fps < 30 && load > BUSY_GPU) undecided(label, `${said}; scheda occupata al ${load.toFixed(0)}% da altri programmi`);
+        else if (i.frames >= 20 && i.fps < 30 && cpu > BUSY_CPU) undecided(label, `${said}; il processore è occupato da altri programmi`);
         else check(label, i.frames >= 60 && i.fps >= 30, said);
       }
       await context.close();
@@ -994,10 +1007,22 @@ async function checkNewMapRecovers(browser: Browser, url: string): Promise<void>
   await page.waitForTimeout(300);
   await settled(call);
   await page.waitForTimeout(1000);
-  const first = await thumbnail(page);
-  await page.waitForTimeout(1500);
-  const moved = changed(first, await thumbnail(page));
-  check('città nuova: con «riduci animazioni» a telecamera ferma mare e auto non si muovono', moved < 0.002, `cambia lo ${(moved * 100).toFixed(2)}% dei punti`);
+  // Se tra le due foto cambia la risoluzione adattiva (scheda lenta) cambiano tutti i bordi: si rifanno.
+  const resolution = async () => ((await call('info')) as NewInfo).resolution;
+  let moved = 1;
+  let steady = false;
+  for (let k = 0; k < 6 && !steady; k++) {
+    const at = await resolution();
+    const first = await thumbnail(page);
+    await page.waitForTimeout(1500);
+    moved = changed(first, await thumbnail(page));
+    steady = (await resolution()) === at;
+  }
+  check(
+    'città nuova: con «riduci animazioni» a telecamera ferma mare e auto non si muovono',
+    steady && moved < 0.002,
+    steady ? `cambia lo ${(moved * 100).toFixed(2)}% dei punti` : 'la risoluzione cambia di continuo',
+  );
   await call('look', NEW_VIEWS['partenza']);
   await page.waitForTimeout(300);
   await settled(call);
@@ -1083,6 +1108,6 @@ try {
   await server.close();
 }
 if (failures > 0) console.log(`\nVerifica fallita: ${failures} problemi.`);
-else if (undecidedCount > 0) console.log(`\nVerifica incompleta: ${undecidedCount} misure da rifare a scheda video libera; il resto è riuscito.`);
+else if (undecidedCount > 0) console.log(`\nVerifica incompleta: ${undecidedCount} misure da rifare a computer libero; il resto è riuscito.`);
 else console.log('\nVerifica riuscita.');
 process.exitCode = failures > 0 ? 1 : undecidedCount > 0 ? 2 : 0;
