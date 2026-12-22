@@ -47,8 +47,8 @@ cresceva, la domanda più importante, se il gioco diverte, è rimasta senza risp
 | --- | --- | --- |
 | 0 | Regole | Fatta il 30 novembre |
 | 1 | Fondamenta di `apps/citta` | In `main` e in anteprima. La città nuova (C4a-C4e) è finita il 16 dicembre, ma vive a sé con `?mappa=gioco`: il nuovo gioco usa ancora la mappa isometrica |
-| 2 | Cuore giocabile | **Non iniziata.** È il prossimo traguardo, dopo M1 e C5 |
-| 3 | Tutti i quartieri nel motore | Dati dell'analista pronti nel ramo `ricerca/dati-citta` (ultimo lavoro 9 dicembre), da portare nel motore |
+| 2 | Cuore giocabile | Piano in `TASKS.md` (T2), da approvare. M1 e C5 sono in `main` |
+| 3 | Tutti i quartieri nel motore | Dati dell'analista pronti nel ramo `ricerca/dati-citta` (ultimo lavoro 22 dicembre: 56 luoghi, bonifiche, autobus rapidi), da portare nel motore |
 | 4 | Cittadini che ragionano | Profili ed esame nel ramo `ricerca/cervello-cittadini` (ultimo lavoro 30 novembre). `packages/voices` è vuoto, il server non esiste |
 | 5-7 | Tutta la città, finale, lancio | Dopo |
 
