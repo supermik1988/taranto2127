@@ -6,7 +6,7 @@
     {
       "id": "edificio-palazzina",
       "role": "Palazzina dei Tamburi: 4-7 piani, terrazza con parapetto bianco, cisterne, antenne, facciata a balconi",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "approvato",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -41,7 +41,7 @@
     {
       "id": "edificio-citta-vecchia",
       "role": "Casa della Città Vecchia: 3-5 piani, terrazza, persiane verdi, pastelli e tufo",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "approvato",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -76,7 +76,7 @@
     {
       "id": "edificio-casa",
       "role": "Casa bassa: 1-3 piani, persiane, terrazza o falde in coppi",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "approvato",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -111,7 +111,7 @@
     {
       "id": "edificio-pubblico",
       "role": "Edificio pubblico: 2-4 piani, finestre a nastro, falde in coppi o tetto piano",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "approvato",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -146,7 +146,7 @@
     {
       "id": "edificio-negozio",
       "role": "Negozi: 1-2 piani, vetrine con tenda rossa e bianca senza scritte, tetto piano",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "approvato",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -181,7 +181,7 @@
     {
       "id": "edificio-capannone",
       "role": "Capannone: 10-22 m, facciata industriale (zoccolo, lamiera, finestre in alto, portone), falde in lamiera con lucernari; grigi, azzurri, bianchi sporchi e ruggine (fase B: prima lamiera liscia)",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -216,7 +216,7 @@
     {
       "id": "edificio-impianto",
       "role": "Impianto: volume cieco di cemento a pannelli con ciminiera",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "approvato",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -251,7 +251,7 @@
     {
       "id": "edificio-basso",
       "role": "Garage e annessi: un piano, tetto piano",
-      "path": "apps/game/src/iso/tipi.ts",
+      "path": "packages/city-map/src/iso/tipi.ts",
       "status": "approvato",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -286,7 +286,7 @@
     {
       "id": "edificio-arrugginito",
       "role": "Edifici veri dei reparti fermi (lotti diversi dai parchi minerali): capannoni con lamiere e tetti arrugginiti",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "estrusa dalla sagoma OSM, pareti raggruppate per stile di facciata",
@@ -321,7 +321,7 @@
     {
       "id": "tetto-terrazza",
       "role": "Tetto piano a terrazza con parapetto bianco alto 1 m",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "raggruppata con gli altri tetti",
@@ -352,7 +352,7 @@
     {
       "id": "tetto-falde-coppi",
       "role": "Tetto a falde in coppi (pendenza 0,5)",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "raggruppata con gli altri tetti",
@@ -383,7 +383,7 @@
     {
       "id": "tetto-falde-lamiera",
       "role": "Tetto a falde in lamiera (pendenza 0,22) per i capannoni",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "raggruppata con gli altri tetti",
@@ -414,7 +414,7 @@
     {
       "id": "tetto-piano",
       "role": "Tetto piano con parapetto basso (0,4 m)",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "raggruppata con gli altri tetti",
@@ -445,7 +445,7 @@
     {
       "id": "dettaglio-cisterne",
       "role": "Cisterne d'acqua bianche sui tetti piani",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "cilindro a 8 lati, InstancedMesh"
@@ -475,7 +475,7 @@
     {
       "id": "dettaglio-antenne",
       "role": "Antenne sui tetti piani",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "palo con traverso, InstancedMesh"
@@ -505,7 +505,7 @@
     {
       "id": "dettaglio-ciminiera",
       "role": "Ciminiera rastremata con fascia rossa o grigia; dai dati OSM dove ci sono, con l'altezza vera",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "cilindri a 12 lati uniti in una geometria"
@@ -535,7 +535,7 @@
     {
       "id": "dettaglio-lucernari",
       "role": "Lucernari: file di lastre chiare sui tetti dei capannoni",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "scatola, InstancedMesh"
@@ -565,7 +565,7 @@
     {
       "id": "albero-pino-domestico",
       "role": "Pino domestico: chioma piatta e scura su fusto alto (icosaedro schiacciato, 20 triangoli più il fusto)",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "chioma e fusto uniti, InstancedMesh per specie e per riquadro di 2 km",
@@ -598,7 +598,7 @@
     {
       "id": "albero-latifoglia",
       "role": "Latifoglia dei viali, dei parchi e delle strade secondarie",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "chioma e fusto uniti, InstancedMesh per specie e per riquadro di 2 km",
@@ -631,7 +631,7 @@
     {
       "id": "albero-giovane",
       "role": "Alberello del bosco giovane dopo la bonifica",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "chioma e fusto uniti, InstancedMesh per specie e per riquadro di 2 km",
@@ -664,7 +664,7 @@
     {
       "id": "albero-ulivo",
       "role": "Ulivo degli uliveti in campagna: chioma larga, bassa, grigio-verde",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "chioma e fusto uniti, InstancedMesh per specie e per riquadro di 2 km",
@@ -697,7 +697,7 @@
     {
       "id": "albero-cipresso",
       "role": "Cipresso dei cimiteri: colonna stretta e scura",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "chioma e fusto uniti, InstancedMesh per specie e per riquadro di 2 km",
@@ -730,7 +730,7 @@
     {
       "id": "cespuglio",
       "role": "Cespugli della macchia e dei terreni liberi",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "chioma e fusto uniti, InstancedMesh per specie e per riquadro di 2 km",
@@ -763,7 +763,7 @@
     {
       "id": "texture-balconi",
       "role": "Texture di facciata: finestre con balcone e ringhiera",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "approvato",
       "technical": {
         "dimensions": "128x114",
@@ -798,7 +798,7 @@
     {
       "id": "texture-persiane",
       "role": "Texture di facciata: finestra con persiane verdi aperte",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "approvato",
       "technical": {
         "dimensions": "128x114",
@@ -833,7 +833,7 @@
     {
       "id": "texture-nastro",
       "role": "Texture di facciata: finestre a nastro",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "approvato",
       "technical": {
         "dimensions": "128x114",
@@ -868,7 +868,7 @@
     {
       "id": "texture-vetrine",
       "role": "Texture di facciata: vetrina con tenda a strisce, senza scritte",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "approvato",
       "technical": {
         "dimensions": "128x114",
@@ -903,7 +903,7 @@
     {
       "id": "texture-lamiera",
       "role": "Texture di facciata: lamiera grecata",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "approvato",
       "technical": {
         "dimensions": "128x114",
@@ -938,7 +938,7 @@
     {
       "id": "texture-cieco",
       "role": "Texture di facciata: pannelli di cemento con giunti e macchie (fase B: più marcati)",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x114",
@@ -973,7 +973,7 @@
     {
       "id": "texture-industriale",
       "role": "Texture di facciata: facciata industriale su tutta l'altezza: zoccolo, lamiera, nastro di finestre in alto, portone, colature di ruggine",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x256",
@@ -1008,7 +1008,7 @@
     {
       "id": "suolo-erba",
       "role": "Texture del suolo: erba mediterranea con cespugli disegnati (fondo della zona, giardini, terreni liberi)",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1041,7 +1041,7 @@
     {
       "id": "suolo-cortile",
       "role": "Texture del suolo: lastre chiare dei cortili e degli slarghi nei quartieri",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1074,7 +1074,7 @@
     {
       "id": "suolo-piazzale",
       "role": "Texture del suolo: cemento a lastre con macchie, piazzali dello stabilimento",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1107,7 +1107,7 @@
     {
       "id": "suolo-parcheggio",
       "role": "Texture del suolo: asfalto con gli stalli bianchi",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1140,7 +1140,7 @@
     {
       "id": "suolo-sabbia",
       "role": "Texture del suolo: sabbia con le increspature, spiagge",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1173,7 +1173,7 @@
     {
       "id": "suolo-roccia",
       "role": "Texture del suolo: roccia, scogli",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1206,7 +1206,7 @@
     {
       "id": "suolo-ghiaia",
       "role": "Texture del suolo: massicciata dei binari",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1239,7 +1239,7 @@
     {
       "id": "suolo-terra",
       "role": "Texture del suolo: terra battuta, aree dismesse, cantieri",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1272,7 +1272,7 @@
     {
       "id": "suolo-lastricato",
       "role": "Texture del suolo: lastricato delle piazze",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1305,7 +1305,7 @@
     {
       "id": "suolo-campi",
       "role": "Texture del suolo: campi coltivati a file",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1338,7 +1338,7 @@
     {
       "id": "suolo-sottobosco",
       "role": "Texture del suolo: bosco e macchia",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1371,7 +1371,7 @@
     {
       "id": "suolo-campo",
       "role": "Texture del suolo: campi sportivi",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1404,7 +1404,7 @@
     {
       "id": "copertura-suolo",
       "role": "Copertura di tutta la zona: dati OSM dove ci sono (usi del suolo, parcheggi, piazze, spiagge, verde), altrimenti stima per tipo di zona (piazzali, terra ed erba nello stabilimento; cortili e giardini nei quartieri; erba, campi e uliveti in campagna)",
-      "path": "apps/game/src/iso/suolo.ts",
+      "path": "packages/city-map/src/iso/suolo.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "una per strato e tipo di suolo, disegnate dall'alto verso il basso",
@@ -1435,7 +1435,7 @@
     {
       "id": "mare-onde",
       "role": "Mare con onde e riflessi leggeri: mappa delle normali disegnata dal codice che scorre nel tempo; bacini e canali più scuri",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "in revisione",
       "technical": {
         "dimensions": "128x128",
@@ -1467,7 +1467,7 @@
     {
       "id": "costa",
       "role": "Riva vera: il mare è 0,9 m sotto la terra; banchine di cemento, scogliere con massi e schiuma, spiagge che entrano in acqua",
-      "path": "apps/game/src/iso/suolo.ts",
+      "path": "packages/city-map/src/iso/suolo.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "pareti e piani inclinati lungo i lati dell'acqua; massi in InstancedMesh"
@@ -1496,7 +1496,7 @@
     {
       "id": "moli-barche",
       "role": "Moli di cemento sopra l'acqua e barche ormeggiate lungo i moli e i bacini",
-      "path": "apps/game/src/iso/suolo.ts",
+      "path": "packages/city-map/src/iso/suolo.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "moli uniti; barche in InstancedMesh con colore per istanza"
@@ -1526,7 +1526,7 @@
     {
       "id": "strade",
       "role": "Strade con asfalto, mezzeria e marciapiedi, anche sulle secondarie dei quartieri; vie di servizio dello stabilimento; binari con massicciata e rotaie",
-      "path": "apps/game/src/iso/suolo.ts",
+      "path": "packages/city-map/src/iso/suolo.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "nastri uniti per materiale"
@@ -1555,7 +1555,7 @@
     {
       "id": "auto",
       "role": "Auto parcheggiate negli stalli dei parcheggi",
-      "path": "apps/game/src/iso/suolo.ts",
+      "path": "packages/city-map/src/iso/suolo.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "scocca e abitacolo, InstancedMesh con colore per istanza"
@@ -1585,7 +1585,7 @@
     {
       "id": "impianti-stabilimento",
       "role": "Serbatoi e silos, ciminiere, nastri trasportatori su cavalletti e torri dai dati OSM; rastrelliere di tubazioni lungo le vie di servizio interne (stima)",
-      "path": "apps/game/src/iso/impianti.ts",
+      "path": "packages/city-map/src/iso/impianti.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "una geometria unita"
@@ -1615,7 +1615,7 @@
     {
       "id": "lotto-fermo-parchi",
       "role": "Aspetto dei lotti di ILSIDER: Parchi minerali fermi: cumuli di minerale di ferro, carbone e calcare, binari, macchine di ripresa, nastri (fase B: uniti in una geometria)",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "approvato",
       "technical": {
         "geometria": "al più 12 ordini di disegno per aspetto; parti in movimento in InstancedMesh"
@@ -1645,7 +1645,7 @@
     {
       "id": "lotto-fermo-reparti",
       "role": "Aspetto dei lotti di ILSIDER: Altri lotti fermi: edifici veri arrugginiti e le strutture del reparto (batterie di forni, altoforni e cowper, camini, rotoli d'acciaio, gru a portale), con erbacce",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "al più 12 ordini di disegno per aspetto; parti in movimento in InstancedMesh"
@@ -1675,7 +1675,7 @@
     {
       "id": "lotto-lavori",
       "role": "Aspetto dei lotti di ILSIDER: Cantiere: recinzione arancione, gru a torre con il braccio che gira, mucchi di terra, strutture a metà, baracche, ruspe",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "al più 12 ordini di disegno per aspetto; parti in movimento in InstancedMesh"
@@ -1705,7 +1705,7 @@
     {
       "id": "lotto-acciaio",
       "role": "Aspetto dei lotti di ILSIDER: Acciaio con forni nuovi: capannoni bianchi e azzurri con lucernari, uffici, camion, un camino con poco fumo",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "al più 12 ordini di disegno per aspetto; parti in movimento in InstancedMesh"
@@ -1735,7 +1735,7 @@
     {
       "id": "lotto-bosco",
       "role": "Aspetto dei lotti di ILSIDER: Bonifica conclusa: prato, sentieri, bosco giovane",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "approvato",
       "technical": {
         "geometria": "al più 12 ordini di disegno per aspetto; parti in movimento in InstancedMesh"
@@ -1765,7 +1765,7 @@
     {
       "id": "lotto-energia",
       "role": "Aspetto dei lotti di ILSIDER: Energia: file di pannelli solari e pale eoliche che girano",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "al più 12 ordini di disegno per aspetto; parti in movimento in InstancedMesh"
@@ -1795,7 +1795,7 @@
     {
       "id": "lotto-mare",
       "role": "Aspetto dei lotti di ILSIDER: Mare e cultura: piazza, edifici pubblici colorati, viali; sul mare vero banchina, bitte e barche",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "in revisione",
       "technical": {
         "geometria": "al più 12 ordini di disegno per aspetto; parti in movimento in InstancedMesh"
@@ -1825,7 +1825,7 @@
     {
       "id": "campione-edificio-palazzina",
       "role": "Palazzina a parti (T12c): corpo con persiane, balconi a ogni piano con ringhiera, panni stesi, cornicione sporgente, terrazza con parapetto di calce, negozi con tende al piano terra in 4 casi su 10",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -1859,7 +1859,7 @@
     {
       "id": "campione-edificio-casa",
       "role": "Casa bassa a parti (T12c): intonaco chiaro, terrazzo in cotto con parapetto e pergolato, oppure tetto a falde in coppi",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -1893,7 +1893,7 @@
     {
       "id": "campione-edificio-pubblico",
       "role": "Edificio pubblico a parti (T12c): finestre a nastro, cornicione di 0,6 m o tetto in coppi",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -1927,7 +1927,7 @@
     {
       "id": "campione-edificio-negozi",
       "role": "Negozi a parti (T12c): vetrine, tende a righe di colore pieno, cornicione",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -1961,7 +1961,7 @@
     {
       "id": "campione-edificio-capannone",
       "role": "Capannone a parti (T12c): lamiera grecata a colori pieni, gronda colorata, tetto a falde con lucernari",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -1995,7 +1995,7 @@
     {
       "id": "campione-edificio-impianto",
       "role": "Impianto (T12c): volume di cemento chiaro, ciminiera bianca con la fascia rossa",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2029,7 +2029,7 @@
     {
       "id": "campione-edificio-basso",
       "role": "Garage e annessi (T12c): muro chiaro, tetto piano con parapetto basso",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2063,7 +2063,7 @@
     {
       "id": "campione-parte-balconi",
       "role": "Balconi: soletta di 1,3 m e ringhiera alta 1 m in tre colori, sui quattro lati più lunghi",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2097,7 +2097,7 @@
     {
       "id": "campione-parte-panni",
       "role": "Panni stesi: tre rettangoli di colore pieno sotto la ringhiera, su un balcone su tre",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2131,7 +2131,7 @@
     {
       "id": "campione-parte-tende",
       "role": "Tende da sole a righe dei negozi, inclinate, sui due lati più lunghi",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2165,7 +2165,7 @@
     {
       "id": "campione-parte-cornicione",
       "role": "Cornicione sporgente con parapetto di calce",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2199,7 +2199,7 @@
     {
       "id": "campione-parte-pergolato",
       "role": "Pergolato di legno con il verde sui terrazzi delle case basse",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2233,7 +2233,7 @@
     {
       "id": "campione-tetto-parabole",
       "role": "Parabole bianche sui tetti piani (ripetute in blocco)",
-      "path": "apps/game/src/iso/edifici.ts",
+      "path": "packages/city-map/src/iso/edifici.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2267,7 +2267,7 @@
     {
       "id": "campione-contorni",
       "role": "Contorni scuri sottili #2b2530 sugli spigoli, spenti sotto 0,9 px/m",
-      "path": "apps/game/src/iso/geo3.ts",
+      "path": "packages/city-map/src/iso/geo3.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2301,7 +2301,7 @@
     {
       "id": "campione-luce-fasce",
       "role": "Luce a tre fasce nette (0,30 / 0,62 / 1,0) con MeshToonMaterial",
-      "path": "apps/game/src/iso/scena.ts",
+      "path": "packages/city-map/src/iso/scena.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2335,7 +2335,7 @@
     {
       "id": "campione-texture-facciate-piatte",
       "role": "Facciate a colori pieni e piatti",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2369,7 +2369,7 @@
     {
       "id": "campione-mare-basso-fondale",
       "role": "Fascia chiara #46b3cf sotto costa che sfuma nel mare in 40 m",
-      "path": "apps/game/src/iso/suolo.ts",
+      "path": "packages/city-map/src/iso/suolo.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2403,7 +2403,7 @@
     {
       "id": "campione-tavolozza",
       "role": "Tavolozza nuova con i ruoli: intonaci caldi, verde vivo, mare profondo, cortili e piazze in pietra chiara, asfalto grigio blu",
-      "path": "apps/game/src/iso/aspetto.ts",
+      "path": "packages/city-map/src/iso/aspetto.ts",
       "status": "approvato",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale",
@@ -2437,7 +2437,7 @@
     {
       "id": "edificio-chiesa",
       "role": "Chiesa (T12c): navata con tetto in coppi, finestre ad arco dipinte, campanile con cuspide o cupola su tamburo",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2471,7 +2471,7 @@
     {
       "id": "edificio-centro",
       "role": "Palazzo del centro (Borgo, T12c): zoccolo bugnato, marcapiano, finestre con timpano dipinto, cornicione 0,7-1,1 m, balconcini",
-      "path": "apps/game/src/iso/catalogo.ts",
+      "path": "packages/city-map/src/iso/catalogo.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2505,7 +2505,7 @@
     {
       "id": "texture-facciata-centro",
       "role": "Facciata del centro: finestre alte con cornice, timpano e persiane azzurre",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2539,7 +2539,7 @@
     {
       "id": "texture-facciata-chiesa",
       "role": "Facciata della chiesa: finestre alte ad arco",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2573,7 +2573,7 @@
     {
       "id": "texture-facciata-balconi-dipinti",
       "role": "Balconi dipinti nella facciata (livello medio e da lontano): portafinestra, soletta, ringhiera",
-      "path": "apps/game/src/iso/texture.ts",
+      "path": "packages/city-map/src/iso/texture.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2607,7 +2607,7 @@
     {
       "id": "contorni-distanza",
       "role": "Contorni che si alleggeriscono con la distanza: opacità continua da 0 a 0,9 tra 0,8 e 3 px/m",
-      "path": "apps/game/src/iso/aspetto.ts",
+      "path": "packages/city-map/src/iso/aspetto.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2641,7 +2641,7 @@
     {
       "id": "mare-diffuso",
       "role": "Mare a luce diffusa con la mappa delle onde, senza riflesso speculare: uguale nei quattro orientamenti",
-      "path": "apps/game/src/iso/suolo.ts",
+      "path": "packages/city-map/src/iso/suolo.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2675,7 +2675,7 @@
     {
       "id": "lotto-lavori-celle",
       "role": "Cantiere su tutta l'area del lotto: scavi, cumuli, baracche, mezzi, cataste, recinti, in celle di circa 110 m",
-      "path": "apps/game/src/iso/lotti.ts",
+      "path": "packages/city-map/src/iso/lotti.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2709,7 +2709,7 @@
     {
       "id": "vita-auto",
       "role": "Auto in movimento sulle strade principali (ripetute in blocco), quante la popolazione del motore",
-      "path": "apps/game/src/iso/vita.ts",
+      "path": "packages/city-map/src/iso/vita.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2743,7 +2743,7 @@
     {
       "id": "vita-treni",
       "role": "Treni di sette vagoni sui binari più lunghi",
-      "path": "apps/game/src/iso/vita.ts",
+      "path": "packages/city-map/src/iso/vita.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2777,7 +2777,7 @@
     {
       "id": "vita-barche",
       "role": "Barche che escono dai moli e tornano, secondo le attività del mare e della cultura",
-      "path": "apps/game/src/iso/vita.ts",
+      "path": "packages/city-map/src/iso/vita.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2811,7 +2811,7 @@
     {
       "id": "vita-fumo",
       "role": "Fumo dalle ciminiere, quanto producono gli impianti del lotto (nulla se il lotto è fermo)",
-      "path": "apps/game/src/iso/vita.ts",
+      "path": "packages/city-map/src/iso/vita.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2845,7 +2845,7 @@
     {
       "id": "vita-persone",
       "role": "Persone nelle piazze, su piccoli giri (livello alto, da vicino)",
-      "path": "apps/game/src/iso/vita.ts",
+      "path": "packages/city-map/src/iso/vita.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",
@@ -2879,7 +2879,7 @@
     {
       "id": "vita-gabbiani",
       "role": "Gabbiani in cerchio sul mare vicino ai moli",
-      "path": "apps/game/src/iso/vita.ts",
+      "path": "packages/city-map/src/iso/vita.ts",
       "status": "nuovo",
       "technical": {
         "geometria": "dal codice, raggruppata per materiale o ripetuta in blocco",

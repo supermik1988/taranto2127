@@ -13,16 +13,20 @@ const eslint = new ESLint({ cwd: root });
 
 async function restrictedErrors(code: string, filePath: string): Promise<number> {
   const [result] = await eslint.lintText(code, { filePath });
-  return (result?.messages ?? []).filter((m) => m.ruleId === 'no-restricted-properties').length;
+  return (result?.messages ?? []).filter((m) => m.ruleId?.startsWith('no-restricted-')).length;
 }
 
 // ESLint impiega qualche secondo ad avviarsi, di più quando la macchina è carica.
 describe('regola di lint sul determinismo (CLAUDE.md, regola 3)', { timeout: 60_000 }, () => {
   for (const pkg of ['sim', 'agents']) {
-    it(`vieta Math.random e Date.now in ${pkg}`, async () => {
+    it(`vieta il caso e l'orologio in ${pkg}`, async () => {
       const file = `${root}packages/${pkg}/src/esempio.ts`;
       expect(await restrictedErrors('export const r = Math.random();\n', file)).toBe(1);
       expect(await restrictedErrors('export const t = Date.now();\n', file)).toBe(1);
+      expect(await restrictedErrors('export const d = new Date();\n', file)).toBe(1);
+      expect(await restrictedErrors('export const s = Date();\n', file)).toBe(1);
+      expect(await restrictedErrors('export const p = performance.now();\n', file)).toBe(1);
+      expect(await restrictedErrors('export const u = crypto.randomUUID();\n', file)).toBe(1);
     });
   }
 

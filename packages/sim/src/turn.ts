@@ -16,7 +16,7 @@ import { applyDeltasInPlace, applyDueEffectsInPlace } from './effects.js';
 import { ActionError, TurnError } from './errors.js';
 import { checkScandalsInPlace, settlePromisesInPlace } from './moral.js';
 import { advancePolicies, setPolicy, syncTrained } from './policies.js';
-import { advanceProjects, cancelProject, convertLot, definitionOrThrow, shortcutPhase, startProject } from './projects.js';
+import { advanceProjects, cancelByPlayer, convertLot, definitionOrThrow, shortcutPhase, startProject } from './projects.js';
 import type { TurnRules } from './rules.js';
 import { trackStep, type YearLedger } from './ledger.js';
 import { TOTAL_TURNS, epochOfTurn, type Action, type GameState } from './state.js';
@@ -42,7 +42,10 @@ export function applyAction(state: GameState, action: Action, rules: TurnRules):
         throw new ActionError(`lotto inesistente: ${action.lotId}`);
       }
       assertDistrict(action.district);
-      startProject(next, definitionOrThrow(rules, action.definitionId, ActionError), action);
+      if (Object.values(rules.lotConversion).includes(action.definitionId)) {
+        throw new ActionError(`${action.definitionId} trasforma un lotto: si avvia scegliendo la strada del lotto`);
+      }
+      startProject(next, definitionOrThrow(rules, action.definitionId, ActionError), rules, action);
       break;
     }
     case 'cancel-project': {
@@ -51,7 +54,7 @@ export function applyAction(state: GameState, action: Action, rules: TurnRules):
       if (project.phase === 'operating' || project.phase === 'cancelled') {
         throw new ActionError(`progetto ${project.id} non annullabile in fase ${project.phase}`);
       }
-      cancelProject(next, project, rules);
+      cancelByPlayer(next, project, rules);
       break;
     }
     case 'convert-lot':
@@ -85,9 +88,8 @@ export function applyAction(state: GameState, action: Action, rules: TurnRules):
       break;
     case 'negotiate':
     case 'answer-protest':
-      // Trattative e proteste arrivano con i task successivi: per ora
-      // l'azione resta nella storia, così la partita è già rigiocabile.
-      break;
+      // Accettarle senza effetto cambierebbe la storia, e con lei i sorteggi (scheda M1).
+      throw new ActionError(`azione non ancora disponibile: ${action.kind}`);
   }
   next.history.push({ turn: next.turn, action: structuredClone(action) });
   syncTrained(next);
@@ -130,10 +132,11 @@ export function advanceTurn(state: GameState, rules: TurnRules): GameState {
 
 /**
  * Il corpo di advanceTurn, sullo stato già copiato. Con un registro annota
- * ogni movimento dei fondi, voce per voce (vedi forecastYear); il risultato
- * sullo stato non cambia.
+ * ogni movimento dei fondi, voce per voce (vedi budget.ts); il risultato sullo
+ * stato non cambia. Con `scandals` false gli atti nascosti non si controllano:
+ * serve alla previsione, che non deve svelare ciò che il giocatore non può sapere.
  */
-export function closeYearInPlace(next: GameState, rules: TurnRules, ledger?: YearLedger): void {
+export function closeYearInPlace(next: GameState, rules: TurnRules, ledger?: YearLedger, scandals = true): void {
   const closing = next.turn;
   const opening = closing + 1;
 
@@ -147,9 +150,11 @@ export function closeYearInPlace(next: GameState, rules: TurnRules, ledger?: Yea
   trackStep(next, ledger, 'effects', () => applyDueEffectsInPlace(next, opening));
   advanceDistrictsInPlace(next, rules);
   trackStep(next, ledger, 'effects', () => promiseTrustInPlace(next, rules, settlePromisesInPlace(next, rules.moral, opening)));
-  trackStep(next, ledger, 'scandals', () =>
-    applyScandalConsequencesInPlace(next, rules, checkScandalsInPlace(next, rules.moral, closing)),
-  );
+  if (scandals) {
+    trackStep(next, ledger, 'scandals', () =>
+      applyScandalConsequencesInPlace(next, rules, checkScandalsInPlace(next, rules.moral, closing)),
+    );
+  }
   trackStep(next, ledger, 'state-returned', () => capStateFund(next, rules.economy));
   trackStep(next, ledger, 'surplus', () => spendOwnSurplus(next, rules.economy));
 

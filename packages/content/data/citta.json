@@ -307,9 +307,9 @@
   },
   "scandal": {
     "districtTrustDrop": {
-      "valore": 1.5,
+      "valore": 3,
       "stima": true,
-      "motivazione": "Calo immediato della fiducia di ogni quartiere per ogni scelta scoperta. Valore del bilanciamento T06b."
+      "motivazione": "Punti di fiducia persi in ogni quartiere quando una scelta nascosta viene scoperta. Valore del bilanciamento M1: con 1,5 governare di nascosto conveniva quasi sempre."
     },
     "councilTrustDrop": {
       "valore": 5,

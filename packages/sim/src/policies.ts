@@ -1,5 +1,5 @@
 /** Politiche attive, il loro costo annuo e la formazione. */
-import { actSourceId, assertDataEffects } from './common.js';
+import { assertDataEffects } from './common.js';
 import { payFrom } from './economy.js';
 import { applyEffectSetInPlace, scaleBeneficial } from './effects.js';
 import { ActionError, TurnError } from './errors.js';
@@ -24,10 +24,10 @@ const activatedBefore = (state: GameState, policyId: string): boolean =>
   state.history.some((h) => h.action.kind === 'set-policy' && h.action.policyId === policyId && h.action.active);
 
 /**
- * Accende o spegne una politica. Accesa vale dal turno dopo (regola 10); i
- * suoi pesi morali di attivazione si registrano solo la prima volta in tutta
- * la partita, così accendere e spegnere non fa guadagnare punti. Non si spegne
- * prima degli anni minimi.
+ * Accende o spegne una politica. Accesa vale dal turno dopo (regola 10). I suoi
+ * pesi morali di attivazione si registrano una volta sola in tutta la partita,
+ * al primo anno pagato: un annuncio senza soldi non dà punti. Non si spegne prima
+ * degli anni minimi.
  */
 export function setPolicy(state: GameState, action: Extract<Action, { kind: 'set-policy' }>, rules: TurnRules): void {
   const policy = policyOrThrow(rules, action.policyId, ActionError);
@@ -38,7 +38,7 @@ export function setPolicy(state: GameState, action: Extract<Action, { kind: 'set
     state.activePolicies.push(policy.id);
     state.policySince[policy.id] = state.turn;
     if (policy.activationMoral !== undefined && firstActivation) {
-      recordActInPlace(state, rules.moral, { sourceId: actSourceId(state), weights: policy.activationMoral, hidden: false });
+      state.unpaidPolicies = [...(state.unpaidPolicies ?? []), policy.id];
     }
   }
   if (!action.active && active) {
@@ -76,6 +76,10 @@ export function advancePolicies(state: GameState, rules: TurnRules, closing: num
     payFrom(state, policy.fund, policy.annualCost);
     ledger?.entries.push({ key: 'policy', fund: policy.fund, amount: -policy.annualCost, ref: policy.id });
     applyEffectSetInPlace(state, scaleBeneficial(policy.everyYear, civic));
+    if (policy.activationMoral !== undefined && state.unpaidPolicies?.includes(policy.id)) {
+      state.unpaidPolicies = state.unpaidPolicies.filter((id) => id !== policy.id);
+      recordActInPlace(state, rules.moral, { sourceId: `policy:${policy.id}:first`, weights: policy.activationMoral, hidden: false });
+    }
     if (policy.annualMoral !== undefined) {
       recordActInPlace(state, rules.moral, { sourceId: `policy:${policy.id}:${closing}`, weights: policy.annualMoral, hidden: false });
     }

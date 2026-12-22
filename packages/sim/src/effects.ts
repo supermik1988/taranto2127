@@ -1,3 +1,4 @@
+import { useEuTranches } from './economy.js';
 import { boundsFor, clampToBounds } from './limits.js';
 import { PathError, resolveContainer } from './paths.js';
 import type { Delta, GameState, LaborCategory, LaborMove, Sector } from './state.js';
@@ -26,6 +27,8 @@ export interface EffectSet {
  */
 const WRITABLE_ROOTS = new Set(['districts', 'economy', 'climate', 'council', 'plantLots']);
 
+/** Fondi con una destinazione: non vanno sotto zero, ciò che manca lo coprono i fondi propri. */
+const RESTRICTED_FUNDS = new Set(['economy.funds.state', 'economy.funds.eu-earmarked', 'economy.funds.private']);
 
 const SECTORS = Object.keys({
   steel: true,
@@ -71,7 +74,13 @@ export function applyDeltasInPlace(state: GameState, deltas: readonly Delta[]): 
     }
     const current = resolved.container[resolved.field];
     if (typeof current !== 'number') throw new EffectError(`${target}: non è un numero`);
-    resolved.container[resolved.field] = clampToBounds(current + amount, boundsFor(target));
+    const value = clampToBounds(current + amount, boundsFor(target));
+    resolved.container[resolved.field] = value;
+    if (amount < 0 && RESTRICTED_FUNDS.has(target)) {
+      if (target === 'economy.funds.eu-earmarked') useEuTranches(state, current - value);
+      // Una spesa più grande del fondo non diventa gratis: il resto lo paga il Comune.
+      state.economy.funds.own -= value - (current + amount);
+    }
   }
 }
 
@@ -86,9 +95,11 @@ function writeCategory(state: GameState, category: LaborCategory, value: number)
 
 /**
  * Sposta persone tra categorie della forza lavoro, al massimo quante ce ne
- * sono nella categoria di partenza. Uso interno del motore.
+ * sono nella categoria di partenza. Restituisce gli spostamenti avvenuti davvero.
+ * Uso interno del motore.
  */
-export function applyLaborMovesInPlace(state: GameState, moves: readonly LaborMove[]): void {
+export function applyLaborMovesInPlace(state: GameState, moves: readonly LaborMove[]): LaborMove[] {
+  const done: LaborMove[] = [];
   for (const { from, to, count } of moves) {
     if (!isLaborCategory(from) || !isLaborCategory(to)) {
       throw new EffectError(`spostamento di lavoro con categoria inesistente: ${from} → ${to}`);
@@ -99,13 +110,15 @@ export function applyLaborMovesInPlace(state: GameState, moves: readonly LaborMo
     const moved = Math.min(count, readCategory(state, from));
     writeCategory(state, from, readCategory(state, from) - moved);
     writeCategory(state, to, readCategory(state, to) + moved);
+    done.push({ from, to, count: moved });
   }
+  return done;
 }
 
 /** Applica variazioni e spostamenti di lavoro di un insieme di effetti. Uso interno del motore. */
-export function applyEffectSetInPlace(state: GameState, effects: EffectSet): void {
+export function applyEffectSetInPlace(state: GameState, effects: EffectSet): LaborMove[] {
   applyDeltasInPlace(state, effects.deltas);
-  applyLaborMovesInPlace(state, effects.laborMoves ?? []);
+  return applyLaborMovesInPlace(state, effects.laborMoves ?? []);
 }
 
 /**
@@ -167,7 +180,12 @@ export function scheduleEffect(
 export function applyDueEffectsInPlace(state: GameState, turn: number): void {
   const due = state.pendingEffects.filter((e) => e.dueOnTurn <= turn);
   state.pendingEffects = state.pendingEffects.filter((e) => e.dueOnTurn > turn);
-  for (const effect of due) applyEffectSetInPlace(state, effect);
+  for (const effect of due) {
+    const moved = applyEffectSetInPlace(state, effect);
+    // I posti stabili di un'opera: quando chiude si toglie chi è entrato davvero, non chi era previsto.
+    const project = state.projects.find((p) => p.id === effect.sourceId);
+    if (project !== undefined && moved.length > 0) project.steadyJobs = moved;
+  }
 }
 
 /** Variabili per cui un valore più basso è un miglioramento. */

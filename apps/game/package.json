@@ -15,9 +15,11 @@
   },
   "dependencies": {
     "@taranto2127/agents": "workspace:*",
+    "@taranto2127/city-map": "workspace:*",
     "@taranto2127/content": "workspace:*",
     "@taranto2127/play": "workspace:*",
     "@taranto2127/sim": "workspace:*",
+    "@taranto2127/web-compat": "workspace:*",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "three": "0.169.0"

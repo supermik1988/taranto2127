@@ -1,0 +1,984 @@
+/**
+ * Verifica del nuovo gioco nel browser (Edge), sul gioco costruito, con il gioco attuale
+ * accanto come su GitHub Pages. Controlla misure e comandi a tre misure di schermo, il
+ * telefono girato, tocchi e gesti sulla mappa, tempo e dilemmi, salvataggi difficili,
+ * guasti, la convivenza dei due giochi e il contrasto dei testi. Salva le schermate in
+ * docs/schermate/tappa1/. Il server si chiude sempre.
+ *
+ *   pnpm --filter @taranto2127/citta verifica                (costruisce i due giochi)
+ *   pnpm --filter @taranto2127/citta verifica -- --senza-costruire
+ *   pnpm --filter @taranto2127/citta verifica -- --solo-citta-nuova   (solo le prove di C4)
+ */
+import { execSync } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from 'playwright-core';
+import { serve } from './serve.js';
+
+const app = fileURLToPath(new URL('../', import.meta.url));
+const repo = fileURLToPath(new URL('../../../', import.meta.url));
+const shots = `${repo}docs/schermate/tappa1/`;
+const fixture = readFileSync(`${app}src/__fixtures__/partita-v1.json`, 'utf8');
+const KEY = 'taranto2127-citta:partita';
+const PHONE: BrowserContextOptions = { viewport: { width: 640, height: 300 }, hasTouch: true, isMobile: true };
+
+let failures = 0;
+function check(name: string, ok: boolean, detail = ''): void {
+  if (!ok) failures++;
+  console.log(`${ok ? 'OK  ' : 'NO  '} ${name}${detail !== '' ? ` — ${detail}` : ''}`);
+}
+
+const id = (testId: string) => `[data-testid="${testId}"]`;
+const gone = (page: Page, testId: string) =>
+  page.waitForSelector(id(testId), { state: 'detached', timeout: 5000 }).then(
+    () => true,
+    () => false,
+  );
+/** Il pezzo di anno trascorso, in percentuale, dalla barra in alto. */
+const yearPercent = async (page: Page) => Number(await page.locator(`${id('barra')} [role=progressbar]`).getAttribute('aria-valuenow'));
+const yearShown = (page: Page) => page.locator(id('anno')).innerText();
+const stored = (page: Page, key = KEY) => page.evaluate((k) => localStorage.getItem(k), key);
+
+/**
+ * Il programma che esegue questo script dà un nome alle funzioni con un aiutante, __name,
+ * che nella pagina non esiste: le funzioni passate a page.evaluate lo chiamerebbero.
+ */
+async function prepare(context: BrowserContext): Promise<void> {
+  await context.addInitScript({ content: 'window.__name = (f) => f;' });
+}
+
+/** Scrive nell'archivio del browser prima che il gioco parta, una volta sola per scheda (le ricariche non lo rifanno). */
+async function seedStorage(context: BrowserContext, entries: Record<string, string>): Promise<void> {
+  await context.addInitScript((e: Record<string, string>) => {
+    if (sessionStorage.getItem('prova-preparata') !== null) return;
+    for (const [k, v] of Object.entries(e)) localStorage.setItem(k, v);
+    sessionStorage.setItem('prova-preparata', '1');
+  }, entries);
+}
+
+/** Errori di pagina e di console di una scheda. */
+function errorsOf(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text());
+  });
+  return errors;
+}
+
+/** Apre il gioco e lo porta fino alla partita. */
+async function start(page: Page, url: string): Promise<void> {
+  await page.goto(url);
+  await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+  await page.locator(id('inizia')).click();
+  await gone(page, 'caricamento');
+}
+
+/** Un'immagine della mappa, senza i comandi, per capire se la vista è cambiata. */
+async function mapPicture(page: Page): Promise<string> {
+  const { width, height } = page.viewportSize()!;
+  return (await page.screenshot({ clip: { x: width * 0.3, y: height * 0.3, width: width * 0.4, height: height * 0.4 } })).toString('base64');
+}
+
+/** Misure dei comandi: area coperta (unione), pulsanti piccoli, testi piccoli, comandi fuori schermo, scorrimento. */
+const measureControls = (page: Page) =>
+  page.evaluate(() => {
+    const visible = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+    };
+    const hud = [...document.querySelectorAll('[data-hud]')].filter(visible).map((el) => el.getBoundingClientRect());
+    let covered = 0;
+    for (let x = 0; x < innerWidth; x += 2) for (let y = 0; y < innerHeight; y += 2) if (hud.some((b) => x >= b.left && x < b.right && y >= b.top && y < b.bottom)) covered += 4;
+    const buttons = [...document.querySelectorAll('button, a[href]')].filter(visible).map((el) => el.getBoundingClientRect());
+    const texts = [...document.querySelectorAll('body *')].filter(
+      (el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim() !== '') && el.closest('[aria-hidden=true]') === null,
+    );
+    return {
+      percent: (covered / (innerWidth * innerHeight)) * 100,
+      smallButtons: buttons.filter((b) => b.width < 44 || b.height < 44).length,
+      smallTexts: texts.filter((el) => parseFloat(getComputedStyle(el).fontSize) < 14).map((el) => el.textContent?.trim().slice(0, 20)),
+      outside: [...hud, ...buttons].filter((b) => b.left < 0 || b.top < 0 || b.right > innerWidth + 0.5 || b.bottom > innerHeight + 0.5).length,
+      scrolls: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight,
+    };
+  });
+
+/** Contrasto dei testi visibili sul colore di fondo effettivo (il primo sfondo opaco sotto di loro). */
+const contrastProblems = (page: Page) =>
+  page.evaluate(() => {
+    const rgba = (c: string) => (c.match(/[\d.]+/g) ?? ['0', '0', '0', '0']).map(Number) as [number, number, number, number?];
+    const lum = ([r, g, b]: readonly (number | undefined)[]) => {
+      const f = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);
+    };
+    const problems: string[] = [];
+    for (const el of document.querySelectorAll('body *')) {
+      const r = el.getBoundingClientRect();
+      const own = [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim() !== '');
+      if (!own || r.width === 0 || el.closest('[aria-hidden=true]') !== null || el.closest('.layer-base[inert]') !== null) continue;
+      let bg: [number, number, number, number?] | null = null;
+      for (let node: Element | null = el; node !== null; node = node.parentElement) {
+        const c = rgba(getComputedStyle(node).backgroundColor);
+        if ((c[3] ?? 1) >= 0.99) {
+          bg = c;
+          break;
+        }
+        if ((c[3] ?? 1) > 0) {
+          problems.push(`${el.textContent?.trim().slice(0, 24)}: sfondo trasparente`);
+          break;
+        }
+      }
+      if (bg === null) continue; // già segnato, oppure testo sopra la tela
+      const fg = rgba(getComputedStyle(el).color);
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x) as [number, number];
+      const ratio = (a + 0.05) / (b + 0.05);
+      if (ratio < 4.5) problems.push(`${el.textContent?.trim().slice(0, 24)}: ${ratio.toFixed(2)}`);
+    }
+    return problems;
+  });
+
+/** Due dita che si allontanano, con gli eventi di tocco veri del browser. */
+async function pinch(context: BrowserContext, page: Page): Promise<void> {
+  const cdp = await context.newCDPSession(page);
+  const { width, height } = page.viewportSize()!;
+  const [cx, cy] = [width / 2, height / 2];
+  for (let i = 0; i <= 10; i++) {
+    const d = 20 + i * 12;
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: i === 0 ? 'touchStart' : 'touchMove',
+      touchPoints: [
+        { x: cx - d, y: cy, id: 1 },
+        { x: cx + d, y: cy, id: 2 },
+      ],
+    });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+async function checkSizes(browser: Browser, url: string): Promise<void> {
+  for (const [name, options] of [
+    ['640 × 300, tocco', PHONE],
+    ['915 × 412, tocco', { ...PHONE, viewport: { width: 915, height: 412 } }],
+    ['1280 × 720, mouse', { viewport: { width: 1280, height: 720 } }],
+  ] as const) {
+    const context = await browser.newContext(options);
+    await prepare(context);
+    const page = await context.newPage();
+    const errors = errorsOf(page);
+    // La schermata di caricamento: testi leggibili. L'attribuzione di OpenStreetMap sta nei crediti
+    // (scelta di Michele del 6 dicembre 2026; le regole di OpenStreetMap per i giochi lo ammettono).
+    await page.goto(url);
+    await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+    const onLoading = await contrastProblems(page);
+    check(`${name}: caricamento con testi leggibili`, onLoading.length === 0, onLoading.join(' | '));
+    await page.locator(id('inizia')).click();
+    await gone(page, 'caricamento');
+    await page.waitForTimeout(1500);
+    const m = await measureControls(page);
+    check(`${name}: comandi dentro lo schermo, pulsanti da 44 px, testi da 14 px, niente scorrimento`, m.smallButtons === 0 && m.smallTexts.length === 0 && m.outside === 0 && !m.scrolls, JSON.stringify({ ...m, percent: undefined }));
+    if (name.startsWith('640')) check('640 × 300: i comandi coprono al massimo il 25%', m.percent <= 25, `${m.percent.toFixed(1)}%`);
+    const problems = await contrastProblems(page);
+    check(`${name}: contrasto dei testi almeno 4,5:1, su sfondi opachi`, problems.length === 0, problems.join(' | '));
+    await page.screenshot({ path: `${shots}partita-${options.viewport!.width}.png` });
+    await page.locator(id('apri-menu')).click();
+    await page.waitForSelector(id('menu'));
+    const inMenu = await contrastProblems(page);
+    check(`${name}: contrasto nel menu`, inMenu.length === 0, inMenu.join(' | '));
+    await page.screenshot({ path: `${shots}menu-${options.viewport!.width}.png` });
+    // I crediti: attribuzione per esteso con il link alla licenza, leggibili; Esc riporta il fuoco su «Crediti».
+    await page.waitForTimeout(600); // appena aperta, una finestra ignora i tocchi
+    await page.locator(id('crediti')).click();
+    await page.waitForSelector(id('finestra-crediti'));
+    const inCredits = await contrastProblems(page);
+    const cm = await measureControls(page);
+    const link = await page.locator(`${id('finestra-crediti')} a[href="https://www.openstreetmap.org/copyright"]`).innerText();
+    check(`${name}: crediti con OpenStreetMap e licenza, leggibili, pulsanti da 44 px`, link.includes('© OpenStreetMap contributors') && link.includes('ODbL') && inCredits.length === 0 && cm.smallButtons === 0 && cm.smallTexts.length === 0, [...inCredits, JSON.stringify(cm.smallTexts)].join(' | '));
+    await page.screenshot({ path: `${shots}crediti-${options.viewport!.width}.png` });
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    check(`${name}: chiusi i crediti, il fuoco torna su «Crediti»`, (await page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.testid)) === 'crediti');
+    check(`${name}: nessun errore in console`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+}
+
+async function checkPortrait(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ ...PHONE, viewport: { width: 915, height: 412 } });
+  const page = await context.newPage();
+  await start(page, url);
+  await page.waitForFunction(() => Number(document.querySelector('[data-testid=barra] [role=progressbar]')?.getAttribute('aria-valuenow')) >= 3, undefined, { timeout: 20_000 });
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.waitForSelector(id('gira-telefono'));
+  const before = { year: await yearShown(page), percent: await yearPercent(page) };
+  await page.screenshot({ path: `${shots}verticale.png` });
+  await page.waitForTimeout(2500);
+  const during = await yearPercent(page);
+  await page.setViewportSize({ width: 915, height: 412 });
+  const back = await gone(page, 'gira-telefono');
+  check('in verticale compare l’avviso e il tempo si ferma; al ritorno anno e tempo sono quelli di prima', back && during === before.percent && (await yearShown(page)) === before.year, `${before.percent}% → ${during}%`);
+  await context.close();
+}
+
+async function checkMap(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext(PHONE);
+  const page = await context.newPage();
+  const errors = errorsOf(page);
+  await start(page, url);
+  await page.locator(id('velocita-0')).tap();
+
+  // Gesti: un dito sposta, due dita ingrandiscono.
+  let before = await mapPicture(page);
+  await page.touchscreen.tap(1, 1); // nessun effetto: angolo coperto da nessun luogo
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 320, y: 160, id: 1 }] });
+  for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 320 - i * 15, y: 160 - i * 5, id: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(800);
+  check('un dito che trascina sposta la vista', (await mapPicture(page)) !== before);
+  before = await mapPicture(page);
+  await pinch(context, page);
+  await page.waitForTimeout(800);
+  check('due dita che si allontanano ingrandiscono', (await mapPicture(page)) !== before);
+  if ((await page.locator(id('luogo')).count()) > 0) await page.keyboard.press('Escape');
+
+  // Un lotto dall'elenco (dal pulsante «Luoghi» sulla mappa): la mappa lo porta al centro; poi un tocco vero sul centro apre la sua scheda.
+  await page.locator(id('apri-luoghi')).tap();
+  await page.waitForTimeout(600);
+  await page.locator(id('luogo-lotto-altoforni')).tap();
+  await page.waitForSelector(`${id('luogo')}[data-luogo="lotto-altoforni"]`);
+  await page.waitForTimeout(1500);
+  await page.keyboard.press('Escape');
+  await gone(page, 'luogo');
+  await page.waitForTimeout(500);
+  await page.touchscreen.tap(320, 150);
+  const opened = await page.waitForSelector(`${id('luogo')}[data-luogo="lotto-altoforni"]`, { timeout: 2500 }).then(
+    () => true,
+    () => false,
+  );
+  await page.waitForTimeout(400);
+  check('un tocco vero su un lotto apre la sua scheda, e il clic che segue non la chiude', opened && (await page.locator(id('luogo')).isVisible()));
+  await page.screenshot({ path: `${shots}luogo-640.png` });
+  await page.waitForTimeout(500);
+  // Con la scheda aperta il tempo scorre: la pausa deve restare raggiungibile, e la scheda resta.
+  await page.locator(id('velocita-1')).tap();
+  await page.locator(id('velocita-0')).tap();
+  check('con la scheda aperta i comandi del tempo funzionano', (await page.locator(id('velocita-0')).getAttribute('aria-pressed')) === 'true' && (await page.locator(id('luogo')).isVisible()));
+  await page.locator(`${id('luogo')} ${id('chiudi')}`).tap();
+  const byX = await gone(page, 'luogo');
+  const closers: [string, () => Promise<unknown>][] = [
+    ['Esc', () => page.keyboard.press('Escape')],
+    ['Indietro', () => page.goBack()],
+  ];
+  const results = [byX];
+  for (const [, close] of closers) {
+    await page.touchscreen.tap(320, 150);
+    await page.waitForSelector(id('luogo'), { timeout: 2500 });
+    await page.waitForTimeout(600);
+    await close();
+    results.push(await gone(page, 'luogo'));
+  }
+  check('la scheda si chiude con X, Esc e Indietro', results.every(Boolean) && page.url() === url, results.join(', '));
+
+  // Tocco fuori, con la vista iniziale: la scheda dei Tamburi, poi un punto della mappa dove non c'è nessun luogo
+  // (con la mappa ingrandita su un lotto, il lotto riempie lo schermo e un punto «fuori» non c'è).
+  const fresh = await context.newPage();
+  await start(fresh, url);
+  await fresh.locator(id('velocita-0')).tap();
+  await fresh.touchscreen.tap(500, 180); // a sinistra dei pulsanti «Opzioni» e «Luoghi»
+  await fresh.waitForSelector(`${id('luogo')}[data-luogo="tamburi"]`, { timeout: 3000 });
+  await fresh.waitForTimeout(600);
+  await fresh.touchscreen.tap(40, 90);
+  check('toccando la mappa fuori da ogni luogo la scheda si chiude', await gone(fresh, 'luogo'));
+  await fresh.close();
+
+  // Rotella, al computer.
+  const desk = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await start(desk, url);
+  const shot = await mapPicture(desk);
+  await desk.mouse.move(640, 360);
+  await desk.mouse.wheel(0, -500);
+  await desk.waitForTimeout(800);
+  check('la rotella del mouse ingrandisce', (await mapPicture(desk)) !== shot);
+  await desk.close();
+  check('mappa: nessun errore in console', errors.length === 0, errors.join(' | '));
+  await context.close();
+}
+
+async function checkTime(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext(PHONE);
+  await context.clock.install();
+  const page = await context.newPage();
+  await start(page, url);
+  await page.locator(id('velocita-0')).tap();
+  // Da qui il tempo della pagina avanza solo quando lo dice la prova.
+  await page.clock.pauseAt(Date.now() + 1000);
+  const paused = await yearPercent(page);
+  await page.clock.runFor(5000);
+  check('in pausa il tempo non scorre', (await yearPercent(page)) === paused);
+  await page.locator(id('velocita-2')).tap();
+  await page.clock.runFor(10_000);
+  const fast = await yearPercent(page);
+  await page.locator(id('velocita-1')).tap();
+  await page.clock.runFor(10_000);
+  const normal = (await yearPercent(page)) - fast;
+  check('a velocità doppia il tempo scorre il doppio', fast - paused >= 50 && normal >= 27 && normal <= 29, `doppia ${fast - paused}%, normale ${normal}% in 10 s`);
+  await page.clock.runFor(36_000);
+  check('l’anno si chiude', (await yearShown(page)) === '2028');
+  await context.close();
+
+  // Un dilemma con la sua risposta, poi la ricarica riprende dallo stesso punto.
+  const c2 = await browser.newContext(PHONE);
+  await seedStorage(c2, { [KEY]: fixture });
+  const p2 = await c2.newPage();
+  await start(p2, url);
+  await p2.waitForSelector(id('dilemma'));
+  await p2.screenshot({ path: `${shots}dilemma-640.png` });
+  await p2.waitForTimeout(600);
+  await p2.touchscreen.tap(3, 150);
+  await p2.keyboard.press('Escape');
+  await p2.goBack().catch(() => undefined);
+  await p2.waitForTimeout(400);
+  check('il dilemma non si chiude con tocco fuori, Esc o Indietro, e non ha la X', (await p2.locator(id('dilemma')).isVisible()) && (await p2.locator(`${id('dilemma')} ${id('chiudi')}`).count()) === 0 && p2.url() === url);
+  await p2.locator(id('opzione')).first().tap();
+  await p2.locator(id('conferma-scelta')).tap();
+  check('la risposta chiude il dilemma e si salva', (await gone(p2, 'dilemma')) && JSON.parse((await stored(p2))!).state.openDilemmaId === null);
+  await p2.waitForFunction(() => Number(document.querySelector('[data-testid=barra] [role=progressbar]')?.getAttribute('aria-valuenow')) >= 4, undefined, { timeout: 20_000 });
+  await p2.locator(id('velocita-0')).tap();
+  const at = { year: await yearShown(p2), percent: await yearPercent(p2) };
+  await p2.reload();
+  await p2.waitForSelector(id('inizia'), { timeout: 90_000 });
+  const label = await p2.locator(id('inizia')).innerText();
+  await p2.locator(id('inizia')).tap();
+  await p2.locator(id('velocita-0')).tap();
+  const again = await yearPercent(p2);
+  // Fino a 3 punti: il tempo che scorre tra «Continua» e la pausa, più lento con la mappa carica (circa 1 s).
+  check('dopo la ricarica riprende dallo stesso anno e dallo stesso punto', label === `Continua dal ${at.year}` && Math.abs(again - at.percent) <= 3, `${at.year} ${at.percent}% → ${label}, ${again}%`);
+  // Salvataggio versione 2: la velocità doppia, poi la pausa; dopo la ricarica si riparte a velocità doppia.
+  await p2.locator(id('velocita-2')).tap();
+  await p2.locator(id('velocita-0')).tap();
+  await p2.reload();
+  await p2.waitForSelector(id('inizia'), { timeout: 90_000 });
+  const written = JSON.parse((await stored(p2))!);
+  await p2.locator(id('inizia')).tap();
+  const fastAgain = (await p2.locator(id('velocita-2')).getAttribute('aria-pressed')) === 'true';
+  check('la velocità doppia si salva (versione 2) e dopo la ricarica si riparte da lì', written.version === 2 && written.speed === 2 && fastAgain, `versione ${written.version}, velocità salvata ${written.speed}, doppia premuta: ${fastAgain}`);
+  await c2.close();
+}
+
+async function checkSaves(browser: Browser, url: string): Promise<void> {
+  // Copia corrente rovinata, con una precedente valida.
+  {
+    const context = await browser.newContext(PHONE);
+    await seedStorage(context, { [KEY]: '{rovinata', [`${KEY}:prima`]: fixture });
+    const page = await context.newPage();
+    await start(page, url);
+    await page.waitForSelector(id('avviso-recovered-previous'));
+    check('copia rovinata: riprende la precedente, lo dice, e conserva quella rovinata', (await page.locator(id('anno')).innerText()) === '2030' && (await stored(page, `${KEY}:da-parte`)) === '{rovinata');
+    await context.close();
+  }
+  // Partita di una versione futura.
+  {
+    const context = await browser.newContext({ ...PHONE, acceptDownloads: true });
+    const newer = JSON.stringify({ format: 'taranto2127-citta', version: 99 });
+    await seedStorage(context, { [KEY]: newer });
+    const page = await context.newPage();
+    await page.goto(url);
+    await page.waitForSelector(id('partita-futura'));
+    await page.screenshot({ path: `${shots}partita-futura-640.png` });
+    check('partita futura: lo dice e non la tocca', (await stored(page)) === newer);
+    await page.waitForTimeout(600);
+    await page.locator(id('nuova-dalla-futura')).tap();
+    await page.waitForTimeout(600);
+    await page.locator(id('conferma')).tap();
+    check('«Nuova partita» la mette da parte e riprende a salvare', (await gone(page, 'partita-futura')) && (await stored(page, `${KEY}:futura`)) === newer && JSON.parse((await stored(page))!).format === 'taranto2127-citta');
+    // La finestra della partita futura compare durante il caricamento: dopo la scelta si torna a «Inizia».
+    await page.locator(id('inizia')).tap({ timeout: 90_000 });
+    await gone(page, 'caricamento');
+    await page.locator(id('apri-menu')).tap();
+    await page.waitForTimeout(600);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator(id('scarica-da-parte-newer')).tap()]);
+    check('la partita più nuova messa da parte si scarica da sola, con un nome che dice cos’è', download.suggestedFilename() === 'taranto2127-partita-piu-nuova.json' && readFileSync((await download.path())!, 'utf8') === newer);
+    await context.close();
+  }
+  // Due schede dello stesso browser.
+  {
+    const context = await browser.newContext(PHONE);
+    const first = await context.newPage();
+    await start(first, url);
+    const second = await context.newPage();
+    await start(second, url);
+    await second.locator(id('apri-menu')).tap();
+    await second.waitForTimeout(600);
+    await second.locator(id('nuova-partita')).tap();
+    await second.waitForTimeout(600);
+    await second.locator(id('conferma')).tap();
+    const theirs = await stored(second);
+    await first.bringToFront();
+    await first.waitForSelector(id('altra-scheda'));
+    await first.screenshot({ path: `${shots}altra-scheda-640.png` });
+    await first.waitForTimeout(1500);
+    check('due schede: quella rimasta indietro si ferma e non sovrascrive', (await stored(first)) === theirs);
+    await first.locator(id('continua-qui')).tap();
+    check('«Continua qui» riprende la partita dell’altra scheda', (await gone(first, 'altra-scheda')) && JSON.parse((await stored(first))!).state.seed === JSON.parse(theirs!).state.seed);
+    await context.close();
+  }
+  // Archivio che rifiuta le scritture; esportazione e importazione.
+  {
+    const context = await browser.newContext({ ...PHONE, acceptDownloads: true });
+    await context.addInitScript(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('pieno', 'QuotaExceededError');
+      };
+    });
+    const page = await context.newPage();
+    await start(page, url);
+    await page.waitForSelector(id('avviso-save-failed'));
+    await page.screenshot({ path: `${shots}avviso-640.png` });
+    check('archivio pieno: l’avviso lo dice, l’archivio resta vuoto e si gioca', (await page.evaluate(() => localStorage.length)) === 0 && (await page.locator(id('salvataggio')).getAttribute('aria-label')) !== 'Partita salvata');
+    await page.locator(id('apri-menu')).tap();
+    await page.waitForTimeout(600);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator(id('esporta')).tap()]);
+    const exported = readFileSync((await download.path())!, 'utf8');
+    await page.locator(id('importa-file')).setInputFiles({ name: 'partita.json', mimeType: 'application/json', buffer: Buffer.from(fixture) });
+    await page.waitForTimeout(600);
+    await page.locator(id('conferma')).tap();
+    await page.waitForSelector(id('dilemma'));
+    check('si esporta e si importa', JSON.parse(exported).format === 'taranto2127-citta' && (await yearShown(page)) === '2030');
+    await context.close();
+  }
+}
+
+async function checkFailures(browser: Browser, url: string): Promise<void> {
+  const page = await browser.newPage({ viewport: { width: 640, height: 300 } });
+  await page.route('**/assets/scena-*.js', (r) => r.abort());
+  await page.goto(url);
+  await page.waitForSelector(id('mappa-guasta'), { timeout: 20_000 });
+  await page.screenshot({ path: `${shots}mappa-guasta-640.png` });
+  await page.waitForTimeout(10_500);
+  check('codice della mappa non scaricabile: messaggio con «Riprova», non una pagina bianca, e niente altro sopra', (await page.locator(id('mappa-riprova')).isVisible()) && (await page.locator(id('messaggio-guasto')).count()) === 0);
+  await page.close();
+
+  // Rete lenta: il codice arriva dopo 11 secondi. La sentinella avvisa, poi il gioco parte e l'avviso sparisce.
+  const slow = await browser.newPage({ viewport: { width: 640, height: 300 } });
+  await slow.route('**/anteprima/assets/index-*.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 11_000));
+    await route.continue();
+  });
+  // Senza aspettare il caricamento: l'avviso compare a 10 secondi e sparisce poco dopo.
+  await slow.goto(url, { waitUntil: 'commit' });
+  const warned = await slow.waitForSelector(id('messaggio-guasto'), { timeout: 15_000 }).then(
+    () => true,
+    () => false,
+  );
+  await slow.waitForSelector(id('inizia'), { timeout: 90_000 });
+  check('rete lenta: l’avviso dei 10 secondi sparisce quando il gioco parte', warned && (await slow.locator(id('messaggio-guasto')).count()) === 0);
+  await slow.close();
+
+  // Luce uguale dopo che il browser sospende e riattiva la grafica.
+  // Il livello di dettaglio si fissa: scelto da solo varia da una prova all'altra, e con il paesaggio
+  // del nuovo gioco (C3) alto e medio hanno una luminosità diversa (cespugli e ulivi accesi o no).
+  const desk = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await start(desk, `${url}?misura=1`);
+  await desk.locator(id('velocita-0')).click();
+  await desk.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
+  await desk.evaluate(() => (window as unknown as { taranto2127Citta: { scegliLivello(s: string): void } }).taranto2127Citta.scegliLivello('medio'));
+  await desk.waitForTimeout(2500);
+  const light = async () =>
+    desk.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const g = c.getContext('2d')!;
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 80, c.width, c.height - 160).data;
+      let s = 0;
+      for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+      return s / (d.length / 4);
+    }, `data:image/png;base64,${(await desk.screenshot()).toString('base64')}`);
+  const before = await light();
+  await desk.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-testid=mappa]')!;
+    const ext = (canvas.getContext('webgl2') ?? canvas.getContext('webgl'))!.getExtension('WEBGL_lose_context')!;
+    ext.loseContext();
+    setTimeout(() => ext.restoreContext(), 800);
+  });
+  await desk.waitForTimeout(4000);
+  const after = await light();
+  check('grafica sospesa e riattivata: si continua, con la stessa luce', (await desk.locator(id('mappa-guasta')).count()) === 0 && Math.abs(after - before) / before < 0.03, `${before.toFixed(1)} → ${after.toFixed(1)}`);
+  await desk.close();
+}
+
+/**
+ * Fluidità alla distanza massima (0,6), dove la campagna e il mare hanno più oggetti (C3): processore
+ * rallentato 4×, densità 2, dettaglio medio; si trascina la mappa per 8 secondi e si legge il
+ * 95° percentile dei tempi delle immagini nel pannello di misura. Limite: 33 ms, cioè 30 immagini al secondo.
+ */
+async function checkSmooth(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ viewport: { width: 640, height: 300 }, deviceScaleFactor: 2 });
+  await prepare(context);
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await page.goto(`${url}?misura=1`);
+  await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+  await page.locator(id('inizia')).click();
+  await gone(page, 'caricamento');
+  await page.locator(id('velocita-0')).click();
+  // Il più lontano possibile, con il comando della mappa (la rotella cadrebbe sul pannello delle misure).
+  await page.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
+  await page.evaluate(() => {
+    const m = (window as unknown as { taranto2127Citta: { ingrandisci(k: number): void; scegliLivello(s: string): void } }).taranto2127Citta;
+    m.ingrandisci(0.0001);
+    // Il livello si fissa al medio, come chiede la scheda C3: scelto da solo cambia da una prova all'altra.
+    m.scegliLivello('medio');
+  });
+  await page.waitForTimeout(2500);
+  const ppm = await page.evaluate(() => (window as unknown as { taranto2127Citta: { info(): { ppm: number } } }).taranto2127Citta.info().ppm);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  // Si trascina dalla parte destra della mappa, lontano dal pannello delle misure: 4 secondi di
+  // riscaldamento (materiali, ombre), poi 8 secondi di misura.
+  const trascina = async (ms: number) => {
+    const fine = Date.now() + ms;
+    for (let k = 0; Date.now() < fine; k++) {
+      const verso = k % 2 === 0 ? 1 : -1;
+      await page.mouse.move(470, 170);
+      await page.mouse.down();
+      for (let s = 1; s <= 10; s++) await page.mouse.move(470 + verso * s * 9, 170 + verso * s * 5);
+      await page.mouse.up();
+    }
+  };
+  await trascina(4000);
+  await page.locator(id('azzera-misure')).click();
+  await trascina(8000);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  await page.waitForTimeout(1300);
+  const text = await page.locator(id('misure')).innerText();
+  const p95 = Number(/percentile ([\d.]+) ms/.exec(text)?.[1] ?? 'NaN');
+  const level = /Dettaglio: (\S+)/.exec(text)?.[1] ?? '?';
+  check('alla distanza massima (0,6), dettaglio medio, processore rallentato 4×, la mappa si trascina a 30 immagini al secondo o più', Math.abs(ppm - 0.6) < 1e-6 && level === 'medio' && p95 < 33, `zoom ${ppm}, 95° percentile ${p95} ms, dettaglio ${level}`);
+  await context.close();
+}
+
+/**
+ * Zoom e bordi (C3, D42): lo zoom resta tra 0,6 e 3; spingendo la mappa oltre ogni bordo, in ogni
+ * orientamento, i quattro angoli della tela restano dentro il riquadro dei dati (mai le fasce di oltre
+ * la zona). Una schermata per bordo, a 640 × 300, per Michele.
+ */
+async function checkBorders(browser: Browser, url: string): Promise<void> {
+  const dentro = (p: { x: number; y: number }, poly: { x: number; y: number }[]) => {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const a = poly[i]!;
+      const b = poly[j]!;
+      if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) c = !c;
+    }
+    return c;
+  };
+  for (const [w, h] of [
+    [640, 300],
+    [1280, 720],
+  ] as const) {
+    const context = await browser.newContext({ viewport: { width: w, height: h } });
+    await prepare(context);
+    const page = await context.newPage();
+    await page.goto(`${url}?misura=1`);
+    await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+    await page.locator(id('inizia')).click();
+    await gone(page, 'caricamento');
+    await page.locator(id('velocita-0')).click();
+    await page.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
+    const call = <T,>(fn: string, ...args: unknown[]) =>
+      page.evaluate(([f, a]) => {
+        const m = (window as unknown as { taranto2127Citta: Record<string, (...x: unknown[]) => unknown> }).taranto2127Citta;
+        return m[f as string]!(...(a as unknown[]));
+      }, [fn, args] as const) as Promise<T>;
+    await call('ingrandisci', 1000);
+    await page.waitForTimeout(1500);
+    const vicino = (await call<{ ppm: number }>('info')).ppm;
+    await call('ingrandisci', 0.0001);
+    await page.waitForTimeout(1500);
+    const lontano = (await call<{ ppm: number }>('info')).ppm;
+    check(`${w} × ${h}: lo zoom va da 0,6 a 3`, Math.abs(vicino - 3) < 1e-6 && Math.abs(lontano - 0.6) < 1e-6, `più vicino ${vicino}, più lontano ${lontano}`);
+    const fuori: string[] = [];
+    const nomi = ['ovest', 'est', 'nord', 'sud'];
+    for (let o = 0; o < 4; o++) {
+      for (const [k, [dx, dy]] of ([[1e5, 0], [-1e5, 0], [0, 1e5], [0, -1e5], [1e5, 1e5], [-1e5, -1e5]] as const).entries()) {
+        await call('spingi', null, dx, dy);
+        await page.waitForTimeout(700);
+        const { vertici } = await call<{ vertici: { x: number; y: number }[] }>('areaLibera');
+        const angoli = [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }];
+        if (!angoli.every((p) => dentro(p, vertici))) fuori.push(`orientamento ${o}, spinta ${k}`);
+        if (w === 640 && o === 0 && k < 4) await page.screenshot({ path: `${shots}bordo-${nomi[k]}-640.png` });
+      }
+      await call('ruota', 1);
+      await page.waitForTimeout(900);
+    }
+    check(`${w} × ${h}: spingendo la mappa oltre ogni bordo, in ogni orientamento, la tela resta dentro i dati`, fuori.length === 0, fuori.join('; '));
+    await context.close();
+  }
+}
+
+// ---------- Città nuova in stile «gioco» (C4b, ?mappa=gioco) ----------
+
+interface NewView {
+  x: number;
+  y: number;
+  distance: number;
+  tilt: number;
+  azimuth: number;
+}
+interface NewInfo {
+  fps: number;
+  frames: number;
+  p95: number;
+  view: NewView;
+  cameraHeight: number;
+  groundBelowCamera: number;
+  limits: { minX: number; minY: number; maxX: number; maxY: number };
+  play: { minX: number; minY: number; maxX: number; maxY: number };
+  detail: string;
+  triangles: number;
+  calls: number;
+  buildingTiles: { triangles: number; pending: number };
+  treeTiles: { pending: number; trees: number };
+}
+/** Le stesse inquadrature a ogni verifica, per confrontare le schermate da una parte all'altra di C4. */
+const NEW_VIEWS: Record<string, NewView> = {
+  partenza: { x: 2489, y: -2409, distance: 1400, tilt: 0.95, azimuth: 2.4 },
+  'citta-vecchia': { x: 2300, y: -2450, distance: 700, tilt: 1.05, azimuth: 2.6 },
+  tamburi: { x: 600, y: -600, distance: 2500, tilt: 1.15, azimuth: 2.0 },
+  'mar-piccolo': { x: 4500, y: -500, distance: 3500, tilt: 1.15, azimuth: 0.4 },
+  lungomare: { x: 3100, y: -3200, distance: 600, tilt: 1.2, azimuth: 3.6 },
+  'dall-alto': { x: 1000, y: -1000, distance: 4200, tilt: 0.12, azimuth: 0 },
+  // Luoghi simbolo (C4e).
+  'castello-ponte': { x: 2410, y: -2440, distance: 280, tilt: 1.05, azimuth: 0.5 },
+  duomo: { x: 1912, y: -2094, distance: 170, tilt: 1.0, azimuth: -1.4 },
+  governo: { x: 2680, y: -2740, distance: 300, tilt: 1.0, azimuth: -0.7 },
+  concattedrale: { x: 5456, y: -3666, distance: 240, tilt: 1.1, azimuth: 0.4 },
+  marinai: { x: 2509, y: -2556, distance: 55, tilt: 1.25, azimuth: 0.3 },
+};
+
+/** Apre la città nuova e aspetta che sia disegnata. */
+async function openNewMap(page: Page, url: string, detail?: string): Promise<(fn: string, ...args: unknown[]) => Promise<unknown>> {
+  await page.goto(`${url}?mappa=gioco${detail !== undefined ? `&dettaglio=${detail}` : ''}`);
+  await page.waitForFunction(() => (window as unknown as { taranto2127Gioco?: unknown }).taranto2127Gioco !== undefined, undefined, { timeout: 90_000 });
+  await page.waitForTimeout(1500);
+  return (fn, ...args) =>
+    page.evaluate(([f, a]) => {
+      const m = (window as unknown as { taranto2127Gioco: Record<string, (...x: unknown[]) => unknown> }).taranto2127Gioco;
+      return m[f as string]!(...(a as unknown[]));
+    }, [fn, args] as const);
+}
+
+/**
+ * Aspetta che la città sia costruita tutta attorno al punto guardato: i riquadri di edifici e alberi si
+ * costruiscono a telecamera ferma, pochi millesimi per immagine. Vero se ci riesce in `ms`.
+ */
+async function settled(call: (fn: string, ...args: unknown[]) => Promise<unknown>, ms = 60_000): Promise<boolean> {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const i = (await call('info')) as NewInfo;
+    if (i.buildingTiles.pending === 0 && i.treeTiles.pending === 0) return true;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return false;
+}
+
+const insideRect = (x: number, y: number, r: { minX: number; minY: number; maxX: number; maxY: number }) => x >= r.minX - 1e-6 && x <= r.maxX + 1e-6 && y >= r.minY - 1e-6 && y <= r.maxY + 1e-6;
+
+/**
+ * Città nuova (C4b): si apre senza errori, la sentinella d'avvio non la copre, i crediti si vedono;
+ * sul PC tastiera, trascinamento, tasto destro e rotellina muovono la telecamera; il punto guardato
+ * non esce dalla zona più 1,5 km e la telecamera resta sopra il terreno; sul telefono un dito sposta,
+ * due dita avvicinano, in verticale compare «Gira il telefono». Schermate delle stesse inquadrature.
+ */
+async function checkNewMap(browser: Browser, url: string): Promise<void> {
+  // ---- PC ----
+  const desk = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await prepare(desk);
+  const page = await desk.newPage();
+  const errors = errorsOf(page);
+  const call = await openNewMap(page, url);
+  const info = () => call('info') as Promise<NewInfo>;
+  check('città nuova, PC: dettaglio «PC» scelto da solo con il mouse', (await info()).detail === 'pc');
+  const credits = await page.locator('.new-map-credits').innerText();
+  check('città nuova: i crediti obbligatori si vedono interi', /OpenStreetMap/.test(credits) && /Sentinel/.test(credits) && /all rights reserved/.test(credits) && (await page.locator('.new-map-credits').isVisible()));
+
+  const hold = async (keys: string[], ms: number) => {
+    for (const k of keys) await page.keyboard.down(k);
+    await page.waitForTimeout(ms);
+    for (const k of keys.reverse()) await page.keyboard.up(k);
+    await page.waitForTimeout(300);
+  };
+  const v0 = (await info()).view;
+  await hold(['KeyW'], 600);
+  const vW = (await info()).view;
+  const forward = (vW.x - v0.x) * -Math.sin(v0.azimuth) + (vW.y - v0.y) * Math.cos(v0.azimuth);
+  await hold(['KeyQ'], 400);
+  const vQ = (await info()).view;
+  await hold(['KeyR'], 400);
+  const vR = (await info()).view;
+  await hold(['NumpadSubtract'], 400);
+  const vM = (await info()).view;
+  const rotation = Math.atan2(Math.sin(vQ.azimuth - vW.azimuth), Math.cos(vQ.azimuth - vW.azimuth)); // l'azimut ricomincia dopo π
+  check('città nuova: W va avanti, Q ruota, R inclina verso l’alto, − allontana', forward > 50 && rotation > 0.2 && vR.tilt < vQ.tilt - 0.1 && vM.distance > vR.distance * 1.1, `avanti ${Math.round(forward)} m, azimut ${vW.azimuth.toFixed(2)}→${vQ.azimuth.toFixed(2)}, inclinazione ${vQ.tilt.toFixed(2)}→${vR.tilt.toFixed(2)}, distanza ${Math.round(vR.distance)}→${Math.round(vM.distance)}`);
+
+  const drag = async (button: 'left' | 'right', dx: number, dy: number) => {
+    await page.mouse.move(700, 400);
+    await page.mouse.down({ button });
+    for (let s = 1; s <= 12; s++) await page.mouse.move(700 + (dx * s) / 12, 400 + (dy * s) / 12);
+    await page.mouse.up({ button });
+    await page.waitForTimeout(800);
+  };
+  const before = (await info()).view;
+  await drag('left', -250, 0);
+  const afterDrag = (await info()).view;
+  await drag('right', 200, 0);
+  const afterRotate = (await info()).view;
+  await page.mouse.move(640, 360);
+  await page.mouse.wheel(0, -600);
+  await page.waitForTimeout(900);
+  const afterWheel = (await info()).view;
+  check(
+    'città nuova: trascinare sposta, il tasto destro ruota, la rotellina avvicina',
+    Math.hypot(afterDrag.x - before.x, afterDrag.y - before.y) > 30 && Math.abs(afterRotate.azimuth - afterDrag.azimuth) > 0.1 && afterWheel.distance < afterRotate.distance * 0.9,
+    `spostamento ${Math.round(Math.hypot(afterDrag.x - before.x, afterDrag.y - before.y))} m, rotazione ${(afterRotate.azimuth - afterDrag.azimuth).toFixed(2)}, distanza ${Math.round(afterRotate.distance)}→${Math.round(afterWheel.distance)}`,
+  );
+
+  // Spinta verso ogni bordo, con la tastiera e trascinando col mouse: il punto guardato arriva al
+  // limite (la zona più 1,5 km, dentro le mappe) e non lo supera.
+  const escapes: string[] = [];
+  const onEdge = (i: NewInfo) => {
+    const outer = { minX: i.play.minX - 1500, minY: i.play.minY - 1500, maxX: i.play.maxX + 1500, maxY: i.play.maxY + 1500 };
+    const inside = insideRect(i.view.x, i.view.y, outer) && insideRect(i.view.x, i.view.y, i.limits);
+    const gap = Math.min(i.view.x - i.limits.minX, i.limits.maxX - i.view.x, i.view.y - i.limits.minY, i.limits.maxY - i.view.y);
+    return inside && gap < 1;
+  };
+  for (const [name, keys] of [
+    ['nord', ['KeyW']],
+    ['est', ['KeyD']],
+    ['sud', ['KeyS']],
+    ['ovest', ['KeyA']],
+  ] as const) {
+    await call('look', { x: 1000, y: -1000, distance: 4200, azimuth: 0, tilt: 1 });
+    await hold(['ShiftLeft', ...keys], 5000);
+    const i = await info();
+    if (!onEdge(i)) escapes.push(`tastiera ${name}: ${Math.round(i.view.x)}, ${Math.round(i.view.y)}`);
+  }
+  for (const [name, dx, dy] of [
+    ['su', 0, 300],
+    ['destra', -300, 0],
+    ['giù', 0, -300],
+    ['sinistra', 300, 0],
+  ] as const) {
+    await call('look', { x: 1000, y: -1000, distance: 4200, azimuth: 0, tilt: 1 });
+    for (let k = 0; k < 15; k++) await drag('left', dx, dy);
+    const i = await info();
+    if (!onEdge(i)) escapes.push(`mouse ${name}: ${Math.round(i.view.x)}, ${Math.round(i.view.y)}`);
+  }
+  check('città nuova: spingendo verso ogni bordo, con tastiera e mouse, il punto guardato si ferma alla zona giocabile più 1,5 km', escapes.length === 0, escapes.join('; '));
+
+  // Da vicino e radenti, sopra le colline e sopra il mare: la telecamera resta sopra il suolo.
+  const low: string[] = [];
+  for (const [x, y] of [
+    [-2500, 3500],
+    [5500, 1500],
+    [2000, -3500],
+  ] as const) {
+    await call('look', { x, y, distance: 45, tilt: 1.32, azimuth: 1 });
+    await hold(['KeyF', 'KeyS'], 800);
+    const i = await info();
+    if (i.cameraHeight < i.groundBelowCamera + 5.9) low.push(`${x}, ${y}: ${i.cameraHeight.toFixed(1)} sopra ${i.groundBelowCamera.toFixed(1)}`);
+  }
+  check('città nuova: da vicino e radente la telecamera resta sopra il terreno', low.length === 0, low.join('; '));
+
+  const unfinished: string[] = [];
+  for (const [name, v] of Object.entries(NEW_VIEWS)) {
+    await call('look', v);
+    await page.waitForTimeout(300);
+    if (!(await settled(call))) unfinished.push(name);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${shots}citta-gioco-${name}-1280.png` });
+  }
+  check('città nuova, PC: a telecamera ferma edifici e alberi attorno a ogni inquadratura si costruiscono entro un minuto', unfinished.length === 0, unfinished.join(', '));
+  await page.waitForTimeout(9500); // oltre i 10 secondi della sentinella d'avvio
+  const sentinel = await page.locator('#sentinella').count();
+  check('città nuova, PC: nessun errore in console e nessuna sentinella d’avvio', errors.length === 0 && sentinel === 0, [...errors, sentinel > 0 ? 'sentinella' : ''].filter((e) => e !== '').join(' | '));
+  await desk.close();
+
+  // ---- Telefono in orizzontale ----
+  const phone = await browser.newContext(PHONE);
+  await prepare(phone);
+  const tel = await phone.newPage();
+  const phoneErrors = errorsOf(tel);
+  const tcall = await openNewMap(tel, url);
+  const tinfo = () => tcall('info') as Promise<NewInfo>;
+  check('città nuova, telefono: dettaglio «telefono» scelto da solo con le dita', (await tinfo()).detail === 'telefono');
+  const cdp = await phone.newCDPSession(tel);
+  const t0 = (await tinfo()).view;
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 320, y: 160, id: 1 }] });
+  for (let s = 1; s <= 10; s++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 320 - s * 12, y: 160, id: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await tel.waitForTimeout(800);
+  const t1 = (await tinfo()).view;
+  await pinch(phone, tel);
+  await tel.waitForTimeout(800);
+  const t2 = (await tinfo()).view;
+  check('città nuova, telefono: un dito sposta, due dita che si allargano avvicinano', Math.hypot(t1.x - t0.x, t1.y - t0.y) > 30 && t2.distance < t1.distance * 0.95, `spostamento ${Math.round(Math.hypot(t1.x - t0.x, t1.y - t0.y))} m, distanza ${Math.round(t1.distance)}→${Math.round(t2.distance)}`);
+  await tcall('look', NEW_VIEWS['partenza']);
+  await tel.waitForTimeout(300);
+  check('città nuova, telefono: a telecamera ferma edifici e alberi attorno alla partenza si costruiscono entro un minuto', await settled(tcall));
+  await tel.waitForTimeout(500);
+  await tel.screenshot({ path: `${shots}citta-gioco-partenza-640.png` });
+  await tel.setViewportSize({ width: 300, height: 640 });
+  const turned = await tel.waitForSelector(id('gira-telefono'), { timeout: 3000 }).then(
+    () => true,
+    () => false,
+  );
+  await tel.screenshot({ path: `${shots}citta-gioco-verticale.png` });
+  await tel.setViewportSize({ width: 640, height: 300 });
+  const back = await gone(tel, 'gira-telefono');
+  check('città nuova, telefono: in verticale compare «Gira il telefono», in orizzontale sparisce', turned && back);
+  check('città nuova, telefono: nessun errore in console', phoneErrors.length === 0, phoneErrors.join(' | '));
+  await phone.close();
+}
+
+/**
+ * Fluidità della città nuova sul PC: 1280 × 720, dettaglio «PC», distanza massima sopra i Tamburi
+ * (la vista con più terreno); si trascina per 4 secondi di riscaldamento e 8 di misura.
+ * - A velocità normale il 95° percentile deve stare sotto i 33 ms: questa prova decide.
+ * - Con il processore rallentato 4× la stessa misura è solo un avviso (scelta di Michele del 15
+ *   dicembre, scheda C4): con edifici e strade non regge e su un PC carico oscilla troppo.
+ */
+/** Inquadrature vicine per la fluidità (C4d): sopra gli uliveti più fitti e sul lungomare. */
+const CLOSE_VIEWS: Record<string, NewView> = {
+  uliveti: { x: 2710, y: 2050, distance: 250, tilt: 1.1, azimuth: 1 },
+  lungomare: { x: 3100, y: -3200, distance: 400, tilt: 1.2, azimuth: 3.6 },
+};
+
+async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await prepare(context);
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  const call = await openNewMap(page, url, 'pc');
+  await call('look', { ...NEW_VIEWS['tamburi'], distance: 4200 });
+  await page.waitForTimeout(300);
+  // Si misura la città intera: durante il trascinamento non si costruisce niente.
+  const ready = await settled(call);
+  const drag = async (ms: number) => {
+    const end = Date.now() + ms;
+    for (let k = 0; Date.now() < end; k++) {
+      const sign = k % 2 === 0 ? 1 : -1;
+      await page.mouse.move(800, 420);
+      await page.mouse.down();
+      for (let s = 1; s <= 10; s++) await page.mouse.move(800 + sign * s * 14, 420 + sign * s * 6);
+      await page.mouse.up();
+    }
+  };
+  const measure = async (rate: number): Promise<NewInfo> => {
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate });
+    await drag(4000);
+    await call('resetTimes');
+    await drag(8000);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    return (await call('info')) as NewInfo;
+  };
+  const said = (i: NewInfo) =>
+    `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli disegnati, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici, ${Math.round(i.treeTiles.trees / 1000)} mila alberi costruiti`;
+  const i = await measure(1);
+  // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
+  check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', ready && i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `${ready ? '' : 'città non finita di costruire; '}${said(i)}`);
+  const slow = await measure(4);
+  const ok = slow.frames >= 100 && slow.p95 < 33;
+  console.log(`${ok ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: con il processore rallentato 4× la mappa si trascina a 30 immagini al secondo o più — ${said(slow)}`);
+  // Da vicino (C4d): alberi, auto e pali delle cozze pesano di più con la telecamera bassa.
+  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
+    await call('look', view);
+    await page.waitForTimeout(300);
+    const built = await settled(call);
+    const near = await measure(1);
+    // Solo avviso (C4d): da vicino, sul PC di Michele già carico, il 95° percentile oscilla tra 25 e
+    // 60 ms da una misura all'altra; il giudice è la misura sul telefono, proprio su queste viste.
+    check(`città nuova, PC: da vicino (${name}) la città è costruita prima della misura`, built);
+    // Bloccante solo per un crollo grave: la media sotto 20 immagini al secondo.
+    check(`città nuova, PC: da vicino (${name}) la media resta sopra 20 immagini al secondo`, near.frames >= 100 && near.fps >= 20, said(near));
+    const fine = near.frames >= 100 && near.p95 < 33;
+    console.log(`${fine ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: da vicino (${name}) la mappa si trascina a 30 immagini al secondo o più — ${said(near)}`);
+  }
+  await context.close();
+  // Sul telefono la misura vera la fa Michele; qui si contano i triangoli del livello «telefono».
+  const phone = await browser.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await prepare(phone);
+  const tpage = await phone.newPage();
+  const tcall = await openNewMap(tpage, url, 'telefono');
+  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
+    await tcall('look', view);
+    await tpage.waitForTimeout(300);
+    await settled(tcall);
+    await tpage.waitForTimeout(500);
+    const t = (await tcall('info')) as NewInfo;
+    // Tetto largo: il telefono di Michele regge 0,86 milioni a 12 ms; oltre 1,5 milioni qualcosa è sfuggito.
+    check(`città nuova, telefono: da vicino (${name}) al più 1,5 milioni di triangoli`, t.triangles <= 1.5e6, `${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni (da confrontare con la misura di Michele)`);
+  }
+  await phone.close();
+}
+
+async function checkTwoGames(browser: Browser, root: string): Promise<void> {
+  for (const [game, url, other] of [
+    ['nuovo', `${root}anteprima/`, 'taranto2127:partita'],
+    ['attuale', root, KEY],
+  ] as const) {
+    const page = await browser.newPage({ viewport: { width: 640, height: 300 } });
+    await page.goto(root);
+    await page.evaluate((newKey: string) => {
+      localStorage.clear();
+      localStorage.setItem('taranto2127:partita', 'gioco attuale');
+      localStorage.setItem(newKey, 'gioco nuovo');
+    }, KEY);
+    // Il codice non arriva: compare la sentinella con «Riparti da zero».
+    await page.route('**/assets/*.js', (r) => r.abort());
+    await page.goto(url);
+    await page.waitForSelector(id('guasto-riparti'), { timeout: 15_000 });
+    page.once('dialog', (d) => void d.accept());
+    await Promise.all([page.waitForURL(url), page.locator(id('guasto-riparti')).click()]);
+    const keys = await page.evaluate(() => Object.keys(localStorage).sort());
+    check(`«Riparti da zero» del gioco ${game} non tocca la partita dell’altro`, keys.includes(other) && keys.length === 1, keys.join(', '));
+    await page.close();
+  }
+}
+
+// ---------- Avvio ----------
+
+if (!process.argv.includes('--senza-costruire')) {
+  execSync('corepack pnpm --filter @taranto2127/game build', { cwd: repo, stdio: 'inherit' });
+  execSync('corepack pnpm --filter @taranto2127/citta build', { cwd: repo, stdio: 'inherit' });
+}
+const onlyNewMap = process.argv.includes('--solo-citta-nuova');
+// Con le sole prove della città nuova, le altre schermate restano.
+if (!onlyNewMap) rmSync(shots, { recursive: true, force: true });
+mkdirSync(shots, { recursive: true });
+const server = await serve({ '/': `${repo}apps/game/dist`, '/anteprima/': `${app}dist` });
+const url = `${server.url}anteprima/`;
+let browser: Browser | undefined;
+try {
+  browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
+  const parts = onlyNewMap
+    ? [checkNewMap, checkNewMapSmooth]
+    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapSmooth];
+  for (const part of parts) {
+    try {
+      await part(browser, url);
+    } catch (e) {
+      check(`${part.name}: prova interrotta`, false, e instanceof Error ? e.message.split('\n').slice(0, 3).join(' ') : String(e));
+    }
+  }
+  await checkTwoGames(browser, server.url).catch((e: unknown) => check('checkTwoGames: prova interrotta', false, String(e)));
+} finally {
+  await browser?.close();
+  await server.close();
+}
+console.log(failures === 0 ? '\nVerifica riuscita.' : `\nVerifica fallita: ${failures} problemi.`);
+process.exitCode = failures === 0 ? 0 : 1;

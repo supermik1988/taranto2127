@@ -67,7 +67,7 @@ describe('schema e caricatore', () => {
       if (typeof value === 'object' && value !== null && 'valore' in value) throw new Error(`annotazione rimasta in ${path}`);
     });
     expect(typeof rules.economy.servicesCostPerYear).toBe('number');
-    expect(initialContent.calibrationVersion).toBe('0.2-stime');
+    expect(initialContent.calibrationVersion).toBe('0.3-stime');
   });
 
   it('i testi restano disponibili per interfaccia e voci', () => {
@@ -76,6 +76,58 @@ describe('schema e caricatore', () => {
     for (const [id, dilemma] of Object.entries(texts.dilemmas)) {
       expect(Object.keys(dilemma.options).sort(), id).toEqual(Object.keys(rules.dilemmas[id]!.options).sort());
     }
+  });
+});
+
+describe('identificativi pubblicati', () => {
+  const { published } = loadContent();
+  const sorted = (ids: Iterable<string>): string[] => [...ids].sort();
+
+  it('l’elenco e i contenuti coincidono, nei due sensi', () => {
+    expect(sorted(published.projects)).toEqual(sorted(Object.keys(rules.projects)));
+    expect(sorted(published.policies)).toEqual(sorted(Object.keys(rules.policies)));
+    expect(sorted(published.plantLots)).toEqual(sorted(initialContent.plantLots.map((l) => l.id)));
+    expect(sorted(Object.keys(published.dilemmas))).toEqual(sorted(Object.keys(rules.dilemmas)));
+    for (const [id, options] of Object.entries(published.dilemmas)) {
+      expect(sorted(options), id).toEqual(sorted(Object.keys(rules.dilemmas[id]!.options)));
+    }
+  });
+
+  type Published = { progetti: string[]; politiche: string[]; lotti: string[]; dilemmi: Record<string, string[]> };
+  it.each<[string, (p: Published) => void]>([
+    ['un progetto', (p) => void p.progetti.push('fantasma')],
+    ['una politica', (p) => void p.politiche.push('fantasma')],
+    ['un lotto', (p) => void p.lotti.push('fantasma')],
+    ['un dilemma', (p) => void (p.dilemmi['fantasma'] = ['risposta'])],
+    ['una risposta', (p) => void p.dilemmi['polveri-giorni-di-vento']!.push('fantasma')],
+  ])('se manca dai contenuti %s già pubblicato, il caricamento si ferma e lo nomina', (_name, add) => {
+    const files: ContentFiles = structuredClone(CONTENT_FILES);
+    add(files.pubblicati as Published);
+    expect(() => loadContent(files)).toThrow(/fantasma è già pubblicato/);
+  });
+});
+
+describe('ritmo del nuovo gioco', () => {
+  const withPace = (valore: number): ContentFiles => {
+    const files: ContentFiles = structuredClone(CONTENT_FILES);
+    (files.ritmo as { secondiPerAnno: { valore: number } }).secondiPerAnno.valore = valore;
+    return files;
+  };
+
+  it('un anno dura 36 secondi', () => {
+    expect(loadContent().pace.secondsPerYear).toBe(36);
+  });
+
+  it('rifiuta durate fuori dai limiti', () => {
+    expect(() => loadContent(withPace(5))).toThrow(ContentError);
+    expect(() => loadContent(withPace(121))).toThrow(ContentError);
+    expect(loadContent(withPace(30)).pace.secondsPerYear).toBe(30);
+  });
+
+  it('il ritmo non entra nelle regole né nei dati iniziali: le partite online restano leggibili', () => {
+    const slow = loadContent(withPace(60));
+    expect(JSON.stringify(slow.rules)).toBe(JSON.stringify(rules));
+    expect(JSON.stringify(slow.initialContent)).toBe(JSON.stringify(initialContent));
   });
 });
 
@@ -243,8 +295,14 @@ describe('i contenuti funzionano nel motore', () => {
   });
 
   it('ogni progetto si avvia e ogni politica si accende', () => {
-    for (const definitionId of Object.keys(rules.projects)) {
+    const conversions = Object.values(rules.lotConversion);
+    for (const definitionId of Object.keys(rules.projects).filter((id) => !conversions.includes(id))) {
       expect(() => applyAction(initial(), { kind: 'start-project', definitionId }, rules), definitionId).not.toThrow();
+    }
+    for (const lot of initialContent.plantLots) {
+      for (const path of ['green-steel', 'remediation', 'energy', 'sea-culture'] as const) {
+        expect(() => applyAction(initial(), { kind: 'convert-lot', lotId: lot.id, path }, rules), `${lot.id} ${path}`).not.toThrow();
+      }
     }
     for (const policyId of Object.keys(rules.policies)) {
       expect(() => applyAction(initial(), { kind: 'set-policy', policyId, active: true }, rules), policyId).not.toThrow();
@@ -319,9 +377,9 @@ describe('la città reagisce, con i contenuti veri', () => {
 });
 
 describe('partite casuali con i contenuti veri', { timeout: 120_000 }, () => {
-  // Versione breve su due semi: il seme 1 finisce in dissesto, il 6 arriva al 2127.
+  // Versione breve su due semi: il seme 1 finisce in dissesto, il 5 arriva al 2127.
   // Quella su 20 semi sta in content.lungo.ts (pnpm test:lungo).
-  const seeds = [1, 6];
+  const seeds = [1, 5];
   const finals = new Map<number, GameState>();
 
   it('100 turni di gioco casuale su due semi restano validi, con forza lavoro costante', () => {

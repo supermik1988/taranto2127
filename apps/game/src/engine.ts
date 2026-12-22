@@ -242,9 +242,21 @@ export function clearLocal(store = browserStore()): void {
   }
 }
 
-/** Conserva da parte una partita che non si è potuta riaprire. */
+/** Le partite da parte dopo la prima: `taranto2127:partita:vecchia:2`, `:3` e così via. */
+const nextOldKey = (n: number): string => (n === 1 ? OLD_KEY : `${OLD_KEY}:${n}`);
+
+/**
+ * Conserva da parte una partita che non si è potuta riaprire, senza sovrascrivere quelle già
+ * da parte: va davanti a tutte, le altre scalano di un posto. false se il browser non lo permette.
+ */
 export function conservaPartitaVecchia(saved: SavedGame, store = browserStore()): boolean {
-  return write(OLD_KEY, JSON.stringify(saved), store);
+  const text = JSON.stringify(saved);
+  const old: string[] = [];
+  for (let raw = read(OLD_KEY, store); raw !== null; raw = read(nextOldKey(old.length + 1), store)) old.push(raw);
+  if (old.includes(text)) return true; // la stessa pagina riaperta due volte
+  // Dall'ultima alla prima: se lo spazio finisce a metà, nessuna è già stata coperta.
+  for (let i = old.length; i > 0; i--) if (!write(nextOldKey(i + 1), old[i - 1]!, store)) return false;
+  return write(OLD_KEY, text, store);
 }
 
 /** La partita conservata da parte, se c'è. */
@@ -252,9 +264,15 @@ export function partitaVecchia(store = browserStore()): SavedGame | null {
   return parseSaved(read(OLD_KEY, store));
 }
 
+/** Cancella la partita da parte più recente; quella dopo, se c'è, prende il suo posto. */
 export function cancellaPartitaVecchia(store = browserStore()): void {
   try {
-    store?.removeItem(OLD_KEY);
+    let n = 1;
+    for (let raw = read(nextOldKey(2), store); raw !== null; raw = read(nextOldKey(n + 1), store)) {
+      if (!write(nextOldKey(n), raw, store)) return;
+      n++;
+    }
+    store?.removeItem(nextOldKey(n));
   } catch {
     // niente da fare
   }
@@ -343,36 +361,41 @@ export interface Avvio {
 /**
  * Avvio a prova di dati vecchi (T12d, la causa della pagina bianca): se la partita del
  * link o quella salvata nel browser non si può riaprire, non si apre; si conserva da
- * parte, si avvisa il giocatore e parte una partita nuova. Mai un'eccezione verso React.
+ * parte e si avvisa il giocatore. Dopo un link vecchio si continua con la partita del
+ * browser, se si apre; altrimenti parte una partita nuova. Mai un'eccezione verso React.
  */
 export function avvioSicuro(location: { hash: string; search: string }, store = browserStore()): Avvio {
   const seedParam = new URLSearchParams(location.search).get('seme');
   const semeNuovo = () => (seedParam !== null && /^\d+$/.test(seedParam) ? Number(seedParam) : freshSeed());
   const nonApribile = (saved: SavedGame | null): Avvio => {
-    if (saved !== null) conservaPartitaVecchia(saved, store);
-    return { game: newGame(semeNuovo()), avviso: AVVISO_PARTITA_VECCHIA, vecchia: saved !== null };
+    const conservata = saved !== null && conservaPartitaVecchia(saved, store);
+    return { game: newGame(semeNuovo()), avviso: AVVISO_PARTITA_VECCHIA, vecchia: conservata };
   };
   try {
+    let avviso: string | null = null;
     const fromHash = savedFromHash(location.hash);
     if (fromHash !== null) {
       try {
         return { game: apriPartita(fromHash), avviso: null, vecchia: false };
       } catch {
-        return nonApribile(fromHash);
+        // Il link non si apre: la sua partita va da parte e si continua con quella del browser,
+        // che una partita nuova altrimenti sovrascriverebbe al primo salvataggio.
+        conservaPartitaVecchia(fromHash, store);
+        avviso = AVVISO_PARTITA_VECCHIA;
       }
     }
     const local = loadLocal(store);
     if (local !== null && (seedParam === null || Number(seedParam) === local.seme)) {
       try {
-        return { game: apriPartita(local), avviso: null, vecchia: false };
+        return { game: apriPartita(local), avviso, vecchia: avviso !== null && partitaVecchia(store) !== null };
       } catch {
         // Il salvataggio automatico lo sovrascriverebbe: prima lo si mette da parte.
         const esito = nonApribile(local);
-        clearLocal(store);
+        if (esito.vecchia) clearLocal(store);
         return esito;
       }
     }
-    return { game: newGame(semeNuovo()), avviso: null, vecchia: partitaVecchia(store) !== null };
+    return { game: newGame(semeNuovo()), avviso, vecchia: partitaVecchia(store) !== null };
   } catch {
     return nonApribile(null);
   }

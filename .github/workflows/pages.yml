@@ -31,6 +31,9 @@ jobs:
       - run: pnpm test
       - run: pnpm test:lungo
       - run: pnpm --filter @taranto2127/game build
+      # Anteprima del nuovo gioco, accanto al gioco attuale: /taranto2127/anteprima/
+      - run: pnpm --filter @taranto2127/citta build
+      - run: cp -r apps/citta/dist apps/game/dist/anteprima
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/game/dist

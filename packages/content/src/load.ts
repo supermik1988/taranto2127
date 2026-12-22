@@ -12,6 +12,8 @@ import consiglio from '../data/consiglio.json';
 import cronaca from '../data/cronaca.json';
 import spiegazioni from '../data/spiegazioni.json';
 import guida from '../data/guida.json';
+import pubblicati from '../data/pubblicati.json';
+import ritmo from '../data/ritmo.json';
 import tutorial from '../data/tutorial.json';
 import dilemmi from '../data/dilemmi.json';
 import parametri from '../data/parametri.json';
@@ -25,6 +27,8 @@ import consiglioSchema from '../schema/consiglio.schema.json';
 import cronacaSchema from '../schema/cronaca.schema.json';
 import spiegazioniSchema from '../schema/spiegazioni.schema.json';
 import guidaSchema from '../schema/guida.schema.json';
+import pubblicatiSchema from '../schema/pubblicati.schema.json';
+import ritmoSchema from '../schema/ritmo.schema.json';
 import tutorialSchema from '../schema/tutorial.schema.json';
 import comuneSchema from '../schema/comune.schema.json';
 import dilemmiSchema from '../schema/dilemmi.schema.json';
@@ -56,6 +60,8 @@ export interface ContentFiles {
   spiegazioni: unknown;
   guida: unknown;
   tutorial: unknown;
+  ritmo: unknown;
+  pubblicati: unknown;
 }
 
 export const CONTENT_FILES: ContentFiles = {
@@ -72,6 +78,8 @@ export const CONTENT_FILES: ContentFiles = {
   spiegazioni,
   guida,
   tutorial,
+  ritmo,
+  pubblicati,
 };
 
 const SCHEMAS: Record<keyof ContentFiles, object> = {
@@ -88,6 +96,8 @@ const SCHEMAS: Record<keyof ContentFiles, object> = {
   spiegazioni: spiegazioniSchema,
   guida: guidaSchema,
   tutorial: tutorialSchema,
+  ritmo: ritmoSchema,
+  pubblicati: pubblicatiSchema,
 };
 
 // strictRequired spento: quartieri e settori sono chiavi obbligatorie elencate con propertyNames, non con properties.
@@ -268,6 +278,33 @@ export interface LoadedContent {
   explanations: ExplanationTexts;
   guide: GuideTexts;
   tutorial: TutorialTexts;
+  /** Ritmo del nuovo gioco. Sta fuori da rules e initialContent: cambiarlo non tocca le partite del gioco attuale. */
+  pace: { secondsPerYear: number };
+  /** Identificativi già pubblicati: le partite salvate li usano, quindi devono esistere sempre. */
+  published: PublishedIds;
+}
+
+/** Gli identificativi pubblicati; per ogni dilemma, quelli delle sue risposte. */
+export interface PublishedIds {
+  projects: string[];
+  policies: string[];
+  plantLots: string[];
+  dilemmas: Record<string, string[]>;
+}
+
+/** Gli identificativi pubblicati che mancano dai contenuti. */
+function missingPublished(published: PublishedIds, rules: TurnRules, lotIds: ReadonlySet<string>): string[] {
+  const missing = (kind: string, ids: string[], exists: (id: string) => boolean): string[] =>
+    ids.filter((id) => !exists(id)).map((id) => `pubblicati: ${kind} ${id} è già pubblicato e non si può togliere né rinominare`);
+  return [
+    ...missing('il progetto', published.projects, (id) => Object.hasOwn(rules.projects, id)),
+    ...missing('la politica', published.policies, (id) => Object.hasOwn(rules.policies, id)),
+    ...missing('il lotto', published.plantLots, (id) => lotIds.has(id)),
+    ...missing('il dilemma', Object.keys(published.dilemmas), (id) => Object.hasOwn(rules.dilemmas, id)),
+    ...Object.entries(published.dilemmas).flatMap(([id, options]) =>
+      Object.hasOwn(rules.dilemmas, id) ? missing(`la risposta di ${id}`, options, (o) => Object.hasOwn(rules.dilemmas[id]!.options, o)) : [],
+    ),
+  ];
 }
 
 /**
@@ -281,7 +318,7 @@ export function loadContent(files: ContentFiles = CONTENT_FILES): LoadedContent 
   const q = toEngineData(files.quartieri) as { districts: InitialContent['districts'] };
   const p = toEngineData(files.partenza) as Omit<InitialContent, 'districts'>;
   const c = toEngineData(files.clima) as Pick<TurnRules, 'climateScenario'>;
-  const pr = toEngineData(files.progetti) as Pick<TurnRules, 'projects' | 'lotConversion'>;
+  const pr = toEngineData(files.progetti) as Pick<TurnRules, 'projects' | 'lotConversion' | 'reversedOnClosure'>;
   const po = toEngineData(files.politiche) as Pick<TurnRules, 'policies'>;
   const d = toEngineData(files.dilemmi) as Pick<TurnRules, 'dilemmas'>;
   const pa = toEngineData(files.parametri) as Pick<TurnRules, 'dilemmaArrivalProbability' | 'moral' | 'economy'>;
@@ -305,11 +342,15 @@ export function loadContent(files: ContentFiles = CONTENT_FILES): LoadedContent 
     moral: pa.moral,
     economy: pa.economy,
     lotConversion: pr.lotConversion,
+    ...(pr.reversedOnClosure !== undefined && { reversedOnClosure: pr.reversedOnClosure }),
     climateScenario: c.climateScenario,
   };
   const lotIds = new Set(initialContent.plantLots.map((l) => l.id));
+  const pub = files.pubblicati as { progetti: string[]; politiche: string[]; lotti: string[]; dilemmi: Record<string, string[]> };
+  const published: PublishedIds = { projects: pub.progetti, policies: pub.politiche, plantLots: pub.lotti, dilemmas: pub.dilemmi };
   const consistencyErrors = [
     ...checkConsistency(rules),
+    ...missingPublished(published, rules, lotIds),
     ...Object.keys(rules.city.air.lotWeights).filter((id) => !lotIds.has(id)).map((id) => `citta.air.lotWeights: lotto inesistente ${id}`),
     ...[...lotIds].filter((id) => !(id in rules.city.air.lotWeights)).map((id) => `citta.air.lotWeights: manca il lotto ${id}`),
   ];
@@ -366,5 +407,5 @@ export function loadContent(files: ContentFiles = CONTENT_FILES): LoadedContent 
       attesa: (p.attesa['tipo'] === 'anno' ? { tipo: 'anno', anno: (p.attesa['anno'] as { valore: number }).valore } : p.attesa) as AttesaTutorial,
     })),
   };
-  return { initialContent, rules, texts: allTexts, council, councilLabels, chronicle, explanations, guide, tutorial: tutorialTexts };
+  return { initialContent, rules, texts: allTexts, council, councilLabels, chronicle, explanations, guide, tutorial: tutorialTexts, pace: { secondsPerYear: (files.ritmo as { secondiPerAnno: { valore: number } }).secondiPerAnno.valore }, published };
 }

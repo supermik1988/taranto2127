@@ -1,0 +1,23 @@
+{
+  "name": "@taranto2127/city-map",
+  "version": "0.0.0",
+  "private": true,
+  "description": "La mappa 3D di Taranto, comune ai due giochi. Si importa per sottopercorsi, così three.js si carica a parte.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@taranto2127/content": "workspace:*",
+    "@taranto2127/sim": "workspace:*",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.169.0"
+  }
+}

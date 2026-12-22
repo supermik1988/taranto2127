@@ -1,0 +1,262 @@
+{
+  "fonte": "Regole di stile della città nuova (C4c): CATALOGO.md della prova di stile approvata da Michele (D43, 11 dicembre 2026), scritto guardando le sue foto di Taranto; colori dello stile «gioco» della stessa prova. Piani per zona e misure sono stime dichiarate, non dati: valgono solo dove l'altezza non viene dal censimento o da OpenStreetMap.",
+  "licenza": "come i contenuti (CC BY-SA 4.0)",
+  "stima": true,
+  "riquadro": 2000,
+  "piano": 3.2,
+  "pianoOttocento": 4,
+  "parapetto": 0.9,
+  "pendenzaCoppi": 0.45,
+  "zone": {
+    "nota": "La zona di un edificio: prima i quartieri del plastico (tamburi, citta-vecchia, borgo), poi il centro abitato più vicino entro il suo raggio (raggio per tipo di luogo, in metri), altrimenti campagna.",
+    "quartieri": { "tamburi": "tamburi", "citta-vecchia": "vecchia", "borgo": "borgo" },
+    "luoghi": {
+      "Tamburi": "tamburi",
+      "Borgo Umbertino": "borgo",
+      "Taranto": "borgo",
+      "Isola del Borgo Antico": "vecchia",
+      "Quartiere Paolo VI": "paolo6",
+      "Tre Carrare": "densi",
+      "Italia": "densi",
+      "Montegranaro": "densi",
+      "Solito-Corvisea": "densi",
+      "Salinella": "densi",
+      "Lama": "periferia",
+      "San Vito": "periferia",
+      "Talsano": "periferia",
+      "Lido Azzurro": "periferia",
+      "Statte": "paese",
+      "Crispiano": "paese",
+      "Buffoluto": "paese",
+      "Leporano": "paese",
+      "San Giorgio Ionico": "paese"
+    },
+    "raggi": { "city": 1300, "suburb": 1100, "quarter": 800, "neighbourhood": 700, "town": 1600, "village": 900, "hamlet": 500, "islet": 500 }
+  },
+  "stili": {
+    "tamburi": { "piani": [3, 8], "facciata": "nastri", "nastriDa": 5, "coppi": 0.3, "coppiFinoA": 3, "pareti": ["#ecc48c", "#f3dcab", "#bcd7a2", "#eeab8c", "#dcd7cf", "#f4c391", "#acd2c4", "#e7b3a6"] },
+    "borgo": { "piani": [4, 6], "facciata": "ottocento", "coppi": 0.6, "coppiSopraM2": 250, "cortiSopraM2": 1800, "pareti": ["#f2d9a6", "#f7ecd6", "#e9b87c", "#d4835f", "#f3e1c0", "#e6c99c", "#dc9a6c", "#c96b4f"], "moderni": { "sopraPiani": 6, "pareti": ["#efe4d2", "#dfe6ea", "#f1dab8", "#e6e0d6", "#d9cbb6"] } },
+    "vecchia": { "piani": [3, 5], "facciata": "semplice", "coppi": 0.2, "cortiSopraM2": 2500, "pareti": ["#f7f2e8", "#f1e8d6", "#fcf9f1", "#eadfc9", "#f3ead9"] },
+    "paolo6": { "piani": [6, 11], "facciata": "nastri", "nastriDa": 5, "coppi": 0, "pareti": ["#e8bb78", "#d4a06e", "#efd5a3", "#d9bfa0", "#f3e6cc"] },
+    "densi": { "piani": [6, 10], "facciata": "nastri", "nastriDa": 5, "coppi": 0, "pareti": ["#f6f3ec", "#e9e5dd", "#dfdad0", "#f4eee2", "#dce7ed", "#efe2d2"] },
+    "periferia": { "piani": [1, 2], "facciata": "semplice", "nastriDa": 6, "coppi": 0.25, "coppiFinoA": 2, "pareti": ["#fcf9f3", "#f5f0e6", "#fbf6ec", "#ebe3d4"] },
+    "paese": { "piani": [2, 4], "facciata": "semplice", "coppi": 0.25, "coppiFinoA": 2, "pareti": ["#f7f1e6", "#efe4ce", "#faf5ec"] },
+    "campagna": { "piani": [1, 2], "facciata": "semplice", "coppi": 0.2, "coppiFinoA": 2, "pareti": ["#f0e9da", "#e9dfc6", "#f6f1e5"] }
+  },
+  "tipi": {
+    "nota": "Tipo dell'analista (edifici.json, campo t): capannone per l'industria, piani fissi per gli edifici bassi.",
+    "capannoni": ["industriale", "impianto", "agricolo", "serra"],
+    "bassi": ["basso"],
+    "pubblici": ["pubblico", "scuola", "chiesa"]
+  },
+  "colori": {
+    "tetti": ["#d2ccc1", "#bfc5c6", "#ddd7cc", "#c9bfb0"],
+    "coppi": ["#cf5b3d", "#d96a43", "#c4553a"],
+    "capannoni": ["#b5714f", "#a06c55", "#c48d64", "#8f8b85", "#d0c7b8", "#9aa3a8"],
+    "pareteCapannone": ["#a9b2b7", "#9c948a", "#c9c3b5", "#d6d6cf"],
+    "vetri": "#8fc8e8",
+    "cornici": "#f7f4ee",
+    "persiane": ["#5f8a5a", "#7a8c8f", "#6b7f5d"],
+    "tende": ["#d9534f", "#3f8fbf", "#e9a23b", "#5aa469", "#ffffff"],
+    "zoccolo": 0.82,
+    "cisterne": "#e9edf0"
+  },
+  "facciate": {
+    "finestraOgni": 3.6,
+    "finestraLarga": 1.3,
+    "finestraAlta": [0.45, 0.82],
+    "ottocentoAlta": [0.3, 0.85],
+    "nastroAlto": 0.95,
+    "pianoTerraNegozi": ["tamburi", "borgo", "densi", "paolo6"],
+    "sfumaDa": 300,
+    "sfumaA": 800
+  },
+  "misure": {
+    "nota": "Misure degli edifici stimate (dichiarate): piani dei capannoni, soglie delle sagome piccole, variazione dei colori, cisterne. Valgono solo dove l'altezza non viene dal censimento o da OpenStreetMap.",
+    "capannoniGrandiSopraM2": 4000,
+    "pianiCapannoniGrandi": [5, 10],
+    "pianiCapannoniPiccoli": [2, 6],
+    "capannoneStimaMinima": 0.6,
+    "pianiPubblici": [3, 5],
+    "unPianoSottoM2": 40,
+    "duePianiSottoM2": 60,
+    "pocoAltiSottoM2": 140,
+    "altezzaMinima": 3,
+    "sopraUltimoPiano": 0.6,
+    "piedeSottoTerra": 1.5,
+    "variaColore": [0.92, 1.04],
+    "padiglioneSePieno": 0.85,
+    "corteMinimaM2": 50,
+    "verticiPiuVicini": 3,
+    "cisterna": { "lato": 1.6, "alta": 1.3, "sparse": 1.4 },
+    "lamieraOgni": 0.9,
+    "tendeOgni": 7.2
+  },
+  "tetti": { "cisterneOgniM2": 180, "cisterneMassimo": 4, "cisterneDa": 2 },
+  "corti": { "rientro": 13, "latoMinimo": 42, "pienezza": 0.9 },
+  "strade": {
+    "larghezze": [0, 13, 9.5, 7.5, 5.5, 4],
+    "marciapiede": 2.5,
+    "cordolo": 0.15,
+    "sopraIlSuolo": 0.12,
+    "asfalto": "#7d8792",
+    "marciapiedi": "#d9d3c7",
+    "strisce": "#f4f4f0",
+    "lampioniOgni": 32,
+    "lampione": "#4b5560",
+    "lampioneAlto": 6.5,
+    "binari": "#6e6259",
+    "binarioLargo": 3.2,
+    "segmento": 15,
+    "salitaPerClasse": 0.03,
+    "lampionePosto": 0.6,
+    "lampioneMisure": { "palo": 0.16, "braccio": 1.2, "lanterna": [0.5, 0.18, 0.3] },
+    "segni": { "mezzeriaOgni": 6, "mezzeriaLarga": 0.12, "strisceDa": 2, "strisceA": 5, "strisciaOgni": 1, "lastreOgni": 1.5, "traversineOgni": 0.7 }
+  },
+  "mare": {
+    "banchina": { "larga": 5, "colore": "#e6dfcf", "muro": "#cfc4ad", "altaMinimo": 1.2, "sondeTerra": [6, 15], "muroSotto": 1 },
+    "balaustra": { "alta": 1.1, "colore": "#f2ede3", "colonnineOgni": 1.2, "dalBordo": 0.4 },
+    "palme": { "ogni": 14, "alte": [7, 10], "chioma": "#4f9a3c", "tronco": "#9b7a55", "posto": 0.6, "troncoRaggi": [0.18, 0.28], "chiomaLarga": 2.4, "chiomaAlta": 1.1 },
+    "lungomare": ["borgo"]
+  },
+  "suolo": {
+    "nota": "Colori del suolo dove la carta delle colture dice «costruito»: verde negli spazi aperti di città (D43), grigio nelle aree industriali, militari e ferroviarie. C4d: a terra, entro «acqueLontanoDalMare» metri dal mare, le acque interne della carta satellitare non contano: lungo la riva sono quasi sempre riva bagnata od ombre, non pozze (stima dichiarata, controllata sulle schermate del lungomare).",
+    "costruitoCitta": "#a8c97c",
+    "costruitoIndustria": "#c9c5bc",
+    "usiGrigi": ["aree_industriali", "aree_militari", "aree_ferroviarie", "parcheggi"],
+    "usiVerdi": ["parchi", "cimiteri", "sport"],
+    "acqueLontanoDalMare": 40,
+    "verde": "#7fbf4d"
+  },
+  "alberi": {
+    "nota": "C4d. Riquadri di alberi da 1 km. Distanze dalla telecamera. Da vicino («alberiPieni» in «dettaglio») tutti gli alberi, poi una quota che scende fino a «lontani» al limite («alberiFinoA»), oltre nessuno: da lontano basta il colore del suolo. Stima dichiarata: sesto degli uliveti tradizionali pugliesi tra 8 e 12 m, ulivi alti 4-6 m; boschi e pinete costiere fitti; viali solo su una parte delle vie di quartiere. Le regole sono fisse dal punto: stessi alberi a ogni apertura.",
+    "riquadro": 1000,
+    "uliveti": { "passo": 10, "spostamento": 1, "campo": 125, "alti": [4, 6] },
+    "boschi": { "passo": 8, "spostamento": 3, "pini": 0.6, "alti": [8, 14] },
+    "parchi": { "passo": 13, "spostamento": 4, "pini": 0.35, "alti": [7, 12] },
+    "viali": { "classi": [2, 3], "quota": 0.45, "ogni": 9, "posto": 0.35, "margine": 12, "lontanoDaIncroci": 1, "alti": [7, 10] },
+    "cortili": { "minimoM2": 120, "m2PerAlbero": 150, "massimo": 6, "daiMuri": 3, "alti": [6, 9] },
+    "lontanoDaStrade": 3,
+    "variaColore": [0.82, 1.12],
+    "lontani": 0.2,
+    "sottoTerra": 0.3,
+    "istanzePerPasso": 1500,
+    "colori": { "ulivo": "#8ea865", "pino": "#3d7536", "latifoglia": "#4f9639", "tronco": "#6f5640" }
+  },
+  "auto": {
+    "nota": "C4d. Stima dichiarata: auto di 4,3 × 1,8 m; parcheggiate ai bordi delle vie di quartiere e locali di città (un posto ogni 5,5 m, poco più di metà pieni); in movimento sulle vie maggiori (mai su quelle con i parcheggi), un'auto ogni 90 m per corsia, a velocità di città (metri al secondo per classe di via). Colori comuni delle auto.",
+    "riquadro": 1000,
+    "lunga": 4.3,
+    "larga": 1.8,
+    "lontane": 0.25,
+    "colori": ["#f2f2f0", "#c9ccd0", "#2b2e33", "#8a1f24", "#2f5f9e", "#9aa1a8", "#e8e2d0", "#3d5c3a"],
+    "parcheggi": { "classi": [3, 4], "posto": 5.5, "pieni": 0.55, "margine": 10, "dalBordo": 0.2, "lontanoDaIncroci": 2.5 },
+    "traffico": { "classi": [1, 2], "ogni": 90, "corsia": 0.25, "velocita": [0, 14, 11, 8, 6, 4] }
+  },
+  "porti": {
+    "nota": "C4d. Pontili e frangiflutti dai dati di C4a (costa.json); barche, scogli e pali delle cozze a regole fisse. Stima dichiarata: barche da diporto e da pesca lunghe 5-11 m, ormeggiate di traverso ogni 4,5 m.",
+    "pontili": { "largo": 2.4, "alto": 0.9, "paliOgni": 4, "paliSotto": 2, "colore": "#b08a5e", "pali": "#6b5440" },
+    "barche": { "ogni": 4.5, "lunghe": [5, 11], "larghe": 0.34, "stacco": 0.6, "daRiva": 4, "piene": 0.7, "scafi": ["#f4f4f0", "#f4f4f0", "#f4f4f0", "#2f6fb0", "#c94b3c", "#e8d9b0"], "coperta": "#c9b48a" },
+    "frangiflutti": { "largo": 14, "alto": 2.2, "sotto": 4, "colore": "#c4bfb4" },
+    "cozze": {
+      "nota": "Stima dichiarata: nel Mar Piccolo i filari delle cozze stanno su pali in campi sparsi lontani dalla riva. L'anello del Mar Piccolo è tracciato a mano sulla carta del mare (C4a), senza il canale e il Mar Grande.",
+      "anello": [[1900, -1400], [2700, -2150], [4500, -2200], [5500, -2400], [7000, -2350], [10200, -2350], [10200, 800], [1900, 800]],
+      "campo": 160,
+      "pieni": 0.5,
+      "daRiva": 150,
+      "filariOgni": 12,
+      "paliOgni": 8,
+      "alti": 2.2,
+      "sotto": 3,
+      "grosso": 0.22,
+      "lontani": 0.3,
+      "pieniFinoA": 0.5,
+      "colore": "#4a3f36",
+      "corde": "#6b747c",
+      "riquadro": 1000
+    }
+  },
+  "simboli": {
+    "nota": "C4e. I luoghi simbolo rifatti nello stile «gioco». Posizioni e sagome da simboli.json ed edifici.json (C4a, © OpenStreetMap contributors). Stima dichiarata dell'architetto, guardando le foto di riferimento di Michele (fuori dal repository): altezze, raggi delle torri, misure e colori. Le torri del castello sono i cerchi che seguono gli archi della sagoma (la torre di sud-ovest, senza arco nella sagoma, è stimata dalla foto dall'alto). Le altezze di OpenStreetMap di questi quattro edifici non si usano: sono la quota del tetto più alto, non quella dei corpi. Le altezze dei corpi si contano dal terreno più alto sotto la sagoma; «piede» e «dentro»: quanto un pezzo scende sotto il terreno o dentro il corpo sotto di lui, per non lasciare fessure. Il Duomo: «facciata» è un punto davanti al fronte, «entro» quanti metri di sagoma attorno al fronte ne danno la larghezza, il campanile sta a «destra» o «sinistra» di chi guarda la facciata e si appoggia al fianco per «appoggio» metri. Il belvedere del Palazzo del Governo sta sulla riva, appena sopra la banchina che copre (regola di «mare.banchina», dai vertici della riva), e rientra verso terra di «rientro» metri per coprire la riva curva. I marinai guardano verso «verso» gradi, contati da est in senso antiorario; le due figure sono sfalsate di «sfalsa» metri avanti e indietro.",
+    "piede": 1,
+    "castello": {
+      "muri": 13,
+      "torri": [
+        { "x": 2408, "y": -2508, "r": 14.8 },
+        { "x": 2425, "y": -2450, "r": 8 },
+        { "x": 2362, "y": -2421, "r": 9.1 },
+        { "x": 2335, "y": -2466, "r": 9.5 },
+        { "x": 2352, "y": -2507, "r": 10 }
+      ],
+      "torriAlte": 15,
+      "lati": 24,
+      "cordone": { "a": 0.62, "sporge": 0.5, "alto": 0.7 },
+      "merli": { "ogni": 3.2, "largo": 1.7, "alto": 1.1, "spesso": 0.8 },
+      "pietra": "#d6c194",
+      "cordoneColore": "#e9dcbb",
+      "camminamento": "#c9b48a"
+    },
+    "ponte": {
+      "classe": 2,
+      "trave": { "capi": 3.2, "mezzo": 1.1, "segmenti": 18, "scosta": 0.35 },
+      "ringhiera": { "alta": 1.1, "spessa": 0.25, "montantiOgni": 2.5 },
+      "torrette": { "lato": 5, "sopra": 4.5, "scosta": 3.2, "rientro": 3 },
+      "acciaio": "#30363b",
+      "pietra": "#e4d9c2"
+    },
+    "duomo": {
+      "facciata": [1878, -2068],
+      "corpo": 14,
+      "fronte": { "alto": 22, "spesso": 1.6, "timpano": 4.5, "entro": 12 },
+      "campanile": { "lato": 6, "alto": 34, "punta": 5, "dalFronte": 16, "verso": "sinistra", "appoggio": 0.5 },
+      "cupola": { "dalFronte": 0.62, "raggio": 6.5, "tamburo": 4, "dentro": 0.5, "fasce": 4, "lati": 16, "lanterna": { "raggio": 0.18, "da": 0.95, "alta": 2.5, "lati": 8 } },
+      "colore": "#e8dab8",
+      "tetto": "#d7c49c",
+      "cupolaColore": "#d9c8a0"
+    },
+    "governo": {
+      "corpo": 24,
+      "cornice": 0.9,
+      "fronte": [[2662, -2672], [2720, -2727]],
+      "torri": { "lato": 10, "sopra": 9, "rientro": 6, "dentro": 1 },
+      "belvedere": { "raggio": 30, "davanti": 82, "parapetto": 1, "lati": 20, "sopraBanchina": 0.15, "rientro": 8, "margine": 1 },
+      "colore": "#b3644a",
+      "corniceColore": "#e3cfb0",
+      "selciato": "#cdb79a"
+    },
+    "concattedrale": {
+      "corpo": 13,
+      "fascia": 4,
+      "vela": { "alta": 48, "larga": 26, "spessa": 1.4, "montanti": 9, "traversiOgni": 9, "barra": 0.9, "dentro": 0.5 },
+      "bianco": "#f1f1ec",
+      "fasciaColore": "#8f98a1"
+    },
+    "marinai": {
+      "verso": 150,
+      "base": { "lunga": 7, "larga": 3, "alta": 1.3 },
+      "scosta": 1.2,
+      "sfalsa": 0.4,
+      "spessore": 0.35,
+      "sagoma": [
+        [[-0.9, 0], [-0.55, 0], [0, 2.8], [0.55, 0], [0.9, 0], [0.4, 3.2], [0.45, 5], [-0.45, 5], [-0.4, 3.2]],
+        [[-0.35, 5.1], [0.35, 5.1], [0.35, 5.8], [-0.35, 5.8]],
+        [[0.25, 4.7], [0.5, 4.95], [0.85, 7.2], [0.6, 7.25]],
+        [[-0.3, 4.95], [-0.3, 4.65], [-2, 5.6], [-2, 5.85]],
+        [[0.45, 7.3], [1.05, 7.3], [1.05, 7.9], [0.45, 7.9]]
+      ],
+      "metallo": "#2a2a2a",
+      "baseColore": "#3b3936"
+    }
+  },
+  "costruzione": {
+    "nota": "Millesimi di secondo per immagine spesi a costruire i riquadri di edifici che mancano: niente mentre la telecamera si muove (caricare un riquadro nella scheda grafica fa uno scatto), di più quando è ferma. Oltre «liberaOltre» volte il raggio dei riquadri, quelli costruiti si liberano dalla memoria.",
+    "ferma": 4,
+    "inMovimento": 0,
+    "liberaOltre": 1.3
+  },
+  "dettaglio": {
+    "nota": "Distanze in metri per livello di dettaglio. Riquadri, strade, lampioni e ombre degli edifici si misurano dal punto guardato; alberi, auto e pali delle cozze dalla telecamera. «…Pieni» e «…Piene»: fin qui tutti gli oggetti, poi una quota che scende fino al limite «…FinoA». «alberiSemplici»: chiome a 8 facce invece di 20. «autoInMovimento»: tetto delle auto in movimento disegnate. Valori scelti con le misure sul PC e sul telefono di Michele.",
+    "pc": { "riquadriFinoA": 6000, "stradeFinoA": 3500, "lampioniFinoA": 1500, "ombreFinoA": 1600, "alberiPieni": 1000, "alberiFinoA": 2600, "alberiOmbre": 1100, "alberiSemplici": false, "paliFinoA": 1500, "autoPiene": 500, "autoFinoA": 1300, "autoInMovimento": 1200 },
+    "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000, "alberiPieni": 350, "alberiFinoA": 1500, "alberiOmbre": 500, "alberiSemplici": true, "paliFinoA": 600, "autoPiene": 300, "autoFinoA": 700, "autoInMovimento": 400 }
+  }
+}

@@ -1,8 +1,8 @@
 /**
  * Bilancio dell'anno, per l'interfaccia: che cosa succede ai fondi chiudendo
  * l'anno in corso, voce per voce. Funzioni pure: lavorano su una copia e la
- * buttano. Usano lo stesso codice del turno, quindi la previsione coincide con
- * ciò che farà advanceTurn se nel frattempo non si fa nulla.
+ * buttano. Usano lo stesso codice del turno: la previsione coincide con ciò che
+ * farà advanceTurn se nel frattempo non si fa nulla e non scoppia uno scandalo.
  */
 import { newLedger, type LedgerEntry, type StalledProject } from './ledger.js';
 import type { TurnRules } from './rules.js';
@@ -34,14 +34,24 @@ export interface YearBudget {
 /**
  * Previsione della chiusura dell'anno in corso. Un dilemma aperto si ignora:
  * la previsione mostra l'anno come andrebbe dopo la risposta, prima dei suoi effetti.
+ * Gli scandali non ci sono: chi gioca non può sapere che cosa verrà scoperto.
  */
 export function forecastYear(state: GameState, rules: TurnRules): YearBudget {
+  return yearBudget(state, rules, false);
+}
+
+/** Il conto di un anno già chiuso, scandali compresi: `state` è la partita prima della chiusura. */
+export function closedYearBudget(state: GameState, rules: TurnRules): YearBudget {
+  return yearBudget(state, rules, true);
+}
+
+function yearBudget(state: GameState, rules: TurnRules, scandals: boolean): YearBudget {
   const next = structuredClone(state);
   next.openDilemmaId = null;
   const start = { ...next.economy.funds };
   const ledger = newLedger();
   const total = next.economy.spendingCapacity;
-  if (next.status === 'running') closeYearInPlace(next, rules, ledger);
+  if (next.status === 'running') closeYearInPlace(next, rules, ledger, scandals);
   const deficitYears = next.economy.deficitYears;
   return {
     year: yearOfTurn(state.turn),

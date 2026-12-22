@@ -240,5 +240,7 @@ export interface TurnRules {
   economy: EconomyRules;
   /** Per ogni strada di riconversione, la definizione del progetto che trasforma un lotto. */
   lotConversion: Record<ActivePath, string>;
+  /** Variabili che un'opera di riconversione restituisce quando chiude, per esempio le emissioni. */
+  reversedOnClosure?: string[];
   climateScenario: ClimateScenario;
 }

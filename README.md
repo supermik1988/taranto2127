@@ -12,7 +12,12 @@ giudica *quale* futuro si sceglie.
 Lo scopo è far discutere la cittadinanza, e diventare uno studio di ricerca
 sulle simulazioni sociali.
 
-> **Stato: in costruzione.** Non c'è ancora nulla di giocabile.
+> **Stato: in costruzione.**
+>
+> - [Gioca la versione attuale](https://supermik1988.github.io/taranto2127/)
+> - [Anteprima del nuovo gioco](https://supermik1988.github.io/taranto2127/anteprima/)
+> - [Anteprima della città nuova](https://supermik1988.github.io/taranto2127/anteprima/?mappa=gioco)
+>   (solo la mappa)
 
 ## Da dove partire
 
@@ -20,7 +25,9 @@ sulle simulazioni sociali.
 | --- | --- |
 | [`docs/DECISIONI.md`](docs/DECISIONI.md) | Le decisioni di progetto prese finora |
 | [`CLAUDE.md`](CLAUDE.md) | Le regole per gli agenti AI che scrivono il codice |
-| [`docs/TASKS.md`](docs/TASKS.md) | Le schede dei primi task |
+| [Documento di progetto](docs/superpowers/specs/2026-11-30-nuovo-gioco-design.md) | Come sarà il nuovo gioco |
+| [`docs/ARCHITETTO.md`](docs/ARCHITETTO.md) | A che punto sono i lavori |
+| [`docs/TASKS.md`](docs/TASKS.md) | Le schede dei lavori aperti |
 | [`packages/sim/src/state.ts`](packages/sim/src/state.ts) | La forma dello stato della città |
 
 ## Una nota sul tema

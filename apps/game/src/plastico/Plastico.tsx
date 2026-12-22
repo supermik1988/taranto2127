@@ -3,16 +3,17 @@
  * three.js e i dati geografici si caricano a parte (React.lazy in layout.tsx): la
  * prima schermata non aspetta il 3D.
  */
+import { geo } from '@taranto2127/city-map/data';
+import { freeAreaFrom } from '@taranto2127/city-map/free-area';
+import { layerValues, lotLook, type LotLook } from '@taranto2127/city-map/looks';
 import type { DistrictId, GameState } from '@taranto2127/sim';
 import { useEffect, useRef, useState } from 'react';
 import { content } from '../engine.js';
 import { guastoDiProva } from '../errori.js';
-import { MIN_IMMAGINI, type Livello, type Scelta } from '../iso/livelli.js';
-import { createCitta, type CittaApi, type InfoDisegno } from '../iso/scena.js';
-import { vitaDaStato } from '../iso/vita.js';
+import { MIN_IMMAGINI, type Livello, type Scelta } from '@taranto2127/city-map/iso/livelli';
+import { createCitta, type CittaApi, type InfoDisegno } from '@taranto2127/city-map/iso/scena';
+import { vitaDaStato } from '@taranto2127/city-map/iso/vita';
 import type { MapIndicator } from '../map.js';
-import { geo } from './data.js';
-import { layerValues, lotLook, type LotLook } from './looks.js';
 
 /** Sotto questa soglia, anche al livello basso, il dispositivo non regge il 3D. */
 export const MIN_FPS = MIN_IMMAGINI;
@@ -84,31 +85,6 @@ function freeArea(canvas: HTMLCanvasElement): { left: number; top: number; right
 /** Comandi che stanno sopra la mappa: barra in alto, comandi del tempo, colonna dei pulsanti, ingrandimento, finestre. */
 const COMANDI = '.hud-top, .timebar, .rail, .map-controls, .map-window';
 
-/**
- * Area della tela libera dai comandi (T12e): le barre larghe almeno metà della tela tolgono
- * spazio in alto o in basso, le altre (colonne, pulsanti, finestra di fianco) a sinistra o a
- * destra, secondo da che parte stanno. Pixel della tela, dalla sinistra e dall'alto.
- */
-export function areaLiberaDa(tela: DOMRect, comandi: DOMRect[]): { left: number; top: number; right: number; bottom: number } {
-  let left = 0;
-  let top = 0;
-  let right = tela.width;
-  let bottom = tela.height;
-  for (const r of comandi) {
-    const x0 = Math.max(r.left, tela.left) - tela.left;
-    const x1 = Math.min(r.right, tela.right) - tela.left;
-    const y0 = Math.max(r.top, tela.top) - tela.top;
-    const y1 = Math.min(r.bottom, tela.bottom) - tela.top;
-    if (x1 <= x0 || y1 <= y0) continue; // non copre la tela
-    if (x1 - x0 >= tela.width * 0.5) {
-      if ((y0 + y1) / 2 < tela.height / 2) top = Math.max(top, y1);
-      else bottom = Math.min(bottom, y0);
-    } else if ((x0 + x1) / 2 < tela.width / 2) left = Math.max(left, x1);
-    else right = Math.min(right, x0);
-  }
-  return { left, top, right, bottom };
-}
-
 export default function Plastico({
   state,
   layer,
@@ -161,7 +137,7 @@ export default function Plastico({
           const tela = canvas.current;
           if (tela === null) return null;
           const comandi = [...document.querySelectorAll<HTMLElement>(COMANDI)].filter((el) => el.offsetParent !== null || getComputedStyle(el).position === 'fixed').map((el) => el.getBoundingClientRect());
-          return areaLiberaDa(tela.getBoundingClientRect(), comandi);
+          return freeAreaFrom(tela.getBoundingClientRect(), comandi);
         },
         canvas: canvas.current,
         labels: labels.current,
@@ -172,6 +148,7 @@ export default function Plastico({
           detailChanged.current?.(livello);
         },
         scelta: detail,
+        simulateFailure: guastoDiProva() === 'citta',
       });
     } catch (error) {
       fallback.current(`il browser non riesce a disegnare la città (${error instanceof Error ? error.message : String(error)})`);

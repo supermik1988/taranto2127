@@ -175,14 +175,14 @@ export function LotCard({ state, lotId, onRequest, onClose }: { state: GameState
       {project !== undefined && <ProjectBar project={project} state={state} prev={undefined} />}
       <h3>Destinare il lotto</h3>
       <div className="buttons wrap" data-testid="strade-lotto">
-        {PATHS.filter((p) => p !== lot.path).map((path) => (
+        {PATHS.filter((p) => p !== lot.path && !(p === 'remediation' && lot.remediated)).map((path) => (
           <button
             key={path}
             type="button"
             data-testid={`strada-${path}`}
             onClick={() =>
               onRequest({ kind: 'convert-lot', lotId: lot.id, path }, `Destinare «${lotName(lot.id)}» a ${PATH_NAMES[path]}`, [
-                ...(lot.path !== 'idle' ? ['Il progetto in corso sul lotto si annulla.'] : []),
+                ...(lot.path !== 'idle' ? ['Il progetto in corso sul lotto si annulla e chi ci lavora perde il posto.'] : []),
                 ...describeProject(content.rules.projects[content.rules.lotConversion[path]]!, content),
               ])
             }
@@ -191,7 +191,7 @@ export function LotCard({ state, lotId, onRequest, onClose }: { state: GameState
           </button>
         ))}
         {lot.path !== 'idle' && (
-          <button type="button" onClick={() => onRequest({ kind: 'convert-lot', lotId: lot.id, path: 'idle' }, 'Fermare il lotto', ['Il progetto in corso sul lotto si annulla.'])}>
+          <button type="button" onClick={() => onRequest({ kind: 'convert-lot', lotId: lot.id, path: 'idle' }, 'Fermare il lotto', ['Il progetto in corso sul lotto si annulla e chi ci lavora perde il posto.'])}>
             fermare
           </button>
         )}
@@ -258,7 +258,7 @@ export function ProjectsView({ state, prev, onRequest }: { state: GameState; pre
       {active.map((p) => (
         <div key={p.id}>
           <ProjectBar project={p} state={state} prev={prev} />
-          {(p.phase === 'permitting' || p.phase === 'tender') && (
+          {(p.phase === 'permitting' || p.phase === 'tender') && p.frozenTurns === 0 && (
             <button
               type="button"
               data-testid="salta-fase"

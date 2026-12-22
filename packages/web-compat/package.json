@@ -1,0 +1,14 @@
+{
+  "name": "@taranto2127/web-compat",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser minimi e sostituti delle funzioni recenti, comuni ai due giochi.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

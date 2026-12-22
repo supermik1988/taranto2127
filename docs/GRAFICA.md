@@ -24,6 +24,62 @@ porto, della Città Vecchia e del Borgo.
   misure: sezione «Aspetto illustrato (T12c): sistema visivo». Vale sopra le sezioni di
   T12 dove dicono cose diverse (tavolozza, luce, mare, livelli).
 
+## Nuovo gioco (`apps/citta`, tappa 1)
+
+- **Mappa:** la stessa del gioco attuale, dal pacchetto comune `packages/city-map`. Si scarica a
+  parte. Se il disegno è troppo lento anche al livello basso, la partita continua (`onSlow`).
+- **Grafica sospesa dal browser:** quando riparte, la mappa ridisegna le ombre, altrimenti la città
+  resterebbe scura. Se non riparte entro 5 secondi con la pagina visibile, la partita si salva e
+  appare un messaggio con «Riprova».
+- **Stile delle schermate (scheda C2, approvato da Michele il 5 dicembre 2026):** pannelli chiari
+  color tufo con bordo bianco in rilievo, pulsanti «a cuscino» che si abbassano al tocco (il
+  principale è d'oro), capsule scure in alto con l'icona d'oro che sporge, pulsante rotondo
+  verde acqua per chiudere, avvisi che scendono dall'alto con un'icona. Caratteri: Fredoka per
+  titoli e pulsanti, Nunito per i testi, Inter per la scritta del logo. Ispirato al genere dei
+  city builder per telefono, senza nomi, immagini o schermate di altri giochi (regola 13).
+  Ogni testo ha sotto un colore opaco: la verifica misura il contrasto.
+- **Immagine di caricamento:** `apps/citta/public/caricamento.webp` (1600 × 905, al massimo
+  200 kB): Castello Aragonese, Ponte Girevole, Città Vecchia e Borgo nel 2127, con più verde e
+  qualche pannello solare, rifatta con Higgsfield dalla foto scelta da Michele. Sopra, la scritta
+  TARANTO in Inter con le lettere che cadono una alla volta, poi «2127» con un riflesso d'oro
+  (animazione in CSS, ferma se il telefono chiede meno movimento). Si rifà con
+  `pnpm --filter @taranto2127/citta immagini -- <originale>.png`.
+- **Icone:** `icona-48.png` (scheda del browser, 6 kB), `icona-192.png` e `icona-512.png`
+  (installazione), un quadrato della stessa immagine (l'icona 2 della prova) con la scritta del logo.
+- **Attribuzione di OpenStreetMap:** per esteso, con il link alla licenza, nei **Crediti** delle
+  Opzioni (scelta di Michele del 6 dicembre 2026). Le regole della OSMF per i giochi ammettono «la
+  pagina dei crediti» o «il menu»; sulla schermata di caricamento e su quella di gioco non c'è.
+- **Pulsanti in alto a destra:** rotondi e color acqua come quello per chiudere, con il nome sotto
+  su una capsula scura: **Opzioni** (un ingranaggio: salvataggi, schermo intero, crediti, nuova
+  partita) e **Luoghi** (una mappa piegata: l'elenco dei luoghi). Sostituiscono le tre righe e lo
+  spillo, che non dicevano a cosa servono (richiesta di Michele del 6 dicembre 2026).
+- **Zoom e confini (C3, D42, scelte di Michele del 7 dicembre 2026):** ingrandimento da 0,6 a 3
+  pixel per metro. La tela intera resta sopra il riquadro dei dati (9,5 × 6 km), anche durante le
+  rotazioni: spostando la mappa ci si ferma prima che si vedano le fasce piatte di oltre la zona. Su
+  schermi molto grandi (oltre circa 2500 × 1300) lo zoom minimo sale quanto serve. Tutto passa da opzioni di
+  `createCitta` (`vista`, `paesaggioRicco`): il gioco attuale non cambia.
+- **Paesaggio non giocabile (C3), stime dichiarate:** in campagna appezzamenti di circa 100 m, con
+  questa ripartizione presa dal paesaggio agrario attorno a Taranto: 22% seminativi (grano, stoppie,
+  terra arata), 34% uliveti (ulivi ogni 15 m su terra rossa), 16% vigneti (filari della trama dei
+  campi, in verde), 28% macchia mediterranea (cespugli fitti, pini su metà degli appezzamenti). Più
+  della metà dei lati degli appezzamenti coltivati ha un muretto a secco, mai attraverso acqua, strade,
+  binari o edifici. Ulivi e cespugli si vedono al livello alto, fino a 0,6 (al livello medio restano
+  appezzamenti, muretti e pini: con gli ulivi accesi anche lì, sul computer rallentato 4× la mappa
+  scendeva sopra i 33 ms). In mare aperto (circa 70 m dalla riva, controllati su cinque punti a
+  croce) una barca ogni 30 punti circa di una griglia di 110 m (vele e pescherecci, con la scia) e,
+  più al largo (circa 160 m), qualche allevamento di cozze: 8 file di galleggianti scuri a 7 m l'una
+  dall'altra. Tutto a regole fisse dal punto: la stessa disposizione a ogni apertura. Conteggi
+  (prova lunga `paesaggio.lungo.ts`): 22.043 ulivi, 17.175 cespugli in tutta la mappa, 39 barche al
+  largo, 3.259 galleggianti.
+- **Fluidità (C3):** la verifica del nuovo gioco la misura alla distanza massima (0,6), con il
+  processore rallentato 4×, densità 2 e il dettaglio fissato al medio, dopo 4 secondi di riscaldamento.
+  Limite: 33 ms al 95° percentile.
+- **Dopo (C3b):** il riquadro dei dati si allarga verso le isole Cheradi, Statte e Crispiano, con un
+  nuovo scaricamento da OpenStreetMap, insieme alla zona di confine (D38).
+- **Limite noto:** i contorni dei quartieri sono approssimativi (i Tamburi hanno 6 punti), quindi
+  toccare alcune zone non apre nessuna scheda. Tutti i luoghi si raggiungono dal pulsante «Luoghi». I contorni
+  veri arrivano nella tappa 3.
+
 ## Disposizione
 
 - In alto: anno ed epoca, le tre casse (un tocco apre il bilancio), capacità degli
@@ -243,12 +299,12 @@ ripetuto e aggiornato in blocco).
 
 | File | Che cosa |
 | --- | --- |
-| `apps/game/src/iso/aspetto.ts` | Il sistema visivo: tavolozza con i ruoli, luce, fasce, curva dei contorni, soglia dei balconi in rilievo |
-| `apps/game/src/iso/catalogo.ts` | Edifici a parti: corpo, piano terra, balconi, coronamento, tetto; chiese, palazzi del centro |
-| `apps/game/src/iso/tipi.ts` | Tipi di edificio, regole (con le stime) e varianti ripetibili dall'identificativo |
-| `apps/game/src/iso/vita.ts` | La vita della città: lettura dal motore (`vitaDaStato`) e cose che si muovono (`Vita`) |
-| `apps/game/src/iso/scena.ts` | Materiali a fasce, contorni secondo l'ingrandimento, balconi in rilievo, «riduci animazioni», sonde per le prove |
-| `apps/game/src/iso/texture.ts` | Facciate a colori pieni e piatti (nove stili) |
+| `packages/city-map/src/iso/aspetto.ts` | Il sistema visivo: tavolozza con i ruoli, luce, fasce, curva dei contorni, soglia dei balconi in rilievo |
+| `packages/city-map/src/iso/catalogo.ts` | Edifici a parti: corpo, piano terra, balconi, coronamento, tetto; chiese, palazzi del centro |
+| `packages/city-map/src/iso/tipi.ts` | Tipi di edificio, regole (con le stime) e varianti ripetibili dall'identificativo |
+| `packages/city-map/src/iso/vita.ts` | La vita della città: lettura dal motore (`vitaDaStato`) e cose che si muovono (`Vita`) |
+| `packages/city-map/src/iso/scena.ts` | Materiali a fasce, contorni secondo l'ingrandimento, balconi in rilievo, «riduci animazioni», sonde per le prove |
+| `packages/city-map/src/iso/texture.ts` | Facciate a colori pieni e piatti (nove stili) |
 
 ### Valori
 
@@ -521,7 +577,7 @@ verifica nel browser. Le sue schermate restano in `docs/schermate/provino-*.png`
 ### Tipi di edificio e luoghi di Taranto
 
 Il tipo si ricava dai dati OpenStreetMap (`k`), dalla superficie della sagoma e dal
-luogo (quartiere, recinto dello stabilimento): `apps/game/src/iso/tipi.ts`. Foglio di
+luogo (quartiere, recinto dello stabilimento): `packages/city-map/src/iso/tipi.ts`. Foglio di
 confronto: `docs/schermate/provino-tipi-1280.png`.
 
 | Tipo | Come si riconosce | Quando |
@@ -603,15 +659,15 @@ di solo sviluppo) non c'è più: le schermate le fa la verifica nel browser.
 
 | File | Che cosa |
 | --- | --- |
-| `apps/game/src/iso/vista.ts` | Camera ortografica, quattro orientamenti, movimenti morbidi, limiti della vista. Puro, provato in `vista.test.ts` |
-| `apps/game/src/iso/livelli.ts` | Livelli di dettaglio e regolatore che scende da solo. Puro, provato in `livelli.test.ts` |
-| `apps/game/src/iso/scena.ts` | Renderer, luce, ombre adattate alla vista, tocco e dita, strato, evidenza, sonde per la verifica |
-| `apps/game/src/iso/citta.ts` | Montaggio della città intera |
-| `apps/game/src/iso/tipi.ts`, `edifici.ts` | Tipi di edificio, varianti, pareti per stile di facciata, tetti, dettagli, alberi |
-| `apps/game/src/iso/suolo.ts`, `griglia.ts` | Copertura del suolo, mare, costa, moli, strade; griglia di occupazione a 2 m |
-| `apps/game/src/iso/impianti.ts` | Serbatoi, ciminiere, nastri, torri, tubazioni dello stabilimento |
-| `apps/game/src/iso/lotti.ts` | I sei aspetti dei lotti di ILSIDER |
-| `apps/game/src/iso/texture.ts`, `geo3.ts` | Texture disegnate dal codice; costruttore di geometrie unite |
+| `packages/city-map/src/iso/vista.ts` | Camera ortografica, quattro orientamenti, movimenti morbidi, limiti della vista. Puro, provato in `vista.test.ts` |
+| `packages/city-map/src/iso/livelli.ts` | Livelli di dettaglio e regolatore che scende da solo. Puro, provato in `livelli.test.ts` |
+| `packages/city-map/src/iso/scena.ts` | Renderer, luce, ombre adattate alla vista, tocco e dita, strato, evidenza, sonde per la verifica |
+| `packages/city-map/src/iso/citta.ts` | Montaggio della città intera |
+| `packages/city-map/src/iso/tipi.ts`, `edifici.ts` | Tipi di edificio, varianti, pareti per stile di facciata, tetti, dettagli, alberi |
+| `packages/city-map/src/iso/suolo.ts`, `griglia.ts` | Copertura del suolo, mare, costa, moli, strade; griglia di occupazione a 2 m |
+| `packages/city-map/src/iso/impianti.ts` | Serbatoi, ciminiere, nastri, torri, tubazioni dello stabilimento |
+| `packages/city-map/src/iso/lotti.ts` | I sei aspetti dei lotti di ILSIDER |
+| `packages/city-map/src/iso/texture.ts`, `geo3.ts` | Texture disegnate dal codice; costruttore di geometrie unite |
 | `packages/content/geo/suolo.json` | Dati nuovi da OpenStreetMap (64 kB): usi del suolo, parcheggi, piazze, spiagge, costa, vie di servizio, nastri, serbatoi, ciminiere (`docs/FONTI.md`) |
 
 Skill seguite (scelte dall'architetto con il `router`): `create-game-assets` per brief

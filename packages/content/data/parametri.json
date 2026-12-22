@@ -72,9 +72,9 @@
   },
   "economy": {
     "ownRevenuePerWorker": {
-      "valore": 0.0016,
+      "valore": 0.00161,
       "stima": true,
-      "motivazione": "Milioni di entrate proprie per occupato all'anno con reddito medio 100: stima tarata sul bilancio di partenza."
+      "motivazione": "Entrate proprie annue per occupato, in milioni, con reddito medio 100. Valore del bilanciamento M1, tarato perché i conti di partenza stiano quasi in pari."
     },
     "stateTransferPerYear": {
       "valore": 60,

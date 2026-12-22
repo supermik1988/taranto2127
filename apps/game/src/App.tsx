@@ -54,7 +54,7 @@ import {
 } from './engine.js';
 import { HelpSheet, Term, TipProvider, Tour, fill } from './guide.js';
 import { SceltaPartita, Tutorial, leggiProgresso, salvaProgresso, salvaScelta, sceltaFatta, tutorial, type Progresso } from './tutorial.js';
-import type { Livello, Scelta } from './iso/livelli.js';
+import type { Livello, Scelta } from '@taranto2127/city-map/iso/livelli';
 import { LayersPanel, MapList, MapStage, MapWindow, chooseMapMode, readStoredDetail, readStoredMode, storeDetail, storeMode, webglAvailable, type MapMode } from './layout.js';
 import type { MapIndicator } from './map.js';
 import { GameMenu } from './menu.js';

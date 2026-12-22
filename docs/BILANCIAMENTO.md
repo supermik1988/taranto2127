@@ -1,10 +1,9 @@
 # Bilanciamento
 
-Bilanciamento dei contenuti: calibrazione `0.2-stime` del T06b con le rifiniture del
-T06c e i ritocchi del T10 (azioni senza limite, ventiquattro dilemmi), la causa della
-spirale, i valori cambiati e il rapporto finale. In fondo, la storia dei passaggi
-precedenti (T06 e T07). I valori descritti nelle sezioni T06b e T10 sono **applicati**
-in `packages/content`.
+Bilanciamento dei contenuti. In vigore c'è la calibrazione `0.3-stime` della scheda M1: valori,
+esiti e punti deboli sono nella prima sezione dopo le istruzioni. Seguono i passaggi precedenti
+(T10, T06c, T06b, T06, T07), con la causa della spirale e i valori cambiati allora: restano
+applicati, tranne i tre che M1 ha ritoccato.
 
 ## Come si rifà
 
@@ -49,6 +48,70 @@ si è interrotta per uno stato non valido del motore.
   migliore solo perché ha fatto in tempo a usare più leve. Per un'opzione di dilemma
   il confronto è con chi ha scelto un'altra opzione dello stesso dilemma. Resta una
   correlazione, non una prova di causa.
+
+## Bilanciamento M1 (calibrazione `0.3-stime`, 22 dicembre 2026)
+
+**È quello in vigore.** Le sezioni che seguono sono storia: dove i valori non coincidono, vale questa.
+
+La scheda M1 ha corretto dodici difetti del motore. Due di loro nascondevano uno squilibrio:
+
+- il robot scorretto saltava le fasi anche dei cantieri fermi per scandalo, e si danneggiava da solo.
+  Corretto il difetto, arrivava al 2127 nel 98% dei casi: gli scandali costavano troppo poco;
+- i costi che un fondo vuoto non copriva erano gratis. Da quando li paga il Comune, il governo
+  corretto finiva in dissesto nel 92% dei casi, per meno di due milioni in media.
+
+| File | Valore | Prima | Dopo | Perché |
+| --- | --- | ---: | ---: | --- |
+| citta.json | Scandalo: calo di fiducia per quartiere | 1,5 | 3 | Governare di nascosto non deve convenire quasi sempre |
+| parametri.json | Entrate proprie per occupato (milioni) | 0,0016 | 0,00161 | Conti di partenza quasi in pari |
+| dilemmi.json | Proroga della cassa con i corsi: fondo statale | -4 | -2 | Il dilemma arriva spesso a fondo vuoto, e ora il costo ricade sul Comune |
+
+### Esiti, 1.000 partite per bot
+
+| Bot | Al 2127 | In dissesto | Città che si volta | Obiettivo (al 2127) |
+| --- | ---: | ---: | ---: | --- |
+| Tutto Blu | 64% | 36% | 0% | 40-70% |
+| Tutto Red | 17% | 42% | 41% | 15-45%, almeno 5% di città che si volta |
+| Casuale | 36% | 64% | 0% | 30-60% |
+| Una sola strada: acciaio verde | 59% | 41% | 0% | 40-80% |
+| Una sola strada: bonifica | 58% | 42% | 0% | 40-80% |
+| Una sola strada: energia | 67% | 33% | 0% | 40-80% |
+| Una sola strada: mare e cultura | 49% | 51% | 0% | 40-80% |
+| Prudente sui conti | 43% | 57% | 0% | 40-70% |
+| Nessuna azione | 1% | 99% | 0% | 0-10%, dissesto mediano 2045-2065 (è 2060) |
+
+Tra la strada migliore e la peggiore ci sono 18 punti (il massimo ammesso è 25). Il robot casuale è
+misurato a parte, dopo avergli tolto le mosse che il motore ora rifiuta.
+
+### Valori mediani a fine partita
+
+Fondi in milioni di euro; lavoro in persone; coscienza e reputazione da -100 a +100.
+
+| Bot | Fondi propri | Fondo statale | Fondo europeo | Fondi privati | Occupati locali | Cassa integrati | Disoccupati | Coscienza | Reputazione | Fiducia media | Scandali |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tutto Blu | 60,0 | 0,5 | 18,0 | 0,0 | 53.500 | 6166 | 13.434 | 45,1 | 45,1 | 57,1 | 0,0 |
+| Tutto Red | 3,1 | 300,0 | 0,0 | 0,0 | 57.195 | 0 | 16.130 | -35,8 | -50,8 | 8,8 | 31,0 |
+| Una sola strada: green-steel | 60,0 | 300,0 | 60,0 | 0,0 | 56.904 | 0 | 15.615 | -0,6 | -15,2 | 37,7 | 4,0 |
+| Una sola strada: remediation | 60,0 | 300,0 | 62,0 | 0,0 | 53.620 | 3116 | 16.362 | -0,8 | -15,6 | 35,8 | 5,0 |
+| Una sola strada: energy | 52,3 | 300,0 | 58,0 | 0,0 | 54.580 | 4550 | 14.200 | -1,8 | -16,6 | 35,9 | 6,0 |
+| Una sola strada: sea-culture | -0,6 | 300,0 | 0,0 | 0,0 | 54.720 | 4700 | 13.950 | -1,4 | -16,0 | 35,7 | 5,0 |
+| Prudente sui conti | -2,6 | 186,1 | 9,0 | 0,0 | 54.000 | 5800 | 13.630 | -13,2 | -28,2 | 29,9 | 7,0 |
+| Nessuna azione | -3,0 | 27,0 | 72,0 | 0,0 | 52.840 | 6750 | 13.660 | 7,2 | 7,2 | 40,9 | 0,0 |
+
+### Fragile: da rifare nella tappa 3
+
+I conti del Comune stanno quasi in pari, quindi piccole variazioni decidono la partita. Con gli altri
+due ritocchi fermi, su 50 partite del robot Blu:
+
+| Entrate per occupato | Al 2127 |
+| ---: | ---: |
+| 0,00160 | 8% |
+| 0,00161 | 54% |
+| 0,00162 | 86% |
+
+Nel gioco vero vuol dire che un anno storto può contare più di dieci scelte buone. La tappa 3 rifà il
+bilanciamento per tutti i quartieri: lì serve un dissesto più graduale, con avvisi e rimedi, non solo
+altri numeri.
 
 ## Bilanciamento T10 (azioni senza limite, ventiquattro dilemmi)
 

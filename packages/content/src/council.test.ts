@@ -110,6 +110,13 @@ describe('il Consiglio', () => {
     expect(work.action).toMatchObject({ kind: 'convert-lot', lotId: 'lotto-altoforni', path: 'green-steel' });
   });
 
+  it('un lotto già bonificato non si ripropone: la salute passa al successivo del suo ordine', () => {
+    const state = initial();
+    state.plantLots.find((l) => l.id === 'lotto-parchi-minerali')!.remediated = true;
+    const health = advise(state).find((a) => a.vision === 'health-environment')!;
+    expect(health.action).toMatchObject({ kind: 'convert-lot', lotId: 'lotto-cokerie', path: 'remediation' });
+  });
+
   it('se il motivo cita un quartiere, l’azione proposta riguarda quel quartiere', { timeout: 60_000 }, () => {
     const names = DISTRICT_IDS.map((id) => [id, content.texts.districts[id]!.nome] as const);
     const concerns = (state: GameState, action: Action, district: string): boolean => {
@@ -147,6 +154,12 @@ describe('il Consiglio', () => {
     state.council.find((c) => c.vision === 'districts-periphery')!.patience = 10;
     const periphery = advise(state).find((a) => a.vision === 'districts-periphery')!;
     expect(periphery).toMatchObject({ shortcut: true, action: { kind: 'shortcut-phase', projectId: state.projects[0]!.id } });
+    // Un cantiere fermo per uno scandalo non si accelera: se ce n'è un altro, si propone quello.
+    const two = applyAction(state, { kind: 'start-project', definitionId: 'medicina-territorio' }, rules);
+    two.projects[0]!.frozenTurns = 2;
+    Object.assign(two.projects[1]!, { phase: 'tender', turnsLeftInPhase: 1 });
+    const other = advise(two).find((a) => a.vision === 'districts-periphery')!;
+    expect(other.action === null || other.action.kind !== 'shortcut-phase' || other.action.projectId === two.projects[1]!.id).toBe(true);
     // Con pazienza normale, nessuna scorciatoia.
     const patient = advise(applyAction(initial(), { kind: 'start-project', definitionId: 'scuole-paolo-vi' }, rules));
     expect(patient.some((a) => a.shortcut)).toBe(false);
