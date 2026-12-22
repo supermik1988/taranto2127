@@ -2,8 +2,8 @@
  "fonte": {
   "nome": "Postilva, «Bonifiche Ilva»",
   "link": "https://bonifiche.postilva.it/",
-  "dati_al": "2026-12-01",
-  "consultato": "2026-12-05",
+  "dati_al": "2026-12-21",
+  "consultato": "2026-12-21",
   "licenza": "CC BY 4.0 (testi, report, tabelle); i documenti degli enti hanno le loro licenze",
   "modifiche": "estratti e adattati: nomi di aziende e persone sostituiti dal ruolo, classificazioni dell'analista aggiunte"
  },
@@ -531,7 +531,7 @@
     "C1"
    ],
    "titolo": "Il gestore attuale: suoli dello stabilimento",
-   "aggiornata": "11 novembre 2026",
+   "aggiornata": "21 dicembre 2026",
    "pagina_postilva": null,
    "esito_postilva": "Analizzato, ma non bonificato né messo in sicurezza: l'azienda rivendica le pavimentazioni, che per ISPRA e ARPA non sono una messa in sicurezza, e la rimozione di alcuni punti più inquinati.",
    "soggetti": [
@@ -681,11 +681,11 @@
     {
      "quando": "12 settembre 2018",
      "anno": 2018.6962,
-     "cosa": "Decreto del Ministero dell'Ambiente DVA n. 358, sull'importo della garanzia secondo la Provincia (non ancora letto)",
+     "cosa": "Decreto del Ministero dell'Ambiente DVA n. 358: garanzia provvisoria di 17.079.153,60 € a favore della Provincia",
      "previsto": false,
      "tappa": "",
      "fonti": [
-      17
+      25
      ],
      "natura": "fatto documentato"
     },
@@ -703,11 +703,11 @@
     {
      "quando": "18 aprile 2019",
      "anno": 2019.2957,
-     "cosa": "Decreto del Ministero dell'Ambiente DVA n. 134, sull'importo della garanzia secondo la Provincia (non ancora letto)",
+     "cosa": "Decreto del Ministero dell'Ambiente DVA n. 134: garanzia portata a 21.566.172,90 €",
      "previsto": false,
      "tappa": "",
      "fonti": [
-      17
+      26
      ],
      "natura": "fatto documentato"
     },
@@ -869,13 +869,35 @@
      "natura": "fatto documentato"
     },
     {
-     "quando": "11 settembre 2024",
-     "anno": 2024.6935,
-     "cosa": "Determinazione della Provincia n. 1053 sulla garanzia finanziaria (non ancora letta)",
+     "quando": "10 luglio 2024",
+     "anno": 2024.5242,
+     "cosa": "Il Ministero diffida il gestore a estendere le garanzie scadute",
      "previsto": false,
      "tappa": "",
      "fonti": [
-      17
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 agosto 2024",
+     "anno": 2024.6048,
+     "cosa": "Il gestore attuale in A.S. versa un deposito cauzionale di 21.566.172,90 € al posto delle garanzie",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 settembre 2024",
+     "anno": 2024.6935,
+     "cosa": "Determinazione della Provincia n. 1053: il deposito vale come garanzia",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      27
      ],
      "natura": "fatto documentato"
     },
@@ -898,6 +920,17 @@
      "tappa": "",
      "fonti": [
       13
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 novembre 2026",
+     "anno": 2026.8978,
+     "cosa": "La Provincia ci consegna gli atti sulla garanzia",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      28
      ],
      "natura": "fatto documentato"
     }
@@ -1105,6 +1138,42 @@
      "anno": 2016,
      "numero": null,
      "collegamento": "https://www.peacelink.it/ecologia/a/43706.html"
+    },
+    {
+     "n": 25,
+     "ente": "Ministero dell'Ambiente e della tutela del territorio e del mare, Direzione generale per le valutazioni e le autorizzazioni ambientali",
+     "titolo": "Decreto direttoriale n. 358 del 12 settembre 2018",
+     "anno": 2017,
+     "numero": "358",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 26,
+     "ente": "Ministero dell'Ambiente e della tutela del territorio e del mare, Direzione generale per le valutazioni e le autorizzazioni ambientali",
+     "titolo": "Decreto direttoriale n. 134 del 18 aprile 2019",
+     "anno": null,
+     "numero": "134",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 27,
+     "ente": "Provincia di Taranto, 5° Settore Pianificazione e Ambiente",
+     "titolo": "Determinazione n. 1053 dell'11 settembre 2024",
+     "anno": 2006,
+     "numero": "1053",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 28,
+     "ente": "Provincia di Taranto, Settore Pianificazione e Ambiente",
+     "titolo": "Accesso civico generalizzato – consegna atti",
+     "anno": 2026,
+     "numero": "49980",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
     }
    ]
   },
@@ -1919,7 +1988,7 @@
     "D8"
    ],
    "titolo": "Area vasta di Statte: terreni contaminati fuori dal SIN",
-   "aggiornata": "11 novembre 2026",
+   "aggiornata": "15 dicembre 2026",
    "pagina_postilva": "https://bonifiche.postilva.it/r/area-vasta-statte.html",
    "esito_postilva": "Analisi e divieti d'uso. Nessuna messa in sicurezza, nessuna bonifica, nessun certificato.",
    "soggetti": [
@@ -2015,13 +2084,24 @@
      "natura": "fatto documentato"
     },
     {
-     "quando": "19 aprile 2018",
-     "anno": 2018.2984,
-     "cosa": "La Provincia chiude la pratica e avvia l'ordinanza contro il responsabile",
+     "quando": "8 e 23 febbraio 2018",
+     "anno": 2018.1022,
+     "cosa": "Tavoli tecnici: Comune, ARPA e ASL indicano il siderurgico per diossine e PCB",
      "previsto": false,
      "tappa": "",
      "fonti": [
-      3
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 aprile 2018",
+     "anno": 2018.2984,
+     "cosa": "La Provincia individua gestore storico come responsabile per diossine e furani e avvia l'ordinanza",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      16
      ],
      "natura": "fatto documentato"
     },
@@ -2122,6 +2202,17 @@
      "tappa": "",
      "fonti": [
       14
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 dicembre 2026",
+     "anno": 2026.9516,
+     "cosa": "La Provincia ci manda l'atto del 2018 e i verbali; l'ordinanza non c'è",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      15
      ],
      "natura": "fatto documentato"
     }
@@ -2279,6 +2370,33 @@
      "ente": "",
      "titolo": "Provincia di Taranto, Settore Pianificazione e Ambiente, comunicazione di accoglibilità dopo l'opposizione del gestore storico sulla nostra richiesta di accesso civico n. 64 (FOIA 64), firmata il 19 novembre 2026 e mandata il 25 novembre (prot. 49820): il gestore storico si è opposta con una nota ar",
      "anno": 2026,
+     "numero": "64",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 15,
+     "ente": "Provincia di Taranto, Settore Pianificazione e Ambiente",
+     "titolo": "consegna degli atti",
+     "anno": 2026,
+     "numero": "64",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 16,
+     "ente": "Provincia di Taranto, 4° Settore Pianificazione e Ambiente",
+     "titolo": "nota prot. 12675 del 19 aprile 2018",
+     "anno": 2018,
+     "numero": "64",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 17,
+     "ente": "Provincia di Taranto",
+     "titolo": "verbali dei tavoli tecnici dell'8 e del 23 febbraio 2018",
+     "anno": 2018,
      "numero": "64",
      "collegamento": null,
      "nota": "Postilva non indica un collegamento ufficiale"
@@ -16579,10 +16697,11 @@
     "D5"
    ],
    "titolo": "Quartiere Tamburi: risanamento dei suoli (sottoperimetri SP1–SP4)",
-   "aggiornata": "16 novembre 2026",
+   "aggiornata": "21 dicembre 2026",
    "pagina_postilva": "https://bonifiche.postilva.it/r/tamburi-risanamento-suoli.html",
-   "esito_postilva": "Lavori fatti secondo il Comune nelle aree pubbliche; certificazione solo per SP4 (determina 167/2020 secondo ARPA e la Provincia), ma non l'abbiamo vista. SP1–SP3 ancora senza certificazione nel 2026. Aree private: per l'anagrafe ancora da accertare; i due atti che la Regione ci ha mandato riguardano una collinetta di riporti su un terreno del Comune, da togliere.",
+   "esito_postilva": "Bonificati i primi 30 centimetri di terreno delle aree pubbliche dove c'era un rischio per la salute, con il certificato della Provincia: SP1, SP2 e SP3 nel 2019, SP4 nel 2020. Non la falda, né il terreno più in profondità. In SP4 alcune aree del progetto non sono state fatte. Aree private di SP2: per l'anagrafe ancora da accertare.",
    "soggetti": [
+    "ARPA Puglia",
     "Comune di Taranto",
     "Ministero delle Infrastrutture e dei Trasporti",
     "Provincia di Taranto",
@@ -16605,6 +16724,105 @@
      "natura": "fatto documentato"
     },
     {
+     "quando": "11 gennaio 2010",
+     "anno": 2010.0269,
+     "cosa": "Approvato il piano delle analisi di SP4",
+     "previsto": false,
+     "tappa": "piano-approvato",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "31 maggio 2010",
+     "anno": 2010.414,
+     "cosa": "Approvato il piano delle analisi di SP1, SP2 (aree pubbliche) e SP3",
+     "previsto": false,
+     "tappa": "piano-approvato",
+     "fonti": [
+      23
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "23 giugno 2010",
+     "anno": 2010.4758,
+     "cosa": "Ordinanze del Sindaco n. 44 e 45: vietato l'accesso alle aree verdi non pavimentate del quartiere fino alla fine della bonifica",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "24 giugno 2010",
+     "anno": 2010.4785,
+     "cosa": "La Regione approva l'analisi di rischio e il progetto di bonifica di SP4 (determina 96)",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "28 ottobre 2010",
+     "anno": 2010.8226,
+     "cosa": "La Regione revoca la determina 96: per ARPA e l'Istituto superiore di sanità il rischio era sovrastimato",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "15 novembre 2011",
+     "anno": 2011.871,
+     "cosa": "Approvata la nuova analisi di rischio di SP4; servono analisi integrative del terreno superficiale",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 febbraio 2012",
+     "anno": 2012.1183,
+     "cosa": "ARPA valida le analisi di SP1, SP2 (aree pubbliche) e SP3",
+     "previsto": false,
+     "tappa": "analisi-validate",
+     "fonti": [
+      23
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 settembre 2012",
+     "anno": 2012.6935,
+     "cosa": "ARPA valida le analisi integrative di SP4 per i metalli, non per il benzo(a)pirene",
+     "previsto": false,
+     "tappa": "analisi-validate",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "16 ottobre 2012",
+     "anno": 2012.7903,
+     "cosa": "La Regione approva l'analisi di rischio e il monitoraggio della falda di SP1–SP3 (determina 93)",
+     "previsto": false,
+     "tappa": "adr-esito",
+     "fonti": [
+      23
+     ],
+     "natura": "fatto documentato"
+    },
+    {
      "quando": "aprile 2013",
      "anno": 2013.25,
      "cosa": "Il Comune si impegna a mandare i progetti di bonifica delle aree chiuse dalle ordinanze",
@@ -16612,6 +16830,39 @@
      "tappa": "",
      "fonti": [
       5
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "11 giugno 2013",
+     "anno": 2013.4435,
+     "cosa": "La Regione approva il progetto di bonifica dei suoli di SP4 (determina 101)",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "18 settembre 2013",
+     "anno": 2013.7124,
+     "cosa": "La Regione approva il progetto di bonifica dei suoli di SP1–SP3 (determina 157)",
+     "previsto": false,
+     "tappa": "progetto-approvato",
+     "fonti": [
+      23
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "25 settembre 2013 – 12 maggio 2017",
+     "anno": 2013.3978,
+     "cosa": "Controlli della falda di SP1–SP3 previsti dall'analisi di rischio",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      23
      ],
      "natura": "fatto documentato"
     },
@@ -16671,14 +16922,46 @@
      "natura": "fatto documentato"
     },
     {
+     "quando": "24 gennaio 2019",
+     "anno": 2019.0618,
+     "cosa": "Relazione di ARPA: lavori di SP1, SP2 e SP3 conformi al progetto",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      23
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "9 aprile 2019",
+     "anno": 2019.2715,
+     "cosa": "La Provincia certifica la bonifica di SP1, SP2 e SP3, solo per il suolo superficiale",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      22
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "17 febbraio 2020",
+     "anno": 2020.1263,
+     "cosa": "Relazione di ARPA su SP4: 12.845 m² bonificati, alcune aree non fatte",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      25
+     ],
+     "natura": "fatto documentato"
+    },
+    {
      "quando": "28 febbraio 2020",
      "anno": 2020.1559,
-     "cosa": "Certificazione della bonifica di SP4 (determina 167) secondo ARPA e la Provincia",
+     "cosa": "La Provincia certifica la bonifica di SP4 (determina 167)",
      "previsto": false,
-     "tappa": "certificazione",
+     "tappa": "",
      "fonti": [
-      10,
-      17
+      24
      ],
      "natura": "fatto documentato"
     },
@@ -16780,6 +17063,17 @@
      "tappa": "certificazione",
      "fonti": [
       20
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 dicembre 2026",
+     "anno": 2026.9516,
+     "cosa": "La Provincia ci manda le certificazioni e le relazioni di ARPA",
+     "previsto": false,
+     "tappa": "certificazione",
+     "fonti": [
+      21
      ],
      "natura": "fatto documentato"
     }
@@ -16991,6 +17285,51 @@
      "titolo": "Provincia di Taranto, Settore Pianificazione e Ambiente, comunicazione di accoglibilità dopo l'opposizione del gestore storico sulla nostra richiesta di accesso civico n. 64 (FOIA 64), firmata il 19 novembre 2026 e mandata il 25 novembre (prot. 49820): il gestore storico si è opposta con una nota ar",
      "anno": 2026,
      "numero": "64",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 21,
+     "ente": "Provincia di Taranto, Settore Pianificazione e Ambiente",
+     "titolo": "accesso civico generalizzato – consegna atti",
+     "anno": 2026,
+     "numero": "64",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 22,
+     "ente": "Provincia di Taranto, 4° Settore Pianificazione ed Ambiente",
+     "titolo": "nota prot. 0011098 del 9 aprile 2019",
+     "anno": 2006,
+     "numero": null,
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 23,
+     "ente": "ARPA Puglia, DAP Taranto",
+     "titolo": "Relazione tecnica per il rilascio della certificazione di avvenuta bonifica ai sensi del comma 2 dell'art. 248 del d.lgs. 152/2006 – Taranto, Quartiere Tamburi, aree dei Sottoprogetti 1, 2 (parte), 3",
+     "anno": 2019,
+     "numero": null,
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 24,
+     "ente": "Provincia di Taranto, 5° Settore Pianificazione e Ambiente",
+     "titolo": "Determinazione n. 167 del 28 febbraio 2020",
+     "anno": 2006,
+     "numero": "167",
+     "collegamento": null,
+     "nota": "Postilva non indica un collegamento ufficiale"
+    },
+    {
+     "n": 25,
+     "ente": "ARPA Puglia, DAP Taranto",
+     "titolo": "Relazione tecnica per il rilascio della certificazione di avvenuta bonifica ai sensi del comma 2 dell'art. 248 del d.lgs. 152/2006 – Taranto, Quartiere Tamburi, aree del Sottoprogetto 4",
+     "anno": 2020,
+     "numero": null,
      "collegamento": null,
      "nota": "Postilva non indica un collegamento ufficiale"
     }

@@ -4,6 +4,10 @@ Rapporto dell'analista dei dati per Michele e l'architetto, 5 dicembre 2026. Fon
 «Bonifiche Ilva» (https://bonifiche.postilva.it/), dati al 1° dicembre 2026, adattati come spiegato in
 [README.md](README.md). **Solo proposte:** le modifiche al gioco le decide l'architetto.
 
+> **Aggiornamento del 22 dicembre 2026.** Questo rapporto descrive i dati al 1° dicembre. Da allora le aree certificate
+> sono 4 e non 1 (Tamburi, solo i primi 30 centimetri di terreno) e ci sono due percorsi completi di 8,9 e 10,1 anni:
+> vedi [RAPPORTO-2.md](RAPPORTO-2.md).
+
 ## In breve
 
 - **37 aree** legate allo stabilimento, nel Comune di Taranto e fuori: suoli, falde, discariche,

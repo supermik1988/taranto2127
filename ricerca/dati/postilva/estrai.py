@@ -27,7 +27,7 @@ from shapely.geometry import Point, shape
 
 QUI = Path(__file__).resolve().parent
 SITO = "https://bonifiche.postilva.it/"
-AL = "2026-12-01"
+AL = "2026-12-21"
 
 # --- Ruoli al posto dei nomi. Ordine: dai più lunghi ai più corti. -----------------------------------
 GESTORE_STORICO = "gestore storico"  # la società che ha gestito lo stabilimento fino al 2018, in amministrazione straordinaria
@@ -184,8 +184,8 @@ STATO = {
     "A16": "non-contaminata", "A17": "solo-analisi-o-progetto", "A18": "nessun-intervento",
     "C1": "solo-analisi-o-progetto", "C2": "interventi-parziali", "C35": "interventi-parziali",
     "D16": "non-contaminata", "D17": "non-contaminata", "B2": "non-contaminata", "B8": "interventi-parziali",
-    "B9": "solo-analisi-o-progetto", "D1": "interventi-parziali", "D2": "interventi-parziali",
-    "D3": "solo-analisi-o-progetto", "D4": "interventi-parziali", "D5": "certificata",
+    "B9": "solo-analisi-o-progetto", "D1": "certificata", "D2": "certificata",
+    "D3": "solo-analisi-o-progetto", "D4": "certificata", "D5": "certificata",
     "D6": "solo-analisi-o-progetto", "B10": "interventi-parziali", "D8": "solo-analisi-o-progetto",
     "B6": "solo-analisi-o-progetto", "B12": "solo-analisi-o-progetto", "B13": "solo-analisi-o-progetto",
 }
@@ -196,10 +196,10 @@ NOTA_STATO = {
     "D16": "«non contaminato dopo MISE» solo in base all'autocertificazione del gestore storico",
     "D17": "«non contaminato dopo MISE» solo in base all'autocertificazione del gestore storico",
     "B2": "rischio accettabile per i suoli, non per la falda; procedimento senza atto di chiusura",
-    "D5": "certificazione secondo ARPA e Provincia (determina 167/2020); Postilva non ha visto il certificato",
-    "D1": "lavori fatti secondo il Comune, certificazione chiesta e non rilasciata",
-    "D2": "lavori fatti secondo il Comune, certificazione chiesta e non rilasciata",
-    "D4": "lavori fatti secondo il Comune, certificazione chiesta e non rilasciata",
+    "D5": "solo i primi 30 cm di terreno su 12.845 m² di aree verdi, non la falda (Provincia, determina 167 del 28/02/2020); alcune aree del progetto non sono state fatte",
+    "D1": "solo i primi 30 cm di terreno delle aree verdi a rischio, non la falda (Provincia, nota 11098 del 09/04/2019); per ARPA a settembre 2026 il sito risulta ancora contaminato",
+    "D2": "solo i primi 30 cm di terreno delle aree verdi a rischio, non la falda (Provincia, nota 11098 del 09/04/2019); per ARPA a settembre 2026 il sito risulta ancora contaminato",
+    "D4": "solo i primi 30 cm di terreno delle aree verdi a rischio, non la falda (Provincia, nota 11098 del 09/04/2019); per ARPA a settembre 2026 il sito risulta ancora contaminato",
     "A3": "coperta secondo il gestore storico, nessun certificato",
     "A4": "copertura finita nel 2023, senza certificato; pompaggio d'emergenza della falda",
     "A7": "discarica chiusa e sorvegliata per 30 anni: i rifiuti restano",
@@ -360,6 +360,23 @@ VALIDE = {
 }
 
 
+# Durate legate a mano (dicembre 2026): la scheda del quartiere Tamburi contiene due percorsi paralleli, che le parole
+# chiave mescolerebbero. Le date devono esistere tra le fasi della scheda: se Postilva le cambia, lo script si ferma.
+TAMBURI = "D1+D2+D3+D4+D5"
+DURATE_A_MANO = [  # (scheda, nome, da, a, nota)
+    (TAMBURI, "SP1-SP3: dal piano delle analisi alle analisi validate", "31 maggio 2010", "14 febbraio 2012", ""),
+    (TAMBURI, "SP1-SP3: dalle analisi validate all'analisi di rischio approvata", "14 febbraio 2012", "16 ottobre 2012", ""),
+    (TAMBURI, "SP1-SP3: dall'analisi di rischio al progetto approvato", "16 ottobre 2012", "18 settembre 2013", ""),
+    (TAMBURI, "SP1-SP3: dal progetto approvato al contratto dei lavori", "18 settembre 2013", "12 dicembre 2016", ""),
+    (TAMBURI, "SP1-SP3: dal contratto al conto finale dei lavori", "12 dicembre 2016", "30 novembre 2017", ""),
+    (TAMBURI, "SP1-SP3: dal conto finale al certificato", "30 novembre 2017", "9 aprile 2019", ""),
+    (TAMBURI, "SP1-SP3: dal piano delle analisi al certificato", "31 maggio 2010", "9 aprile 2019", "percorso completo, solo per i primi 30 cm di terreno"),
+    (TAMBURI, "SP4: dal piano delle analisi al progetto approvato", "11 gennaio 2010", "11 giugno 2013", "un primo progetto, approvato a giugno 2010, è stato revocato dopo quattro mesi"),
+    (TAMBURI, "SP4: dal progetto approvato al certificato", "11 giugno 2013", "28 febbraio 2020", "alcune aree del progetto non sono state fatte"),
+    (TAMBURI, "SP4: dal piano delle analisi al certificato", "11 gennaio 2010", "28 febbraio 2020", "percorso completo, solo per i primi 30 cm di terreno"),
+]
+
+
 def tappa(cosa):
     for n, p in TAPPE:
         if p.search(cosa):
@@ -395,7 +412,7 @@ def documento(f):
 
 def main(originali):
     originali = Path(originali)
-    testo = (originali / "postilva/dati.js").read_text(encoding="utf-8")
+    testo = (originali / "postilva/2026-12/bonifiche/dati.js").read_text(encoding="utf-8")
     D = json.loads(testo[testo.index("{"): testo.rindex("}") + 1])
     gruppo = {c: ("A", g[0]) for g in D["gruppiA"] for c in g[1]} | {c: ("B", g[0]) for g in D["gruppiB"] for c in g[1]}
     scheda_di = {c: s for s in D["schede"] for c in s["codes"]}
@@ -505,7 +522,7 @@ def main(originali):
                                    natura="; ".join(sorted({p["natura"], q["natura"]}))))
             elif da in ("progetto-approvato", "adr-presentata", "piano-approvato", "lavori-fine", "lavori-inizio"):
                 durate.append(dict(scheda=chiave, durata=nome, da=p["quando"], a=f"non ancora al {AL}",
-                                   anni=round(2026.92 - p["anno"], 2), completata="no, ancora aperta",
+                                   anni=round(2026.97 - p["anno"], 2), completata="no, ancora aperta",
                                    da_cosa=p["cosa"], a_cosa="", fonti=";".join(map(str, p["fonti"])), natura=p["natura"]))
         if fatte:
             durate.append(dict(scheda=chiave, durata="arco della cronologia (dal primo fatto con data all'ultimo)", da=fatte[0]["quando"],
@@ -514,13 +531,23 @@ def main(originali):
                                da_cosa=fatte[0]["cosa"], a_cosa=fatte[-1]["cosa"],
                                fonti=";".join(map(str, sorted(set(fatte[0]["fonti"] + fatte[-1]["fonti"])))), natura="fatto documentato"))
 
+    a_mano = set()
+    for chiave, nome, da, a, nota in DURATE_A_MANO:
+        fasi = next(s for s in schede if s["scheda"] == chiave)["fasi"]
+        p, q = (next(f for f in fasi if f["quando"] == x) for x in (da, a))
+        a_mano.add((chiave, nome))
+        durate.append(dict(scheda=chiave, durata=nome, da=da, a=a, anni=round(q["anno"] - p["anno"], 2), completata="sì",
+                           da_cosa=p["cosa"], a_cosa=q["cosa"], fonti=";".join(map(str, sorted(set(p["fonti"] + q["fonti"])))),
+                           natura="fatto documentato", nota_a_mano=nota))
+    note_a_mano = {(d["scheda"], d["durata"]): d.pop("nota_a_mano") for d in durate if "nota_a_mano" in d}
+
     with open(QUI / "aree.csv", "w", encoding="utf-8", newline="\n") as f:
         w = csv.DictWriter(f, fieldnames=list(aree[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(aree)
     with open(QUI / "schede.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(dict(
-            fonte=dict(nome="Postilva, «Bonifiche Ilva»", link=SITO, dati_al=D["generato"], consultato="2026-12-05",
+            fonte=dict(nome="Postilva, «Bonifiche Ilva»", link=SITO, dati_al=D["generato"], consultato="2026-12-21",
                        licenza="CC BY 4.0 (testi, report, tabelle); i documenti degli enti hanno le loro licenze",
                        modifiche="estratti e adattati: nomi di aziende e persone sostituiti dal ruolo, classificazioni dell'analista aggiunte"),
             ruoli={GESTORE_STORICO: "la società che ha gestito lo stabilimento fino al 2018, in amministrazione straordinaria",
@@ -531,6 +558,8 @@ def main(originali):
     for d in durate:
         if d["durata"].startswith("arco della cronologia"):
             d["revisione"], d["nota_revisione"] = "valida", "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
+        elif (d["scheda"], d["durata"]) in a_mano:
+            d["revisione"], d["nota_revisione"] = "valida", note_a_mano[(d["scheda"], d["durata"])]
         elif (d["scheda"], d["durata"]) in VALIDE:
             d["revisione"], d["nota_revisione"] = "valida", VALIDE[(d["scheda"], d["durata"])]
         else:

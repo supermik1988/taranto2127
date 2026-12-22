@@ -55,7 +55,7 @@ function leggiCsv(testo) {
 }
 
 const testi = {};
-for (const f of ['aree.csv', 'schede.json', 'durate.csv', 'confine.json', 'README.md', 'RAPPORTO.md'])
+for (const f of ['aree.csv', 'schede.json', 'durate.csv', 'confine.json', 'README.md', 'RAPPORTO.md', 'RAPPORTO-2.md', 'FONTI-UTILI.md', 'brt.json'])
   try {
     testi[f] = readFileSync(join(qui, f), 'utf8');
   } catch {
@@ -96,7 +96,7 @@ const SIGLE = new Set(('ARPA ISPRA MASE SIN CIS TAR INAIL PIP DAP ASL MISE DPCM 
   'FILES FESR FOIA ST UP ECB ASI SNPA GENIODIFE CUP FSC IRSA CNR PAC MIT CC BY PZ SOT ACC AS RED GRAY BLUE CN ALBO JTF SS V ' +
   'P NOE GIP USSRI CSR SGD DNA DT ICRAM TED MIC MUR R RUP LL VMC PEC AV HVAC AFO COMMTA REGISTRO UFFICIALEU INTERO PUBBLICO ' +
   'COM IT OSM ODbL MIT CO ISTAT UE CE BURP GURI ONU OMS IGRUE MEF MASE.REGISTRO DGR DGRC ATO ENEA PCB PFAS ' +
-  'ADR MSE MIUR MATT CEE CIPESS PNRR NOP POR PON APQ CdS CdM TUA ABC IGRUE FILE NEW HTML RAPPORTO README DECISIONI WFS CANDIDATE').split(' '));
+  'ADR MSE MIUR MATT CEE CIPESS PNRR NOP POR PON APQ CdS CdM TUA ABC IGRUE FILE NEW HTML RAPPORTO README DECISIONI WFS CANDIDATE FONTI UTILI GSE BRT EPSG GABINETTO DUP').split(' '));
 const FORME = [
   [/S\.p\.A|S\.r\.l|\bSrl\b|\bSpA\b|S\.c\.a\.r\.l|\bs\.r\.l\b/g, 'forma societaria'],
   [/\b(?:[Aa]rch|[Ii]ng|[Dd]ott|[Gg]eol|[Aa]vv|[Pp]rof)\.\s+[A-Z]/g, 'titolo seguito da un nome'],

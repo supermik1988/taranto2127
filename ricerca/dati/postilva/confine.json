@@ -1,6 +1,6 @@
 {
  "decisione": "D38: le aree fuori dal Comune di Taranto non entrano nella mappa, ma in una zona di confine sul bordo",
- "fonte": "Postilva, «Bonifiche Ilva», https://bonifiche.postilva.it/ (dati al 2026-12-01), adattati: vedi README.md",
+ "fonte": "Postilva, «Bonifiche Ilva», https://bonifiche.postilva.it/ (dati al 2026-12-21), adattati: vedi README.md",
  "nature_effetti": {
   "fonte": "la conseguenza su Taranto è scritta in un documento citato da Postilva",
   "stima dichiarata": "deduzione dell'analista, con il motivo nel campo «motivo»"
@@ -800,8 +800,8 @@
     {
      "durata": "dal progetto approvato alla gara",
      "da": "2015",
-     "a": "non ancora al 2026-12-01",
-     "anni": 11.92,
+     "a": "non ancora al 2026-12-21",
+     "anni": 11.97,
      "completata": "no, ancora aperta",
      "fonti": "6",
      "natura": "fatto documentato",
@@ -810,8 +810,8 @@
     {
      "durata": "dal progetto approvato all'inizio dei lavori",
      "da": "2015",
-     "a": "non ancora al 2026-12-01",
-     "anni": 11.92,
+     "a": "non ancora al 2026-12-21",
+     "anni": 11.97,
      "completata": "no, ancora aperta",
      "fonti": "6",
      "natura": "fatto documentato",
@@ -2738,7 +2738,7 @@
    ],
    "stato": "solo-analisi-o-progetto",
    "nota_stato": "",
-   "sintesi_postilva": "Dentro un parco naturale, a circa 100 m dalle case di Statte: due zone contaminate, e nel 2006 cromo esavalente nell'acqua sotterranea. Analisi di rischio archiviata a febbraio 2024; a fine 2025 i nuovi pozzi per controllare l'acqua non erano ancora finiti. Non bonificata.",
+   "sintesi_postilva": "Dentro un parco naturale, a circa 100 m dalle case di Statte: due zone contaminate secondo il gestore storico (per ARPA e ISPRA i rischi potrebbero essere di più), e nel 2006 cromo esavalente nell'acqua sotterranea. Analisi di rischio archiviata a febbraio 2024; a fine 2025 i nuovi pozzi per controllare l'acqua non erano ancora finiti. Non bonificata.",
    "esito_postilva": "Analizzato, non bonificato né messo in sicurezza: ARPA e ISPRA hanno chiesto di rifare l'analisi di rischio del gestore storico, e nel 2024 il Ministero ha archiviato la pratica.",
    "fasi": [
     {
@@ -3701,7 +3701,7 @@
    ],
    "stato": "interventi-parziali",
    "nota_stato": "solo pompaggio d'emergenza dell'olio, finito nel 2022",
-   "sintesi_postilva": "Analisi fatte; intervento d'emergenza sull'olio finito nel 2022 secondo il Comune. Il progetto definitivo del 2020 non è stato approvato. Nel 2025 previsti 124 milioni (89,9 assegnati dal Fondo coesione); a giugno 2026 il nuovo intervento non era avviato, 0 € spesi. Per la scheda del Ministero il soggetto attuatore è il Commissario, lavori nel 2029–2033. Messa in sicurezza permanente non ancora fatta.",
+   "sintesi_postilva": "Analisi del 2013, da aggiornare (mancano quelle dei rifiuti); intervento d'emergenza sull'olio finito nel 2022 secondo il Comune. Il progetto definitivo del 2020 non è stato approvato. Nel 2025 previsti 124 milioni (89,9 assegnati dal Fondo coesione); a giugno 2026 il nuovo intervento non era avviato, 0 € spesi. Per la scheda del Ministero il soggetto attuatore è il Commissario, lavori nel 2029–2033. Messa in sicurezza permanente non ancora fatta.",
    "esito_postilva": "Né bonificato né messo in sicurezza in modo permanente: i rifiuti industriali sono ancora nella vecchia cava (lo studio del Comune ne stima circa 640.000 m³ da scavare, calcolo nostro), e finora c'è stato solo il pompaggio d'emergenza dell'olio sulla falda, finito nel 2022 e collaudato nel 2023.",
    "fasi": [
     {
@@ -4454,7 +4454,7 @@
    ],
    "stato": "solo-analisi-o-progetto",
    "nota_stato": "",
-   "sintesi_postilva": "Analisi di rischio approvata nel 2017: in alcune zone rischio \"inaccettabile\", divieti di arare e coltivare cibo (ordinanza del 2017, valida fino a fine 2018). Nel 2018 la Provincia ha chiuso la pratica sul responsabile: secondo ARPA (in Parlamento, a memoria) è gestore storico, per diossine e furani; un'ordinanza contro il responsabile, tra gli atti della Provincia, è «non presente» (elenco dei documenti mandato al gestore storico, e a noi in copia, il 9/11/2026). Nell'anagrafe di ARPA del 2026 ancora \"contaminato\", ma di 3,3 km² invece di 58 (non spiegato). Non bonificata.",
+   "sintesi_postilva": "Analisi di rischio approvata nel 2017: in alcune zone rischio \"inaccettabile\", divieti di arare e coltivare cibo (ordinanza del 2017, valida fino a fine 2018). Confini delle zone inquinate ancora \"in fase di definizione\" (Regione, 2021); le nuove analisi delle aree agricole (750.000 €) a giugno 2026 non erano avviate. Nessuna messa in sicurezza. Nel 2018 la Provincia ha individuato come responsabile gestore storico, gestore del siderurgico, per diossine e furani nel suolo superficiale (nota 12675 del 19/04/2018, vista da noi), e ha avviato l'ordinanza; per berillio, arsenico e cadmio il responsabile non si è trovato. L'ordinanza, tra gli atti della Provincia, è «non presente» (consegna degli atti del 14/12/2026). Nell'anagrafe di ARPA del 2026 ancora \"contaminato\", ma di 3,3 km² invece di 58 (non spiegato). Non bonificata.",
    "esito_postilva": "Analisi e divieti d'uso. Nessuna messa in sicurezza, nessuna bonifica, nessun certificato.",
    "fasi": [
     {
@@ -4536,13 +4536,24 @@
      "natura": "fatto documentato"
     },
     {
-     "quando": "19 aprile 2018",
-     "anno": 2018.2984,
-     "cosa": "La Provincia chiude la pratica e avvia l'ordinanza contro il responsabile",
+     "quando": "8 e 23 febbraio 2018",
+     "anno": 2018.1022,
+     "cosa": "Tavoli tecnici: Comune, ARPA e ASL indicano il siderurgico per diossine e PCB",
      "previsto": false,
      "tappa": "",
      "fonti": [
-      3
+      17
+     ],
+     "natura": "fatto documentato"
+    },
+    {
+     "quando": "19 aprile 2018",
+     "anno": 2018.2984,
+     "cosa": "La Provincia individua gestore storico come responsabile per diossine e furani e avvia l'ordinanza",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      16
      ],
      "natura": "fatto documentato"
     },
@@ -4645,16 +4656,27 @@
       14
      ],
      "natura": "fatto documentato"
+    },
+    {
+     "quando": "14 dicembre 2026",
+     "anno": 2026.9516,
+     "cosa": "La Provincia ci manda l'atto del 2018 e i verbali; l'ordinanza non c'è",
+     "previsto": false,
+     "tappa": "",
+     "fonti": [
+      15
+     ],
+     "natura": "fatto documentato"
     }
    ],
    "durate": [
     {
      "durata": "arco della cronologia (dal primo fatto con data all'ultimo)",
      "da": "3 e 14 aprile 2008",
-     "a": "19 novembre 2026",
-     "anni": 18.63,
+     "a": "14 dicembre 2026",
+     "anni": 18.7,
      "completata": "no, nessuna bonifica certificata",
-     "fonti": "1;14",
+     "fonti": "1;15",
      "natura": "fatto documentato",
      "nota_revisione": "il primo fatto può essere l'origine dell'inquinamento (anni '70, '80): non è una durata amministrativa"
     }

@@ -1,7 +1,8 @@
 # Bonifiche: i dati di Postilva
 
 Lavoro dell'analista dei dati, 5 dicembre 2026. Fonte: **Postilva, «Bonifiche Ilva»,
-https://bonifiche.postilva.it/**, con i dati aggiornati dall'associazione al 1° dicembre 2026.
+https://bonifiche.postilva.it/**, con i dati aggiornati dall'associazione al 21 dicembre 2026 (seconda lettura,
+22 dicembre; che cosa è cambiato è in [RAPPORTO-2.md](RAPPORTO-2.md)).
 L'associazione ha dato il permesso di usarli: me l'ha riferito Michele, non l'ho visto per iscritto.
 
 Che cosa serve al gioco, e perché, è in [RAPPORTO.md](RAPPORTO.md).
@@ -46,6 +47,8 @@ Che cosa serve al gioco, e perché, è in [RAPPORTO.md](RAPPORTO.md).
 | `durate.csv` | durate tra due tappe della stessa pratica, ricavate dalle date, con la mia revisione (`valida` o `scartata`) |
 | `estrai.py` | rifà tutto dalle copie grezze: `python ricerca/dati/postilva/estrai.py "<originali>"` |
 | `controlla.mjs` | il controllo: `node ricerca/dati/postilva/controlla.mjs` |
+| `brt.json`, `brt.py`, `controlla-brt.mjs` | bus rapido: dati, generatore e controllo |
+| `FONTI-UTILI.md` | altre fonti ufficiali, per tema |
 
 ## Ruoli al posto dei nomi
 
@@ -112,16 +115,16 @@ il nome di una persona sono scritti come «scuole del quartiere», «Ospedale No
   Le cifre spese dal patrimonio destinato vengono dai rendiconti del gestore storico, fermi a febbraio
   2023: sono dichiarazioni.
 - **Durate.** Le tappe (piano, analisi, analisi di rischio, progetto, gara, lavori, certificazione)
-  sono riconosciute da parole chiave, poi **riviste a mano una per una**: 38 valide, 38 scartate con il
-  motivo. In più, per ogni scheda c'è l'arco della cronologia, che può partire dall'origine
+  sono riconosciute da parole chiave, poi **riviste a mano una per una**: 48 valide, 42 scartate con il
+  motivo. Dieci delle valide (quartiere Tamburi) sono legate a mano in `estrai.py`, elenco `DURATE_A_MANO`. In più, per ogni scheda c'è l'arco della cronologia, che può partire dall'origine
   dell'inquinamento e quindi non è una durata amministrativa.
 
 ## Collegamenti e nomi: le scelte da confermare
 
-- **I collegamenti.** Su 774 documenti citati, 536 hanno un collegamento ufficiale e qui ne restano
+- **I collegamenti.** Su 786 documenti citati, 536 hanno un collegamento ufficiale e qui ne restano
   393. **143 sono omessi perché l'indirizzo contiene il nome di un'azienda**: per esempio una cartella
   con quel nome, o il dominio dell'osservatorio del Ministero sullo stabilimento, che porta il nome
-  dell'azienda attaccato. Il documento si trova nella scheda di Postilva con lo stesso numero. 238
+  dell'azienda attaccato. Il documento si trova nella scheda di Postilva con lo stesso numero. 250
   documenti non hanno un collegamento nemmeno in Postilva. I cognomi si cercano solo come parola
   intera, perché un cognome può essere anche un pezzo di parola (per esempio «giustizia»).
 - **Le pagine.** Tre pagine di Postilva hanno il nome di un'azienda nell'indirizzo (aree A4, C1, C2):
@@ -175,3 +178,24 @@ Sempre almeno 3 secondi tra due richieste, identificativo generico, nessuna foto
 
 Si rifà con `python ricerca/dati/postilva/candidati.py "<originali>"` e si controlla con
 `node ricerca/dati/postilva/controlla-candidate.mjs`.
+
+## Bus rapido (22 dicembre 2026)
+
+`brt.json` contiene l'asse delle due linee, i tratti in cui l'altro senso di marcia passa per altre vie, costi,
+tappe, durate e fonti. Viene **solo da documenti ufficiali**, non dal sito di Postilva.
+
+| Sito | robots.txt | Licenza | Uso |
+|---|---|---|---|
+| brt.postilva.it | permette tutto | **tutti i diritti riservati**: niente copia o riuso di fermate, mappa, testi e foto senza autorizzazione scritta | nessun dato nel repository |
+| cantieretrasparentebrt-taranto.it (Comune) | permette tutto tranne /wp-admin/ | non indicata | percorso e date dei cantieri |
+| Decreti del Ministero, Gazzetta europea, sito del Comune | permettono le pagine usate | atti ufficiali; riuso libero per la Gazzetta europea | costi, scadenze, tappe |
+| postilva.it | permette tutto | non riutilizzato | solo letto, cinque pagine |
+
+- **Da decidere:** il tracciato del Comune non ha una licenza scritta. La legge italiana considera aperti i dati che
+  un ente pubblica senza licenza (Codice dell'amministrazione digitale, articolo 52, comma 2), ma è una mia lettura,
+  non un parere legale.
+- **Asse:** cammino più breve tra i due capolinea lungo il disegno ufficiale, semplificato con uno scarto massimo di 4 metri.
+- **Una fonte senza collegamento:** l'indirizzo del comunicato dell'azienda dei trasporti contiene il suo nome.
+
+Si rifà con `python ricerca/dati/postilva/brt.py "<originali>"` e si controlla con
+`node ricerca/dati/postilva/controlla-brt.mjs`.
