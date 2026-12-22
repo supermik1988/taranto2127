@@ -51,6 +51,18 @@ describe('collegamenti con il browser', () => {
     expect(session.getView().clock.elapsedMs).toBe(1000);
   });
 
+  it('il tempo passato in secondo piano non è gioco, nemmeno il primo istante al ritorno', () => {
+    const { session, frame, hide } = setup();
+    frame(1000);
+    frame(1100);
+    hide(true);
+    hide(false);
+    frame(61_000);
+    expect(session.getView().clock.elapsedMs).toBe(100);
+    frame(61_500);
+    expect(session.getView().clock.elapsedMs).toBe(600);
+  });
+
   it('in verticale si ferma solo dove si gioca con il dito', () => {
     const { session, portrait, coarse } = setup();
     portrait.set(true);

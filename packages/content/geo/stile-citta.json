@@ -255,8 +255,9 @@
     "liberaOltre": 1.3
   },
   "dettaglio": {
-    "nota": "Distanze in metri per livello di dettaglio. Riquadri, strade, lampioni e ombre degli edifici si misurano dal punto guardato; alberi, auto e pali delle cozze dalla telecamera. «…Pieni» e «…Piene»: fin qui tutti gli oggetti, poi una quota che scende fino al limite «…FinoA». «alberiSemplici»: chiome a 8 facce invece di 20. «autoInMovimento»: tetto delle auto in movimento disegnate. Valori scelti con le misure sul PC e sul telefono di Michele.",
+    "nota": "Distanze in metri per livello di dettaglio. Riquadri, strade, lampioni e ombre degli edifici si misurano dal punto guardato; alberi, auto e pali delle cozze dalla telecamera. «…Pieni» e «…Piene»: fin qui tutti gli oggetti, poi una quota che scende fino al limite «…FinoA». «alberiSemplici»: chiome a 8 facce invece di 20. «autoInMovimento»: tetto delle auto in movimento disegnate. «leggero»: PC con la grafica integrata, come quelli delle scuole (D48). Valori scelti con le misure sul PC e sul telefono di Michele.",
     "pc": { "riquadriFinoA": 6000, "stradeFinoA": 3500, "lampioniFinoA": 1500, "ombreFinoA": 1600, "alberiPieni": 1000, "alberiFinoA": 2600, "alberiOmbre": 1100, "alberiSemplici": false, "paliFinoA": 1500, "autoPiene": 500, "autoFinoA": 1300, "autoInMovimento": 1200 },
+    "leggero": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000, "alberiPieni": 500, "alberiFinoA": 1800, "alberiOmbre": 500, "alberiSemplici": true, "paliFinoA": 800, "autoPiene": 300, "autoFinoA": 800, "autoInMovimento": 500 },
     "telefono": { "riquadriFinoA": 4500, "stradeFinoA": 3000, "lampioniFinoA": 800, "ombreFinoA": 1000, "alberiPieni": 350, "alberiFinoA": 1500, "alberiOmbre": 500, "alberiSemplici": true, "paliFinoA": 600, "autoPiene": 300, "autoFinoA": 700, "autoInMovimento": 400 }
   }
 }

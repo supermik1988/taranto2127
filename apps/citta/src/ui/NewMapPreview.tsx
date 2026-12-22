@@ -1,7 +1,7 @@
 /**
  * Anteprima della città nuova in stile «gioco» (C4, D43): solo la mappa, senza partita, con le
- * misure di fluidità in vista. Si apre con `?mappa=gioco`; `?dettaglio=pc` o `telefono` forza il
- * livello. Il resto del gioco resta sulla mappa di oggi finché la città nuova non è completa.
+ * misure di fluidità in vista. Si apre con `?mappa=gioco`; `?dettaglio=pc`, `leggero` o `telefono`
+ * forza il livello. Il resto del gioco resta sulla mappa di oggi finché la città nuova non è completa.
  */
 import type { GameSceneApi, GameSceneInfo } from '@taranto2127/city-map/gioco/scene';
 import { useEffect, useRef, useState } from 'react';
@@ -10,13 +10,17 @@ import { T } from '../texts.js';
 
 type Status = 'loading' | 'ready' | 'failed';
 
+/** Quanto si aspetta che il browser riattivi la grafica, a pagina visibile. */
+const CONTEXT_WAIT_MS = 5000;
+const DETAIL_NAMES = { pc: 'PC', leggero: 'leggero', telefono: 'telefono' } as const;
+
 const loadModules = async () => {
   const [scene, data, detail] = await Promise.all([
     import('@taranto2127/city-map/gioco/scene'),
     import('@taranto2127/city-map/gioco/data'),
     import('@taranto2127/city-map/gioco/detail'),
   ]);
-  return { createGameScene: scene.createGameScene, loadCityData: data.loadCityData, chooseDetail: detail.chooseDetail };
+  return { createGameScene: scene.createGameScene, loadCityData: data.loadCityData, chooseDetail: detail.chooseDetail, gpuName: detail.gpuName };
 };
 
 /** Le misure in una riga, per chi guarda la fluidità sul proprio dispositivo. */
@@ -25,14 +29,15 @@ function measureText(i: GameSceneInfo): string {
   return [
     `${Math.round(i.fps)} img/s · 95° percentile ${i.p95.toFixed(1)} ms`,
     `${(i.triangles / 1e6).toFixed(2)} M triangoli · ${i.calls} disegni`,
-    `distanza ${Math.round(i.view.distance)} m · inclinazione ${deg(i.view.tilt)}° · dettaglio ${i.detail === 'pc' ? 'PC' : 'telefono'}`,
+    `distanza ${Math.round(i.view.distance)} m · inclinazione ${deg(i.view.tilt)}° · dettaglio ${DETAIL_NAMES[i.detail]}, risoluzione ${Math.round(i.resolution * 100)}%`,
+    ...(i.gpu === '' ? [] : [i.gpu.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 60)]),
   ].join('\n');
 }
 
 export function NewMapPreview() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<Status>('loading');
-  const [detail, setDetail] = useState<'pc' | 'telefono'>('pc');
+  const [detail, setDetail] = useState<keyof typeof DETAIL_NAMES>('pc');
   const [measures, setMeasures] = useState('');
   const [portrait, setPortrait] = useState(false);
 
@@ -48,22 +53,40 @@ export function NewMapPreview() {
     const fail = () => {
       if (!cancelled) setStatus('failed');
     };
-    // Il browser può sospendere la grafica; se non la riattiva, lo si dice.
+    // Il telefono può sospendere la grafica in secondo piano e riattivarla al ritorno: il tempo si
+    // conta solo a pagina visibile, e se la mappa torna il messaggio sparisce.
     let lostTimer: ReturnType<typeof setTimeout> | undefined;
-    const onLost = (e: Event) => {
-      e.preventDefault();
-      lostTimer = setTimeout(fail, 5000);
+    let lost = false;
+    const watchLost = () => {
+      clearTimeout(lostTimer);
+      if (lost && document.visibilityState === 'visible') lostTimer = setTimeout(fail, CONTEXT_WAIT_MS);
     };
-    const onRestored = () => clearTimeout(lostTimer);
+    const onLost = (e: Event) => {
+      e.preventDefault(); // senza, il browser non prova a riattivarla
+      lost = true;
+      watchLost();
+    };
+    const onRestored = () => {
+      lost = false;
+      clearTimeout(lostTimer);
+      if (!cancelled && api !== null) setStatus('ready');
+    };
     surface.addEventListener('webglcontextlost', onLost);
     surface.addEventListener('webglcontextrestored', onRestored);
+    document.addEventListener('visibilitychange', watchLost);
 
     (async () => {
       const modules = await loadModules();
-      const chosen = modules.chooseDetail(window.matchMedia('(pointer: coarse)').matches, new URLSearchParams(location.search).get('dettaglio'));
+      const chosen = modules.chooseDetail(window.matchMedia('(pointer: coarse)').matches, new URLSearchParams(location.search).get('dettaglio'), modules.gpuName());
       const data = await modules.loadCityData();
       if (cancelled) return;
-      api = modules.createGameScene({ canvas: surface, data, detail: chosen });
+      api = modules.createGameScene({
+        canvas: surface,
+        data,
+        detail: chosen,
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        onError: fail,
+      });
       (window as unknown as { taranto2127Gioco?: GameSceneApi }).taranto2127Gioco = api;
       setDetail(chosen);
       setStatus('ready');
@@ -80,6 +103,7 @@ export function NewMapPreview() {
       clearTimeout(lostTimer);
       surface.removeEventListener('webglcontextlost', onLost);
       surface.removeEventListener('webglcontextrestored', onRestored);
+      document.removeEventListener('visibilitychange', watchLost);
       delete (window as unknown as { taranto2127Gioco?: GameSceneApi }).taranto2127Gioco;
       api?.dispose();
     };
@@ -122,7 +146,7 @@ export function NewMapPreview() {
       <div className="new-map-footer">
         {status === 'ready' && (
           <p className="new-map-help">
-            <strong>{T.newMap.title}</strong> · {detail === 'pc' ? T.newMap.help.pc : T.newMap.help.phone}
+            <strong>{T.newMap.title}</strong> · {detail === 'telefono' ? T.newMap.help.phone : T.newMap.help.pc}
           </p>
         )}
         <p className="new-map-credits">{T.newMap.credits}</p>

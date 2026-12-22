@@ -25,6 +25,8 @@ import { buildWaterfront, type WaterfrontStyle } from './waterfront.js';
 import { createLandmarks } from './landmark-mesh.js';
 import { buildLandmarks, type LandmarkStyle } from './landmarks.js';
 import { DETAILS, type Detail } from './detail.js';
+import { AdaptiveQuality } from './quality.js';
+import { ShadowSchedule } from './shadow-schedule.js';
 import { createGround } from './ground.js';
 import { gridOver, metersFromByte, seaMask, signedDistanceBytes } from './sea.js';
 import {
@@ -47,10 +49,20 @@ export interface GameSceneOptions {
   canvas: HTMLCanvasElement;
   data: CityData;
   detail: Detail;
+  /** Ferma onde e auto (preferenza «riduci animazioni»). */
+  reducedMotion?: boolean;
+  /** Il disegno si è fermato per un errore: la mappa non andrà avanti. */
+  onError?: (error: unknown) => void;
 }
 
 export interface GameSceneInfo {
   detail: Detail;
+  /** La scheda video che disegna, se il browser lo dice. */
+  gpu: string;
+  /** Quota della risoluzione piena in uso ora, da 0 a 1. */
+  resolution: number;
+  /** Quante volte si sono ridisegnate le ombre, e quante immagini si sono viste, dall'ultimo azzeramento. */
+  shadowPasses: number;
   /** Immagini al secondo e 95° percentile dei tempi, in millisecondi, sulle ultime immagini. */
   fps: number;
   p95: number;
@@ -86,21 +98,27 @@ export interface GameSceneApi {
 
 const MAX_TIMES = 600;
 
-export function createGameScene({ canvas, data, detail }: GameSceneOptions): GameSceneApi {
+export function createGameScene({ canvas, data, detail, reducedMotion = false, onError }: GameSceneOptions): GameSceneApi {
   const started = performance.now();
   const settings = DETAILS[detail];
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: settings.antialias, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.pixelRatio));
+  const quality = new AdaptiveQuality();
+  const applyResolution = () => renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.pixelRatio) * quality.scale);
+  applyResolution();
+  const gpuInfo = renderer.getContext().getExtension('WEBGL_debug_renderer_info');
+  const gpu = gpuInfo ? String(renderer.getContext().getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL)) : '';
   renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   // La resa neutra tiene i colori puliti e saturi dello stile «gioco» (D43).
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = LIGHT.exposure;
   renderer.shadowMap.enabled = true;
+  // Le ombre si ridisegnano solo quando serve (vedi `shadow-schedule.ts`).
+  renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = settings.softShadows ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(HORIZON.clone(), FOG_DENSITY);
-  const environment = skyEnvironment(renderer);
+  let environment = skyEnvironment(renderer);
   scene.environment = environment.texture;
   scene.environmentIntensity = LIGHT.environment;
 
@@ -336,40 +354,43 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
   const shadowCamera = sun.shadow.camera;
   const snapped = new THREE.Vector3();
   const lastCamera = new THREE.Vector3();
+  const schedule = new ShadowSchedule();
+  let shadowPasses = 0;
+  // Quando il browser riattiva la grafica, three ricarica geometrie e colori; il cielo riflesso e
+  // le ombre erano solo nella memoria della scheda e si rifanno qui.
+  const onRestored = () => {
+    environment.dispose();
+    environment = skyEnvironment(renderer);
+    scene.environment = environment.texture;
+    schedule.invalidate();
+  };
+  canvas.addEventListener('webglcontextrestored', onRestored);
   // Assi della mappa delle ombre, perpendicolari alla luce: l'aggancio ai texel si fa lungo questi.
   const lightRight = new THREE.Vector3(0, 1, 0).cross(SUN_DIRECTION).normalize();
   const lightUp = SUN_DIRECTION.clone().cross(lightRight).normalize();
-  const frame = () => {
+  /** Nell'immagine prima si costruivano riquadri: il suo tempo non dice quanto è veloce la scheda. */
+  let building = true;
+  const draw = () => {
     const now = performance.now();
     times.push(now - last);
     if (times.length > MAX_TIMES) times.shift();
+    if (quality.add(now - last, building)) applyResolution();
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
     last = now;
     if (keys.size > 0 && [...keys].some((k) => CAMERA_KEYS.has(k))) writeView(keyboardStep(readView(), keys, dt, limits));
     controls.dampingFactor = dampingFactor(dt);
     controls.update();
     constrain();
-    ground.setTime((now - start) / 1000);
+    const seconds = reducedMotion ? 0 : (now - start) / 1000;
+    ground.setTime(seconds);
     const distance = camera.position.distanceTo(controls.target);
     camera.near = Math.min(20, Math.max(0.5, distance * 0.01));
     camera.updateProjectionMatrix();
     // Ombre: riquadro della luce attorno al punto guardato, grande quanto la vista, a passi interi
     // di texel per non far tremolare le ombre mentre ci si sposta.
-    const s = Math.min(3200, Math.max(140, distance * 1.1));
-    if (Math.abs(shadowCamera.right - s) > s * 0.1) {
-      Object.assign(shadowCamera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 9000 });
-      shadowCamera.updateProjectionMatrix();
-    }
-    const texel = (2 * shadowCamera.right) / settings.shadowMap;
+    // Si ridisegna più avanti, dopo aver deciso che cosa fa ombra.
+    const half = Math.min(3200, Math.max(140, distance * 1.1));
     const t = controls.target;
-    const r = t.dot(lightRight);
-    const u = t.dot(lightUp);
-    snapped
-      .copy(t)
-      .addScaledVector(lightRight, Math.round(r / texel) * texel - r)
-      .addScaledVector(lightUp, Math.round(u / texel) * texel - u);
-    sun.target.position.copy(snapped);
-    sun.position.copy(snapped).addScaledVector(SUN_DIRECTION, 4000);
     sky.position.copy(camera.position);
     border.update(distance);
     const moving = camera.position.distanceToSquared(lastCamera) > 0.01;
@@ -387,8 +408,38 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     const camHeight = camera.position.y - surfaceAt(camX, camY);
     trees.update(camX, camY, camHeight, treeRanges, treeBudget, work.liberaOltre);
     harbour.update(camX, camY, camHeight, ranges.paliFinoA);
-    cars.update(camX, camY, camHeight, (now - start) / 1000, carRanges);
+    cars.update(camX, camY, camHeight, seconds, carRanges);
+    const built = buildings.stats();
+    const grown = trees.stats();
+    building = built.pending > 0 || (!moving && grown.pending > 0);
+    const r = t.dot(lightRight);
+    const u = t.dot(lightUp);
+    const content = `${built.triangles}:${grown.built}:${shadowRange > 0}`;
+    if (sun.castShadow && schedule.request({ right: r, up: u, half, content, moving, now })) {
+      const s = schedule.half;
+      Object.assign(shadowCamera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 9000 });
+      shadowCamera.updateProjectionMatrix();
+      const texel = (2 * s) / settings.shadowMap;
+      snapped
+        .copy(t)
+        .addScaledVector(lightRight, Math.round(r / texel) * texel - r)
+        .addScaledVector(lightUp, Math.round(u / texel) * texel - u);
+      sun.target.position.copy(snapped);
+      sun.position.copy(snapped).addScaledVector(SUN_DIRECTION, 4000);
+      renderer.shadowMap.needsUpdate = true;
+      shadowPasses += 1;
+    }
     renderer.render(scene, camera);
+  };
+  // Un errore nel ciclo fermerebbe la mappa senza dire niente: si ferma, ma lo si dice.
+  const frame = () => {
+    try {
+      draw();
+    } catch (error) {
+      renderer.setAnimationLoop(null);
+      console.error(error);
+      onError?.(error);
+    }
   };
   renderer.setAnimationLoop(frame);
   const buildMs = Math.round(performance.now() - started);
@@ -399,6 +450,9 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       const mean = times.reduce((a, b) => a + b, 0) / Math.max(1, times.length);
       return {
         detail,
+        gpu,
+        resolution: quality.scale,
+        shadowPasses,
         fps: mean > 0 ? 1000 / mean : 0,
         p95: sorted[Math.floor(sorted.length * 0.95)] ?? 0,
         triangles: renderer.info.render.triangles,
@@ -417,6 +471,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
     times: () => [...times],
     resetTimes: () => {
       times.length = 0;
+      shadowPasses = 0;
     },
     look: (v) => {
       endFree();
@@ -444,6 +499,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       });
       sun.castShadow = shadows;
       renderer.shadowMap.enabled = shadows;
+      schedule.invalidate();
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh) (o.material as THREE.Material).needsUpdate = true;
       });
@@ -454,6 +510,7 @@ export function createGameScene({ canvas, data, detail }: GameSceneOptions): Gam
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
       controls.removeEventListener('start', endFree);
       controls.dispose();
       ground.dispose();

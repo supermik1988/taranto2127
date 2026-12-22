@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { orient, piecesInside, roundRing, signedArea } from './geometry.js';
 import { decodePng, encodePng, readHeader } from './png.js';
 import { ANALYST, GAME, SCALE_X, analystToGame, fromLatLon } from './projection.js';
-import { bareEarth, fillRings, type Grid } from './raster.js';
+import { bareEarth, fillRings, type Grid, keepRealWater } from './raster.js';
 
 describe('PNG', () => {
   it('rilegge quello che scrive, in grigi e in RGB', () => {
@@ -95,5 +95,26 @@ describe('griglie', () => {
     const bare = bareEarth(surface, land, big, o);
     for (let i = 0; i < bare.length; i++) expect(bare[i]!).toBeLessThanOrEqual(surface[i]! + 0.5 + 1e-9);
     expect(bare[20 * 40 + 20]).toBeCloseTo(5.5, 6);
+  });
+});
+
+describe('acqua interna solo dove c\'è davvero', () => {
+  const grid = { cols: 8, rows: 5, x0: 5, y0: 45, step: 10 };
+  const W = 7;
+  const square = (x0: number, y0: number, x1: number, y1: number): [number, number][] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+
+  it('tiene le celle dello specchio e quelle accanto, toglie le altre, non tocca le altre classi', () => {
+    const codes = new Uint8Array(40).fill(W);
+    codes[0] = 2;
+    const out = keepRealWater(codes, grid, [[square(0, 0, 20, 20)]], W, 8);
+    const kept = [...out].flatMap((v, k) => (v === W ? [[k % 8, Math.floor(k / 8)]] : []));
+    expect(kept).toEqual([[0, 2], [1, 2], [2, 2], [0, 3], [1, 3], [2, 3], [0, 4], [1, 4], [2, 4]]);
+    expect(out[0]).toBe(2);
+    expect(out[7]).toBe(8);
+  });
+
+  it('due specchi sovrapposti non si annullano', () => {
+    const body = [square(0, 0, 80, 50)];
+    expect([...keepRealWater(new Uint8Array(40).fill(W), grid, [body, body], W, 8)].every((v) => v === W)).toBe(true);
   });
 });

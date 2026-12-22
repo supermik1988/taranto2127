@@ -7,9 +7,10 @@
  *
  *   pnpm --filter @taranto2127/citta verifica                (costruisce i due giochi)
  *   pnpm --filter @taranto2127/citta verifica -- --senza-costruire
- *   pnpm --filter @taranto2127/citta verifica -- --solo-citta-nuova   (solo le prove di C4)
+ *   pnpm --filter @taranto2127/citta verifica -- --solo-citta-nuova   (solo le prove della città nuova)
+ *   ... --prove checkNewMapSmooth,checkNewMapRecovers   (solo quelle)
  */
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from 'playwright-core';
@@ -26,6 +27,13 @@ let failures = 0;
 function check(name: string, ok: boolean, detail = ''): void {
   if (!ok) failures++;
   console.log(`${ok ? 'OK  ' : 'NO  '} ${name}${detail !== '' ? ` — ${detail}` : ''}`);
+}
+
+let undecidedCount = 0;
+/** Una misura che non vale, per una causa esterna detta: non promuove e non boccia. */
+function undecided(name: string, why: string): void {
+  undecidedCount++;
+  console.log(`?    ${name} — non misurabile: ${why}`);
 }
 
 const id = (testId: string) => `[data-testid="${testId}"]`;
@@ -639,6 +647,9 @@ interface NewInfo {
   limits: { minX: number; minY: number; maxX: number; maxY: number };
   play: { minX: number; minY: number; maxX: number; maxY: number };
   detail: string;
+  gpu: string;
+  resolution: number;
+  shadowPasses: number;
   triangles: number;
   calls: number;
   buildingTiles: { triangles: number; pending: number };
@@ -700,9 +711,9 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   await prepare(desk);
   const page = await desk.newPage();
   const errors = errorsOf(page);
-  const call = await openNewMap(page, url);
+  // Le schermate si fanno sempre al livello «PC», per confrontarle da una scheda all'altra.
+  const call = await openNewMap(page, url, 'pc');
   const info = () => call('info') as Promise<NewInfo>;
-  check('città nuova, PC: dettaglio «PC» scelto da solo con il mouse', (await info()).detail === 'pc');
   const credits = await page.locator('.new-map-credits').innerText();
   check('città nuova: i crediti obbligatori si vedono interi', /OpenStreetMap/.test(credits) && /Sentinel/.test(credits) && /all rights reserved/.test(credits) && (await page.locator('.new-map-credits').isVisible()));
 
@@ -845,85 +856,174 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   await phone.close();
 }
 
-/**
- * Fluidità della città nuova sul PC: 1280 × 720, dettaglio «PC», distanza massima sopra i Tamburi
- * (la vista con più terreno); si trascina per 4 secondi di riscaldamento e 8 di misura.
- * - A velocità normale il 95° percentile deve stare sotto i 33 ms: questa prova decide.
- * - Con il processore rallentato 4× la stessa misura è solo un avviso (scelta di Michele del 15
- *   dicembre, scheda C4): con edifici e strade non regge e su un PC carico oscilla troppo.
- */
-/** Inquadrature vicine per la fluidità (C4d): sopra gli uliveti più fitti e sul lungomare. */
-const CLOSE_VIEWS: Record<string, NewView> = {
-  uliveti: { x: 2710, y: 2050, distance: 250, tilt: 1.1, azimuth: 1 },
-  lungomare: { x: 3100, y: -3200, distance: 400, tilt: 1.2, azimuth: 3.6 },
+/** Viste per la fluidità: la più larga, e da vicino sopra gli uliveti più fitti e sul lungomare. */
+const SMOOTH_VIEWS: Record<string, NewView> = {
+  'alla distanza massima': { x: 600, y: -600, distance: 4200, tilt: 1.15, azimuth: 2.0 },
+  'da vicino, uliveti': { x: 2710, y: 2050, distance: 250, tilt: 1.1, azimuth: 1 },
+  'da vicino, lungomare': { x: 3100, y: -3200, distance: 400, tilt: 1.2, azimuth: 3.6 },
 };
+/** Se altri programmi usano la stessa scheda più di così, la misura non dice niente della mappa. */
+const BUSY_GPU = 25;
 
-async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-  await prepare(context);
-  const page = await context.newPage();
-  const cdp = await context.newCDPSession(page);
-  const call = await openNewMap(page, url, 'pc');
-  await call('look', { ...NEW_VIEWS['tamburi'], distance: 4200 });
-  await page.waitForTimeout(300);
-  // Si misura la città intera: durante il trascinamento non si costruisce niente.
-  const ready = await settled(call);
-  const drag = async (ms: number) => {
-    const end = Date.now() + ms;
-    for (let k = 0; Date.now() < end; k++) {
-      const sign = k % 2 === 0 ? 1 : -1;
-      await page.mouse.move(800, 420);
-      await page.mouse.down();
-      for (let s = 1; s <= 10; s++) await page.mouse.move(800 + sign * s * 14, 420 + sign * s * 6);
-      await page.mouse.up();
+/**
+ * Quanto usano adesso le schede video gli altri programmi, in percentuale: la più occupata. Si chiama
+ * prima di aprire il browser di prova. Solo Windows; altrove 0.
+ */
+function gpuLoad(): number {
+  if (process.platform !== 'win32') return 0;
+  const script =
+    "$s=(Get-Counter '\\GPU Engine(*engtype_3D)\\Utilization Percentage' -SampleInterval 2 -MaxSamples 2 -ErrorAction SilentlyContinue).CounterSamples; if($s){($s | Group-Object {[regex]::Match($_.InstanceName,'luid_\\w+_phys_\\d+').Value} | ForEach-Object {($_.Group | Measure-Object CookedValue -Sum).Sum/2} | Measure-Object -Maximum).Maximum}";
+  try {
+    return Number(execFileSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8' }).trim().replace(',', '.')) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Fluidità della città nuova (C5, D48), a 1280 × 720, trascinando la mappa. Con la grafica integrata
+ * (quella che il browser di prova usa da solo, riferimento per i PC delle scuole) il gioco sceglie il
+ * livello «leggero»; con la scheda dedicata il livello «PC». Decidono tutte le viste, anche da vicino:
+ * almeno 30 immagini al secondo di media. Se la scheda è già occupata da altri programmi la misura
+ * non vale, e lo si dice invece di dare la colpa alla mappa o di promuoverla.
+ */
+async function checkNewMapSmooth(_: Browser, url: string): Promise<void> {
+  const channel = process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge';
+  for (const [card, args] of [
+    ['integrata', []],
+    ['dedicata', ['--force_high_performance_gpu']],
+  ] as const) {
+    const load = gpuLoad();
+    const browser = await chromium.launch({ channel, args: [...args] });
+    try {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+      await prepare(context);
+      const page = await context.newPage();
+      const call = await openNewMap(page, url);
+      const info = () => call('info') as Promise<NewInfo>;
+      const first = await info();
+      console.log(`     scheda ${card}: ${first.gpu || 'nome non disponibile'}, già occupata al ${load.toFixed(0)}% da altri programmi, livello «${first.detail}»`);
+      check(`città nuova, PC, scheda ${card}: il livello è quello giusto per la scheda`, first.detail === (/intel|swiftshader|basic render/i.test(first.gpu) ? 'leggero' : 'pc'), first.detail);
+      const drag = async (ms: number) => {
+        const end = Date.now() + ms;
+        for (let k = 0; Date.now() < end; k++) {
+          const sign = k % 2 === 0 ? 1 : -1;
+          await page.mouse.move(800, 420);
+          await page.mouse.down();
+          for (let i = 1; i <= 10; i++) await page.mouse.move(800 + sign * i * 14, 420 + sign * i * 6);
+          await page.mouse.up();
+        }
+      };
+      for (const [name, view] of Object.entries(SMOOTH_VIEWS)) {
+        await call('look', view);
+        await page.waitForTimeout(300);
+        check(`città nuova, PC, scheda ${card}, ${name}: la città è costruita prima della misura`, await settled(call));
+        await call('resetTimes');
+        await page.waitForTimeout(1500);
+        const still = await info();
+        check(`città nuova, PC, scheda ${card}, ${name}: a telecamera ferma le ombre non si ridisegnano`, still.frames > 5 && still.shadowPasses <= 1, `${still.shadowPasses} volte su ${still.frames} immagini`);
+        await drag(3000); // il tempo di scegliere la risoluzione
+        await call('resetTimes');
+        await drag(4000);
+        const i = await info();
+        const said = `${Math.round(i.fps)} immagini al secondo su ${i.frames}, 95° percentile ${i.p95.toFixed(1)} ms, risoluzione ${Math.round(i.resolution * 100)}%, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli, ombre ${i.shadowPasses} volte`;
+        const label = `città nuova, PC, scheda ${card}, ${name}: almeno 30 immagini al secondo`;
+        if (i.frames >= 20 && i.fps < 30 && load > BUSY_GPU) undecided(label, `${said}; scheda occupata al ${load.toFixed(0)}% da altri programmi`);
+        else check(label, i.frames >= 60 && i.fps >= 30, said);
+      }
+      await context.close();
+    } finally {
+      await browser.close();
     }
-  };
-  const measure = async (rate: number): Promise<NewInfo> => {
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate });
-    await drag(4000);
-    await call('resetTimes');
-    await drag(8000);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-    return (await call('info')) as NewInfo;
-  };
-  const said = (i: NewInfo) =>
-    `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli disegnati, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici, ${Math.round(i.treeTiles.trees / 1000)} mila alberi costruiti`;
-  const i = await measure(1);
-  // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
-  check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', ready && i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `${ready ? '' : 'città non finita di costruire; '}${said(i)}`);
-  const slow = await measure(4);
-  const ok = slow.frames >= 100 && slow.p95 < 33;
-  console.log(`${ok ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: con il processore rallentato 4× la mappa si trascina a 30 immagini al secondo o più — ${said(slow)}`);
-  // Da vicino (C4d): alberi, auto e pali delle cozze pesano di più con la telecamera bassa.
-  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
+  }
+}
+
+/** Sul telefono la misura vera la fa Michele; qui si contano i triangoli del livello «telefono». */
+async function checkNewMapPhoneWeight(browser: Browser, url: string): Promise<void> {
+  const phone = await browser.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await prepare(phone);
+  const page = await phone.newPage();
+  const call = await openNewMap(page, url, 'telefono');
+  for (const [name, view] of Object.entries(SMOOTH_VIEWS)) {
     await call('look', view);
     await page.waitForTimeout(300);
     const built = await settled(call);
-    const near = await measure(1);
-    // Solo avviso (C4d): da vicino, sul PC di Michele già carico, il 95° percentile oscilla tra 25 e
-    // 60 ms da una misura all'altra; il giudice è la misura sul telefono, proprio su queste viste.
-    check(`città nuova, PC: da vicino (${name}) la città è costruita prima della misura`, built);
-    // Bloccante solo per un crollo grave: la media sotto 20 immagini al secondo.
-    check(`città nuova, PC: da vicino (${name}) la media resta sopra 20 immagini al secondo`, near.frames >= 100 && near.fps >= 20, said(near));
-    const fine = near.frames >= 100 && near.p95 < 33;
-    console.log(`${fine ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: da vicino (${name}) la mappa si trascina a 30 immagini al secondo o più — ${said(near)}`);
-  }
-  await context.close();
-  // Sul telefono la misura vera la fa Michele; qui si contano i triangoli del livello «telefono».
-  const phone = await browser.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
-  await prepare(phone);
-  const tpage = await phone.newPage();
-  const tcall = await openNewMap(tpage, url, 'telefono');
-  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
-    await tcall('look', view);
-    await tpage.waitForTimeout(300);
-    await settled(tcall);
-    await tpage.waitForTimeout(500);
-    const t = (await tcall('info')) as NewInfo;
-    // Tetto largo: il telefono di Michele regge 0,86 milioni a 12 ms; oltre 1,5 milioni qualcosa è sfuggito.
-    check(`città nuova, telefono: da vicino (${name}) al più 1,5 milioni di triangoli`, t.triangles <= 1.5e6, `${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni (da confrontare con la misura di Michele)`);
+    await page.waitForTimeout(500);
+    const t = (await call('info')) as NewInfo;
+    // Tetto largo: il telefono di Michele regge 1,03 milioni a 90 immagini al secondo.
+    check(`città nuova, telefono, ${name}: tra 0,2 e 1,5 milioni di triangoli`, built && t.triangles >= 2e5 && t.triangles <= 1.5e6, `${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni`);
   }
   await phone.close();
+}
+
+/** La mappa rimpicciolita: rosso, verde e blu di 160 × 90 punti, senza i bordi con i testi. */
+async function thumbnail(page: Page): Promise<number[]> {
+  const shot = (await page.locator(id('mappa-gioco')).screenshot()).toString('base64');
+  return page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [160, 90];
+    const g = canvas.getContext('2d')!;
+    g.drawImage(image, 0, 0, 160, 90);
+    return [...g.getImageData(0, 18, 160, 56).data].filter((_, k) => k % 4 !== 3);
+  }, shot);
+}
+/** Quanti colori diversi si vedono: una tela vuota ne ha uno. */
+const colours = (t: number[]): number => new Set(t.flatMap((v, k) => (k % 3 === 0 ? [(v >> 4) * 256 + (t[k + 1]! >> 4) * 16 + (t[k + 2]! >> 4)] : []))).size;
+/** Quota di punti che cambiano in modo visibile tra due immagini. */
+const changed = (a: number[], b: number[]): number => a.filter((v, k) => Math.abs(v - b[k]!) > 12).length / a.length;
+
+/**
+ * La grafica sospesa e riattivata dal browser (sul telefono succede cambiando applicazione): la mappa
+ * torna com'era e non resta il messaggio di guasto, nemmeno se era già comparso. E «riduci animazioni»
+ * ferma mare e auto.
+ */
+async function checkNewMapRecovers(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+  await prepare(context);
+  const page = await context.newPage();
+  const call = await openNewMap(page, url, 'leggero');
+  await settled(call);
+  await page.waitForTimeout(500);
+  const before = colours(await thumbnail(page));
+  check('città nuova: la mappa è disegnata, non una tela vuota', before > 25, `${before} colori`);
+  // Da vicino, dove con le animazioni accese si muovono onde e auto.
+  await call('look', { x: 3100, y: -3200, distance: 160, tilt: 1.1, azimuth: 3.6 });
+  await page.waitForTimeout(300);
+  await settled(call);
+  await page.waitForTimeout(1000);
+  const first = await thumbnail(page);
+  await page.waitForTimeout(1500);
+  const moved = changed(first, await thumbnail(page));
+  check('città nuova: con «riduci animazioni» a telecamera ferma mare e auto non si muovono', moved < 0.002, `cambia lo ${(moved * 100).toFixed(2)}% dei punti`);
+  await call('look', NEW_VIEWS['partenza']);
+  await page.waitForTimeout(300);
+  await settled(call);
+  for (const [wait, name] of [
+    [500, 'per un attimo'],
+    [6500, 'abbastanza a lungo da mostrare il guasto'],
+  ] as const) {
+    const lost = await page.evaluate(() => {
+      const gl = (document.querySelector('[data-testid="mappa-gioco"]') as HTMLCanvasElement).getContext('webgl2')!;
+      const ext = gl.getExtension('WEBGL_lose_context')!;
+      (window as unknown as { __ext: WEBGL_lose_context }).__ext = ext;
+      ext.loseContext();
+      return new Promise<boolean>((done) => setTimeout(() => done(gl.isContextLost()), 100));
+    });
+    await page.waitForTimeout(wait);
+    const warned = await page.locator(id('guasto-gioco')).count();
+    await page.evaluate(() => (window as unknown as { __ext: WEBGL_lose_context }).__ext.restoreContext());
+    await page.waitForTimeout(2500);
+    const after = colours(await thumbnail(page));
+    check(
+      `città nuova: grafica sospesa ${name}, poi la mappa torna senza messaggi`,
+      lost && warned === (wait > 5000 ? 1 : 0) && (await page.locator(id('guasto-gioco')).count()) === 0 && after > before * 0.8,
+      `sospesa ${lost}, guasto mostrato ${warned === 1}, colori ${before}→${after}`,
+    );
+  }
+  await context.close();
 }
 
 async function checkTwoGames(browser: Browser, root: string): Promise<void> {
@@ -966,9 +1066,11 @@ let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
   const parts = onlyNewMap
-    ? [checkNewMap, checkNewMapSmooth]
-    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapSmooth];
-  for (const part of parts) {
+    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewMapSmooth]
+    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewMapSmooth];
+  // --prove a,b: solo le prove con quei nomi, per ripeterne una senza rifare tutto.
+  const wanted = process.argv[process.argv.indexOf('--prove') + 1]?.split(',');
+  for (const part of process.argv.includes('--prove') ? parts.filter((f) => wanted?.includes(f.name)) : parts) {
     try {
       await part(browser, url);
     } catch (e) {
@@ -980,5 +1082,7 @@ try {
   await browser?.close();
   await server.close();
 }
-console.log(failures === 0 ? '\nVerifica riuscita.' : `\nVerifica fallita: ${failures} problemi.`);
-process.exitCode = failures === 0 ? 0 : 1;
+if (failures > 0) console.log(`\nVerifica fallita: ${failures} problemi.`);
+else if (undecidedCount > 0) console.log(`\nVerifica incompleta: ${undecidedCount} misure da rifare a scheda video libera; il resto è riuscito.`);
+else console.log('\nVerifica riuscita.');
+process.exitCode = failures > 0 ? 1 : undecidedCount > 0 ? 2 : 0;

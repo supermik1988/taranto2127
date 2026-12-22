@@ -135,3 +135,24 @@ export function bareEarth(surface: Float64Array, land: Uint8Array, grid: Grid, o
   }
   return out;
 }
+
+/**
+ * Toglie l'acqua che non c'è (scheda C5): una cella con il codice `water` resta solo se sta in uno
+ * degli specchi d'acqua, o a una cella da uno di essi; altrimenti diventa `other`. Il satellite scambia
+ * per acqua le superfici scure e bagnate, soprattutto nell'area industriale.
+ */
+export function keepRealWater(codes: Uint8Array, grid: Grid, bodies: Pt[][][], water: number, other: number): Uint8Array {
+  const real = new Uint8Array(codes.length);
+  // Uno per volta: riempiti insieme, due specchi sovrapposti si annullerebbero (regola pari-dispari).
+  for (const rings of bodies) fillRings(grid, rings).forEach((v, k) => (real[k] |= v));
+  const near = (c: number, r: number): boolean => {
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const [cc, rr] = [c + dc, r + dr];
+        if (cc >= 0 && rr >= 0 && cc < grid.cols && rr < grid.rows && real[rr * grid.cols + cc] === 1) return true;
+      }
+    }
+    return false;
+  };
+  return codes.map((v, k) => (v === water && !near(k % grid.cols, Math.floor(k / grid.cols)) ? other : v));
+}
