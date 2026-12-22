@@ -361,7 +361,8 @@ export interface Avvio {
 /**
  * Avvio a prova di dati vecchi (T12d, la causa della pagina bianca): se la partita del
  * link o quella salvata nel browser non si può riaprire, non si apre; si conserva da
- * parte, si avvisa il giocatore e parte una partita nuova. Mai un'eccezione verso React.
+ * parte e si avvisa il giocatore. Dopo un link vecchio si continua con la partita del
+ * browser, se si apre; altrimenti parte una partita nuova. Mai un'eccezione verso React.
  */
 export function avvioSicuro(location: { hash: string; search: string }, store = browserStore()): Avvio {
   const seedParam = new URLSearchParams(location.search).get('seme');
@@ -371,18 +372,22 @@ export function avvioSicuro(location: { hash: string; search: string }, store = 
     return { game: newGame(semeNuovo()), avviso: AVVISO_PARTITA_VECCHIA, vecchia: conservata };
   };
   try {
+    let avviso: string | null = null;
     const fromHash = savedFromHash(location.hash);
     if (fromHash !== null) {
       try {
         return { game: apriPartita(fromHash), avviso: null, vecchia: false };
       } catch {
-        return nonApribile(fromHash);
+        // Il link non si apre: la sua partita va da parte e si continua con quella del browser,
+        // che una partita nuova altrimenti sovrascriverebbe al primo salvataggio.
+        conservaPartitaVecchia(fromHash, store);
+        avviso = AVVISO_PARTITA_VECCHIA;
       }
     }
     const local = loadLocal(store);
     if (local !== null && (seedParam === null || Number(seedParam) === local.seme)) {
       try {
-        return { game: apriPartita(local), avviso: null, vecchia: false };
+        return { game: apriPartita(local), avviso, vecchia: avviso !== null && partitaVecchia(store) !== null };
       } catch {
         // Il salvataggio automatico lo sovrascriverebbe: prima lo si mette da parte.
         const esito = nonApribile(local);
@@ -390,7 +395,7 @@ export function avvioSicuro(location: { hash: string; search: string }, store = 
         return esito;
       }
     }
-    return { game: newGame(semeNuovo()), avviso: null, vecchia: partitaVecchia(store) !== null };
+    return { game: newGame(semeNuovo()), avviso, vecchia: partitaVecchia(store) !== null };
   } catch {
     return nonApribile(null);
   }

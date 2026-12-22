@@ -17,8 +17,10 @@ import {
   avvioSicuro,
   cancellaPartitaVecchia,
   closeYear,
+  loadLocal,
   newGame,
   partitaVecchia,
+  saveLocal,
   toSaved,
   type SavedGame,
 } from './engine.js';
@@ -65,6 +67,28 @@ describe('avvio a prova di dati vecchi', () => {
     const esito = avvioSicuro({ hash: `#partita=${encodeURIComponent(JSON.stringify(VECCHIA))}`, search: '' }, a);
     expect(esito.avviso).toBe(AVVISO_PARTITA_VECCHIA);
     expect(esito.game.state.turn).toBe(0);
+    expect(partitaVecchia(a)).toEqual(VECCHIA);
+  });
+
+  it('un link vecchio non fa perdere la partita del browser: si continua con quella', () => {
+    const locale = toSaved(closeYear(newGame(7)).game.state);
+    const a = archivio({ 'taranto2127:partita': JSON.stringify(locale) });
+    const esito = avvioSicuro({ hash: `#partita=${encodeURIComponent(JSON.stringify(VECCHIA))}`, search: '' }, a);
+    expect(esito.avviso).toBe(AVVISO_PARTITA_VECCHIA);
+    expect(esito.vecchia).toBe(true);
+    expect(esito.game.state).toMatchObject({ seed: 7, turn: 1 });
+    saveLocal(esito.game.state, new Date(0), a); // il salvataggio automatico
+    expect(loadLocal(a)).toMatchObject({ seme: 7, turno: 1 });
+    expect(partitaVecchia(a)).toEqual(VECCHIA);
+  });
+
+  it('link vecchio e partita del browser vecchia: restano da parte tutte e due', () => {
+    const locale = { ...VECCHIA, seme: 9 };
+    const a = archivio({ 'taranto2127:partita': JSON.stringify(locale) });
+    const esito = avvioSicuro({ hash: `#partita=${encodeURIComponent(JSON.stringify(VECCHIA))}`, search: '' }, a);
+    expect(esito.game.state.turn).toBe(0);
+    expect(partitaVecchia(a)).toEqual(locale);
+    cancellaPartitaVecchia(a);
     expect(partitaVecchia(a)).toEqual(VECCHIA);
   });
 

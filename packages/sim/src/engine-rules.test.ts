@@ -147,7 +147,8 @@ describe('progetti legati a un lotto (M1, 2 e 8)', () => {
 describe('scorciatoie e scandali (M1, 3 e 4)', () => {
   const start = (rules: TurnRules): GameState => {
     let s = advanceTurn(applyAction(initial(), { kind: 'start-project', definitionId: 'progetto-finto-8-anni' }, rules), rules);
-    for (const _ of ['autorizzazioni', 'gara']) s = applyAction(s, { kind: 'shortcut-phase', projectId: s.projects[0]!.id }, rules);
+    // Prima le autorizzazioni, poi la gara.
+    for (let i = 0; i < 2; i++) s = applyAction(s, { kind: 'shortcut-phase', projectId: s.projects[0]!.id }, rules);
     return s;
   };
 
