@@ -1467,9 +1467,11 @@ const url = `${server.url}anteprima/`;
 let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
+  // checkNewMapSmooth per ultima: subito dopo aver usato le due schede video, il PC rallenta la Intel per meno
+  // di un minuto (misurato il 22 dicembre 2026) e la misura della partita verrebbe falsata.
   const parts = onlyNewMap
-    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewMapSmooth, checkNewGameSmooth]
-    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewMapSmooth, checkNewGameSmooth];
+    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewGameSmooth, checkNewMapSmooth]
+    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewGameSmooth, checkNewMapSmooth];
   // --prove a,b: solo le prove con quei nomi, per ripeterne una senza rifare tutto.
   const only = process.argv.includes('--prove');
   const wanted = only ? (process.argv[process.argv.indexOf('--prove') + 1] ?? '').split(',') : [];

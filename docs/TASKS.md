@@ -161,7 +161,7 @@ Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì 
   `threejs-materials-lighting`, `performance-optimization`.
 - **Misure del 22 dicembre**, Intel HD 630, 1280 × 720, tre giri a computer libero: 54-58 immagini al
   secondo con i lotti fermi, 41-44 con i lotti trasformati. In fondo alla verifica completa erano 31 e 32,
-  con scatti: ipotesi, non provata, il browser aperto da undici minuti.
+  con scatti: l'ipotesi del browser aperto da undici minuti è stata smentita (vedi T2b).
 - **Misura di Michele sul telefono, 22 dicembre** (Adreno 722, versione `5f713b3`, lotti fermi): 89 immagini
   al secondo, 95° percentile 12,4 ms, 0,94 milioni di triangoli, pronto in 4,1 s. Come prima (88-90): **T2a
   chiusa**.
@@ -190,7 +190,8 @@ Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì 
   - L'aria è la differenza a cui il quartiere arriva con gli anni, calcolata con le regole del motore: cambia
     da lotto a lotto. Un test la confronta con 60 anni di partita.
   - Motivi, attese e posti persi vengono provando l'azione su una copia della partita.
-- **Testi nuovi, da approvare:** il blocco `build` di `apps/citta/src/texts.ts`.
+- **Testi nuovi:** il blocco `build` di `apps/citta/src/texts.ts`. Michele ha dato il sì alla pubblicazione il
+  22 dicembre dopo aver ricevuto le schermate.
 - **Skill lette:** `router`, `game-ui-ux`, `prototype-fast`.
 - **Verifica:** `checkBuild` in `apps/citta/scripts/verifica.ts` gioca quattro partite solo con i comandi:
   tocco, mouse, tastiera a 1280 × 720 e a 640 × 300. Il tempo vi corre 30 volte più in fretta.
@@ -199,6 +200,13 @@ Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì 
   dell'esposizione ai Tamburi). I medi: finestre vuote a partita finita; aria prevista falsata dalla polvere
   del cantiere; segno delle fasi assente sui browser più vecchi. Resta così: a 640 × 300 la tabella degli
   effetti si scorre, le prime righe si vedono.
+- **Misure del 22 dicembre**, Intel HD 630, 1280 × 720, verifica completa verde: 52 immagini al secondo con i
+  lotti fermi, 46 trasformati. Manca la misura sul telefono con un cantiere aperto.
+- **Il calo in fondo alla verifica (26-32 immagini al secondo, scatti da 220 ms) è spiegato.** L'ipotesi del
+  browser aperto da molto era sbagliata. Provati uno alla volta: altre prove prima, browser fermo 75 s, una
+  sola scheda video: nessun calo (37-59). Subito dopo la prova che usa Intel e poi NVIDIA: calo, anche con un
+  browser nuovo. Con un minuto di attesa sparisce (60 e 39). La misura della partita ora viene prima; la
+  soglia non cambia. Perché il PC rallenti in quel minuto non è stato accertato.
 - **Fuori scheda:** `packages/city-map/src/gioco/lots.test.ts`, solo il test sugli aspetti dei lotti. Durava
   2,3-3,5 s da solo su un limite di 5 e a computer occupato cadeva: ora è una prova per aspetto, con gli stessi controlli.
 
