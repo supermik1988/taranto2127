@@ -97,6 +97,37 @@ describe('anteprima', () => {
     expect(Math.abs(reached - airChange(start, content, lotId, 'remediation')[id]!)).toBeLessThan(1);
   });
 
+  it('l’aria prevista non cambia mentre il cantiere va avanti: la polvere passa', () => {
+    const s = convert(fresh(), 'energy');
+    const expected = airChange(fresh(), content, LOT, 'green-steel');
+    expect(airChange(s, content, LOT, 'green-steel')).toEqual(expected);
+    expect(airChange(until(s, phaseIs('works')), content, LOT, 'green-steel')).toEqual(expected);
+  });
+
+  it('gli effetti annuali buoni sono quelli del turno, ridotti se la fiducia è poca', () => {
+    const s = fresh();
+    for (const d of Object.values(s.districts)) d.trust = 0;
+    const own = lotPlan(s, content, LOT, 'green-steel').effects.at(-1)!.good.find((t) => t.startsWith('fondi propri'))!;
+    const full = rules.projects[rules.lotConversion['green-steel']]!.operatingEffects.everyYear.deltas.find((d) => d.target === 'economy.funds.own')!.amount;
+    expect(own).toContain(`+${(full * rules.city.civic.minFactor).toFixed(1).replace('.', ',')} `);
+  });
+
+  it('chiudere un’opera in funzione dice che cosa finisce, cambiando strada o fermandola', () => {
+    const clean = until(convert(fresh(), 'remediation'), phaseIs('operating'));
+    for (const effects of [lotPlan(clean, content, LOT, 'energy').effects, stopOn(clean, content, LOT)!.effects]) {
+      expect(effects.find((e) => e.district === 'tamburi')!.bad.some((t) => t.startsWith('finisce: esposizione -'))).toBe(true);
+      expect(effects.at(-1)!.bad.some((t) => t.startsWith('finisce: fondi propri +'))).toBe(true);
+    }
+    // L'acciaio che chiude toglie anche le sue emissioni; prima che arrivino, no.
+    const opened = until(convert(fresh(), 'green-steel'), phaseIs('operating'));
+    const falls = (s: GameState) => stopOn(s, content, LOT)!.effects.at(-1)!.good.some((t) => t.startsWith('emissioni -') && t.endsWith(T.build.byClosing));
+    let settled = opened;
+    while (settled.pendingEffects.some((e) => e.sourceId === projectOn(settled, LOT)!.id)) settled = year(settled);
+    expect(falls({ ...settled, openDilemmaId: null })).toBe(true);
+    // Un cantiere non ancora aperto non toglie niente.
+    expect(stopOn(convert(fresh(), 'energy'), content, LOT)!.effects).toEqual([]);
+  });
+
   it('rifare un’opera già aperta non promette due volte gli stessi effetti', () => {
     const s = convert(fresh(), 'remediation');
     s.projects[0]!.onceEffectsApplied = true;
@@ -135,6 +166,12 @@ describe('cantiere', () => {
     const open = lotProgress(until(s, phaseIs('operating')), content, LOT)!;
     expect(open.phases.at(-1)!.status).toBe('now');
     expect(open.phases.slice(0, -1).every((x) => x.status === 'done')).toBe(true);
+  });
+
+  it('se mancano i soldi dice quale fondo', () => {
+    const s = convert(fresh(), 'energy');
+    s.economy.funds.state = 0;
+    expect(lotProgress(s, content, LOT)!.blocked).toBe(T.build.stalled.funds('fondo statale'));
   });
 
   it('dice perché è fermo, e il motore lo tiene fermo davvero', () => {

@@ -23,7 +23,7 @@ export function PlaceCard({ place, titleId, onClose, onShow, status, children }:
     <div data-testid="luogo" data-luogo={place.id}>
       <LayerTitle id={titleId} title={place.name} onClose={onClose} />
       {status !== undefined && (
-        <p data-testid="stato-luogo">
+        <p role="status" data-testid="stato-luogo">
           <strong>{status}</strong>
         </p>
       )}

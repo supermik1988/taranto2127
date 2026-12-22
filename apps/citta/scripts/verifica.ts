@@ -1265,9 +1265,11 @@ async function checkBuild(browser: Browser, url: string): Promise<void> {
       await press('conferma');
       await gone(page, 'scorciatoia');
       const project = (await saved()).projects[0]!;
+      check(`${label}: dopo la conferma il fuoco resta nella scheda`, await page.evaluate(() => document.activeElement?.closest('[data-testid="finestra-place"]') !== null && document.activeElement !== document.body));
       check(`${label}: la scorciatoia salta la fase`, project.shortcutTaken && project.phase !== phase, `${phase} → ${project.phase}`);
       skipped = true;
     }
+    check(`${label}: la scorciatoia è stata provata, dove serve`, skipped);
     await press('velocita-0');
     if ((await page.locator(id('luogo')).count()) === 0) await openLot();
     const now = await page.locator(`${id('fasi')} [aria-current=step]`).getAttribute('data-fase');

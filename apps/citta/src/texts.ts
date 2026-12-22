@@ -97,6 +97,9 @@ export const T = {
     none: 'nessuno',
     everyYear: 'ogni anno',
     overTime: 'con gli anni',
+    /** Un effetto dell'opera che chiude: non arriva più. */
+    ends: (effect: string) => `finisce: ${effect}`,
+    byClosing: 'con la chiusura',
     waitsForFunds: (fund: string) => `Se parti ora, il primo anno il cantiere aspetta: i soldi non bastano (${fund}).`,
     waitsForOffices: 'Se parti ora, il primo anno il cantiere aspetta: gli uffici seguono già troppi lavori.',
     replacesWorks: 'Il cantiere in corso su questo lotto si annulla. I soldi già spesi non tornano.',

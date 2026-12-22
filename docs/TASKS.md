@@ -194,6 +194,13 @@ Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì 
 - **Skill lette:** `router`, `game-ui-ux`, `prototype-fast`.
 - **Verifica:** `checkBuild` in `apps/citta/scripts/verifica.ts` gioca quattro partite solo con i comandi:
   tocco, mouse, tastiera a 1280 × 720 e a 640 × 300. Il tempo vi corre 30 volte più in fretta.
+- **Revisione di Sonnet 5.6:** un difetto grave, tre medi, cinque minori, corretti. Il grave: cambiando strada
+  a un'opera in funzione, o chiudendola, non si diceva che cosa finisce (per una bonifica, il calo
+  dell'esposizione ai Tamburi). I medi: finestre vuote a partita finita; aria prevista falsata dalla polvere
+  del cantiere; segno delle fasi assente sui browser più vecchi. Resta così: a 640 × 300 la tabella degli
+  effetti si scorre, le prime righe si vedono.
+- **Fuori scheda:** `packages/city-map/src/gioco/lots.test.ts`, solo il test sugli aspetti dei lotti. Durava
+  2,3-3,5 s da solo su un limite di 5 e a computer occupato cadeva: ora è una prova per aspetto, con gli stessi controlli.
 
 **Prova 1 — come si giudica.** Michele gioca senza istruzioni. Si guarda: se avvia un cantiere entro 30
 secondi, quando si annoia, se capisce perché la città cambia. **Si continua** se vuole vedere che cosa

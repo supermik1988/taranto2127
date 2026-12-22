@@ -103,7 +103,10 @@ function LayerFrame({ layer, isTop, onDismiss, children }: { layer: Layer; isTop
     return () => {
       // Dopo la chiusura: ciò che sta sotto non è più inerte.
       requestAnimationFrame(() => {
-        if (before instanceof HTMLElement && before.isConnected && document.activeElement === document.body) before.focus({ preventScroll: true });
+        if (document.activeElement !== document.body) return;
+        if (before instanceof HTMLElement && before.isConnected) return before.focus({ preventScroll: true });
+        // Il comando che l'aveva aperta non c'è più: il fuoco va alla finestra rimasta in cima, se c'è.
+        document.querySelector<HTMLElement>('.layer:not([inert]) > .layer-panel')?.focus({ preventScroll: true });
       });
     };
   }, []);

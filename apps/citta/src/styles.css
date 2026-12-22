@@ -127,7 +127,8 @@ button.primary:active:not(:disabled) {
   box-shadow: 0 1px 0 var(--gold-dark);
 }
 
-button:disabled {
+button:disabled,
+button[aria-disabled='true'] {
   background-color: #e6e1d6;
   background-image: none;
   box-shadow: none;
@@ -827,6 +828,7 @@ svg {
 }
 
 .phases .phase-done::before {
+  content: '✓ '; /* per i browser senza testo alternativo */
   content: '✓ ' / '';
 }
 
@@ -837,6 +839,7 @@ svg {
 }
 
 .phases .phase-now::before {
+  content: '▸ ';
   content: '▸ ' / '';
 }
 

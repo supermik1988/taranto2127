@@ -87,16 +87,16 @@ describe('forme dei lotti', () => {
     expect(gridInside([[0, 0], [10, 0], [10, 10], [0, 10]], [100, 60], 80, 40).points).toEqual([[5, 5]]);
   });
 
-  it('ogni aspetto disegna qualcosa in ogni lotto, sempre uguale, senza numeri rotti e senza pesare troppo', () => {
+  // Una prova per aspetto: tutte insieme arrivavano vicino al limite di tempo.
+  const drawn = LOT_LOOKS.filter((l): l is Exclude<LotLook, 'fermo'> => l !== 'fermo');
+  it.each(drawn)('l’aspetto «%s» disegna qualcosa in ogni lotto, sempre uguale, senza numeri rotti e senza pesare troppo', (look) => {
     for (const [id, { contorno }] of Object.entries(data.lotti)) {
-      for (const look of LOT_LOOKS.filter((l): l is Exclude<LotLook, 'fermo'> => l !== 'fermo')) {
-        const kit = lotShapes(look, contorno, style, slope);
-        const name = `${id} ${look}`;
-        expect(kit.positions.length / 9, name).toBeGreaterThan(100);
-        expect(kit.positions.length / 9, name).toBeLessThan(60_000);
-        expect(kit.positions.every(Number.isFinite) && kit.normals.every(Number.isFinite), name).toBe(true);
-        if (id === 'lotto-banchine') expect(lotShapes(look, contorno, style, slope).positions, name).toEqual(kit.positions);
-      }
+      const kit = lotShapes(look, contorno, style, slope);
+      const name = `${id} ${look}`;
+      expect(kit.positions.length / 9, name).toBeGreaterThan(100);
+      expect(kit.positions.length / 9, name).toBeLessThan(60_000);
+      expect(kit.positions.every(Number.isFinite) && kit.normals.every(Number.isFinite), name).toBe(true);
+      if (id === 'lotto-banchine') expect(lotShapes(look, contorno, style, slope).positions, name).toEqual(kit.positions);
     }
   });
 });

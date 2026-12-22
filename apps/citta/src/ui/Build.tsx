@@ -3,7 +3,7 @@ import type { LoadedContent } from '@taranto2127/content';
 import { fmt } from '@taranto2127/play/describe';
 import { officeCapacity, type Action, type ActivePath, type GameState } from '@taranto2127/sim';
 import { useMemo, useState, type ReactNode } from 'react';
-import { lotOptions, lotPlan, lotProgress, shortcutOn, stopOn } from '../build.js';
+import { AIR_SAME, canBuild, lotOptions, lotPlan, lotProgress, shortcutOn, stopOn, type PlaceEffects } from '../build.js';
 import { T } from '../texts.js';
 import { LayerTitle } from './layers.js';
 
@@ -22,7 +22,7 @@ interface WindowProps extends Props {
 type Act = (action: Action) => boolean;
 
 const range = (min: number, max: number): string => (fmt(min) === fmt(max) ? fmt(min) : `${fmt(min)}-${fmt(max)}`);
-const signed = (value: number): string => `${value > 0 ? '+' : ''}${fmt(value)}`;
+const signed = (value: number): string => `${value > 0 ? '+' : ''}${fmt(value, 1)}`;
 
 /** Nella scheda del lotto: a che punto è il cantiere e che cosa si può fare. */
 export function LotWorks({ state, content, lotId, onBuild, onSkip, onStop }: Props & { onBuild: () => void; onSkip: () => void; onStop: () => void }) {
@@ -48,21 +48,23 @@ export function LotWorks({ state, content, lotId, onBuild, onSkip, onStop }: Pro
           )}
         </>
       )}
-      <div className="lot-actions">
-        <button type="button" className={progress === null ? 'primary' : undefined} onClick={onBuild} data-testid="trasforma">
-          {progress === null ? T.build.transform : T.build.change}
-        </button>
-        {progress?.canSkip === true && (
-          <button type="button" onClick={onSkip} data-testid="salta-fase">
-            {T.build.skip}
+      {canBuild(state) && (
+        <div className="lot-actions">
+          <button type="button" className={progress === null ? 'primary' : undefined} onClick={onBuild} data-testid="trasforma">
+            {progress === null ? T.build.transform : T.build.change}
           </button>
-        )}
-        {progress !== null && (
-          <button type="button" onClick={onStop} data-testid="ferma">
-            {open ? T.build.stopOpen : T.build.stopWorks}
-          </button>
-        )}
-      </div>
+          {progress?.canSkip === true && (
+            <button type="button" onClick={onSkip} data-testid="salta-fase">
+              {T.build.skip}
+            </button>
+          )}
+          {progress !== null && (
+            <button type="button" onClick={onStop} data-testid="ferma">
+              {open ? T.build.stopOpen : T.build.stopWorks}
+            </button>
+          )}
+        </div>
+      )}
     </>
   );
 }
@@ -78,7 +80,7 @@ export function CompareWindow({ state, content, lotId, lotName, titleId, onClose
       <LayerTitle id={titleId} title={T.build.compare(lotName)} onClose={onClose} />
       <div className="paths">
         {options.map((o) => (
-          <button key={o.path} type="button" className="path" disabled={o.impossible !== null} onClick={() => onChoose(o.path)} data-testid={`strada-${o.path}`}>
+          <button key={o.path} type="button" className="path" aria-disabled={o.impossible !== null} onClick={o.impossible === null ? () => onChoose(o.path) : undefined} data-testid={`strada-${o.path}`}>
             <strong>{T.build.paths[o.path]}</strong>
             {o.impossible !== null ? (
               <span className="path-why">{o.impossible}</span>
@@ -89,7 +91,7 @@ export function CompareWindow({ state, content, lotId, lotName, titleId, onClose
                   {range(o.minCost, o.maxCost)} {T.top.millions}
                 </Fact>
                 <Fact name={T.build.steadyJobs}>{o.steadyJobs > 0 ? T.build.upTo(fmt(o.steadyJobs)) : T.build.noJobs}</Fact>
-                {o.air !== null && <Fact name={T.build.air(o.air.district)}>{Math.round(o.air.change) === 0 ? T.build.airSame : signed(o.air.change)}</Fact>}
+                {o.air !== null && <Fact name={T.build.air(o.air.district)}>{Math.abs(o.air.change) < AIR_SAME ? T.build.airSame : signed(o.air.change)}</Fact>}
               </span>
             )}
           </button>
@@ -131,28 +133,16 @@ export function PlanWindow({ state, content, lotId, lotName, path, titleId, onCl
       </p>
       {plan.costs.map((c) => (
         <p key={c.fund} data-testid={`costo-${c.fund}`}>
-          <strong>{T.build.costFrom(T.build.funds[c.fund], range(c.minCost, c.maxCost), fmt(c.available))}</strong> {T.build.peak(fmt(c.peakYear))}
+          <strong>{T.build.costFrom(T.build.funds[c.fund], range(c.minCost, c.maxCost), fmt(c.available))}</strong>
         </p>
       ))}
+      <EffectTable effects={plan.effects} />
       <p className="fine">{T.build.opens}</p>
-      <table className="effects">
-        <thead>
-          <tr>
-            <td />
-            <th scope="col">{T.build.good}</th>
-            <th scope="col">{T.build.bad}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {plan.effects.map((e) => (
-            <tr key={e.district ?? 'citta'} data-testid={`effetti-${e.district ?? 'citta'}`}>
-              <th scope="row">{e.name}</th>
-              <EffectCell texts={e.good} />
-              <EffectCell texts={e.bad} />
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {plan.costs.map((c) => (
+        <p key={c.fund}>
+          {T.build.funds[c.fund]}: {T.build.peak(fmt(c.peakYear))}
+        </p>
+      ))}
       <p>{T.build.worksJobs(fmt(plan.worksJobs))}</p>
       <p>{plan.description}</p>
       {(failed || plan.impossible !== null) && <p role="alert">{plan.impossible ?? T.build.failed}</p>}
@@ -165,6 +155,30 @@ export function PlanWindow({ state, content, lotId, lotName, path, titleId, onCl
         </button>
       </div>
     </div>
+  );
+}
+
+/** Vantaggi e svantaggi, quartiere per quartiere. */
+function EffectTable({ effects }: { effects: PlaceEffects[] }) {
+  return (
+    <table className="effects">
+      <thead>
+        <tr>
+          <td />
+          <th scope="col">{T.build.good}</th>
+          <th scope="col">{T.build.bad}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {effects.map((e) => (
+          <tr key={e.district ?? 'citta'} data-testid={`effetti-${e.district ?? 'citta'}`}>
+            <th scope="row">{e.name}</th>
+            <EffectCell texts={e.good} />
+            <EffectCell texts={e.bad} />
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
@@ -184,8 +198,13 @@ function EffectCell({ texts }: { texts: string[] }) {
   );
 }
 
+/** Al posto di una domanda che non vale più: mai una finestra vuota. */
+function NotNow({ titleId, onClose }: { titleId: string; onClose: () => void }) {
+  return <LayerTitle id={titleId} title={T.build.impossible} onClose={onClose} />;
+}
+
 /** Una domanda con le sue conseguenze, prima di un'azione che non si annulla. */
-function Ask({ titleId, title, lines, yes, action, onAct, onClose, testId }: { titleId: string; title: string; lines: string[]; yes: string; action: Action; onAct: Act; onClose: () => void; testId: string }) {
+function Ask({ titleId, title, lines, yes, action, onAct, onClose, testId, children }: { titleId: string; title: string; lines: string[]; yes: string; action: Action; onAct: Act; onClose: () => void; testId: string; children?: ReactNode }) {
   const [failed, setFailed] = useState(false);
   return (
     <div data-testid={testId}>
@@ -193,12 +212,13 @@ function Ask({ titleId, title, lines, yes, action, onAct, onClose, testId }: { t
       {lines.map((l) => (
         <p key={l}>{l}</p>
       ))}
+      {children}
       {failed && <p role="alert">{T.build.failed}</p>}
       <div className="layer-buttons">
         <button type="button" onClick={onClose} data-testid="annulla">
           {T.cancel}
         </button>
-        <button type="button" className="primary" onClick={() => setFailed(!onAct(action))} data-testid="conferma">
+        <button type="button" onClick={() => setFailed(!onAct(action))} data-testid="conferma">
           {yes}
         </button>
       </div>
@@ -209,7 +229,7 @@ function Ask({ titleId, title, lines, yes, action, onAct, onClose, testId }: { t
 /** Saltare una fase: che cosa si salta e che cosa si guadagna, mai quanto si rischia. */
 export function SkipWindow({ state, content, lotId, titleId, onClose, onAct }: WindowProps & { onAct: Act }) {
   const shortcut = shortcutOn(state, content, lotId);
-  if (shortcut === null) return null;
+  if (shortcut === null) return <NotNow titleId={titleId} onClose={onClose} />;
   return (
     <Ask
       testId="scorciatoia"
@@ -227,7 +247,7 @@ export function SkipWindow({ state, content, lotId, titleId, onClose, onAct }: W
 /** Fermare il cantiere o chiudere l'opera. */
 export function StopWindow({ state, content, lotId, titleId, onClose, onAct }: WindowProps & { onAct: Act }) {
   const stop = stopOn(state, content, lotId);
-  if (stop === null) return null;
+  if (stop === null) return <NotNow titleId={titleId} onClose={onClose} />;
   return (
     <Ask
       testId="fermata"
@@ -238,6 +258,8 @@ export function StopWindow({ state, content, lotId, titleId, onClose, onAct }: W
       action={stop.action}
       onAct={onAct}
       onClose={onClose}
-    />
+    >
+      {stop.effects.length > 0 && <EffectTable effects={stop.effects} />}
+    </Ask>
   );
 }

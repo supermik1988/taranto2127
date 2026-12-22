@@ -25,7 +25,7 @@ import {
 import { T } from './texts.js';
 
 /** Sotto questa differenza, in punti da 0 a 100, l'aria si dice uguale a prima. */
-const AIR_SAME = 0.05;
+export const AIR_SAME = 0.05;
 
 const lotOf = (state: GameState, lotId: string): PlantLot | undefined => state.plantLots.find((l) => l.id === lotId);
 
@@ -44,6 +44,9 @@ function after(state: GameState, action: Action, content: LoadedContent): GameSt
 
 /** Quante persone in più resterebbero senza lavoro subito dopo l'azione. */
 const jobsLost = (before: GameState, next: GameState): number => Math.max(0, next.labor.unemployed - before.labor.unemployed);
+
+/** A partita finita non si costruisce più. Con un dilemma aperto sì: il motore lo ammette. */
+export const canBuild = (state: GameState): boolean => state.status === 'running';
 
 // ---------- Avanzamento ----------
 
@@ -98,21 +101,25 @@ export interface PlaceEffects {
 /** Lo decide il motore: moltiplicati per zero, spariscono solo gli effetti che migliorano la città. */
 const isGoodDelta = (delta: Delta): boolean => delta.amount !== 0 && scaleBeneficial({ deltas: [delta] }, 0).deltas[0]!.amount === 0;
 
-/** Di quanto si sposta, con gli anni, l'aria di ogni quartiere se il lotto prende questa strada. */
-export function airChange(state: GameState, content: LoadedContent, lotId: string, path: ActivePath): Partial<Record<DistrictId, number>> {
+/**
+ * Di quanto si sposta, con gli anni, l'aria di ogni quartiere se il lotto prende questa strada ('idle': resta
+ * fermo). Si parte dall'opera in funzione o dal lotto fermo: la polvere di un cantiere passa, e non conta.
+ */
+export function airChange(state: GameState, content: LoadedContent, lotId: string, path: ActivePath | 'idle'): Partial<Record<DistrictId, number>> {
   const { rules } = content;
   const { cleanValue, lotWeights } = rules.city.air;
-  const operating: GameState = {
+  const withLot = (to: ActivePath | 'idle'): GameState => ({
     ...state,
     projects: state.projects.filter((p) => p.lotId !== lotId),
-    plantLots: state.plantLots.map((l) => (l.id === lotId ? { ...l, path, progress: 1, remediated: l.remediated || path === 'remediation' } : l)),
-  };
+    plantLots: state.plantLots.map((l) => (l.id === lotId ? { ...l, path: to, progress: to === 'idle' ? 0 : 1, remediated: l.remediated || to === 'remediation' } : l)),
+  });
+  const now = projectOn(state, lotId)?.phase === 'operating' ? (lotOf(state, lotId)?.path ?? 'idle') : 'idle';
   const target = (s: GameState, id: DistrictId): number => {
     const pressure = s.plantLots.reduce((sum, l) => sum + lotPressure(s, l, rules) * (lotWeights[l.id]?.[id] ?? 0), 0);
     return Math.min(100, Math.max(0, cleanValue - pressure));
   };
   const districts = Object.keys(lotWeights[lotId] ?? {}) as DistrictId[];
-  return Object.fromEntries(districts.map((id) => [id, target(operating, id) - target(state, id)]));
+  return Object.fromEntries(districts.map((id) => [id, target(withLot(path), id) - target(withLot(now), id)]));
 }
 
 /** Il quartiere su cui l'aria di un lotto pesa di più. */
@@ -132,9 +139,8 @@ function openingOf(state: GameState, content: LoadedContent, lotId: string, defi
   return given ? { ...once, deltas: once.deltas.filter((d) => reversed.includes(d.target)) } : once;
 }
 
-function effectsByPlace(state: GameState, content: LoadedContent, lotId: string, path: ActivePath): PlaceEffects[] {
-  const definitionId = content.rules.lotConversion[path];
-  const { everyYear } = content.rules.projects[definitionId]!.operatingEffects;
+/** Che cosa cambia prendendo una strada, compreso ciò che finisce con l'opera che c'è adesso. 'idle': si chiude e basta. */
+export function effectsByPlace(state: GameState, content: LoadedContent, lotId: string, path: ActivePath | 'idle'): PlaceEffects[] {
   const places = new Map<DistrictId | null, PlaceEffects>();
   const put = (district: DistrictId | null, good: boolean, text: string) => {
     const name = district === null ? T.build.city : (content.texts.districts[district]?.nome ?? district);
@@ -142,17 +148,21 @@ function effectsByPlace(state: GameState, content: LoadedContent, lotId: string,
     place[good ? 'good' : 'bad'].push(text);
     places.set(district, place);
   };
-  const putDelta = (delta: Delta, suffix: string) => {
+  /** `ends`: l'effetto smette di arrivare, quindi un vantaggio diventa uno svantaggio e viceversa. */
+  const putDelta = (delta: Delta, suffix: string, ends = false) => {
     const parts = delta.target.split('.');
     const money = parts[0] === 'economy' && parts[1] === 'funds';
     const text = money
       ? `${T.build.funds[parts[2] as FundKind].toLowerCase()} ${delta.amount > 0 ? '+' : ''}${fmt(delta.amount, 1)} ${T.top.millions}`
       : describeChange(parts.at(-1)!, delta.amount);
-    put(parts[0] === 'districts' ? (parts[1] as DistrictId) : null, isGoodDelta(delta), `${text}${suffix}`);
+    put(parts[0] === 'districts' ? (parts[1] as DistrictId) : null, isGoodDelta(delta) !== ends, ends ? T.build.ends(`${text}${suffix}`) : `${text}${suffix}`);
   };
+  // Come nel turno: con poca fiducia gli effetti buoni rendono meno.
+  const yearly = (definitionId: string): Delta[] =>
+    scaleBeneficial(content.rules.projects[definitionId]!.operatingEffects.everyYear, civicFactor(state, content.rules.city)).deltas;
 
-  const once = openingOf(state, content, lotId, definitionId);
-  for (const move of once.laborMoves ?? []) {
+  const opening = path === 'idle' ? null : openingOf(state, content, lotId, content.rules.lotConversion[path]);
+  for (const move of opening?.laborMoves ?? []) {
     const good = scaleBeneficial({ deltas: [], laborMoves: [move] }, 0).laborMoves?.[0]?.count === 0;
     put(null, good, T.build.upTo(describeMove(move)));
   }
@@ -160,9 +170,19 @@ function effectsByPlace(state: GameState, content: LoadedContent, lotId: string,
     if (Math.abs(amount) >= AIR_SAME) putDelta({ target: `districts.${id}.airQuality`, amount }, ` ${T.build.overTime}`);
   }
   // L'aria «una volta» si riassorbe: conta quella a cui il quartiere arriva con gli anni, già detta sopra.
-  for (const delta of once.deltas) if (!delta.target.endsWith('.airQuality')) putDelta(delta, '');
-  // Come nel turno: con poca fiducia gli effetti buoni rendono meno.
-  for (const delta of scaleBeneficial(everyYear, civicFactor(state, content.rules.city)).deltas) putDelta(delta, ` ${T.build.everyYear}`);
+  for (const delta of opening?.deltas ?? []) if (!delta.target.endsWith('.airQuality')) putDelta(delta, '');
+  if (path !== 'idle') for (const delta of yearly(content.rules.lotConversion[path])) putDelta(delta, ` ${T.build.everyYear}`);
+
+  // L'opera che c'è adesso chiude: finiscono i suoi effetti annuali e tornano indietro quelli che il motore toglie.
+  const closing = projectOn(state, lotId);
+  if (closing?.phase === 'operating') {
+    for (const delta of yearly(closing.definitionId)) putDelta(delta, ` ${T.build.everyYear}`, true);
+    const arrived = closing.onceEffectsApplied && !state.pendingEffects.some((e) => e.sourceId === closing.id);
+    const reversed = content.rules.reversedOnClosure ?? [];
+    for (const delta of arrived ? content.rules.projects[closing.definitionId]!.operatingEffects.once.deltas : []) {
+      if (reversed.includes(delta.target)) putDelta({ ...delta, amount: -delta.amount }, ` ${T.build.byClosing}`);
+    }
+  }
 
   // Prima i quartieri, nell'ordine dei dati; in fondo tutta la città.
   const order = Object.keys(content.texts.districts);
@@ -270,7 +290,7 @@ export interface Shortcut {
 /** Che cosa si salta e che cosa si guadagna. Il rischio non si calcola e non si dice. */
 export function shortcutOn(state: GameState, content: LoadedContent, lotId: string): Shortcut | null {
   const project = projectOn(state, lotId);
-  if (project === undefined || project.frozenTurns > 0 || (project.phase !== 'permitting' && project.phase !== 'tender')) return null;
+  if (!canBuild(state) || project === undefined || project.frozenTurns > 0 || (project.phase !== 'permitting' && project.phase !== 'tender')) return null;
   const spec = content.rules.projects[project.definitionId]!.phases[project.phase];
   return {
     action: { kind: 'shortcut-phase', projectId: project.id },
@@ -285,6 +305,8 @@ export interface Stop {
   /** true: l'opera è già in funzione. */
   open: boolean;
   jobsLost: number;
+  /** Che cosa cambia chiudendo un'opera in funzione; vuoto per un cantiere. */
+  effects: PlaceEffects[];
 }
 
 /** Fermare il cantiere o chiudere l'opera di un lotto: l'azione e chi ci perde il posto. */
@@ -293,5 +315,10 @@ export function stopOn(state: GameState, content: LoadedContent, lotId: string):
   if (project === undefined) return null;
   const action: Action = { kind: 'convert-lot', lotId, path: 'idle' };
   const next = after(state, action, content);
-  return next === null ? null : { action, open: project.phase === 'operating', jobsLost: jobsLost(state, next) };
+  return next === null ? null : {
+    action,
+    open: project.phase === 'operating',
+    jobsLost: jobsLost(state, next),
+    effects: project.phase === 'operating' ? effectsByPlace(state, content, lotId, 'idle') : [],
+  };
 }

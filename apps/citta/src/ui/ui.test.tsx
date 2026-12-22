@@ -206,7 +206,8 @@ describe('costruire su un lotto', () => {
   it('il confronto mostra le quattro strade; quella di adesso è spenta e dice perché', () => {
     const out = renderToStaticMarkup(<CompareWindow {...lot} state={building} lotId={building.plantLots[0]!.id} onChoose={noop} />);
     for (const name of Object.values(T.build.paths)) expect(out).toContain(name);
-    expect(out.match(/disabled=""/g)).toHaveLength(1);
+    // Spenta ma raggiungibile con Tab: così il perché si sente anche con un lettore di schermo.
+    expect(out.match(/aria-disabled="true"/g)).toHaveLength(1);
     expect(out).toContain(T.build.already);
   });
 
@@ -227,6 +228,15 @@ describe('costruire su un lotto', () => {
       expect(out).toContain(T.build.skipRule);
       expect(out).not.toMatch(/%|probabil|rischi|scandal/i);
     }
+  });
+
+  it('a partita finita non si offre niente e nessuna finestra resta vuota', () => {
+    const s = { ...structuredClone(building), status: 'ended-2127' as const };
+    Object.assign(s.projects[0]!, { phase: 'permitting' });
+    const id = s.plantLots[0]!.id;
+    expect(renderToStaticMarkup(<LotWorks state={s} content={content} lotId={id} onBuild={noop} onSkip={noop} onStop={noop} />)).not.toContain('<button');
+    expect(renderToStaticMarkup(<SkipWindow {...lot} state={s} lotId={id} onAct={yes} />)).toContain(T.build.impossible);
+    expect(renderToStaticMarkup(<StopWindow {...lot} state={s} lotId={id} onAct={yes} />)).toContain(T.build.impossible);
   });
 
   it('fermare chiede conferma e dice che i soldi spesi non tornano', () => {
