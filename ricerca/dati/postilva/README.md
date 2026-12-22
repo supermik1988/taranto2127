@@ -143,3 +143,35 @@ il nome di una persona sono scritti come «scuole del quartiere», «Ospedale No
 
 **Segnala invece** come avvisi i dati senza fonte e le fonti citate che non risultano tra i documenti.
 Oggi: 0 errori e 0 avvisi. Ogni fase e ogni cifra di Postilva cita almeno un documento.
+
+## Luoghi candidati alla trasformazione (22 dicembre 2026)
+
+`aree-candidate.csv` propone i luoghi trasformabili di ogni quartiere; [CANDIDATE.md](CANDIDATE.md) è la
+stessa lista da leggere. Fonte principale: **Postilva, «Patrimonio comune», https://patrimonio.postilva.it/**
+(dati del 21 dicembre 2026), modificata: scelta, giudizi e frasi sono miei.
+
+| Sito | robots.txt | Licenza | Richieste |
+|---|---|---|---|
+| patrimonio.postilva.it | permette tutto | testi e schede CC BY 4.0, da citare come «Patrimonio comune – Postilva»; esclusi documenti degli enti, foto, mappe e caratteri | circa 9; c'è un unico file con tutte le 194 schede, quindi le pagine non sono state scaricate |
+| Comune, sito della trasparenza | permette le pagine usate | nessuna licenza trovata: qui ci sono solo dati e collegamento, non il documento | circa 6 |
+| Catasto (servizio WFS dell'Agenzia delle Entrate) | il server nega l'accesso al file (errore 403), quindi non so che cosa permette; il servizio dati invece risponde ed è pubblico | CC BY 4.0, dichiarata dal servizio | 12 riquadri piccoli; 3 richieste respinte come non valide e ripetute una volta |
+
+Sempre almeno 3 secondi tra due richieste, identificativo generico, nessuna foto.
+
+- **Quartiere.** È ricavato dal punto con i nostri confini, non da quelli di Postilva.
+- **Posizione.** `particella` = centro del lotto (da Postilva o dal Catasto; con più lotti, il primo).
+  `indicativa` = punto messo da me su una via o una piazza di OpenStreetMap (ODbL), da correggere prima di
+  disegnare.
+- **Superficie.** `area_particelle_m2` è il **lotto**, non l'edificio. `superficie_dichiarata_m2` è quella
+  scritta nel piano delle alienazioni del Comune.
+- **Verificato.** `sopralluogo` = Postilva ci è andata di persona. Lo ha fatto solo ai Tamburi, a Paolo VI e in
+  Città Vecchia. Tutto il resto viene da documenti, catasto o stampa.
+- **Importi.** Vengono dalle tabelle del Comune, lette sull'immagine della pagina perché il testo estratto dal
+  PDF è disallineato. Sono valori di vendita o importi in programma, non soldi già spesi.
+- **Esclusi.** Case e alloggi; i negozi singoli; le scuole attive; gli edifici con molte abitazioni.
+- **Lido Azzurro ha un solo luogo.** L'elenco comunale 2024 registra dentro il quartiere solo strade; il piano
+  delle alienazioni non ha nulla. I due luoghi più vicini sono oltre il fiume, sulla SS 106: per i nostri confini
+  stanno nei Tamburi. Cinque terreni del foglio 167 non sono stati trovati nei riquadri scaricati.
+
+Si rifà con `python ricerca/dati/postilva/candidati.py "<originali>"` e si controlla con
+`node ricerca/dati/postilva/controlla-candidate.mjs`.
