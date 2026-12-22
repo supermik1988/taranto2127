@@ -8,8 +8,8 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 
 | Scheda | Lavoro | Stato |
 | --- | --- | --- |
-| R1 | Regole e documenti | in attesa del sì di Michele |
-| M1 | Difetti del motore | da fare |
+| R1 | Regole e documenti | chiusa il 22 dicembre 2026 |
+| M1 | Difetti del motore | in corso |
 | C5 | Città nuova più leggera e più solida | da fare |
 | T2 | Tappa 2 sulla città nuova | da scrivere quando M1 e C5 sono finite |
 
