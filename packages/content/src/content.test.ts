@@ -67,7 +67,7 @@ describe('schema e caricatore', () => {
       if (typeof value === 'object' && value !== null && 'valore' in value) throw new Error(`annotazione rimasta in ${path}`);
     });
     expect(typeof rules.economy.servicesCostPerYear).toBe('number');
-    expect(initialContent.calibrationVersion).toBe('0.2-stime');
+    expect(initialContent.calibrationVersion).toBe('0.3-stime');
   });
 
   it('i testi restano disponibili per interfaccia e voci', () => {
@@ -295,8 +295,14 @@ describe('i contenuti funzionano nel motore', () => {
   });
 
   it('ogni progetto si avvia e ogni politica si accende', () => {
-    for (const definitionId of Object.keys(rules.projects)) {
+    const conversions = Object.values(rules.lotConversion);
+    for (const definitionId of Object.keys(rules.projects).filter((id) => !conversions.includes(id))) {
       expect(() => applyAction(initial(), { kind: 'start-project', definitionId }, rules), definitionId).not.toThrow();
+    }
+    for (const lot of initialContent.plantLots) {
+      for (const path of ['green-steel', 'remediation', 'energy', 'sea-culture'] as const) {
+        expect(() => applyAction(initial(), { kind: 'convert-lot', lotId: lot.id, path }, rules), `${lot.id} ${path}`).not.toThrow();
+      }
     }
     for (const policyId of Object.keys(rules.policies)) {
       expect(() => applyAction(initial(), { kind: 'set-policy', policyId, active: true }, rules), policyId).not.toThrow();

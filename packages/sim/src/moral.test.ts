@@ -34,7 +34,9 @@ describe('regola 5: le strade di riconversione non hanno peso morale', () => {
     });
   }
 
-  for (const definitionId of Object.keys(rules.projects)) {
+  // Le riconversioni si avviano solo con convert-lot: sono nelle prove qui sopra.
+  const conversions = Object.values(rules.lotConversion);
+  for (const definitionId of Object.keys(rules.projects).filter((id) => !conversions.includes(id))) {
     it(`start-project ${definitionId} non muove il contatore, né subito né in esercizio`, () => {
       const moral = initial().moral;
       let state = act(initial(), { kind: 'start-project', definitionId });

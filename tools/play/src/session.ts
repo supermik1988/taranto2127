@@ -208,7 +208,7 @@ export class PlaySession {
           this.pick(
             `Che cosa fare del lotto «${this.content.texts.plantLots[lot.id]?.nome ?? lot.id}»?`,
             [
-              ...PATHS.filter((p) => p !== lot.path).map((path) => {
+              ...PATHS.filter((p) => p !== lot.path && !(p === 'remediation' && lot.remediated)).map((path) => {
                 const def = this.content.rules.projects[this.content.rules.lotConversion[path]]!;
                 return {
                   label: PATH_NAMES[path],
@@ -250,7 +250,7 @@ export class PlaySession {
   }
 
   private pickShortcut(): string[] {
-    const projects = this.state.projects.filter((p) => p.phase === 'permitting' || p.phase === 'tender');
+    const projects = this.state.projects.filter((p) => (p.phase === 'permitting' || p.phase === 'tender') && p.frozenTurns === 0);
     return this.pick(
       'Quale fase saltare?',
       projects.map((p) => {

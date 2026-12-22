@@ -3,7 +3,7 @@
   "$id": "https://schema.taranto2127.invalid/progetti.json",
   "title": "Progetti a fasi e progetti di riconversione dei lotti",
   "type": "object",
-  "required": ["projects", "lotConversion"],
+  "required": ["projects", "lotConversion", "reversedOnClosure"],
   "properties": {
     "projects": {
       "type": "object",
@@ -21,6 +21,12 @@
         "sea-culture": { "$ref": "comune.json#/$defs/id" }
       },
       "additionalProperties": false
+    },
+    "reversedOnClosure": {
+      "description": "Variabili che un'opera di riconversione restituisce quando chiude. Le altre restano come sono.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^(climate|districts)\\.[A-Za-z0-9.-]+$" }
     }
   },
   "additionalProperties": false,

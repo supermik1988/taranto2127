@@ -201,8 +201,10 @@ describe('politiche', () => {
     expect(state.districts.tamburi.greenCover).toBe(green);
   });
 
-  it('all’attivazione registra i pesi morali palesi', () => {
-    const state = setPolicy(initial(), 'politica-verde', true);
+  it('al primo anno pagato registra i pesi morali di attivazione, palesi', () => {
+    let state = setPolicy(initial(), 'politica-verde', true);
+    expect(state.moral.byDimension.listening).toBe(0);
+    state = advance(state, 1);
     expect(state.moral.byDimension.listening).toBe(2);
     expect(state.moral.reputation).toBeCloseTo(state.moral.conscience, 12);
     expect(state.moral.hiddenActs).toEqual([]);
@@ -224,13 +226,14 @@ describe('pesi morali delle politiche', () => {
 
   it('i pesi di attivazione si registrano una sola volta per politica in tutta la partita', () => {
     let state = setPolicy(initial(), 'politica-verde', true);
+    state = advance(state, 3);
     expect(state.moral.byDimension.listening).toBe(2);
-    state = advance(state, 3);
     state = setPolicy(state, 'politica-verde', false);
     state = setPolicy(state, 'politica-verde', true);
     state = advance(state, 3);
     state = setPolicy(state, 'politica-verde', false);
     state = setPolicy(state, 'politica-verde', true);
+    state = advance(state, 3);
     expect(state.moral.byDimension.listening).toBe(2);
   });
 

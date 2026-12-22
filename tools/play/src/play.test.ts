@@ -5,7 +5,7 @@ import { adviseCouncil } from '@taranto2127/agents';
 import { loadContent } from '@taranto2127/content';
 import { createInitialState, type GameState } from '@taranto2127/sim';
 import { describe, expect, it } from 'vitest';
-import { loadGame } from './save.js';
+import { loadGame, restore, toSaved } from './save.js';
 import { WIDTH } from './screens.js';
 import { PlaySession } from './session.js';
 
@@ -74,6 +74,12 @@ describe('partita dal terminale', { timeout: 120_000 }, () => {
     const path = join(mkdtempSync(join(tmpdir(), 'taranto2127-')), 'partita.json');
     expect(session.handle(`salva ${path}`)).toContain(path);
     expect(JSON.stringify(loadGame(path, content))).toBe(JSON.stringify(session.state));
+  });
+
+  it('una partita fatta con altre regole non si rigioca diversa: si rifiuta e si dice perché', () => {
+    const saved = toSaved(new PlaySession({ content, seed: 5 }).state);
+    expect(() => restore(saved, content)).not.toThrow();
+    expect(() => restore({ ...saved, calibrazione: '0.2-stime' }, content)).toThrow(/0\.2-stime.*0\.3-stime/);
   });
 
   it('a chiude un anno; aa si ferma a un dilemma, a una fase che finisce o a un cambio d’epoca, al massimo dopo 10 anni', () => {

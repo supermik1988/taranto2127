@@ -26,15 +26,16 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 
 - **Ramo:** `task/M1-difetti-motore`. **Chi:** architetto; rivede Sonnet 5.6.
 - **File:** `packages/sim`, `packages/content` (dati, schemi, prove), `packages/agents` (solo prove),
-  `tools/balance`, `tools/play` (salvataggio), `apps/game/src/budget.tsx` se la previsione cambia
-  forma, `eslint.config.js`, `docs/BILANCIAMENTO.md`.
+  `tools/balance`, `tools/play` (salvataggio e scelte non più ammesse), `apps/game/src/budget.tsx`,
+  `apps/game/src/cards.tsx` (solo per nascondere i pulsanti di azioni che il motore ora rifiuta),
+  `eslint.config.js`, `docs/BILANCIAMENTO.md`.
 - **Da dove viene:** revisione del 22 dicembre 2026 di Sonnet 5.6. L'architetto ha riprodotto i
   difetti 1 e 2; gli altri si riproducono con un test prima di correggerli. Se uno non si riproduce,
   lo si scrive qui.
 
 | # | Difetto | Che cosa deve succedere |
 | --- | --- | --- |
-| 1 | Bonificare tre volte lo stesso lotto abbassa ogni volta il suolo inquinato (area industriale da 90 a 45). Cambiare strada a un'opera finita lascia posti ed effetti | Un lotto bonificato lo resta: la bonifica dà il suo effetto sul suolo una volta sola. Quando un'opera chiude, posti ed effetti continui finiscono |
+| 1 | Bonificare tre volte lo stesso lotto abbassa ogni volta il suolo inquinato (area industriale da 90 a 45). Cambiare strada a un'opera finita lascia posti ed effetti | Un lotto bonificato lo resta e non si bonifica di nuovo. Quando un'opera chiude, le persone entrate davvero tornano disoccupate e le emissioni tornano indietro (`reversedOnClosure` in `progetti.json`); suolo, fiducia e appartenenza restano e non si danno due volte |
 | 2 | `start-project` accetta i progetti di riconversione senza lotto (tre acciai verdi: operai da 1.200 a 4.800) | I progetti legati a un lotto partono solo con `convert-lot` |
 | 3 | Due fasi saltate e scoperte nello stesso anno: il progetto torna alla seconda e la prima non si rifà più | Si torna alla fase più indietro tra quelle scoperte |
 | 4 | Si può saltare una fase anche a un progetto fermo per uno scandalo | Azione rifiutata finché il progetto è fermo |
@@ -43,13 +44,16 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 | 7 | Una spesa europea fatta da un effetto non consuma la rata: alla scadenza si paga due volte | Ogni spesa europea passa dalle rate |
 | 8 | Dopo `cancel-project` il lotto resta sulla strada annullata e non può riprenderla | Il lotto torna fermo |
 | 9 | `negotiate` e `answer-protest` non fanno nulla ma entrano nella storia e cambiano i dadi | Rifiutate finché non sono costruite (proteste: tappa 4) |
-| 10 | Con il fondo a zero i costi dei dilemmi sono gratis | Il costo resta come debito o l'opzione non è disponibile: scelta da scrivere qui |
-| 11 | `calibrationVersion` è ancora `0.2-stime` e nessuno la confronta: una partita dal terminale può rigiocarsi diversa senza avviso | Versione nuova; chi riapre una partita di un'altra versione viene avvisato |
+| 10 | Con il fondo a zero i costi dei dilemmi sono gratis | Ciò che un fondo vincolato non copre lo pagano i fondi propri, che possono andare in rosso. Vale per ogni effetto, anche per la revoca di fondi già spesi |
+| 11 | `calibrationVersion` è ancora `0.2-stime` e nessuno la confronta: una partita dal terminale può rigiocarsi diversa senza avviso | Versione `0.3-stime`. Il terminale rifiuta le partite di un'altra versione e dice perché; il gioco online lo fa già |
 | 12 | Il lint non vieta `new Date()` e `performance.now()` in `sim` e `agents` | Li vieta |
 
 - **Non si corregge qui, si annota:** consiglieri che non propongono mai scorciatoie, Consiglio che
   non si rinnova, difese costiere, verde, appartenenza e indotto senza effetti. Sono parti da
   costruire nelle tappe 2-5.
+- **Resta com'era:** dopo uno scandalo un'opera già in funzione torna indietro, ma chi ci lavora non
+  perde il posto finché l'opera non si chiude. Le promesse a testo libero restano aperte per sempre:
+  le valuteranno i cittadini (tappa 4).
 - **Attenzione:** `apps/game` è online e usa lo stesso motore. Le partite già salvate devono aprirsi
   o essere messe da parte con un avviso, mai perse. I testi visibili nuovi li approva Michele.
 - **Finita quando:** ogni difetto ha un test che fallisce con il codice vecchio; una partita di

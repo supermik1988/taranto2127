@@ -318,7 +318,7 @@ export function loadContent(files: ContentFiles = CONTENT_FILES): LoadedContent 
   const q = toEngineData(files.quartieri) as { districts: InitialContent['districts'] };
   const p = toEngineData(files.partenza) as Omit<InitialContent, 'districts'>;
   const c = toEngineData(files.clima) as Pick<TurnRules, 'climateScenario'>;
-  const pr = toEngineData(files.progetti) as Pick<TurnRules, 'projects' | 'lotConversion'>;
+  const pr = toEngineData(files.progetti) as Pick<TurnRules, 'projects' | 'lotConversion' | 'reversedOnClosure'>;
   const po = toEngineData(files.politiche) as Pick<TurnRules, 'policies'>;
   const d = toEngineData(files.dilemmi) as Pick<TurnRules, 'dilemmas'>;
   const pa = toEngineData(files.parametri) as Pick<TurnRules, 'dilemmaArrivalProbability' | 'moral' | 'economy'>;
@@ -342,6 +342,7 @@ export function loadContent(files: ContentFiles = CONTENT_FILES): LoadedContent 
     moral: pa.moral,
     economy: pa.economy,
     lotConversion: pr.lotConversion,
+    ...(pr.reversedOnClosure !== undefined && { reversedOnClosure: pr.reversedOnClosure }),
     climateScenario: c.climateScenario,
   };
   const lotIds = new Set(initialContent.plantLots.map((l) => l.id));

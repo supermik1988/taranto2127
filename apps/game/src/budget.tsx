@@ -5,7 +5,7 @@
  * forecastYear del motore: la previsione usa lo stesso codice del turno.
  */
 import { fmt } from '@taranto2127/play/describe';
-import { forecastYear, yearOfTurn, type FundKind, type GameState, type LedgerEntry, type YearBudget } from '@taranto2127/sim';
+import { closedYearBudget, forecastYear, yearOfTurn, type FundKind, type GameState, type LedgerEntry, type YearBudget } from '@taranto2127/sim';
 import { useMemo } from 'react';
 import { content } from './engine.js';
 import { Term, fill } from './guide.js';
@@ -75,7 +75,7 @@ function Ledger({ budget, state, prev, testId }: { budget: YearBudget; state: Ga
 export function BudgetView({ state, prev }: { state: GameState; prev: GameState | undefined }) {
   const rules = content.rules;
   const forecast = useMemo(() => forecastYear(state, rules), [state, rules]);
-  const last = useMemo(() => (prev === undefined ? undefined : forecastYear(prev, rules)), [prev, rules]);
+  const last = useMemo(() => (prev === undefined ? undefined : closedYearBudget(prev, rules)), [prev, rules]);
   const funds = state.economy.funds;
   const year = yearOfTurn(state.turn);
   const projectName = (id: string) => {

@@ -157,6 +157,8 @@ export interface Project {
   frozenTurns: number;
   /** true quando gli effetti "una volta" dell'esercizio sono già stati programmati: non si ripetono. */
   onceEffectsApplied: boolean;
+  /** Persone entrate davvero nei posti stabili dell'opera; assente se non ne ha creati. */
+  steadyJobs?: LaborMove[];
 }
 
 // ---------- Morale ----------
@@ -328,6 +330,8 @@ export interface GameState {
   activePolicies: string[];
   /** Turno di attivazione di ogni politica attiva. */
   policySince: Record<string, number>;
+  /** Politiche accese e mai pagate: il loro peso morale arriva con il primo anno pagato. Assente: nessuna. */
+  unpaidPolicies?: string[];
   /** Coorti ancora in formazione. */
   trainingCohorts: TrainingCohort[];
   /** Dilemma arrivato e in attesa di risposta: finché c'è, il turno non avanza. */

@@ -175,7 +175,7 @@ export function LotCard({ state, lotId, onRequest, onClose }: { state: GameState
       {project !== undefined && <ProjectBar project={project} state={state} prev={undefined} />}
       <h3>Destinare il lotto</h3>
       <div className="buttons wrap" data-testid="strade-lotto">
-        {PATHS.filter((p) => p !== lot.path).map((path) => (
+        {PATHS.filter((p) => p !== lot.path && !(p === 'remediation' && lot.remediated)).map((path) => (
           <button
             key={path}
             type="button"
@@ -258,7 +258,7 @@ export function ProjectsView({ state, prev, onRequest }: { state: GameState; pre
       {active.map((p) => (
         <div key={p.id}>
           <ProjectBar project={p} state={state} prev={prev} />
-          {(p.phase === 'permitting' || p.phase === 'tender') && (
+          {(p.phase === 'permitting' || p.phase === 'tender') && p.frozenTurns === 0 && (
             <button
               type="button"
               data-testid="salta-fase"

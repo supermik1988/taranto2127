@@ -63,7 +63,11 @@ export function payMandatorySpending(state: GameState, economy: EconomyRules): v
 /** Paga da un fondo; per il fondo europeo consuma prima le rate che scadono prima. */
 export function payFrom(state: GameState, fund: FundKind, amount: number): void {
   debit(state, fund, amount);
-  if (fund !== 'eu-earmarked') return;
+  if (fund === 'eu-earmarked') useEuTranches(state, amount);
+}
+
+/** Segna `amount` milioni come spesi sulle rate europee, da quella che scade prima. */
+export function useEuTranches(state: GameState, amount: number): void {
   let left = amount;
   const tranches = [...state.economy.euTranches].sort((a, b) => a.expiresOnTurn - b.expiresOnTurn);
   for (const tranche of tranches) {

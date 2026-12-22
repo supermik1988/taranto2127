@@ -199,8 +199,8 @@ describe('azioni', () => {
 
   it('ogni azione finisce nella storia con il suo turno', () => {
     let state = advance(initial(), 4);
-    state = applyAction(state, { kind: 'negotiate', factionId: 'f', offerId: 'o' }, rules);
-    expect(state.history).toEqual([{ turn: 4, action: { kind: 'negotiate', factionId: 'f', offerId: 'o' } }]);
+    state = applyAction(state, { kind: 'set-policy', policyId: 'p', active: true }, rules);
+    expect(state.history).toEqual([{ turn: 4, action: { kind: 'set-policy', policyId: 'p', active: true } }]);
   });
 
   it('una promessa resta aperta con la sua scadenza', () => {

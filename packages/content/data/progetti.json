@@ -1703,5 +1703,6 @@
     "remediation": "lotto-bonifica",
     "energy": "lotto-energia",
     "sea-culture": "lotto-mare-cultura"
-  }
+  },
+  "reversedOnClosure": ["climate.co2Emissions"]
 }

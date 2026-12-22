@@ -18,13 +18,16 @@ const patterns = entries.flatMap((e) => (e.files ?? ['**']).flat());
 
 describe('regola di lint sul determinismo (CLAUDE.md, regola 3), configurazione', () => {
   for (const pkg of ['sim', 'agents']) {
-    it(`vieta Math.random e Date.now in ${pkg}`, () => {
+    it(`vieta il caso e l'orologio in ${pkg}`, () => {
       const entry = entries.find((e) => (e.files ?? []).flat().some((p) => p.startsWith(`packages/${pkg}/`)));
       expect(entry, pkg).toBeDefined();
       const [level, ...banned] = entry!.rules!['no-restricted-properties'] as [string, ...Restricted[]];
       expect(level).toBe('error');
       expect(banned).toContainEqual({ object: 'Math', property: 'random', message: DETERMINISM_MESSAGE });
       expect(banned).toContainEqual({ object: 'Date', property: 'now', message: DETERMINISM_MESSAGE });
+      expect(banned).toContainEqual({ object: 'performance', property: 'now', message: DETERMINISM_MESSAGE });
+      const selectors = (entry!.rules!['no-restricted-syntax'] as (string | { selector: string })[]).slice(1).map((r) => (r as { selector: string }).selector);
+      expect(selectors).toEqual(["NewExpression[callee.name='Date']", "CallExpression[callee.name='Date']"]);
     });
   }
 

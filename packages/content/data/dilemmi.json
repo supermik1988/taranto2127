@@ -1722,9 +1722,9 @@
               {
                 "target": "economy.funds.state",
                 "amount": {
-                  "valore": -4,
+                  "valore": -2,
                   "stima": true,
-                  "motivazione": "Milioni di euro: stima."
+                  "motivazione": "Milioni di euro: stima. Quota della proroga a carico della città; se il fondo dello Stato è vuoto la pagano le casse del Comune. Valore del bilanciamento M1."
                 }
               },
               {

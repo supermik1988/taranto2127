@@ -1,7 +1,7 @@
 /** Progetti a fasi, cantieri, lotti di ILSIDER e scorciatoie. */
 import { actSourceId, assertDataEffects } from './common.js';
 import { payFrom } from './economy.js';
-import { applyEffectSetInPlace, pushEffect, scaleBeneficial } from './effects.js';
+import { applyEffectSetInPlace, pushEffect, scaleBeneficial, type EffectSet } from './effects.js';
 import { ActionError, TurnError } from './errors.js';
 import { recordActInPlace } from './moral.js';
 import { rngFor } from './rng.js';
@@ -30,10 +30,11 @@ export function shortcutPhase(state: GameState, action: Extract<Action, { kind: 
   if (project.phase !== 'permitting' && project.phase !== 'tender') {
     throw new ActionError(`si possono saltare solo autorizzazioni e gara, non la fase ${project.phase}`);
   }
+  if (project.frozenTurns > 0) throw new ActionError(`il progetto ${project.id} è fermo dopo uno scandalo: nessuna fase si può saltare`);
   const definition = definitionOrThrow(rules, project.definitionId, ActionError);
   const skippedPhase = project.phase;
   project.shortcutTaken = true;
-  enterPhaseFrom(state, project, definition, BUILD_PHASES.indexOf(project.phase) + 1, state.turn + 1);
+  enterPhaseFrom(state, project, definition, rules, BUILD_PHASES.indexOf(project.phase) + 1, state.turn + 1);
   // enterPhaseFrom cambia la fase: TypeScript non lo vede dal restringimento precedente.
   if ((project.phase as ProjectPhase) === 'operating') markLotOperating(state, project, rules);
   recordActInPlace(state, rules.moral, {
@@ -46,13 +47,15 @@ export function shortcutPhase(state: GameState, action: Extract<Action, { kind: 
 
 /**
  * Cambia la strada di un lotto. Annulla ogni progetto ancora attivo sul lotto
- * (anche uno già in esercizio: la sua attività cessa) e, se la nuova strada
- * non è 'idle', avvia il progetto di trasformazione previsto dai dati.
+ * (anche uno già in esercizio: la sua attività cessa, vedi cancelProject) e, se
+ * la nuova strada non è 'idle', avvia il progetto di trasformazione previsto dai
+ * dati. Un lotto già bonificato non si bonifica di nuovo.
  */
 export function convertLot(state: GameState, action: Extract<Action, { kind: 'convert-lot' }>, rules: TurnRules): void {
   const lot = state.plantLots.find((l) => l.id === action.lotId);
   if (lot === undefined) throw new ActionError(`lotto inesistente: ${action.lotId}`);
   if (lot.path === action.path) throw new ActionError(`il lotto ${lot.id} è già sulla strada ${lot.path}`);
+  if (action.path === 'remediation' && lot.remediated) throw new ActionError(`il lotto ${lot.id} è già bonificato`);
   const definition =
     action.path === 'idle' ? undefined : definitionOrThrow(rules, rules.lotConversion[action.path], ActionError);
 
@@ -61,12 +64,13 @@ export function convertLot(state: GameState, action: Extract<Action, { kind: 'co
   }
   lot.path = action.path;
   lot.progress = 0;
-  if (definition !== undefined) startProject(state, definition, { lotId: lot.id });
+  if (definition !== undefined) startProject(state, definition, rules, { lotId: lot.id });
 }
 
 export function startProject(
   state: GameState,
   definition: ProjectDefinition,
+  rules: TurnRules,
   where: { lotId?: string; district?: DistrictId },
 ): void {
   if (definition.unique === true && state.projects.some((p) => p.definitionId === definition.id && p.phase !== 'cancelled')) {
@@ -93,7 +97,7 @@ export function startProject(
   };
   state.projects.push(project);
   // Se tutte le fasi durano 0, gli effetti arrivano dal turno dopo, mai nello stesso.
-  enterPhaseFrom(state, project, definition, 0, state.turn + 1);
+  enterPhaseFrom(state, project, definition, rules, 0, state.turn + 1);
 }
 
 /** Durata prevista di una fase: estratta con un flusso dedicato a progetto e fase, quindi stabile. */
@@ -120,6 +124,7 @@ function enterPhaseFrom(
   state: GameState,
   project: Project,
   definition: ProjectDefinition,
+  rules: TurnRules,
   index: number,
   effectsTurn: number,
 ): void {
@@ -136,9 +141,45 @@ function enterPhaseFrom(
   project.turnsLeftInPhase = 0;
   // Un progetto rimandato indietro da uno scandalo non riceve due volte gli effetti "una volta".
   if (!project.onceEffectsApplied) {
-    pushEffect(state, project.id, effectsTurn, definition.operatingEffects.once);
+    pushEffect(state, project.id, effectsTurn, openingEffects(state, project, definition, rules));
     project.onceEffectsApplied = true;
   }
+}
+
+const isReversed = (rules: TurnRules, target: string): boolean => (rules.reversedOnClosure ?? []).includes(target);
+
+/**
+ * Gli effetti "una volta" all'entrata in esercizio. Se sullo stesso lotto la stessa opera
+ * li ha già dati in passato, tornano solo quelli che la chiusura aveva tolto: i posti e le
+ * variabili di `reversedOnClosure`. Il resto (suolo bonificato, fiducia) è già acquisito.
+ */
+function openingEffects(state: GameState, project: Project, definition: ProjectDefinition, rules: TurnRules): EffectSet {
+  const { once } = definition.operatingEffects;
+  const given = state.projects.some(
+    (p) => p !== project && p.lotId !== undefined && p.lotId === project.lotId && p.definitionId === project.definitionId && p.onceEffectsApplied,
+  );
+  return given ? { ...once, deltas: once.deltas.filter((d) => isReversed(rules, d.target)) } : once;
+}
+
+/**
+ * L'opera chiude: chi ci lavorava stabilmente torna disoccupato e le variabili di
+ * `reversedOnClosure` tornano indietro. Se gli effetti non erano ancora arrivati, non arrivano più.
+ */
+function closeOperation(state: GameState, project: Project, definition: ProjectDefinition, rules: TurnRules): void {
+  if (!project.onceEffectsApplied) return;
+  if (state.pendingEffects.some((e) => e.sourceId === project.id)) {
+    state.pendingEffects = state.pendingEffects.filter((e) => e.sourceId !== project.id);
+    project.onceEffectsApplied = false;
+    return;
+  }
+  const { once } = definition.operatingEffects;
+  // Le partite salvate prima della calibrazione 0.3 non hanno il conto vero: vale quello dei dati.
+  const jobs = project.steadyJobs ?? once.laborMoves ?? [];
+  applyEffectSetInPlace(state, {
+    deltas: once.deltas.filter((d) => isReversed(rules, d.target)).map((d) => ({ target: d.target, amount: -d.amount })),
+    laborMoves: jobs.map((m) => ({ from: m.to, to: 'unemployed', count: m.count })),
+  });
+  delete project.steadyJobs;
 }
 
 // ---------- Lavoro di cantiere (bilancio chiuso) ----------
@@ -198,10 +239,22 @@ function releaseWorks(state: GameState, project: Project, definition: ProjectDef
   project.worksStalled = false;
 }
 
+/** Annulla un progetto: chi lavorava al cantiere o nell'opera torna disoccupato. */
 export function cancelProject(state: GameState, project: Project, rules: TurnRules): void {
-  if (project.phase === 'works') releaseWorks(state, project, definitionOrThrow(rules, project.definitionId, TurnError));
+  const definition = definitionOrThrow(rules, project.definitionId, TurnError);
+  if (project.phase === 'works') releaseWorks(state, project, definition);
+  closeOperation(state, project, definition, rules);
   project.phase = 'cancelled';
   project.turnsLeftInPhase = 0;
+}
+
+/** Annulla il cantiere di un progetto; se trasformava un lotto, il lotto torna fermo. */
+export function cancelByPlayer(state: GameState, project: Project, rules: TurnRules): void {
+  const lot = conversionLotOf(state, project, rules);
+  cancelProject(state, project, rules);
+  if (lot === undefined) return;
+  lot.path = 'idle';
+  lot.progress = 0;
 }
 
 /**
@@ -223,7 +276,8 @@ export function delayProject(state: GameState, projectId: string, turns: number)
 
 /**
  * Uno scandalo su una scorciatoia: il progetto torna all'inizio della fase
- * saltata, con la sua durata prevista, e resta fermo per `frozenYears` anni.
+ * saltata, con la sua durata prevista, e resta fermo per `frozenYears` anni. Se
+ * è già a quella fase o prima, per un altro scandalo, resta dov'è e si ferma.
  * Se era in lavori, gli assunti tornano disoccupati; se era in esercizio, smette
  * di produrre effetti finché non ci torna. Il lotto collegato arretra di
  * conseguenza e, se era una bonifica, non è più considerato bonificato.
@@ -238,9 +292,12 @@ export function rewindProjectInPlace(
   if (project.phase === 'cancelled') return;
   const definition = definitionOrThrow(rules, project.definitionId, TurnError);
   if (project.phase === 'works') releaseWorks(state, project, definition);
-  project.phase = phase;
-  project.turnsLeftInPhase = Math.max(1, plannedTurns(state, project, definition, phase));
-  project.frozenTurns = frozenYears;
+  const current = BUILD_PHASES.indexOf(project.phase as BuildPhase); // -1 in esercizio
+  if (current === -1 || current > BUILD_PHASES.indexOf(phase)) {
+    project.phase = phase;
+    project.turnsLeftInPhase = Math.max(1, plannedTurns(state, project, definition, phase));
+  }
+  project.frozenTurns = Math.max(project.frozenTurns, frozenYears);
   project.worksStalled = false;
   const lot = state.plantLots.find((l) => l.id === project.lotId);
   if (lot !== undefined && lot.path !== 'idle' && rules.lotConversion[lot.path] === project.definitionId) {
@@ -307,7 +364,7 @@ function workOneYear(
   project.turnsLeftInPhase -= 1;
   if (project.turnsLeftInPhase <= 0) {
     const leaving = project.phase as BuildPhase;
-    enterPhaseFrom(state, project, definition, BUILD_PHASES.indexOf(leaving) + 1, opening);
+    enterPhaseFrom(state, project, definition, rules, BUILD_PHASES.indexOf(leaving) + 1, opening);
     if (leaving === 'works') releaseWorks(state, project, definition);
   }
 
