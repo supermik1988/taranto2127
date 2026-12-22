@@ -175,8 +175,9 @@ export function effectsByPlace(state: GameState, content: LoadedContent, lotId: 
 
   // L'opera che c'è adesso chiude: finiscono i suoi effetti annuali e tornano indietro quelli che il motore toglie.
   const closing = projectOn(state, lotId);
-  if (closing?.phase === 'operating') {
-    for (const delta of yearly(closing.definitionId)) putDelta(delta, ` ${T.build.everyYear}`, true);
+  if (closing !== undefined) {
+    if (closing.phase === 'operating') for (const delta of yearly(closing.definitionId)) putDelta(delta, ` ${T.build.everyYear}`, true);
+    // Anche un'opera riportata indietro da uno scandalo ha già dato i suoi effetti: annullarla li toglie.
     const arrived = closing.onceEffectsApplied && !state.pendingEffects.some((e) => e.sourceId === closing.id);
     const reversed = content.rules.reversedOnClosure ?? [];
     for (const delta of arrived ? content.rules.projects[closing.definitionId]!.operatingEffects.once.deltas : []) {
@@ -305,7 +306,7 @@ export interface Stop {
   /** true: l'opera è già in funzione. */
   open: boolean;
   jobsLost: number;
-  /** Che cosa cambia chiudendo un'opera in funzione; vuoto per un cantiere. */
+  /** Che cosa cambia chiudendo; vuoto per un cantiere che non ha ancora dato effetti. */
   effects: PlaceEffects[];
 }
 
@@ -319,6 +320,6 @@ export function stopOn(state: GameState, content: LoadedContent, lotId: string):
     action,
     open: project.phase === 'operating',
     jobsLost: jobsLost(state, next),
-    effects: project.phase === 'operating' ? effectsByPlace(state, content, lotId, 'idle') : [],
+    effects: effectsByPlace(state, content, lotId, 'idle'),
   };
 }

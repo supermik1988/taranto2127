@@ -1265,7 +1265,7 @@ async function checkBuild(browser: Browser, url: string): Promise<void> {
       await press('conferma');
       await gone(page, 'scorciatoia');
       const project = (await saved()).projects[0]!;
-      check(`${label}: dopo la conferma il fuoco resta nella scheda`, await page.evaluate(() => document.activeElement?.closest('[data-testid="finestra-place"]') !== null && document.activeElement !== document.body));
+      check(`${label}: dopo la conferma il fuoco resta nella scheda`, await page.waitForFunction(() => document.querySelector('[data-testid="finestra-place"]')?.contains(document.activeElement) === true, undefined, { timeout: 2000 }).then(() => true, () => false));
       check(`${label}: la scorciatoia salta la fase`, project.shortcutTaken && project.phase !== phase, `${phase} → ${project.phase}`);
       skipped = true;
     }

@@ -90,7 +90,7 @@ export const T = {
     costFrom: (fund: string, range: string, available: string) => `${fund}: ${range} M€ in tutto. Oggi ne ha ${available}.`,
     peak: (amount: string) => `Nell’anno più caro servono ${amount} M€.`,
     worksJobs: (count: string) => `Durante i lavori: ${count} posti di cantiere.`,
-    opens: 'Gli effetti arrivano quando l’opera entra in funzione. I quartieri si misurano da 0 a 100.',
+    opens: 'Gli effetti nuovi arrivano quando l’opera entra in funzione. I quartieri si misurano da 0 a 100.',
     city: 'Tutta la città',
     good: 'Vantaggi',
     bad: 'Svantaggi',

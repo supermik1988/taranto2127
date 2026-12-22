@@ -111,7 +111,7 @@ button {
   touch-action: manipulation;
 }
 
-button:active:not(:disabled) {
+button:active:not(:disabled, [aria-disabled='true']) {
   transform: translateY(3px);
   box-shadow: 0 1px 0 #b9a47e, inset 0 2px 0 #ffffff;
 }

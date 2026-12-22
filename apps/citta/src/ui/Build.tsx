@@ -1,7 +1,7 @@
 /** Le finestre per costruire su un lotto (T2b): si confronta, si guarda l'anteprima, si conferma. */
 import type { LoadedContent } from '@taranto2127/content';
 import { fmt } from '@taranto2127/play/describe';
-import { officeCapacity, type Action, type ActivePath, type GameState } from '@taranto2127/sim';
+import { officeCapacity, type Action, type ActivePath, type BuildPhase, type GameState } from '@taranto2127/sim';
 import { useMemo, useState, type ReactNode } from 'react';
 import { AIR_SAME, canBuild, lotOptions, lotPlan, lotProgress, shortcutOn, stopOn, type PlaceEffects } from '../build.js';
 import { T } from '../texts.js';
@@ -40,7 +40,12 @@ export function LotWorks({ state, content, lotId, onBuild, onSkip, onStop }: Pro
               </li>
             ))}
           </ol>
-          {!open && progress.blocked === null && <p data-testid="anni-fase">{T.build.left(progress.yearsLeft)}</p>}
+          {!open && progress.blocked === null && (
+            <p role="status" data-testid="anni-fase">
+              <span className="visually-hidden">{T.lots.phases[progress.project.phase as BuildPhase]}. </span>
+              {T.build.left(progress.yearsLeft)}
+            </p>
+          )}
           {progress.blocked !== null && (
             <p className="warning" data-testid="cantiere-fermo">
               {progress.blocked}

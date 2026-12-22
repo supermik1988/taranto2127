@@ -118,12 +118,17 @@ describe('anteprima', () => {
       expect(effects.find((e) => e.district === 'tamburi')!.bad.some((t) => t.startsWith('finisce: esposizione -'))).toBe(true);
       expect(effects.at(-1)!.bad.some((t) => t.startsWith('finisce: fondi propri +'))).toBe(true);
     }
-    // L'acciaio che chiude toglie anche le sue emissioni; prima che arrivino, no.
+    // L'acciaio che chiude toglie anche le sue emissioni.
     const opened = until(convert(fresh(), 'green-steel'), phaseIs('operating'));
     const falls = (s: GameState) => stopOn(s, content, LOT)!.effects.at(-1)!.good.some((t) => t.startsWith('emissioni -') && t.endsWith(T.build.byClosing));
     let settled = opened;
     while (settled.pendingEffects.some((e) => e.sourceId === projectOn(settled, LOT)!.id)) settled = year(settled);
     expect(falls({ ...settled, openDilemmaId: null })).toBe(true);
+    // Vale anche se uno scandalo l'ha riportato in autorizzazione: il motore le toglie lo stesso.
+    const back = { ...structuredClone(settled), openDilemmaId: null };
+    Object.assign(projectOn(back, LOT)!, { phase: 'permitting', turnsLeftInPhase: 2, frozenTurns: 2 });
+    expect(falls(back)).toBe(true);
+    expect(act(back, stopOn(back, content, LOT)!.action).climate.co2Emissions).toBeLessThan(back.climate.co2Emissions);
     // Un cantiere non ancora aperto non toglie niente.
     expect(stopOn(convert(fresh(), 'energy'), content, LOT)!.effects).toEqual([]);
   });
@@ -132,8 +137,8 @@ describe('anteprima', () => {
     const s = convert(fresh(), 'remediation');
     s.projects[0]!.onceEffectsApplied = true;
     const stopped = act(s, { kind: 'convert-lot', lotId: LOT, path: 'idle' });
-    const count = (g: GameState) => lotPlan(g, content, LOT, 'remediation').effects.flatMap((e) => [...e.good, ...e.bad]).length;
-    expect(count(stopped)).toBeLessThan(count(fresh()));
+    const has = (g: GameState, what: string) => lotPlan(g, content, LOT, 'remediation').effects.some((e) => e.good.some((t) => t.startsWith(what) && !t.endsWith(T.build.everyYear)));
+    for (const what of ['terreni contaminati', 'esposizione', 'fiducia']) expect([has(fresh(), what), has(stopped, what)], what).toEqual([true, false]);
   });
 
   it('avverte se il cantiere partirebbe fermo, con il fondo che manca', () => {
