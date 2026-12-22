@@ -7,17 +7,30 @@ import type { GameState } from '@taranto2127/sim';
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import type { LoadStep } from '../loading.js';
 import { T } from '../texts.js';
+import { watchContext } from './context-loss.js';
 
 /** Ciò che il resto della schermata può chiedere alla mappa. */
 export interface MapControls {
   focus(id: string): void;
   select(id: string | null): void;
-  /** La scena vera, per il pannello di misura. */
-  scene: CittaApi;
+  /** Accende o spegne i tasti della telecamera, dove ci sono: spenti con una finestra aperta. */
+  setKeyboard(on: boolean): void;
+  /** Tempi delle ultime immagini, in millisecondi, e righe sulla scena, per il pannello di misura. */
+  measures(): { times: readonly number[]; lines: string[] };
+  resetMeasures(): void;
+  /** La scena vera, per le prove nel browser. */
+  scene: unknown;
 }
 
-/** Quanto si aspetta che il browser riattivi la grafica, prima di dire che la mappa non va. */
-const CONTEXT_WAIT_MS = 5000;
+export interface CityMapProps {
+  state: GameState;
+  controls: MutableRefObject<MapControls | null>;
+  onStep: (step: LoadStep) => void;
+  onFailure: (reason: string) => void;
+  onSelect: (id: string) => void;
+  /** Un tocco sulla mappa che non ha preso nessun luogo. */
+  onTapEmpty: () => void;
+}
 
 const nextPaint = () => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
 
@@ -32,22 +45,7 @@ const loadModules = async () => {
 };
 type Modules = Awaited<ReturnType<typeof loadModules>>;
 
-export function CityMap({
-  state,
-  controls,
-  onStep,
-  onFailure,
-  onSelect,
-  onTapEmpty,
-}: {
-  state: GameState;
-  controls: MutableRefObject<MapControls | null>;
-  onStep: (step: LoadStep) => void;
-  onFailure: (reason: string) => void;
-  onSelect: (id: string) => void;
-  /** Un tocco sulla mappa che non ha preso nessun luogo. */
-  onTapEmpty: () => void;
-}) {
+export function CityMap({ state, controls, onStep, onFailure, onSelect, onTapEmpty }: CityMapProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onStep, onFailure, onSelect, onTapEmpty });
@@ -60,30 +58,10 @@ export function CityMap({
     if (surface === null || layer === null) return;
     let cancelled = false;
     let scene: CittaApi | null = null;
-    let lostTimer: ReturnType<typeof setTimeout> | undefined;
-
     const fail = (reason: string) => {
       if (!cancelled) callbacks.current.onFailure(reason);
     };
-    // Il telefono può sospendere la grafica in secondo piano; di solito la riattiva da solo.
-    // Il tempo si conta solo con la pagina visibile: in secondo piano è normale che resti sospesa.
-    let lost = false;
-    const watchLost = () => {
-      clearTimeout(lostTimer);
-      if (lost && document.visibilityState === 'visible') lostTimer = setTimeout(() => fail(T.mapFailure.lost), CONTEXT_WAIT_MS);
-    };
-    const onLost = (e: Event) => {
-      e.preventDefault(); // senza, il browser non prova a riattivarla
-      lost = true;
-      watchLost();
-    };
-    const onRestored = () => {
-      lost = false;
-      watchLost();
-    };
-    surface.addEventListener('webglcontextlost', onLost);
-    surface.addEventListener('webglcontextrestored', onRestored);
-    document.addEventListener('visibilitychange', watchLost);
+    const unwatch = watchContext(surface, { onGone: () => fail(T.mapFailure.lost) });
 
     const start = async () => {
       const modules = await loadModules();
@@ -109,7 +87,14 @@ export function CityMap({
         paesaggioRicco: true,
       });
       const built = scene;
-      controls.current = { focus: (id) => built.focus(id), select: (id) => built.setSelected(id), scene: built };
+      controls.current = {
+        focus: (id) => built.focus(id),
+        select: (id) => built.setSelected(id),
+        setKeyboard: () => undefined, // questa mappa non ascolta la tastiera
+        measures: () => ({ times: built.tempi(), lines: [`Dettaglio: ${built.livello()}`, `Zoom: ${built.info().ppm.toFixed(2)} pixel per metro`] }),
+        resetMeasures: () => built.azzeraTempi(),
+        scene: built,
+      };
       callbacks.current.onStep('city-built');
       setMap({ scene: built, modules });
       await nextPaint();
@@ -119,10 +104,7 @@ export function CityMap({
 
     return () => {
       cancelled = true;
-      clearTimeout(lostTimer);
-      surface.removeEventListener('webglcontextlost', onLost);
-      surface.removeEventListener('webglcontextrestored', onRestored);
-      document.removeEventListener('visibilitychange', watchLost);
+      unwatch();
       controls.current = null;
       scene?.dispose();
     };

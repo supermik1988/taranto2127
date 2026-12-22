@@ -130,6 +130,9 @@ describe('menu', () => {
     expect(out).toContain('© OpenStreetMap contributors');
     expect(out).toContain('ODbL');
     expect(out).toContain('https://www.openstreetmap.org/copyright');
+    // Le note obbligatorie delle immagini e del rilievo stanno solo qui, non sulla mappa (D51).
+    expect(out).toContain('Contains modified Copernicus Sentinel data 2026');
+    expect(out).toContain('all rights reserved');
   });
 });
 
@@ -171,5 +174,10 @@ describe('luoghi', () => {
     expect(out).toContain(place.name);
     expect(out).toContain(place.description.slice(0, 20));
     expect(out).toContain(`aria-label="${T.close}"`);
+    // «Porta la vista qui» solo dove la mappa ci sa andare (città nuova).
+    expect(out).not.toContain(T.places.show);
+    expect(renderToStaticMarkup(<PlaceCard place={place} titleId="t" onClose={noop} onShow={noop} />)).toContain(T.places.show);
+    // Lo stato del lotto si legge anche qui: le etichette sulla mappa i lettori di schermo non le vedono.
+    expect(renderToStaticMarkup(<PlaceCard place={place} titleId="t" onClose={noop} status={T.lots.looks.lavori} />)).toContain(T.lots.looks.lavori);
   });
 });

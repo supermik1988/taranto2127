@@ -16,12 +16,22 @@ export function placesOf(content: LoadedContent): Place[] {
   return [...from('lot', content.texts.plantLots), ...from('district', content.texts.districts)];
 }
 
-/** Nome e descrizione di un luogo. Le azioni arrivano con la tappa 2. */
-export function PlaceCard({ place, titleId, onClose }: { place: Place; titleId: string; onClose: () => void }) {
+/** Nome e descrizione di un luogo; `onShow` porta la mappa lì. Le azioni arrivano con la tappa 2. */
+export function PlaceCard({ place, titleId, onClose, onShow, status }: { place: Place; titleId: string; onClose: () => void; onShow?: (() => void) | undefined; status?: string | undefined }) {
   return (
     <div data-testid="luogo" data-luogo={place.id}>
       <LayerTitle id={titleId} title={place.name} onClose={onClose} />
       <p>{place.description}</p>
+      {status !== undefined && (
+        <p data-testid="stato-luogo">
+          <strong>{status}</strong>
+        </p>
+      )}
+      {onShow !== undefined && (
+        <button type="button" onClick={onShow} data-testid="porta-qui">
+          {T.places.show}
+        </button>
+      )}
     </div>
   );
 }

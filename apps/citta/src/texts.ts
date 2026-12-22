@@ -49,6 +49,12 @@ export const T = {
     title: 'Luoghi',
     lots: 'Lo stabilimento',
     districts: 'I quartieri',
+    show: 'Porta la vista qui',
+  },
+  /** Le etichette dei lotti sulla città nuova (T2a): la fase del progetto, o che cosa c'è. */
+  lots: {
+    looks: { fermo: 'Fermo', lavori: 'In cantiere', acciaio: 'Acciaio, forni nuovi', bosco: 'Bonificato', energia: 'Energia', mare: 'Mare e cultura' },
+    phases: { design: 'In progettazione', permitting: 'In autorizzazione', tender: 'In gara', works: 'In cantiere' },
   },
   failure: {
     title: 'Il gioco non è riuscito a partire',
@@ -94,12 +100,13 @@ export const T = {
     },
     failure: 'Non riesco a disegnare la mappa in questo browser.',
     portrait: 'La mappa si vede in orizzontale.',
-    credits:
-      '© OpenStreetMap contributors, ODbL 1.0 · Contains modified Copernicus Sentinel data 2026 · Terreno produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved',
   },
   credits: {
     title: 'Crediti',
     map: 'Mappa: dati © OpenStreetMap contributors, licenza ODbL 1.0',
+    satellite: 'Campi e boschi: Contains modified Copernicus Sentinel data 2026.',
+    terrain:
+      'Rilievo: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
     images: 'Immagine di caricamento e icona: create con Higgsfield a partire da una veduta del Ponte Girevole.',
     fonts: 'Caratteri: Fredoka, Nunito e Inter, licenza SIL Open Font License 1.1.',
   },

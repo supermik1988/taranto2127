@@ -10,8 +10,8 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 | --- | --- | --- |
 | R1 | Regole e documenti | chiusa il 22 dicembre 2026 |
 | M1 | Difetti del motore | chiusa il 22 dicembre 2026 |
-| C5 | Città nuova più leggera e più solida | unita e pubblicata il 22 dicembre 2026; manca la misura sul telefono |
-| T2 | Tappa 2 sulla città nuova | piano scritto, da approvare |
+| C5 | Città nuova più leggera e più solida | chiusa il 22 dicembre 2026 |
+| T2 | Tappa 2 sulla città nuova | piano approvato il 22 dicembre 2026; T2a pronta per la prova |
 
 ## R1 — Regole e documenti
 
@@ -99,14 +99,17 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
   non cercano ombre che nessuno fa: da 26 a 20 ms.
 - **Misure del 22 dicembre**, a computer libero, livello scelto dal gioco, spostando la mappa: Intel
   46 immagini al secondo da lontano, 60 sugli uliveti, 47 sul lungomare; GTX 1050 60 in tutte e tre.
-  Manca la misura sul telefono.
+  Telefono di Michele (Adreno 722), sette viste: 88-90 immagini al secondo, 95° percentile 11,7-12,3 ms;
+  con C4e erano 90 e 12,1-12,6. Non è peggiorato.
+- **Macchie azzurre rimaste:** controllate il 22 dicembre. Nello stabilimento sono vasche vere, segnate da
+  OpenStreetMap (551 celle su 551). Nel Borgo ne restano 10, ai bordi delle aree portuali: ritocco dopo.
 - **Revisione di Sonnet 5.6:** nessun difetto grave, tre medi e otto minori. Corretti tutti tranne uno:
   oltre la soglia le ombre di palme e lampioni spariscono insieme a quelle degli edifici; a vista non si
   nota. Resta scoperta la fluidità mentre si attraversano zone non ancora costruite.
 - **Dopo, non qui:** pendenza del Ponte Girevole (servono le quote vere delle sponde, dall'analista),
   superfici che tremolano, altri ritocchi grafici.
 
-## T2 — Tappa 2: cuore giocabile (piano, da approvare)
+## T2 — Tappa 2: cuore giocabile (piano approvato da Michele il 22 dicembre 2026)
 
 **La domanda.** Dopo 15 minuti Michele vuole continuare? Se no ci si ferma e si corregge qui.
 
@@ -139,6 +142,28 @@ Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì 
 - I sei contorni in `lotti.json` sono tracciati a mano: si controllano sugli edifici della città nuova.
 - **Finita quando:** la verifica apre ogni lotto con tocco e mouse; restano almeno 30 immagini al secondo
   sulla Intel e la misura sul telefono non peggiora.
+- **Ramo:** `task/T2a-citta-nel-gioco`. **Chi:** architetto; rivede Sonnet 5.6.
+- **File:** `packages/city-map/src/gioco/`, `packages/city-map/src/free-area.ts`,
+  `packages/content/geo/citta/lotti.json`, `packages/content/geo/stile-citta.json`,
+  `tools/geo/src/output.test.ts` (solo l'elenco dei file), `apps/citta/`, `docs/`.
+- **Contorni:** quelli di `packages/content/geo/lotti.json` non seguivano gli edifici (Laminatoi per metà
+  fuori dallo stabilimento, Altoforni oltre la recinzione). I nuovi stanno in `citta/lotti.json`; i vecchi
+  restano per il gioco attuale.
+- **Aggiunto su richiesta di Michele (D51):** via la striscia delle attribuzioni dalla mappa di prova; un
+  pulsante «Crediti» apre la stessa finestra di Opzioni → Crediti.
+- **Aggiunto in corso d'opera:** sul telefono la scheda di un luogo sta di fianco, più stretta, così
+  accanto si vede il lotto; un'etichetta sotto un comando sparisce; il riquadro delle misure compare dopo
+  «Inizia» e lascia passare i tocchi.
+- **Testi nuovi, da approvare:** «Porta la vista qui»; sulle etichette «Fermo», «In cantiere», «Acciaio,
+  forni nuovi», «Bonificato», «Energia», «Mare e cultura», «In progettazione», «In autorizzazione», «In
+  gara»; nei crediti le righe su immagini satellitari e rilievo.
+- **Skill lette:** `router`, `camera-systems`, `game-ui-ux`, `threejs-scene-setup`,
+  `threejs-materials-lighting`, `performance-optimization`.
+- **Misure del 22 dicembre**, Intel HD 630, 1280 × 720, tre giri a computer libero: 54-58 immagini al
+  secondo con i lotti fermi, 41-44 con i lotti trasformati. In fondo alla verifica completa erano 31 e 32,
+  con scatti: ipotesi, non provata, il browser aperto da undici minuti. Manca la misura sul telefono.
+- **Revisione di Sonnet 5.6:** nessun difetto grave, due medi, quattro minori, tutti corretti. I medi: Esc
+  non chiudeva i crediti sulla mappa di prova; la verifica dei lotti toccava l'etichetta e non la mappa.
 
 **T2b — si costruisce**
 - Scheda del lotto: che cosa c'è, che cosa si può fare, a che punto è il cantiere.

@@ -9,9 +9,12 @@ import { CityMap, type MapControls } from './CityMap.js';
 import { DilemmaWindow } from './DilemmaWindow.js';
 import { downloadText, fullscreenAction } from './device.js';
 import { EndWindow } from './EndWindow.js';
-import { LayerHost, LayerTitle, closeTop, openLayer, requiredLayer, titleIdOf, type Layer } from './layers.js';
+import { LayerHost, LayerTitle, closeTop, isModal, openLayer, requiredLayer, titleIdOf, type Layer } from './layers.js';
 import { LoadingScreen, MapFailure } from './LoadingScreen.js';
 import { MeasurePanel } from './MeasurePanel.js';
+import { lotLook } from '@taranto2127/city-map/looks';
+import { lotNote, wantsNewCity } from '../new-city.js';
+import { NewCityMap } from './NewCityMap.js';
 import { wantsMeasure } from '../measure.js';
 import { Credits, Menu } from './Menu.js';
 import { NoticeBar } from './NoticeBar.js';
@@ -76,6 +79,8 @@ export function App({ session, content }: { session: Session; content: LoadedCon
     if (ready) setReadySeconds((s) => s ?? performance.now() / 1000);
   }, [ready]);
   const measuring = useMemo(() => wantsMeasure(window.location.search), []);
+  const newCity = useMemo(() => wantsNewCity(window.location.search), []);
+  const lotNames = useMemo(() => Object.fromEntries(Object.entries(content.texts.plantLots).map(([id, t]) => [id, t.nome])), [content]);
   // Sotto la schermata di caricamento la mappa e i comandi non ricevono tocchi né fuoco.
   const covered = useRef<HTMLDivElement>(null);
   useEffect(() => void covered.current?.toggleAttribute('inert', loading), [loading]);
@@ -174,7 +179,7 @@ export function App({ session, content }: { session: Session; content: LoadedCon
       case 'places':
         return <PlaceList places={places} titleId={titleId} onSelect={showPlace} onClose={close} />;
       case 'place':
-        return place === undefined ? null : <PlaceCard place={place} titleId={titleId} onClose={close} />;
+        return place === undefined ? null : <PlaceCard place={place} titleId={titleId} onClose={close} onShow={newCity ? () => map.current?.focus(place.id) : undefined} status={newCity && place.kind === 'lot' ? lotNote(state, place.id, lotLook(state, place.id)) : undefined} />;
       case 'confirm-new':
         return (
           <Confirm id={layer.id} title={T.confirmNew.title} yes={T.confirmNew.yes} onYes={startNewGame} onNo={close}>
@@ -238,13 +243,21 @@ export function App({ session, content }: { session: Session; content: LoadedCon
   }, [stack, placeId]);
 
   const portrait = clock.holds.includes('portrait');
+  // I tasti della telecamera tacciono sotto il caricamento, l'avviso di girare il telefono e le finestre che fermano la mappa.
+  const keyboard = !loading && !portrait && !isModal(layers);
+  const mapReady = steps.has('city-built');
+  useEffect(() => map.current?.setKeyboard(keyboard), [keyboard, mapReady]);
   if (failure !== null) return <MapFailure reason={failure} />;
   return (
     <>
       <LayerHost layers={layers} blocked={portrait} onDismiss={close} render={render}>
         <div ref={covered} className="layer-base">
           <main className="stage">
-            <CityMap state={state} controls={map} onStep={onStep} onFailure={onFailure} onSelect={onSelect} onTapEmpty={onTapEmpty} />
+            {newCity ? (
+              <NewCityMap state={state} controls={map} lotNames={lotNames} onStep={onStep} onFailure={onFailure} onSelect={onSelect} onTapEmpty={onTapEmpty} />
+            ) : (
+              <CityMap state={state} controls={map} onStep={onStep} onFailure={onFailure} onSelect={onSelect} onTapEmpty={onTapEmpty} />
+            )}
           </main>
           <TopBar view={view} secondsPerYear={content.pace.secondsPerYear} onMenu={openMenu} onPlaces={() => open('places')} />
           <SpeedControls speed={clock.speed} onChange={(speed) => session.setSpeed(speed)} />
@@ -257,7 +270,7 @@ export function App({ session, content }: { session: Session; content: LoadedCon
           <LoadingScreen progress={progressOf(steps)} resumeYear={view.resumed ? yearOfTurn(state.turn) : null} onStart={() => session.release('loading')} />
         )}
       </LayerHost>
-      {measuring && <MeasurePanel map={map} readySeconds={readySeconds} />}
+      {measuring && !loading && <MeasurePanel map={map} readySeconds={readySeconds} />}
       {portrait && <PortraitNotice />}
     </>
   );

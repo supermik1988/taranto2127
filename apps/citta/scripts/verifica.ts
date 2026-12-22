@@ -674,23 +674,26 @@ const NEW_VIEWS: Record<string, NewView> = {
   marinai: { x: 2509, y: -2556, distance: 55, tilt: 1.25, azimuth: 0.3 },
 };
 
+/** Chiama una funzione della scena, dalla pagina. */
+type Call = (fn: string, ...args: unknown[]) => Promise<unknown>;
+const sceneCall =
+  (page: Page, name: 'taranto2127Gioco' | 'taranto2127Citta'): Call =>
+  (fn, ...args) =>
+    page.evaluate(([n, f, a]) => (window as unknown as Record<string, Record<string, (...x: unknown[]) => unknown>>)[n as string]![f as string]!(...(a as unknown[])), [name, fn, args] as const);
+
 /** Apre la città nuova e aspetta che sia disegnata. */
-async function openNewMap(page: Page, url: string, detail?: string): Promise<(fn: string, ...args: unknown[]) => Promise<unknown>> {
+async function openNewMap(page: Page, url: string, detail?: string): Promise<Call> {
   await page.goto(`${url}?mappa=gioco${detail !== undefined ? `&dettaglio=${detail}` : ''}`);
   await page.waitForFunction(() => (window as unknown as { taranto2127Gioco?: unknown }).taranto2127Gioco !== undefined, undefined, { timeout: 90_000 });
   await page.waitForTimeout(1500);
-  return (fn, ...args) =>
-    page.evaluate(([f, a]) => {
-      const m = (window as unknown as { taranto2127Gioco: Record<string, (...x: unknown[]) => unknown> }).taranto2127Gioco;
-      return m[f as string]!(...(a as unknown[]));
-    }, [fn, args] as const);
+  return sceneCall(page, 'taranto2127Gioco');
 }
 
 /**
  * Aspetta che la città sia costruita tutta attorno al punto guardato: i riquadri di edifici e alberi si
  * costruiscono a telecamera ferma, pochi millesimi per immagine. Vero se ci riesce in `ms`.
  */
-async function settled(call: (fn: string, ...args: unknown[]) => Promise<unknown>, ms = 60_000): Promise<boolean> {
+async function settled(call: Call, ms = 60_000): Promise<boolean> {
   const end = Date.now() + ms;
   while (Date.now() < end) {
     const i = (await call('info')) as NewInfo;
@@ -717,8 +720,16 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   // Le schermate si fanno sempre al livello «PC», per confrontarle da una scheda all'altra.
   const call = await openNewMap(page, url, 'pc');
   const info = () => call('info') as Promise<NewInfo>;
-  const credits = await page.locator('.new-map-credits').innerText();
-  check('città nuova: i crediti obbligatori si vedono interi', /OpenStreetMap/.test(credits) && /Sentinel/.test(credits) && /all rights reserved/.test(credits) && (await page.locator('.new-map-credits').isVisible()));
+  // I crediti non stanno sulla mappa (D51): li apre il pulsante, con tutte le fonti obbligatorie.
+  await page.locator(id('crediti-gioco')).click();
+  const credits = await page.locator(id('finestra-crediti')).innerText();
+  check('città nuova: il pulsante «Crediti» mostra tutte le attribuzioni obbligatorie', /OpenStreetMap/.test(credits) && /Sentinel/.test(credits) && /all rights reserved/.test(credits));
+  await page.waitForTimeout(600);
+  const under = (await info()).view;
+  await page.keyboard.press('KeyW', { delay: 300 });
+  const kept = (await info()).view;
+  await page.keyboard.press('Escape');
+  check('città nuova: con i crediti aperti i tasti non muovono la mappa, ed Esc li chiude', (await gone(page, 'finestra-crediti')) && Math.hypot(kept.x - under.x, kept.y - under.y) < 1);
 
   const hold = async (keys: string[], ms: number) => {
     for (const k of keys) await page.keyboard.down(k);
@@ -891,6 +902,39 @@ function gpuLoad(): number {
   }
 }
 
+/** Trascina la mappa avanti e indietro per `ms`. */
+async function dragAbout(page: Page, ms: number): Promise<void> {
+  const end = Date.now() + ms;
+  for (let k = 0; Date.now() < end; k++) {
+    const sign = k % 2 === 0 ? 1 : -1;
+    await page.mouse.move(800, 420);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) await page.mouse.move(800 + sign * i * 14, 420 + sign * i * 6);
+    await page.mouse.up();
+  }
+}
+
+/** Misura la fluidità dell'inquadratura presente, già costruita: ombre ferme, poi almeno 30 immagini al secondo trascinando. */
+async function smoothAt(page: Page, call: Call, where: string, load: number): Promise<void> {
+  const info = () => call('info') as Promise<NewInfo>;
+  await call('resetTimes');
+  await page.waitForTimeout(1500);
+  const still = await info();
+  check(`${where}: a telecamera ferma le ombre non si ridisegnano`, still.drawn > 5 && still.shadowPasses <= 1, `${still.shadowPasses} volte su ${still.drawn} immagini`);
+  await dragAbout(page, 3000); // il tempo di scegliere la risoluzione
+  await call('resetTimes');
+  const from = cpuTimes();
+  await dragAbout(page, 4000);
+  const i = await info();
+  const to = cpuTimes();
+  const cpu = 100 * (1 - (to.idle - from.idle) / Math.max(1, to.all - from.all));
+  const said = `${Math.round(i.fps)} immagini al secondo su ${i.frames}, 95° percentile ${i.p95.toFixed(1)} ms, risoluzione ${Math.round(i.resolution * 100)}%, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli, ombre ${i.shadowPasses} volte, processore del PC al ${cpu.toFixed(0)}%`;
+  const label = `${where}: almeno 30 immagini al secondo`;
+  if (i.frames >= 20 && i.fps < 30 && load > BUSY_GPU) undecided(label, `${said}; prima della prova la scheda video più occupata del PC era al ${load.toFixed(0)}%`);
+  else if (i.frames >= 20 && i.fps < 30 && cpu > BUSY_CPU) undecided(label, `${said}; il processore è occupato da altri programmi`);
+  else check(label, i.frames >= 60 && i.fps >= 30, said);
+}
+
 /**
  * Fluidità della città nuova (C5, D48), a 1280 × 720, trascinando la mappa. Con la grafica integrata
  * (quella che il browser di prova usa da solo, riferimento per i PC delle scuole) il gioco sceglie il
@@ -915,42 +959,190 @@ async function checkNewMapSmooth(_: Browser, url: string): Promise<void> {
       const first = await info();
       console.log(`     scheda ${card}: ${first.gpu || 'nome non disponibile'}, già occupata al ${load.toFixed(0)}% da altri programmi, livello «${first.detail}»`);
       check(`città nuova, PC, scheda ${card}: il livello è quello giusto per la scheda`, first.detail === chooseDetail(false, null, first.gpu), first.detail);
-      const drag = async (ms: number) => {
-        const end = Date.now() + ms;
-        for (let k = 0; Date.now() < end; k++) {
-          const sign = k % 2 === 0 ? 1 : -1;
-          await page.mouse.move(800, 420);
-          await page.mouse.down();
-          for (let i = 1; i <= 10; i++) await page.mouse.move(800 + sign * i * 14, 420 + sign * i * 6);
-          await page.mouse.up();
-        }
-      };
       for (const [name, view] of Object.entries(SMOOTH_VIEWS)) {
         await call('look', view);
         await page.waitForTimeout(300);
         check(`città nuova, PC, scheda ${card}, ${name}: la città è costruita prima della misura`, await settled(call));
-        await call('resetTimes');
-        await page.waitForTimeout(1500);
-        const still = await info();
-        check(`città nuova, PC, scheda ${card}, ${name}: a telecamera ferma le ombre non si ridisegnano`, still.drawn > 5 && still.shadowPasses <= 1, `${still.shadowPasses} volte su ${still.drawn} immagini`);
-        await drag(3000); // il tempo di scegliere la risoluzione
-        await call('resetTimes');
-        const from = cpuTimes();
-        await drag(4000);
-        const i = await info();
-        const to = cpuTimes();
-        const cpu = 100 * (1 - (to.idle - from.idle) / Math.max(1, to.all - from.all));
-        const said = `${Math.round(i.fps)} immagini al secondo su ${i.frames}, 95° percentile ${i.p95.toFixed(1)} ms, risoluzione ${Math.round(i.resolution * 100)}%, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli, ombre ${i.shadowPasses} volte, processore del PC al ${cpu.toFixed(0)}%`;
-        const label = `città nuova, PC, scheda ${card}, ${name}: almeno 30 immagini al secondo`;
-        if (i.frames >= 20 && i.fps < 30 && load > BUSY_GPU) undecided(label, `${said}; prima della prova la scheda video più occupata del PC era al ${load.toFixed(0)}%`);
-        else if (i.frames >= 20 && i.fps < 30 && cpu > BUSY_CPU) undecided(label, `${said}; il processore è occupato da altri programmi`);
-        else check(label, i.frames >= 60 && i.fps >= 30, said);
+        await smoothAt(page, call, `città nuova, PC, scheda ${card}, ${name}`, load);
       }
       await context.close();
     } finally {
       await browser.close();
     }
   }
+}
+
+// ---------- La partita sulla città nuova (T2a, ?citta=nuova) ----------
+
+const LOTS = ['lotto-parchi-minerali', 'lotto-cokerie', 'lotto-altoforni', 'lotto-acciaieria', 'lotto-laminatoi', 'lotto-banchine'];
+
+/** Apre la partita sulla città nuova, in pausa, con la scena a disposizione della prova. */
+async function openNewGame(page: Page, url: string): Promise<Call> {
+  await start(page, `${url}?citta=nuova&misura=1`);
+  await page.locator(id('velocita-0')).click();
+  await page.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
+  return sceneCall(page, 'taranto2127Citta');
+}
+/** La telecamera è ferma: due letture uguali. */
+async function still(page: Page, call: Call): Promise<NewView> {
+  let last = '';
+  for (let k = 0; k < 40; k++) {
+    const view = ((await call('info')) as NewInfo).view;
+    if (JSON.stringify(view) === last) return view;
+    last = JSON.stringify(view);
+    await page.waitForTimeout(200);
+  }
+  return ((await call('info')) as NewInfo).view;
+}
+const placeOpen = (page: Page, lot: string) =>
+  page.waitForSelector(`${id('luogo')}[data-luogo="${lot}"]`, { timeout: 2500 }).then(
+    () => true,
+    () => false,
+  );
+
+/**
+ * Ogni lotto si apre dall'elenco, con la mappa che ci vola e lo lascia nella parte libera, e poi con un
+ * tocco (telefono) o un clic (PC) veri sulla mappa. Trascinare non apre niente. Le etichette si leggono,
+ * e dicono la fase di un progetto. Con una finestra aperta la tastiera non muove la mappa.
+ */
+async function checkNewGame(browser: Browser, url: string): Promise<void> {
+  for (const [name, options] of [
+    ['telefono 640 × 300', PHONE],
+    ['PC 1280 × 720', { viewport: { width: 1280, height: 720 } }],
+  ] as const) {
+    const touch = options === PHONE;
+    const { width, height } = options.viewport!;
+    const context = await browser.newContext(options);
+    await prepare(context);
+    // La partita di prova senza il dilemma aperto, che coprirebbe la mappa.
+    const save = JSON.parse(fixture) as { state: object };
+    await seedStorage(context, { [KEY]: JSON.stringify({ ...save, state: { ...save.state, openDilemmaId: null } }) });
+    const page = await context.newPage();
+    const errors = errorsOf(page);
+    const call = await openNewGame(page, url);
+    await settled(call);
+    await page.addStyleTag({ content: '.measure { display: none }' }); // il riquadro delle misure non fa parte del gioco
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${shots}citta-partita-${width}.png` });
+    const labels = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.lot-label')]
+        .filter((e) => e.style.visibility !== 'hidden')
+        .map((e) => ({ text: e.innerText, size: Math.min(...[...e.children].map((c) => parseFloat(getComputedStyle(c).fontSize))) })),
+    );
+    check(`partita sulla città nuova, ${name}: etichette da 14 px o più, almeno tre in vista`, labels.length >= 3 && labels.every((l) => l.size >= 14), labels.map((l) => l.text.replace('\n', ': ')).join(', '));
+    const note = await page.locator(id('etichetta-lotto-parchi-minerali')).textContent();
+    check(`partita sulla città nuova, ${name}: l’etichetta dice che il cantiere è aperto`, note?.endsWith('In cantiere') === true, note ?? '');
+
+    const press = (x: number, y: number) => (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+    const failed: string[] = [];
+    for (const lot of LOTS) {
+      // Si parte dal mare, con il lotto fuori vista: se la mappa non vola, non compare.
+      await call('look', { x: 2000, y: -3800, distance: 700, tilt: 0.8, azimuth: 3.1 });
+      await page.waitForTimeout(300);
+      await page.locator(id('apri-luoghi')).click();
+      await page.waitForTimeout(500);
+      await page.locator(id(`luogo-${lot}`)).click();
+      if (!(await placeOpen(page, lot))) failed.push(`${lot}: dall’elenco`);
+      await page.waitForTimeout(900); // il volo
+      await still(page, call);
+      const at = (await call('screenPosition', lot)) as { x: number; y: number } | null;
+      const covered = at === null || (await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName !== 'CANVAS', at));
+      if (at === null || covered || at.x < 0 || at.y < 0 || at.x > width || at.y > height) {
+        failed.push(`${lot}: coperto o fuori dopo il volo`);
+        continue;
+      }
+      if (lot === 'lotto-altoforni') await page.screenshot({ path: `${shots}citta-partita-luogo-${width}.png` });
+      await page.keyboard.press('Escape');
+      await gone(page, 'luogo');
+      await page.waitForTimeout(500);
+      // Un punto del lotto fuori dall'etichetta: così si prova la mappa, non il cartello.
+      const spot = await page.evaluate(
+        ({ lot, at }) => {
+          const label = document.querySelector(`[data-testid="etichetta-${lot}"]`)!.getBoundingClientRect();
+          const scene = (window as unknown as { taranto2127Citta: { placeAtScreen: (x: number, y: number) => string | null } }).taranto2127Citta;
+          for (let r = 10; r < 160; r += 5)
+            for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1]] as const) {
+              const [x, y] = [at.x + dx * r, at.y + dy * r];
+              const outside = x < label.left - 4 || x > label.right + 4 || y < label.top - 4 || y > label.bottom + 4;
+              if (outside && document.elementFromPoint(x, y)?.tagName === 'CANVAS' && scene.placeAtScreen(x, y) === lot) return { x, y };
+            }
+          return null;
+        },
+        { lot, at },
+      );
+      if (spot === null) {
+        failed.push(`${lot}: nessun punto da toccare fuori dall’etichetta`);
+        continue;
+      }
+      await press(spot.x, spot.y);
+      if (!(await placeOpen(page, lot))) failed.push(`${lot}: ${touch ? 'tocco' : 'clic'}`);
+      await page.waitForTimeout(500);
+      if ((await page.locator(id('luogo')).count()) !== 1) failed.push(`${lot}: la scheda si richiude da sola`);
+      await page.keyboard.press('Escape');
+      await gone(page, 'luogo');
+    }
+    check(`partita sulla città nuova, ${name}: ogni lotto si apre dall’elenco, resta in vista dopo il volo, e si apre con un ${touch ? 'tocco' : 'clic'} vero`, failed.length === 0, failed.join('; '));
+
+    const from = await still(page, call);
+    const [cx, cy] = [width / 2, height / 2];
+    if (touch) {
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx, y: cy, id: 1 }] });
+      for (let s = 1; s <= 8; s++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx - s * 10, y: cy, id: 1 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await page.mouse.move(cx, cy);
+      await page.mouse.down();
+      for (let s = 1; s <= 8; s++) await page.mouse.move(cx - s * 10, cy);
+      await page.mouse.up();
+    }
+    await page.waitForTimeout(600);
+    const to = await still(page, call);
+    check(`partita sulla città nuova, ${name}: trascinare sposta la mappa e non apre nessuna scheda`, Math.hypot(to.x - from.x, to.y - from.y) > 20 && (await page.locator(id('luogo')).count()) === 0);
+
+    if (!touch) {
+      const pressW = async () => {
+        const a = await still(page, call);
+        await page.keyboard.down('KeyW');
+        await page.waitForTimeout(500);
+        await page.keyboard.up('KeyW');
+        const b = await still(page, call);
+        return Math.hypot(b.x - a.x, b.y - a.y);
+      };
+      await page.locator(id('apri-menu')).click();
+      await page.waitForSelector(id('menu'));
+      const withMenu = await pressW();
+      await page.keyboard.press('Escape');
+      await gone(page, 'menu');
+      const without = await pressW();
+      check('partita sulla città nuova: con il menu aperto i tasti non muovono la mappa, chiuso sì', withMenu < 1 && without > 20, `${Math.round(withMenu)} m e ${Math.round(without)} m`);
+    }
+    check(`partita sulla città nuova, ${name}: nessun errore in console`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+}
+
+/** Fluidità della partita con i sei lotti trasformati, tutti in vista, sulla grafica integrata (D48). */
+async function checkNewGameSmooth(browser: Browser, url: string): Promise<void> {
+  const load = gpuLoad();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await prepare(context);
+  const page = await context.newPage();
+  const call = await openNewGame(page, url);
+  const { gpu, detail } = (await call('info')) as NewInfo;
+  console.log(`     ${gpu || 'nome della scheda non disponibile'}, già occupata al ${load.toFixed(0)}% da altri programmi, livello «${detail}»`);
+  await page.addStyleTag({ content: '.measure { display: none }' });
+  const looks = ['acciaio', 'bosco', 'energia', 'lavori', 'mare', 'bosco'];
+  for (const [name, look] of [
+    ['lotti fermi', null],
+    ['lotti trasformati', looks],
+  ] as const) {
+    if (look !== null) await call('setLots', Object.fromEntries(LOTS.map((lot, k) => [lot, { look: look[k], title: lot, note: look[k] }])));
+    check(`partita sulla città nuova, ${name}: la città è costruita prima della misura`, await settled(call));
+    if (look !== null) await page.screenshot({ path: `${shots}citta-partita-trasformata-1280.png` });
+    await smoothAt(page, call, `partita sulla città nuova, ${name}`, load);
+  }
+  await context.close();
 }
 
 /** Sul telefono la misura vera la fa Michele; qui si contano i triangoli del livello «telefono». */
@@ -1108,8 +1300,8 @@ let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
   const parts = onlyNewMap
-    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewMapSmooth]
-    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewMapSmooth];
+    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkNewMapSmooth, checkNewGameSmooth]
+    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkNewMapSmooth, checkNewGameSmooth];
   // --prove a,b: solo le prove con quei nomi, per ripeterne una senza rifare tutto.
   const only = process.argv.includes('--prove');
   const wanted = only ? (process.argv[process.argv.indexOf('--prove') + 1] ?? '').split(',') : [];
