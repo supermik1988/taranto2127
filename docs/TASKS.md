@@ -18,6 +18,8 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 - **Ramo:** `docs/regole-dicembre`. **File:** `CLAUDE.md`, `README.md`, `.gitignore`, `docs/`.
 - **Che cosa:** regole aggiornate, decisioni D46-D48, consegne dell'architetto riscritte, schede
   vecchie in archivio, schermate non citate tolte (restano nella storia di Git).
+- **In più:** `packages/city-map/src/iso/citta.test.ts`, solo il tempo massimo di una prova pesante. Il
+  22 dicembre è scaduta due volte a computer carico; da sola passa.
 - **Finita quando:** nessun collegamento rotto; test verdi su clone pulito; sì di Michele.
 
 ## M1 — Difetti del motore

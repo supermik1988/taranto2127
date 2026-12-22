@@ -82,7 +82,7 @@ describe('niente terreno vuoto (correzione 1)', () => {
     expect(perZona.stabilimento.size, [...perZona.stabilimento].join(',')).toBeGreaterThanOrEqual(3);
     expect(perZona.quartieri.size, [...perZona.quartieri].join(',')).toBeGreaterThanOrEqual(3);
     expect(perZona.campagna.size, [...perZona.campagna].join(',')).toBeGreaterThanOrEqual(3);
-  });
+  }, 30_000); // Conto lungo: su un computer carico supera i 5 secondi di Vitest.
 
   it('il colore di base del vecchio terreno non c\'è più, e le stime sono dichiarate', () => {
     const base = new THREE.Color('#cfc58f');
