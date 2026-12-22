@@ -29,8 +29,9 @@ export const DETAILS: Record<Detail, DetailSettings> = {
 
 const isDetail = (x: string | null): x is Detail => x !== null && Object.hasOwn(DETAILS, x);
 
-/** Grafica integrata nel processore, o disegnata dal processore stesso. */
-const WEAK_GPU = /intel|iris|\buhd\b|swiftshader|llvmpipe|basic render|radeon\(tm\) (graphics|vega)|radeon graphics|vega \d+ graphics/i;
+/** Grafica integrata nel processore, o disegnata dal processore stesso (di Intel, le Arc A e B sono schede vere). */
+const WEAK_GPU =
+  /intel(?!.*\barc(\(tm\))? [ab]\d{3})|iris|\buhd\b|swiftshader|llvmpipe|basic render|radeon(\(tm\))? (graphics|vega|\d{3}m\b|r\d graphics)|vega \d+ graphics/i;
 
 /** Il livello per questo dispositivo. `gpu` è il nome della scheda, vuoto se il browser non lo dice. */
 export function chooseDetail(coarsePointer: boolean, forced: string | null, gpu = ''): Detail {

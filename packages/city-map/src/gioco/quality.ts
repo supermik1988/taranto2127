@@ -16,17 +16,21 @@ export interface QualityRules {
   window: number;
   /** Giudizi buoni di fila prima di risalire, la prima volta. */
   patience: number;
+  /** Giudizi senza lentezza dopo una risalita perché si consideri riuscita: l'attesa torna quella di partenza. */
+  settled: number;
   /** Pause più lunghe di così non sono lentezza: scheda nascosta, computer sospeso. */
   ignoreMs: number;
 }
 
-export const QUALITY_RULES: QualityRules = { steps: [1, 0.85, 0.7, 0.55], slowMs: 33.4, fastMs: 20, window: 45, patience: 8, ignoreMs: 1000 };
+export const QUALITY_RULES: QualityRules = { steps: [1, 0.85, 0.7, 0.55], slowMs: 33.4, fastMs: 20, window: 45, patience: 8, settled: 20, ignoreMs: 1000 };
 
 export class AdaptiveQuality {
   private step = 0;
   /** Giudizi buoni che servono ora per risalire: raddoppiano a ogni risalita sbagliata. */
   private wait: number;
   private climbed = false;
+  /** Giudizi senza lentezza dall'ultima risalita. */
+  private held = 0;
   private times: number[] = [];
   private good = 0;
 
@@ -57,10 +61,15 @@ export class AdaptiveQuality {
       this.step += 1;
       return true;
     }
+    if (this.climbed && ++this.held >= this.rules.settled) {
+      this.climbed = false;
+      this.wait = this.rules.patience;
+    }
     this.good = median < this.rules.fastMs ? this.good + 1 : 0;
     if (this.good < this.wait || this.step === 0) return false;
     this.good = 0;
     this.climbed = true;
+    this.held = 0;
     this.step -= 1;
     return true;
   }

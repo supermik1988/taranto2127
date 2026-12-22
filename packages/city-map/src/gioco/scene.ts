@@ -77,6 +77,8 @@ export interface GameSceneInfo {
   groundBelowCamera: number;
   /** Immagini registrate dall'ultimo azzeramento (al più 600). */
   frames: number;
+  /** Immagini disegnate dall'ultimo `resetTimes`, comprese quelle a riposo, che non entrano nei tempi. */
+  drawn: number;
   limits: Rect;
   play: Rect;
   /** Millisecondi per costruire la scena. */
@@ -375,6 +377,10 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
   const lightUp = SUN_DIRECTION.clone().cross(lightRight).normalize();
   /** Nell'immagine prima si costruivano riquadri: il suo tempo non dice quanto è veloce la scheda. */
   let building = true;
+  /** L'immagine prima era a riposo: anche il tempo di questa lo ha deciso il riposo. */
+  let rested = false;
+  /** Immagini disegnate da `resetTimes`, comprese quelle a riposo. */
+  let drawn = 0;
   const pace = new IdlePace();
   const wake = () => pace.busy(performance.now());
   for (const type of WAKING) canvas.addEventListener(type, wake, { passive: true });
@@ -383,10 +389,15 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
     if (keys.size > 0) pace.busy(now);
     const resting = pace.resting(now);
     if (!pace.shouldDraw(now)) return;
-    times.push(now - last);
-    if (times.length > MAX_TIMES) times.shift();
-    // A riposo il ritmo lo decidiamo noi: quei tempi non dicono quanto è veloce la scheda.
-    if (quality.add(now - last, building || resting)) applyResolution();
+    drawn += 1;
+    // A riposo il ritmo lo decidiamo noi: quei tempi non dicono quanto è veloce la scheda, e non
+    // entrano né nelle misure né nella scelta della risoluzione.
+    if (!resting && !rested) {
+      times.push(now - last);
+      if (times.length > MAX_TIMES) times.shift();
+      if (quality.add(now - last, building)) applyResolution();
+    }
+    rested = resting;
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
     last = now;
     if (keys.size > 0 && [...keys].some((k) => CAMERA_KEYS.has(k))) writeView(keyboardStep(readView(), keys, dt, limits));
@@ -425,7 +436,8 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
     cars.update(camX, camY, camHeight, seconds, carRanges);
     const built = buildings.stats();
     const grown = trees.stats();
-    building = built.pending > 0 || (!moving && grown.pending > 0);
+    // In movimento non si costruisce, anche se qualcosa aspetta: quei tempi dicono il vero.
+    building = !moving && (built.pending > 0 || grown.pending > 0);
     if (building) pace.busy(now);
     const r = t.dot(lightRight);
     const u = t.dot(lightUp);
@@ -477,6 +489,7 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
         cameraHeight: camera.position.y,
         groundBelowCamera: surfaceAt(camera.position.x, -camera.position.z),
         frames: times.length,
+        drawn,
         limits,
         play: data.play,
         buildMs,
@@ -488,6 +501,7 @@ export function createGameScene({ canvas, data, detail, reducedMotion = false, o
     resetTimes: () => {
       times.length = 0;
       shadowPasses = 0;
+      drawn = 0;
     },
     look: (v) => {
       wake();

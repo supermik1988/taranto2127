@@ -15,6 +15,7 @@ import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from 'playwright-core';
+import { chooseDetail } from '@taranto2127/city-map/gioco/detail';
 import { serve } from './serve.js';
 
 const app = fileURLToPath(new URL('../', import.meta.url));
@@ -641,6 +642,7 @@ interface NewView {
 interface NewInfo {
   fps: number;
   frames: number;
+  drawn: number;
   p95: number;
   view: NewView;
   cameraHeight: number;
@@ -912,7 +914,7 @@ async function checkNewMapSmooth(_: Browser, url: string): Promise<void> {
       const info = () => call('info') as Promise<NewInfo>;
       const first = await info();
       console.log(`     scheda ${card}: ${first.gpu || 'nome non disponibile'}, già occupata al ${load.toFixed(0)}% da altri programmi, livello «${first.detail}»`);
-      check(`città nuova, PC, scheda ${card}: il livello è quello giusto per la scheda`, first.detail === (/intel|swiftshader|basic render/i.test(first.gpu) ? 'leggero' : 'pc'), first.detail);
+      check(`città nuova, PC, scheda ${card}: il livello è quello giusto per la scheda`, first.detail === chooseDetail(false, null, first.gpu), first.detail);
       const drag = async (ms: number) => {
         const end = Date.now() + ms;
         for (let k = 0; Date.now() < end; k++) {
@@ -930,7 +932,7 @@ async function checkNewMapSmooth(_: Browser, url: string): Promise<void> {
         await call('resetTimes');
         await page.waitForTimeout(1500);
         const still = await info();
-        check(`città nuova, PC, scheda ${card}, ${name}: a telecamera ferma le ombre non si ridisegnano`, still.frames > 5 && still.shadowPasses <= 1, `${still.shadowPasses} volte su ${still.frames} immagini`);
+        check(`città nuova, PC, scheda ${card}, ${name}: a telecamera ferma le ombre non si ridisegnano`, still.drawn > 5 && still.shadowPasses <= 1, `${still.shadowPasses} volte su ${still.drawn} immagini`);
         await drag(3000); // il tempo di scegliere la risoluzione
         await call('resetTimes');
         const from = cpuTimes();
@@ -940,7 +942,7 @@ async function checkNewMapSmooth(_: Browser, url: string): Promise<void> {
         const cpu = 100 * (1 - (to.idle - from.idle) / Math.max(1, to.all - from.all));
         const said = `${Math.round(i.fps)} immagini al secondo su ${i.frames}, 95° percentile ${i.p95.toFixed(1)} ms, risoluzione ${Math.round(i.resolution * 100)}%, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli, ombre ${i.shadowPasses} volte, processore del PC al ${cpu.toFixed(0)}%`;
         const label = `città nuova, PC, scheda ${card}, ${name}: almeno 30 immagini al secondo`;
-        if (i.frames >= 20 && i.fps < 30 && load > BUSY_GPU) undecided(label, `${said}; scheda occupata al ${load.toFixed(0)}% da altri programmi`);
+        if (i.frames >= 20 && i.fps < 30 && load > BUSY_GPU) undecided(label, `${said}; prima della prova la scheda video più occupata del PC era al ${load.toFixed(0)}%`);
         else if (i.frames >= 20 && i.fps < 30 && cpu > BUSY_CPU) undecided(label, `${said}; il processore è occupato da altri programmi`);
         else check(label, i.frames >= 60 && i.fps >= 30, said);
       }
@@ -1026,6 +1028,8 @@ async function checkNewMapRecovers(browser: Browser, url: string): Promise<void>
   await call('look', NEW_VIEWS['partenza']);
   await page.waitForTimeout(300);
   await settled(call);
+  await page.waitForTimeout(1000);
+  const intact = await thumbnail(page);
   for (const [wait, name] of [
     [500, 'per un attimo'],
     [6500, 'abbastanza a lungo da mostrare il guasto'],
@@ -1041,13 +1045,26 @@ async function checkNewMapRecovers(browser: Browser, url: string): Promise<void>
     const warned = await page.locator(id('guasto-gioco')).count();
     await page.evaluate(() => (window as unknown as { __ext: WEBGL_lose_context }).__ext.restoreContext());
     await page.waitForTimeout(2500);
-    const after = colours(await thumbnail(page));
+    const back = await thumbnail(page);
+    const after = colours(back);
+    // Con le animazioni ferme l'immagine deve tornare la stessa, riflessi del mare e ombre compresi.
+    const different = changed(intact, back);
     check(
       `città nuova: grafica sospesa ${name}, poi la mappa torna senza messaggi`,
-      lost && warned === (wait > 5000 ? 1 : 0) && (await page.locator(id('guasto-gioco')).count()) === 0 && after > before * 0.8,
-      `sospesa ${lost}, guasto mostrato ${warned === 1}, colori ${before}→${after}`,
+      lost && warned === (wait > 5000 ? 1 : 0) && (await page.locator(id('guasto-gioco')).count()) === 0 && after > before * 0.8 && different < 0.005,
+      `sospesa ${lost}, guasto mostrato ${warned === 1}, colori ${before}→${after}, diverso lo ${(different * 100).toFixed(2)}% dei punti`,
     );
   }
+  // Un errore nel disegno si dice, e resta detto anche se poi la grafica va e viene.
+  await page.evaluate(() => {
+    WebGL2RenderingContext.prototype.drawElements = () => {
+      throw new Error('errore di prova nel disegno');
+    };
+  });
+  const told = await page.waitForSelector(id('guasto-gioco'), { timeout: 5000 }).then(() => true, () => false);
+  await page.evaluate(() => document.querySelector('[data-testid="mappa-gioco"]')!.dispatchEvent(new Event('webglcontextrestored')));
+  await page.waitForTimeout(500);
+  check('città nuova: un errore nel disegno mostra il messaggio, e il messaggio resta', told && (await page.locator(id('guasto-gioco')).count()) === 1);
   await context.close();
 }
 
@@ -1094,15 +1111,17 @@ try {
     ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewMapSmooth]
     : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewMapSmooth];
   // --prove a,b: solo le prove con quei nomi, per ripeterne una senza rifare tutto.
-  const wanted = process.argv[process.argv.indexOf('--prove') + 1]?.split(',');
-  for (const part of process.argv.includes('--prove') ? parts.filter((f) => wanted?.includes(f.name)) : parts) {
+  const only = process.argv.includes('--prove');
+  const wanted = only ? (process.argv[process.argv.indexOf('--prove') + 1] ?? '').split(',') : [];
+  for (const name of wanted) if (name !== checkTwoGames.name && !parts.some((f) => f.name === name)) check(`--prove ${name}: la prova esiste`, false);
+  for (const part of only ? parts.filter((f) => wanted.includes(f.name)) : parts) {
     try {
       await part(browser, url);
     } catch (e) {
       check(`${part.name}: prova interrotta`, false, e instanceof Error ? e.message.split('\n').slice(0, 3).join(' ') : String(e));
     }
   }
-  await checkTwoGames(browser, server.url).catch((e: unknown) => check('checkTwoGames: prova interrotta', false, String(e)));
+  if (!only || wanted.includes(checkTwoGames.name)) await checkTwoGames(browser, server.url).catch((e: unknown) => check('checkTwoGames: prova interrotta', false, String(e)));
 } finally {
   await browser?.close();
   await server.close();

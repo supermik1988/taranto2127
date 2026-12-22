@@ -187,6 +187,10 @@ describe('colori delle colture', () => {
 
   it('la riga 0 della texture è a sud, e l’alfa segna il costruito', () => {
     // 2 colonne × 2 righe: a nord costruito e uliveti, a sud prato e serre.
+    const g = { x0: 0, y0: 10, stepX: 10, stepY: 10, cols: 2, rows: 1 };
+    const inIndustry = cropColors(Uint8Array.from([8, 8]), g, { uses: Uint8Array.from([1, 0]), built: '#010101', grey: '#808080', green: '#00ff00' });
+    expect([...inIndustry.slice(0, 4)], 'piazzale in area industriale').toEqual([128, 128, 128, 0]);
+    expect([...inIndustry.slice(4, 7)], 'non classificato altrove').toEqual(cropColor(8, 0, 0));
     const px = cropColors(Uint8Array.from([6, 2, 0, 3]), { x0: 0, y0: 10, stepX: 10, stepY: 10, cols: 2, rows: 2 });
     expect(hex([px[0]!, px[1]!, px[2]!])).toBe(GROUND_COLORS.meadow);
     expect(hex([px[4]!, px[5]!, px[6]!])).toBe(GROUND_COLORS.greenhouses);

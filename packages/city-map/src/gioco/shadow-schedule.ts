@@ -36,7 +36,7 @@ export class ShadowSchedule {
   private up = 0;
   private content = '';
   private at = -Infinity;
-  /** Disegnata mentre la telecamera si muoveva: va rifatta quando si ferma. */
+  /** La telecamera si è mossa da quando è stata disegnata: va rifatta quando si ferma. */
   private rough = false;
   private stale = true;
   private far = false;
@@ -56,7 +56,10 @@ export class ShadowSchedule {
     const due = v.moving ? v.now - this.at >= this.rules.everyMs : this.rough;
     // Da lontano una volta sola, per togliere le ombre della vista vicina; tornando vicino si rifanno.
     if (!this.stale && v.far && this.far) return false;
-    if (!this.stale && v.far === this.far && covered && v.content === this.content && !due) return false;
+    if (!this.stale && v.far === this.far && covered && v.content === this.content && !due) {
+      this.rough ||= v.moving;
+      return false;
+    }
     this.stale = false;
     this.far = v.far;
     this.half = v.half * (1 + this.rules.margin);

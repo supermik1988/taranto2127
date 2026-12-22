@@ -43,6 +43,14 @@ describe('ombre: si ridisegnano solo quando serve', () => {
     expect(s.request(view({ half: 80 }))).toBe(true);
   });
 
+  it('dopo uno spostamento breve, dentro il riquadro, si rifanno una volta da fermi', () => {
+    const s = new ShadowSchedule();
+    s.request(view());
+    expect(s.request(view({ right: 10, moving: true, now: 300 }))).toBe(false);
+    expect(s.request(view({ right: 10, now: 316 }))).toBe(true);
+    expect(s.request(view({ right: 10, now: 5000 }))).toBe(false);
+  });
+
   it('se cambia ciò che fa ombra, se ci si ferma dopo un movimento o se la grafica è stata riattivata', () => {
     const s = new ShadowSchedule();
     s.request(view());
@@ -163,12 +171,34 @@ describe('risoluzione che si adatta', () => {
   });
 });
 
+describe('rallentamenti passeggeri e distanti', () => {
+  it('ogni volta la risoluzione torna piena nello stesso tempo', () => {
+    const q = new AdaptiveQuality();
+    const windows = (ms: number, n: number) => {
+      for (let i = 0; i < n * QUALITY_RULES.window; i++) q.add(ms, false);
+    };
+    for (let episode = 0; episode < 6; episode++) {
+      windows(50, 1);
+      expect(q.scale).toBe(QUALITY_RULES.steps[1]);
+      windows(12, QUALITY_RULES.patience);
+      expect(q.scale, `episodio ${episode}`).toBe(1);
+      windows(12, QUALITY_RULES.settled);
+    }
+  });
+});
+
 describe('livello scelto dalla scheda video', () => {
   const cases: [string, string][] = [
     ['ANGLE (Intel, Intel(R) HD Graphics 630 (0x0000591B) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'leggero'],
     ['ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (KBL GT2), OpenGL 4.6)', 'leggero'],
     ['ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'leggero'],
     ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)', 'leggero'],
+    ['ANGLE (AMD, AMD Radeon 780M Graphics (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'leggero'],
+    ['ANGLE (AMD, AMD Radeon(TM) 610M (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'leggero'],
+    ['ANGLE (AMD, AMD Radeon(TM) R5 Graphics (0x00009874) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'leggero'],
+    ['ANGLE (Intel, Intel(R) Arc(TM) 140V GPU (0x000064A0) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'leggero'],
+    ['ANGLE (Intel, Intel(R) Arc(TM) A770 Graphics (0x000056A0) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'pc'],
+    ['ANGLE (AMD, AMD Radeon RX 6600M (0x000073FF) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'pc'],
     ['ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C8D) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'pc'],
     ['ANGLE (AMD, AMD Radeon RX 6600 (0x000073FF) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'pc'],
     ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', 'pc'],

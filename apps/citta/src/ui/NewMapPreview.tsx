@@ -57,6 +57,8 @@ export function NewMapPreview() {
     // conta solo a pagina visibile, e se la mappa torna il messaggio sparisce.
     let lostTimer: ReturnType<typeof setTimeout> | undefined;
     let lost = false;
+    // Un errore nel disegno ferma la mappa: il ritorno della grafica non la fa ripartire.
+    let broken = false;
     const watchLost = () => {
       clearTimeout(lostTimer);
       if (lost && document.visibilityState === 'visible') lostTimer = setTimeout(fail, CONTEXT_WAIT_MS);
@@ -69,7 +71,7 @@ export function NewMapPreview() {
     const onRestored = () => {
       lost = false;
       clearTimeout(lostTimer);
-      if (!cancelled && api !== null) setStatus('ready');
+      if (!cancelled && !broken && api !== null) setStatus('ready');
     };
     surface.addEventListener('webglcontextlost', onLost);
     surface.addEventListener('webglcontextrestored', onRestored);
@@ -85,7 +87,10 @@ export function NewMapPreview() {
         data,
         detail: chosen,
         reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        onError: fail,
+        onError: () => {
+          broken = true;
+          fail();
+        },
       });
       (window as unknown as { taranto2127Gioco?: GameSceneApi }).taranto2127Gioco = api;
       setDetail(chosen);
