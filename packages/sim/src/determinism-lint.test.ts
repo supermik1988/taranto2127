@@ -27,6 +27,7 @@ describe('regola di lint sul determinismo (CLAUDE.md, regola 3), configurazione'
       expect(banned).toContainEqual({ object: 'Date', property: 'now', message: DETERMINISM_MESSAGE });
       expect(banned).toContainEqual({ object: 'performance', property: 'now', message: DETERMINISM_MESSAGE });
       const selectors = (entry!.rules!['no-restricted-syntax'] as (string | { selector: string })[]).slice(1).map((r) => (r as { selector: string }).selector);
+      expect(entry!.rules!['no-restricted-globals']).toContainEqual({ name: 'crypto', message: DETERMINISM_MESSAGE });
       expect(selectors).toEqual(["NewExpression[callee.name='Date']", "CallExpression[callee.name='Date']"]);
     });
   }

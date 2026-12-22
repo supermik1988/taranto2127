@@ -93,6 +93,36 @@ describe('lotti: gli effetti non si moltiplicano (M1, 1)', () => {
     expect(s.labor.employed.steel).toBe(100);
     expect(s.climate.co2Emissions).toBe(100);
   });
+
+  it('un’opera tornata indietro per uno scandalo e poi annullata lascia andare i suoi posti, una volta', () => {
+    const rules = lotRules();
+    const start = initial();
+    let s = years(applyAction(start, convert('green-steel'), rules), rules, 5);
+    rewindProjectInPlace(s, s.projects[0]!, rules, 'permitting', 2);
+    s = applyAction(s, { kind: 'cancel-project', projectId: s.projects[0]!.id }, rules);
+    expect(s.labor.employed.steel).toBe(100);
+    expect(s.climate.co2Emissions).toBe(100);
+    expect(workforce(s)).toBe(workforce(start));
+  });
+
+  it('una partita salvata prima, senza il conto dei posti, li lascia andare secondo i dati', () => {
+    const rules = lotRules();
+    let s = years(applyAction(initial(), convert('green-steel'), rules), rules, 5);
+    delete s.projects[0]!.steadyJobs;
+    s = applyAction(s, convert('idle'), rules);
+    expect(s.labor.employed.steel).toBe(100);
+  });
+
+  it('un’opera unica messa su un lotto, chiusa e rifatta altrove, non ridà i suoi effetti', () => {
+    const rules = fakeRules();
+    rules.projects['progetto-finto-senza-gara']!.unique = true;
+    const again = (s: GameState, lotId?: string): GameState =>
+      years(applyAction(s, { kind: 'start-project', definitionId: 'progetto-finto-senza-gara', ...(lotId !== undefined && { lotId }) }, rules), rules, 4);
+    let s = again(initial(), 'lotto-finto-a');
+    expect(s.economy.averageIncome).toBe(51);
+    s = again(applyAction(s, convert('energy'), rules));
+    expect(s.economy.averageIncome).toBe(51);
+  });
 });
 
 describe('progetti legati a un lotto (M1, 2 e 8)', () => {

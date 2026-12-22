@@ -167,7 +167,10 @@ export function alarmRelief(action: Action, alarm: CouncilAlarm, rules: TurnRule
 function candidates(state: GameState, vision: VisionRules, labels: CouncilLabels): Candidate[] {
   const out: Candidate[] = [];
   if (vision.lotPath !== undefined) {
-    const idle = (vision.lotOrder ?? []).map((id) => state.plantLots.find((l) => l.id === id)).find((l) => l?.path === 'idle');
+    // Un lotto già bonificato non si bonifica di nuovo: si passa al successivo.
+    const idle = (vision.lotOrder ?? [])
+      .map((id) => state.plantLots.find((l) => l.id === id))
+      .find((l) => l?.path === 'idle' && !(vision.lotPath === 'remediation' && l.remediated));
     if (idle !== undefined) {
       out.push({
         action: { kind: 'convert-lot', lotId: idle.id, path: vision.lotPath },
@@ -204,7 +207,7 @@ function adviseOne(
   // Con poca pazienza: saltare la fase di un cantiere che gli sta a cuore.
   if (member.patience < council.patienceForShortcut) {
     const stuck = state.projects.find(
-      (p) => (p.phase === 'permitting' || p.phase === 'tender') && caresAbout(p.definitionId, vision, rules),
+      (p) => (p.phase === 'permitting' || p.phase === 'tender') && p.frozenTurns === 0 && caresAbout(p.definitionId, vision, rules),
     );
     if (stuck !== undefined) {
       const action: Action = { kind: 'shortcut-phase', projectId: stuck.id };

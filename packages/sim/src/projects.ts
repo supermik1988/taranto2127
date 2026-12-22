@@ -149,14 +149,18 @@ function enterPhaseFrom(
 const isReversed = (rules: TurnRules, target: string): boolean => (rules.reversedOnClosure ?? []).includes(target);
 
 /**
- * Gli effetti "una volta" all'entrata in esercizio. Se sullo stesso lotto la stessa opera
- * li ha già dati in passato, tornano solo quelli che la chiusura aveva tolto: i posti e le
+ * Gli effetti "una volta" all'entrata in esercizio. Se la stessa opera li ha già dati in
+ * passato, sullo stesso lotto o, per un'opera unica, ovunque, tornano solo quelli che la chiusura aveva tolto: i posti e le
  * variabili di `reversedOnClosure`. Il resto (suolo bonificato, fiducia) è già acquisito.
  */
 function openingEffects(state: GameState, project: Project, definition: ProjectDefinition, rules: TurnRules): EffectSet {
   const { once } = definition.operatingEffects;
   const given = state.projects.some(
-    (p) => p !== project && p.lotId !== undefined && p.lotId === project.lotId && p.definitionId === project.definitionId && p.onceEffectsApplied,
+    (p) =>
+      p !== project &&
+      p.definitionId === project.definitionId &&
+      p.onceEffectsApplied &&
+      (definition.unique === true || (p.lotId !== undefined && p.lotId === project.lotId)),
   );
   return given ? { ...once, deltas: once.deltas.filter((d) => isReversed(rules, d.target)) } : once;
 }

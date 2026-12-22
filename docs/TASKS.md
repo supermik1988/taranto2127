@@ -28,6 +28,8 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 - **File:** `packages/sim`, `packages/content` (dati, schemi, prove), `packages/agents` (solo prove),
   `tools/balance`, `tools/play` (salvataggio e scelte non più ammesse), `apps/game/src/budget.tsx`,
   `apps/game/src/cards.tsx` (solo per nascondere i pulsanti di azioni che il motore ora rifiuta),
+  `apps/game/src/engine.ts` (più partite da parte senza sovrascriverle), `packages/agents` (il
+  Consiglio non propone più azioni rifiutate),
   `eslint.config.js`, `docs/BILANCIAMENTO.md`.
 - **Da dove viene:** revisione del 22 dicembre 2026 di Sonnet 5.6. L'architetto ha riprodotto i
   difetti 1 e 2; gli altri si riproducono con un test prima di correggerli. Se uno non si riproduce,
