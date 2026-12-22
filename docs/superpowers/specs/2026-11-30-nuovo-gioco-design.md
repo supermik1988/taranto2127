@@ -415,7 +415,7 @@ l'interfaccia intorno alla mappa.
   l'anno.
 - Il contratto `state.ts` si modifica una tappa alla volta, con una spiegazione di ogni modifica.
 - **Chi scrive non approva il proprio lavoro.** Il codice dell'architetto lo rivede un agente
-  indipendente con il modello Fable. [Michele] Quello dell'esecutore lo rivede l'architetto. Si
+  indipendente: Fable, dal 22 dicembre 2026 Sonnet 5.6 (D46). [Michele] Quello dell'esecutore lo rivede l'architetto. Si
   unisce solo dopo le prove su un clone pulito e con il sì di Michele.
 
 ### Come si prova

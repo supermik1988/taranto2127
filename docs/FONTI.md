@@ -31,7 +31,7 @@ Il gioco non scarica nulla da OpenStreetMap durante la partita.
 
 | Libreria | Versione | Uso | Licenza |
 | --- | --- | --- | --- |
-| [three.js](https://threejs.org/) (`three`), solo il nucleo: dal T12 nessun modulo di esempio (niente `MapControls` né effetto modellino) | 0.169.0 | Città isometrica: scena, camera ortografica, luce, ombre | MIT, compatibile con AGPL-3.0 |
+| [three.js](https://threejs.org/) (`three`): nella città isometrica solo il nucleo; nella città nuova anche i moduli `MapControls` e `BufferGeometryUtils` | 0.169.0 | Le due mappe: scena, telecamera, luce, ombre | MIT, compatibile con AGPL-3.0 |
 | `@types/three` | 0.169.0 | Solo tipi, per lo sviluppo | MIT |
 
 Le librerie già presenti prima del T11 (React, Vite, Ajv, Playwright e le altre) sono
@@ -40,7 +40,8 @@ elencate in `package.json` e in `pnpm-lock.yaml`, con le loro licenze.
 ## Modelli 3D
 
 Nessun modello esterno: edifici, impianti, gru, pale, pannelli, alberi, barche, auto e
-capannoni della città isometrica sono costruiti dal codice in `packages/city-map/src/iso/`
+capannoni della città isometrica sono costruiti dal codice in `packages/city-map/src/iso/`, e
+quelli della città nuova, con i luoghi simbolo, in `packages/city-map/src/gioco/`,
 con forme semplici (prismi estrusi dalle sagome, cilindri, coni, poliedri). Anche le
 texture (facciate, suolo, onde del mare) sono disegnate dal codice su una tela, senza
 immagini esterne. Sono originali e seguono la licenza del codice. Il dettaglio è in
