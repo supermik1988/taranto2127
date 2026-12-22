@@ -1122,6 +1122,172 @@ async function checkNewGame(browser: Browser, url: string): Promise<void> {
   }
 }
 
+// ---------- Costruire (T2b) ----------
+
+/**
+ * Una partita nuova, giocata solo con l'interfaccia, porta un lotto da fermo a in funzione: con il tocco
+ * (telefono), con il mouse e con la sola tastiera (PC). I dilemmi si aprono e si rispondono. Il tempo del
+ * gioco corre di più perché la prova allunga i passi dell'orologio della pagina: regole e comandi sono quelli veri.
+ */
+async function checkBuild(browser: Browser, url: string): Promise<void> {
+  const PC: BrowserContextOptions = { viewport: { width: 1280, height: 720 } };
+  const runs = [
+    ['telefono 640 × 300, tocco', PHONE, 'touch'],
+    ['PC 1280 × 720, mouse', PC, 'mouse'],
+    ['PC 1280 × 720, tastiera', PC, 'keys'],
+    ['640 × 300, tastiera', { viewport: { width: 640, height: 300 } } as BrowserContextOptions, 'keys'],
+  ] as const;
+  const FASTER = 30;
+  const lot = 'lotto-parchi-minerali';
+  const play = async ([name, options, input]: (typeof runs)[number]): Promise<void> => {
+    const label = `si costruisce, ${name}`;
+    const context = await browser.newContext(options);
+    await prepare(context);
+    await context.addInitScript((factor: number) => {
+      const real = window.requestAnimationFrame.bind(window);
+      let last = 0;
+      let extra = 0;
+      window.requestAnimationFrame = (f) =>
+        real((now) => {
+          if ((window as unknown as { __fast?: boolean }).__fast === true && now > last) extra += (now - last) * (factor - 1);
+          last = Math.max(last, now);
+          f(now + extra);
+        });
+    }, FASTER);
+    const page = await context.newPage();
+    const errors = errorsOf(page);
+    const fast = (on: boolean) => page.evaluate((v) => void ((window as unknown as { __fast?: boolean }).__fast = v), on);
+
+    /** Preme un comando nel modo della prova. Con la tastiera ci arriva solo con Tab. */
+    const press = async (testId: string): Promise<void> => {
+      const target = page.locator(id(testId)).first();
+      await target.waitFor({ timeout: 5000 });
+      if (input === 'keys') {
+        for (let k = 0; k < 80; k++) {
+          if (await target.evaluate((e) => e === document.activeElement || e.contains(document.activeElement))) {
+            await page.keyboard.press(testId === 'opzione' ? 'Space' : 'Enter');
+            return;
+          }
+          await page.keyboard.press('Tab');
+        }
+        throw new Error(`${testId} non si raggiunge con Tab`);
+      }
+      await page.waitForTimeout(500); // una finestra appena aperta ignora i tocchi
+      if (input === 'touch') await target.tap();
+      else await target.click();
+    };
+    const picture = async (what: string) => {
+      if (input !== 'keys') await page.screenshot({ path: `${shots}costruire-${what}-${options.viewport!.width}.png` });
+    };
+    /** Una finestra senza parti tagliate di lato, con contrasto e comandi in regola. */
+    const wellMade = async (what: string) => {
+      const wide = await page.evaluate(() => [...document.querySelectorAll('.layer-panel')].some((p) => p.scrollWidth > p.clientWidth + 1));
+      const contrast = await contrastProblems(page);
+      check(`${label}: ${what} si legge e sta nello schermo`, !wide && contrast.length === 0, `${wide ? 'più larga del riquadro ' : ''}${contrast.join('; ')}`);
+    };
+    const openLot = async () => {
+      await press('apri-luoghi');
+      await press(`luogo-${lot}`);
+      await page.locator(`${id('luogo')}[data-luogo="${lot}"]`).waitFor({ timeout: 5000 });
+    };
+    const saved = async () => JSON.parse((await stored(page)) ?? '{"state":{"projects":[],"history":[]}}').state as { projects: { phase: string; shortcutTaken: boolean }[]; economy?: { funds: { state: number } } };
+
+    await page.goto(`${url}?citta=nuova`);
+    await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+    await press('inizia');
+    await gone(page, 'caricamento');
+    const began = Date.now();
+    await openLot();
+    await wellMade('la scheda del lotto');
+    await press('trasforma');
+    await page.waitForSelector(id('confronto'));
+    await page.waitForTimeout(300);
+    await picture('confronto');
+    await wellMade('il confronto');
+    await press('strada-energy');
+    await page.waitForSelector(id('anteprima-strada'));
+    await page.waitForTimeout(300);
+    await picture('anteprima');
+    await wellMade('l’anteprima');
+    const confirmBox = await page.locator(id('avvia-cantiere')).boundingBox();
+    check(`${label}: la conferma è in vista senza scorrere`, confirmBox !== null && confirmBox.y + confirmBox.height <= options.viewport!.height, JSON.stringify(confirmBox));
+    check(`${label}: guardare le strade non avvia nulla`, (await saved()).projects.length === 0);
+    // Si torna indietro e si riparte: Annulla non spende.
+    await press('torna-confronto');
+    await gone(page, 'anteprima-strada');
+    await press('strada-energy');
+    await press('avvia-cantiere');
+    const started = (await gone(page, 'confronto')) && (await saved()).projects.length === 1;
+    check(`${label}: il cantiere parte dopo la conferma, e la scheda mostra le fasi`, started && (await page.locator(`${id('fasi')} [aria-current=step]`).count()) === 1, `${Math.round((Date.now() - began) / 1000)} s dall’inizio`);
+    await page.waitForTimeout(300);
+    await picture('cantiere');
+
+    // Fermare: prima si rinuncia, poi il cantiere continua.
+    await press('ferma');
+    await page.waitForSelector(id('fermata'));
+    await press('annulla');
+    await gone(page, 'fermata');
+    check(`${label}: rinunciare a fermare lascia il cantiere`, (await saved()).projects[0]?.phase !== 'cancelled');
+
+    // Il tempo corre; si risponde ai dilemmi. Con il tocco si prova anche la scorciatoia.
+    await press('velocita-2');
+    let answered = 0;
+    let skipped = input !== 'touch';
+    const until = Date.now() + 90_000;
+    let phase = '';
+    while (Date.now() < until) {
+      await fast(true);
+      await page.waitForFunction(
+        ([before, wantSkip]) => {
+          const now = JSON.parse(localStorage.getItem('taranto2127-citta:partita') ?? 'null')?.state?.projects?.[0]?.phase;
+          return document.querySelector('[data-testid="dilemma"]') !== null || now === 'operating' || (wantSkip === true && now !== before && (now === 'permitting' || now === 'tender'));
+        },
+        [phase, !skipped] as const,
+        { timeout: 60_000 },
+      );
+      await fast(false);
+      if ((await page.locator(id('dilemma')).count()) > 0) {
+        await press('opzione');
+        await press('conferma-scelta');
+        await gone(page, 'dilemma');
+        answered++;
+        continue;
+      }
+      phase = (await saved()).projects[0]!.phase;
+      if (phase === 'operating') break;
+      if (skipped) continue;
+      if ((await page.locator(id('luogo')).count()) === 0) await openLot();
+      await press('salta-fase');
+      await page.waitForSelector(id('scorciatoia'));
+      await page.waitForTimeout(300);
+      await picture('scorciatoia');
+      await wellMade('la scorciatoia');
+      await press('conferma');
+      await gone(page, 'scorciatoia');
+      const project = (await saved()).projects[0]!;
+      check(`${label}: la scorciatoia salta la fase`, project.shortcutTaken && project.phase !== phase, `${phase} → ${project.phase}`);
+      skipped = true;
+    }
+    await press('velocita-0');
+    if ((await page.locator(id('luogo')).count()) === 0) await openLot();
+    const now = await page.locator(`${id('fasi')} [aria-current=step]`).getAttribute('data-fase');
+    const note = await page.locator(id('stato-luogo')).innerText();
+    check(`${label}: il lotto arriva in funzione solo con l’interfaccia`, now === 'operating' && note === 'Energia', `${await yearShown(page)}, ${answered} dilemmi, fase ${now}, «${note}»`);
+    await page.waitForTimeout(1000);
+    await picture('in-funzione');
+
+    await press('ferma');
+    await press('conferma');
+    await gone(page, 'fermata');
+    check(`${label}: chiudere l’opera libera il lotto`, (await page.locator(id('fasi')).count()) === 0 && (await saved()).projects[0]!.phase === 'cancelled');
+    check(`${label}: nessun errore in console`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  };
+  // Due partite per volta: qui non si misura la fluidità, e il computer regge.
+  await Promise.all([play(runs[0]), play(runs[2])]);
+  await Promise.all([play(runs[1]), play(runs[3])]);
+}
+
 /** Fluidità della partita con i sei lotti trasformati, tutti in vista, sulla grafica integrata (D48). */
 async function checkNewGameSmooth(browser: Browser, url: string): Promise<void> {
   const load = gpuLoad();
@@ -1300,8 +1466,8 @@ let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
   const parts = onlyNewMap
-    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkNewMapSmooth, checkNewGameSmooth]
-    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkNewMapSmooth, checkNewGameSmooth];
+    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewMapSmooth, checkNewGameSmooth]
+    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewMapSmooth, checkNewGameSmooth];
   // --prove a,b: solo le prove con quei nomi, per ripeterne una senza rifare tutto.
   const only = process.argv.includes('--prove');
   const wanted = only ? (process.argv[process.argv.indexOf('--prove') + 1] ?? '').split(',') : [];

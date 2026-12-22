@@ -1,7 +1,7 @@
 import { loadContent } from '@taranto2127/content';
 import type { Project, ProjectPhase } from '@taranto2127/sim';
 import { describe, expect, it } from 'vitest';
-import { lotNote, wantsNewCity } from './new-city.js';
+import { lotNote, lotStatus, wantsNewCity } from './new-city.js';
 import { sampleSave } from './test-support.js';
 import { T } from './texts.js';
 
@@ -15,6 +15,9 @@ describe('città nuova nella partita', () => {
     const { state } = sampleSave(loadContent());
     const lotId = state.plantLots[0]!.id;
     const during = (phase: ProjectPhase) => lotNote({ ...state, projects: [{ lotId, phase } as Project] }, lotId, 'fermo');
+    // Nella scheda la fase la dicono i passi: lo stato dice che cosa si costruisce.
+    expect(lotStatus(state, lotId, 'fermo')).toBe(T.build.paths.energy);
+    expect(lotStatus({ ...state, projects: [] }, lotId, 'fermo')).toBe(T.lots.looks.fermo);
     expect(during('design')).toBe(T.lots.phases.design);
     expect(during('works')).toBe(T.lots.phases.works);
     expect(during('cancelled')).toBe(T.lots.looks.fermo);

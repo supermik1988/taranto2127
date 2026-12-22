@@ -59,6 +59,9 @@ const LABOR_NAMES: Record<string, string> = {
   inTraining: 'in formazione',
 };
 
+/** «aria −3,0»: una grandezza e di quanto cambia. */
+export const describeChange = (field: string, amount: number): string => `${FIELD_NAMES[field] ?? field} ${signed(amount)}`;
+
 export function describeDelta(delta: Delta, content: LoadedContent): string {
   const parts = delta.target.split('.');
   if (parts[0] === 'economy' && parts[1] === 'funds') {
@@ -98,6 +101,29 @@ export function projectForecast(def: ProjectDefinition): { minYears: number; max
     if (spec.annualCost > 0 && spec.maxTurns > 0) funds.add(FUND_NAMES[spec.fund]);
   }
   return { minYears, maxYears, minCost, maxCost, funds: [...funds].join(', ') };
+}
+
+export interface FundCost {
+  fund: FundKind;
+  minCost: number;
+  maxCost: number;
+  /** L'anno più caro: se nel fondo c'è meno, il cantiere aspetta. */
+  peakYear: number;
+}
+
+/** Il costo previsto diviso per fondo, nell'ordine in cui le fasi li usano. */
+export function costByFund(def: ProjectDefinition): FundCost[] {
+  const costs = new Map<FundKind, FundCost>();
+  for (const phase of BUILD_PHASES) {
+    const { minTurns, maxTurns, annualCost, fund } = def.phases[phase];
+    if (annualCost <= 0 || maxTurns <= 0) continue;
+    const cost = costs.get(fund) ?? { fund, minCost: 0, maxCost: 0, peakYear: 0 };
+    cost.minCost += minTurns * annualCost;
+    cost.maxCost += maxTurns * annualCost;
+    cost.peakYear = Math.max(cost.peakYear, annualCost);
+    costs.set(fund, cost);
+  }
+  return [...costs.values()];
 }
 
 const PHASE_NAMES: Record<string, string> = { design: 'progettazione', permitting: 'autorizzazioni', tender: 'gara', works: 'lavori' };

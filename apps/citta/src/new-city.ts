@@ -8,6 +8,13 @@ export function wantsNewCity(search: string): boolean {
   return new URLSearchParams(search).get('citta') === 'nuova';
 }
 
+/** Nella scheda: durante il cantiere che cosa si costruisce (la fase la dicono i passi sotto), altrimenti che cosa c'è. */
+export function lotStatus(state: GameState, lotId: string, look: LotLook): string {
+  const path = state.plantLots.find((l) => l.id === lotId)?.path ?? 'idle';
+  const building = state.projects.some((p) => p.lotId === lotId && p.phase !== 'operating' && p.phase !== 'cancelled');
+  return building && path !== 'idle' ? T.build.paths[path] : lotNote(state, lotId, look);
+}
+
 /** Che cosa succede in un lotto, in due parole: la fase del progetto in corso, altrimenti il suo aspetto. */
 export function lotNote(state: GameState, lotId: string, look: LotLook): string {
   const project = state.projects.find((p) => p.lotId === lotId && p.phase !== 'operating' && p.phase !== 'cancelled');

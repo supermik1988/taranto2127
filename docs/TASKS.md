@@ -161,7 +161,10 @@ Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì 
   `threejs-materials-lighting`, `performance-optimization`.
 - **Misure del 22 dicembre**, Intel HD 630, 1280 × 720, tre giri a computer libero: 54-58 immagini al
   secondo con i lotti fermi, 41-44 con i lotti trasformati. In fondo alla verifica completa erano 31 e 32,
-  con scatti: ipotesi, non provata, il browser aperto da undici minuti. Manca la misura sul telefono.
+  con scatti: ipotesi, non provata, il browser aperto da undici minuti.
+- **Misura di Michele sul telefono, 22 dicembre** (Adreno 722, versione `5f713b3`, lotti fermi): 89 immagini
+  al secondo, 95° percentile 12,4 ms, 0,94 milioni di triangoli, pronto in 4,1 s. Come prima (88-90): **T2a
+  chiusa**.
 - **Revisione di Sonnet 5.6:** nessun difetto grave, due medi, quattro minori, tutti corretti. I medi: Esc
   non chiudeva i crediti sulla mappa di prova; la verifica dei lotti toccava l'etichetta e non la mappa.
 
@@ -174,6 +177,23 @@ Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì 
 - I testi nuovi li approva Michele prima della pubblicazione.
 - **Finita quando:** una partita automatica trasforma un lotto dall'inizio all'esercizio usando solo
   l'interfaccia, a 640 × 300 e 1280 × 720, anche da tastiera.
+- **Ramo:** `task/T2b-costruire`. **Chi:** architetto; rivede Sonnet 5.6.
+- **File:** `apps/citta/`, `tools/play/src/describe.ts` (resta lì: `apps/citta` lo importa già; si aggiunge
+  il costo per fondo), `docs/`. `packages/sim` solo in lettura.
+- **Scelte:**
+  - Solo con `?citta=nuova`, come T2a.
+  - Quattro gesti: lotto, «Trasforma il lotto», strada, «Avvia il cantiere». Spende solo l'ultimo. Con
+    queste finestre aperte il tempo è fermo.
+  - Nel confronto ogni strada ha gli stessi quattro dati (durata, costo, posti stabili, aria nel quartiere
+    più vicino), nell'ordine dei dati: nessuna è presentata come migliore (regola 5).
+  - Vantaggio o svantaggio lo decide il motore (`scaleBeneficial`), non un elenco nell'interfaccia.
+  - L'aria è la differenza a cui il quartiere arriva con gli anni, calcolata con le regole del motore: cambia
+    da lotto a lotto. Un test la confronta con 60 anni di partita.
+  - Motivi, attese e posti persi vengono provando l'azione su una copia della partita.
+- **Testi nuovi, da approvare:** il blocco `build` di `apps/citta/src/texts.ts`.
+- **Skill lette:** `router`, `game-ui-ux`, `prototype-fast`.
+- **Verifica:** `checkBuild` in `apps/citta/scripts/verifica.ts` gioca quattro partite solo con i comandi:
+  tocco, mouse, tastiera a 1280 × 720 e a 640 × 300. Il tempo vi corre 30 volte più in fretta.
 
 **Prova 1 — come si giudica.** Michele gioca senza istruzioni. Si guarda: se avvia un cantiere entro 30
 secondi, quando si annoia, se capisce perché la città cambia. **Si continua** se vuole vedere che cosa

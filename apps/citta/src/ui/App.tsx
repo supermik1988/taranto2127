@@ -1,10 +1,11 @@
 import type { LoadedContent } from '@taranto2127/content';
-import { yearOfTurn } from '@taranto2127/sim';
+import { yearOfTurn, type Action, type ActivePath } from '@taranto2127/sim';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { markStarted } from '../boot.js';
 import { progressOf, type LoadStep } from '../loading.js';
 import type { Session } from '../session.js';
 import { T } from '../texts.js';
+import { CompareWindow, LotWorks, PlanWindow, SkipWindow, StopWindow } from './Build.js';
 import { CityMap, type MapControls } from './CityMap.js';
 import { DilemmaWindow } from './DilemmaWindow.js';
 import { downloadText, fullscreenAction } from './device.js';
@@ -13,7 +14,7 @@ import { LayerHost, LayerTitle, closeTop, isModal, openLayer, requiredLayer, tit
 import { LoadingScreen, MapFailure } from './LoadingScreen.js';
 import { MeasurePanel } from './MeasurePanel.js';
 import { lotLook } from '@taranto2127/city-map/looks';
-import { lotNote, wantsNewCity } from '../new-city.js';
+import { lotStatus, wantsNewCity } from '../new-city.js';
 import { NewCityMap } from './NewCityMap.js';
 import { wantsMeasure } from '../measure.js';
 import { Credits, Menu } from './Menu.js';
@@ -27,7 +28,7 @@ import { useSession } from './useSession.js';
 /** Oltre questa misura un file non è una partita: non si legge nemmeno. */
 const MAX_FILE_BYTES = 5_000_000;
 
-type OpenId = 'menu' | 'confirm-new' | 'confirm-import' | 'places' | 'place' | 'credits';
+type OpenId = 'menu' | 'confirm-new' | 'confirm-import' | 'places' | 'place' | 'credits' | 'build' | 'build-plan' | 'build-skip' | 'build-stop';
 
 /** Una finestra con un testo e due scelte. */
 function Confirm({ id, title, children, yes, onYes, onNo }: { id: string; title: string; children: ReactNode; yes: string; onYes: () => void; onNo: () => void }) {
@@ -87,6 +88,8 @@ export function App({ session, content }: { session: Session; content: LoadedCon
   const places = useMemo(() => placesOf(content), [content]);
   const [placeId, setPlaceId] = useState<string | null>(null);
   const place = places.find((p) => p.id === placeId);
+  /** La strada di cui si guarda l'anteprima. */
+  const [path, setPath] = useState<ActivePath>('remediation');
 
   // La finestra obbligatoria sta sotto a quelle aperte dal giocatore, così il menu si
   // può aprire anche da lì. Quando ne arriva una nuova, le altre si chiudono.
@@ -128,6 +131,13 @@ export function App({ session, content }: { session: Session; content: LoadedCon
     setPlaceId(id);
     setStack([{ id: 'place', dismissible: true, openedAt: performance.now(), modal: false }]);
     map.current?.focus(id);
+  };
+
+  /** Un'azione confermata su un lotto: se il motore l'accetta, resta aperta solo la scheda del lotto. */
+  const actOnLot = (action: Action): boolean => {
+    const { ok } = session.act(action);
+    if (ok) setStack((s) => s.filter((l) => l.id === 'place'));
+    return ok;
   };
 
   const readFile = async (file: File) => {
@@ -179,7 +189,43 @@ export function App({ session, content }: { session: Session; content: LoadedCon
       case 'places':
         return <PlaceList places={places} titleId={titleId} onSelect={showPlace} onClose={close} />;
       case 'place':
-        return place === undefined ? null : <PlaceCard place={place} titleId={titleId} onClose={close} onShow={newCity ? () => map.current?.focus(place.id) : undefined} status={newCity && place.kind === 'lot' ? lotNote(state, place.id, lotLook(state, place.id)) : undefined} />;
+        if (place === undefined) return null;
+        // Si costruisce solo sulla città nuova, finché Michele non decide il cambio di mappa.
+        if (!newCity) return <PlaceCard place={place} titleId={titleId} onClose={close} />;
+        return (
+          <PlaceCard
+            place={place}
+            titleId={titleId}
+            onClose={close}
+            onShow={() => map.current?.focus(place.id)}
+            status={place.kind === 'lot' ? lotStatus(state, place.id, lotLook(state, place.id)) : undefined}
+          >
+            {place.kind === 'lot' && (
+              <LotWorks state={state} content={content} lotId={place.id} onBuild={() => open('build')} onSkip={() => open('build-skip')} onStop={() => open('build-stop')} />
+            )}
+          </PlaceCard>
+        );
+      case 'build':
+        return place === undefined ? null : (
+          <CompareWindow
+            state={state}
+            content={content}
+            lotId={place.id}
+            lotName={place.name}
+            titleId={titleId}
+            onClose={close}
+            onChoose={(chosen) => {
+              setPath(chosen);
+              open('build-plan');
+            }}
+          />
+        );
+      case 'build-plan':
+        return place === undefined ? null : <PlanWindow state={state} content={content} lotId={place.id} lotName={place.name} path={path} titleId={titleId} onClose={close} onAct={actOnLot} />;
+      case 'build-skip':
+        return place === undefined ? null : <SkipWindow state={state} content={content} lotId={place.id} titleId={titleId} onClose={close} onAct={actOnLot} />;
+      case 'build-stop':
+        return place === undefined ? null : <StopWindow state={state} content={content} lotId={place.id} titleId={titleId} onClose={close} onAct={actOnLot} />;
       case 'confirm-new':
         return (
           <Confirm id={layer.id} title={T.confirmNew.title} yes={T.confirmNew.yes} onYes={startNewGame} onNo={close}>
