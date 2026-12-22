@@ -1,4 +1,4 @@
-// Controllo di brt.json: fonti, date, riquadro di Taranto, capolinea nei quartieri giusti, niente fermate né nomi.
+// Controllo di brt.json: fonti, date, riquadro di Taranto, capolinea nei quartieri giusti, fermate vicine al percorso ufficiale e con la loro licenza.
 import { readFileSync } from 'node:fs';
 
 const leggi = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -51,9 +51,20 @@ for (const l of dati.linee) {
   const km = l.asse.reduce((s, p, i) => (i ? s + metri(l.asse[i - 1], p) : 0), 0) / 1000;
   if (Math.abs(km - l.lunghezza_asse_km) > 0.2) errori.push(`${l.id}: ${km.toFixed(1)} km misurati, ${l.lunghezza_asse_km} dichiarati`);
 }
-if (dati.fermate.elenco !== null) errori.push('le fermate non si possono pubblicare senza autorizzazione');
+const F = dati.fermate;
+if (!F.fonte?.includes('Postilva') || !F.licenza?.includes('permesso')) errori.push('fermate: mancano la fonte o il permesso');
+const visti = new Set();
+for (const f of F.elenco) {
+  if (visti.has(f.id)) errori.push(`fermata ${f.id} ripetuta`);
+  visti.add(f.id);
+  if (!Object.keys(f.linee).length || Object.keys(f.linee).some((l) => !['rossa', 'blu'].includes(l))) errori.push(`fermata ${f.id}: linee non valide`);
+  if (quartiereDi(f.posizione) !== f.quartiere) errori.push(`fermata ${f.id}: è in ${quartiereDi(f.posizione)}, non in ${f.quartiere}`);
+  // quelle segnalate dai lettori possono essere lontane: sono già marcate da verificare
+  if (f.vista_sul_posto && f.metri_dal_percorso_ufficiale > 80) errori.push(`fermata ${f.id}: a ${f.metri_dal_percorso_ufficiale} m dal percorso`);
+  if (!f.vista_sul_posto && !f.posizione_stimata) errori.push(`fermata ${f.id}: non vista, ma la posizione non è segnata come stimata`);
+}
 
-console.log(`Bus rapido: ${dati.linee.length} linee, ${dati.tappe.length} tappe, ${dati.costi.length} costi, ${dati.fonti.length} fonti.`);
+console.log(`Bus rapido: ${dati.linee.length} linee, ${dati.fermate.elenco.length} fermate, ${dati.tappe.length} tappe, ${dati.costi.length} costi, ${dati.fonti.length} fonti.`);
 for (const e of errori) console.error(' -', e);
 if (errori.length) process.exit(1);
 console.log('Nessun errore.');

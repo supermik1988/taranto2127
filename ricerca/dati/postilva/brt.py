@@ -1,11 +1,11 @@
-"""Bus rapido (BRT) di Taranto -> brt.json, solo da documenti ufficiali.
+"""Bus rapido (BRT) di Taranto -> brt.json: percorso, costi e date da documenti ufficiali, fermate da Postilva.
 
 Uso:  python -I -X utf8 ricerca/dati/postilva/brt.py "<cartella degli originali>"
 
 Il tracciato viene dal portale del Comune «Cantiere trasparente BRT» (variabile linesData della pagina iniziale).
 Il disegno ufficiale contiene i due sensi di marcia: qui si ricava un asse per linea (il cammino più breve da un
 capolinea all'altro lungo il disegno) e, a parte, i tratti in cui l'altro senso passa per vie diverse.
-Le fermate NON ci sono: vedi il campo fermate.
+Le fermate vengono dal rilievo di Postilva (diritti riservati), usate con il permesso dell'associazione riferito da Michele.
 """
 import heapq, html, json, math, re, sys
 from pathlib import Path
@@ -105,6 +105,34 @@ for id_, nome, file, da, a in LINEE:
         km_fuori_dai_quartieri=round(fuori / 1000, 1),
         asse=punti(asse), altro_senso_su_altre_vie=[punti(g) for g in pezzi]))
 
+# --- Fermate: rilievo di Postilva. Si prendono posizione, via, linee e stato; niente foto né note libere. ---
+sito = (ORIG.parent / "home.html").read_text(encoding="utf-8")
+rilevate = json.JSONDecoder().raw_decode(sito[sito.index("var D = ") + 8:])[0]["f"]
+blocco = sito[sito.index("var DUB = [") + 11:]
+segnalate = [dict(p=[float(m[1]), float(m[2])], s=m[3], t=m[4], vr=m[5], vb=m[6]) for m in re.finditer(
+    r"\{ p: \[([\d.]+), ([\d.]+)\], s: '([^']*)', t: '([^']*)', l: '\w+', vr: '(\w*)', vb: '(\w*)'", blocco[:blocco.index("]," + " dub")])]
+assert len(rilevate) == 98 and len(segnalate) == 5, (len(rilevate), len(segnalate))
+tutto = {n: unary_union([LineString([metri(q["lng"], q["lat"]) for q in l["path"]]) for l in disegno if l["filename"] == n and len(l["path"]) > 1])
+         for n in ("rossa.kmz", "blu.kmz")}
+VIE = {"Porte dello Jonio": "Parcheggio di un centro commerciale"}  # niente nomi di aziende
+DUBBI = re.compile(r"deduciamo|deduzione|ricostruzione|robabilmente|Forse|non sappiamo")
+SENSI = {"": None, "A": "andata", "R": "ritorno", "AR": "andata e ritorno"}
+
+
+def fermata(id_, x, vista):
+    p = Point(metri(x["p"][1], x["p"][0]))
+    q = min(quartieri, key=lambda ng: ng[1].distance(p))
+    linee_ = {n: SENSI[x[k]] for n, k in (("rossa", "vr"), ("blu", "vb")) if x[k]}
+    return dict(id=id_, posizione=[x["p"][1], x["p"][0]], via=VIE.get(x["s"], x["s"]), dove=x["t"], linee=linee_, quartiere=q[0],
+                capolinea="C" in x.get("k", []), vista_sul_posto=vista,
+                posizione_stimata=not vista or "stimata" in x.get("a", ""),
+                linea_o_senso_da_confermare=not vista or bool(DUBBI.search(x.get("a", ""))),
+                stato=x["st"].split(" · ")[0] if vista else "segnalata da lettori, da verificare",
+                rilevata=x.get("g"), metri_dal_percorso_ufficiale=round(min(tutto[n + ".kmz"].distance(p) for n in linee_)))
+
+
+fermate = [fermata(f"p{k}", x, True) for k, x in rilevate.items()] + [fermata(f"s{i + 1}", x, False) for i, x in enumerate(segnalate)]
+
 righe = re.sub(r"<(script|style).*?</\1>", " ", (ORIG / "elenco-cantieri.html").read_text(encoding="utf-8"), flags=re.S)
 righe = [re.sub(r"\s+", " ", r).strip() for r in html.unescape(re.sub(r"<[^>]+>", "\n", righe)).splitlines()]
 MESI = {m: i + 1 for i, m in enumerate("gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
@@ -140,10 +168,15 @@ uscita = dict(
     sistema="EPSG:4326, punti [longitudine, latitudine]",
     modifiche=f"asse ricavato dal disegno ufficiale dei due sensi di marcia, semplificato con uno scarto massimo di {SEMPLIFICA_M} m",
     linee=linee,
-    fermate=dict(elenco=None, motivo="Le coordinate delle fermate raccolte da Postilva sono «tutti i diritti riservati» e servono l'autorizzazione "
-                 "scritta dell'associazione. Nei documenti ufficiali letti ci sono solo i numeri.",
-                 numeri_ufficiali={"rossa": 72, "blu-talsano": 84, "blu-lago-di-levico": 46}, fonti=[5],
-                 nota="il totale dichiarato è circa 160: i rami della Blu hanno fermate in comune"),
+    fermate=dict(
+        elenco=fermate,
+        fonte="Postilva, osservatorio sul BRT di Taranto, https://brt.postilva.it/ (ultimo giro: 13 dicembre 2026)",
+        licenza="tutti i diritti riservati; dati usati con il permesso dell'associazione, riferito da Michele il 22 dicembre 2026. "
+                "Non sono coperti dalla licenza aperta del progetto: chi vuole riusarli deve chiedere a Postilva",
+        modifiche="estratti: aggiunti il nostro quartiere e la distanza dal percorso ufficiale; tolte foto e note",
+        nota="rilievo indipendente, non un elenco ufficiale: il servizio non è ancora partito",
+        numeri_ufficiali={"rossa": 72, "blu-talsano": 84, "blu-lago-di-levico": 46}, fonti=[5],
+        nota_numeri="il Comune dichiara circa 160 fermate in tutto; il suo modo di contarle non è spiegato"),
     costi=[
         f(134558977.17, "€", "Linea Rossa, costo ammissibile e finanziamento", 2, 3),
         f(130000000, "€", "Linea Blu, costo ammissibile e finanziamento", 2, 3),
@@ -190,6 +223,8 @@ uscita = dict(
 for x in uscita["linee"]:
     print(x["id"], x["lunghezza_asse_km"], "km", len(x["asse"]), "punti; varianti", len(x["altro_senso_su_altre_vie"]), x["km_per_quartiere"], "fuori", x["km_fuori_dai_quartieri"])
 print(uscita["cantieri"])
+print("fermate", len(fermate), "distanza massima dal percorso", max(x["metri_dal_percorso_ufficiale"] for x in fermate), "m; oltre 30 m:",
+      [(x["id"], x["via"], x["metri_dal_percorso_ufficiale"]) for x in fermate if x["metri_dal_percorso_ufficiale"] > 30])
 t = json.dumps(uscita, ensure_ascii=False, indent=1)
 t = re.sub(r"\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]", r"[\1, \2]", t)
 (QUI / "brt.json").write_text(t + "\n", encoding="utf-8", newline="\n")

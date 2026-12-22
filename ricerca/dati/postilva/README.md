@@ -182,16 +182,19 @@ Si rifà con `python ricerca/dati/postilva/candidati.py "<originali>"` e si cont
 ## Bus rapido (22 dicembre 2026)
 
 `brt.json` contiene l'asse delle due linee, i tratti in cui l'altro senso di marcia passa per altre vie, costi,
-tappe, durate e fonti. Viene **solo da documenti ufficiali**, non dal sito di Postilva.
+tappe, durate e fonti, da documenti ufficiali. Le 103 fermate vengono da **Postilva, osservatorio sul BRT di Taranto,
+https://brt.postilva.it/**.
 
 | Sito | robots.txt | Licenza | Uso |
 |---|---|---|---|
-| brt.postilva.it | permette tutto | **tutti i diritti riservati**: niente copia o riuso di fermate, mappa, testi e foto senza autorizzazione scritta | nessun dato nel repository |
+| brt.postilva.it | permette tutto | **tutti i diritti riservati**: niente copia o riuso di fermate, mappa, testi e foto senza autorizzazione | solo le fermate, con il permesso dell'associazione riferito da Michele il 22 dicembre 2026 (non l'ho visto per iscritto) |
 | cantieretrasparentebrt-taranto.it (Comune) | permette tutto tranne /wp-admin/ | non indicata | percorso e date dei cantieri |
 | Decreti del Ministero, Gazzetta europea, sito del Comune | permettono le pagine usate | atti ufficiali; riuso libero per la Gazzetta europea | costi, scadenze, tappe |
 | postilva.it | permette tutto | non riutilizzato | solo letto, cinque pagine |
 
-- **Da decidere:** il tracciato del Comune non ha una licenza scritta. La legge italiana considera aperti i dati che
+- **Le fermate non hanno una licenza aperta.** Il permesso riguarda il nostro progetto: la CC BY-SA dei contenuti di
+  TARANTO2127 non le copre. Se entrano nel gioco, va scritto anche in `docs/FONTI.md` (lo decide l'architetto).
+- **Tracciato del Comune:** non ha una licenza scritta; Michele ha deciso di tenerlo, citando il Comune. La legge italiana considera aperti i dati che
   un ente pubblica senza licenza (Codice dell'amministrazione digitale, articolo 52, comma 2), ma è una mia lettura,
   non un parere legale.
 - **Asse:** cammino più breve tra i due capolinea lungo il disegno ufficiale, semplificato con uno scarto massimo di 4 metri.

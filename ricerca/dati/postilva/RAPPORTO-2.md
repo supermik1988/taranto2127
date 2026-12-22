@@ -9,9 +9,9 @@ Analista dei dati, 22 dicembre 2026.
 - **Bonifiche:** dal 1° dicembre nessuna area nuova. La novità è ai Tamburi: ora si conoscono i certificati, e
   valgono **solo per i primi 30 centimetri di terreno**. Dal piano delle analisi al certificato sono passati
   **8,9 e 10,1 anni**.
-- **Bus rapido:** ho il percorso ufficiale delle due linee, i costi e le date. **Le fermate no:** quelle di
-  Postilva si possono usare solo con un permesso scritto.
-- **Ponte Girevole:** non ho trovato un'altezza affidabile. Propongo una stima, dichiarata come tale.
+- **Bus rapido:** ho il percorso ufficiale delle due linee, i costi, le date e **103 fermate**. Le fermate vengono da
+  Postilva, che ti ha dato il permesso di usarle.
+- **Ponte Girevole:** non ho trovato un'altezza affidabile. Per ora vale la tua stima di **15 metri**.
 
 ## 1. I luoghi migliori, quartiere per quartiere
 
@@ -67,7 +67,7 @@ di linguaggio per le scuole.
 
 ## 3. Bus rapido
 
-Tutto in `brt.json`, solo da documenti ufficiali.
+Tutto in `brt.json`: percorso, costi e date da documenti ufficiali, fermate da Postilva.
 
 | | Linea Rossa | Linea Blu |
 |---|---|---|
@@ -82,6 +82,11 @@ Tutto in `brt.json`, solo da documenti ufficiali.
   2025. L'avvio del servizio è **annunciato** per il 1° gennaio 2027: otto anni dopo il piano.
 - **A oggi** il portale del Comune ha ancora 3 cantieri aperti, uno fino al 26 gennaio 2027.
 - **Ponte Girevole:** l'azienda comunale dei trasporti dice che fino al 2028 gli autobus faranno un altro percorso.
+- **Fermate:** 98 viste sul posto da Postilva e 5 segnalate da lettori, da verificare. 98 su 103 sono entro 30 metri dal
+  percorso ufficiale. Per ognuna ci sono posizione, via, linee, quartiere e stato. Quelle con linea o senso di marcia
+  incerti sono segnate. A Lido Azzurro non ce n'è nessuna.
+- **Licenza delle fermate:** restano di Postilva. Il permesso vale per noi: chi copia il nostro progetto non può
+  riusarle senza chiederlo all'associazione.
 - **Confronto con il gioco:** «Linee di autobus rapidi tra quartieri» usa durate e costi stimati, per esempio 1-2 anni
   di progettazione. L'architetto può sostituirli con queste cifre.
 
@@ -95,15 +100,14 @@ attestati energetici degli edifici.
 Ho trovato solo lunghezza (circa 89 metri) e larghezza (9,3). Nessuna fonte pubblica affidabile dà l'altezza delle
 sponde o del piano stradale, e i nostri rilievi hanno una maglia di 30 metri, troppo larga per un canale stretto.
 
-**Proposta, `stima: true`:** piano stradale alla stessa altezza sulle due sponde, circa 8 metri sul mare.
-**Metodo:** 8 metri è il valore del nostro rilievo dalla parte del Borgo; il mezzo metro dalla parte del castello è
-probabilmente acqua o banchina, non la strada. È un'ipotesi, da confrontare con una foto del ponte visto di lato.
+**Valore da usare, `stima: true`:** 15 metri. **Metodo:** indicazione di Michele del 22 dicembre 2026, provvisoria, senza
+una fonte. **Attenzione:** il nostro rilievo dà circa 8 metri sul lato del Borgo, quindi la strada va raccordata al ponte.
+Una foto del ponte visto di lato basterebbe a correggere la stima.
 
 ## 6. Che cosa è incerto
 
 - **Luoghi:** Postilva ne ha visitati di persona 10 su 56. Gli altri vengono da documenti, catasto o stampa.
-- **Tracciato del bus:** il portale del Comune non indica una licenza. Prima di metterlo nel gioco serve una
-  decisione dell'architetto.
+- **Tracciato del bus:** il portale del Comune non indica una licenza. Michele ha deciso di tenerlo, citando il Comune.
 - **Fine dei lavori principali del bus** (30 giugno 2026): è un comunicato del Comune letto su un giornale.
 - **Contratti dei lavori del bus:** non ho trovato la data; so solo che il termine era il 31 dicembre 2023.
 - **Bando per l'acquisto degli autobus:** il documento del Comune non si apre più, quindi il suo importo non c'è.

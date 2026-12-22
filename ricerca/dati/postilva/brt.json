@@ -585,8 +585,1781 @@
   }
  ],
  "fermate": {
-  "elenco": null,
-  "motivo": "Le coordinate delle fermate raccolte da Postilva sono «tutti i diritti riservati» e servono l'autorizzazione scritta dell'associazione. Nei documenti ufficiali letti ci sono solo i numeri.",
+  "elenco": [
+   {
+    "id": "p1",
+    "posizione": [17.280136, 40.53576],
+    "via": "Viale Pietro Nenni",
+    "dove": "capolinea",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": true,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "in cantiere",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p2",
+    "posizione": [17.28355, 40.534832],
+    "via": "Viale Pietro Nenni",
+    "dove": "presso Via della Pesca",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 7
+   },
+   {
+    "id": "p3",
+    "posizione": [17.28239, 40.532568],
+    "via": "Viale Pietro Nenni",
+    "dove": "presso Via Salvemini",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p4",
+    "posizione": [17.281407, 40.528967],
+    "via": "Viale del Turismo",
+    "dove": "ang. Via Amendola",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p5",
+    "posizione": [17.281436, 40.52557],
+    "via": "Viale del Turismo",
+    "dove": "ang. Viale del Lavoro",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p6",
+    "posizione": [17.280342, 40.523773],
+    "via": "Viale del Lavoro",
+    "dove": "ang. Viale dell'Industria",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 17
+   },
+   {
+    "id": "p7",
+    "posizione": [17.276855, 40.523167],
+    "via": "Corso Bruno Buozzi",
+    "dove": "ang. Via Sommovigo",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 11
+   },
+   {
+    "id": "p8",
+    "posizione": [17.275093, 40.519398],
+    "via": "Viale Giuseppe Cannata",
+    "dove": "ang. Corso Bruno Buozzi",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 7
+   },
+   {
+    "id": "p9",
+    "posizione": [17.268569, 40.519418],
+    "via": "Viale Giuseppe Cannata",
+    "dove": "ang. Via Murri",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 8
+   },
+   {
+    "id": "p10",
+    "posizione": [17.255108, 40.522129],
+    "via": "Via del Tratturello",
+    "dove": "zona PIP",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 15
+   },
+   {
+    "id": "p11",
+    "posizione": [17.252983, 40.520246],
+    "via": "Via del Tratturello",
+    "dove": "capannoni",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p12",
+    "posizione": [17.251413, 40.518891],
+    "via": "Via del Tratturello",
+    "dove": "capannoni",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p13",
+    "posizione": [17.226508, 40.49457],
+    "via": "Via Parini",
+    "dove": "la chiesa",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 8
+   },
+   {
+    "id": "p14",
+    "posizione": [17.224436, 40.49218],
+    "via": "Via Lisippo",
+    "dove": "ang. Via Alessandro Volta",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": true,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "in cantiere",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p15",
+    "posizione": [17.229567, 40.491487],
+    "via": "Via Masaccio",
+    "dove": "ang. Via Antonio Fogazzaro",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p16",
+    "posizione": [17.227043, 40.48907],
+    "via": "Via Niccolò Machiavelli",
+    "dove": "ang. Via Raimondello Orsini",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 5
+   },
+   {
+    "id": "p17",
+    "posizione": [17.227603, 40.487677],
+    "via": "Via Raimondello Orsini",
+    "dove": "ang. Vicolo della Paricella",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p18",
+    "posizione": [17.227874, 40.486951],
+    "via": "Via Raimondello Orsini",
+    "dove": "ang. Via Generale Giorgio Basta",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 10
+   },
+   {
+    "id": "p19",
+    "posizione": [17.223482, 40.483994],
+    "via": "Stazione",
+    "dove": "piazza della Libertà",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "in cantiere",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p20",
+    "posizione": [17.22542, 40.482273],
+    "via": "Via Porto Mercantile",
+    "dove": "ang. rotatoria Boemondo",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 4
+   },
+   {
+    "id": "p21",
+    "posizione": [17.22479, 40.481575],
+    "via": "Via Porto Mercantile",
+    "dove": "ang. via Mercato Nuovo",
+    "linee": {
+     "rossa": "andata e ritorno",
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "in cantiere",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p22",
+    "posizione": [17.226744, 40.47903],
+    "via": "Corso Vittorio Emanuele II",
+    "dove": "ang. Piazza Fontana",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Città Vecchia",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 61
+   },
+   {
+    "id": "p23",
+    "posizione": [17.228504, 40.478622],
+    "via": "Via Giuseppe Garibaldi",
+    "dove": "ang. Piazza Fontana",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Città Vecchia",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "in cantiere",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p24",
+    "posizione": [17.230268, 40.47685],
+    "via": "Via Giuseppe Garibaldi",
+    "dove": "ang. Via Cariati",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Città Vecchia",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p25",
+    "posizione": [17.234533, 40.47499],
+    "via": "Via Giuseppe Garibaldi",
+    "dove": "ang. Scesa Vasto",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Città Vecchia",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p26",
+    "posizione": [17.236826, 40.471546],
+    "via": "Via Regina Margherita",
+    "dove": "ang. Lungomare Vittorio Emanuele III",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p27",
+    "posizione": [17.241196, 40.4699],
+    "via": "Via Principe Amedeo",
+    "dove": "ang. Via Domenico Acclavio",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "a metà: senza pensilina",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 10
+   },
+   {
+    "id": "p28",
+    "posizione": [17.246607, 40.468918],
+    "via": "Via Principe Amedeo",
+    "dove": "ang. Via Duca degli Abruzzi",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 5
+   },
+   {
+    "id": "p29",
+    "posizione": [17.248985, 40.46933],
+    "via": "Via Francesco Crispi",
+    "dove": "ang. Via Principe Amedeo",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p30",
+    "posizione": [17.246174, 40.47196],
+    "via": "Corso Umberto I",
+    "dove": "ang. Via Felice Cavallotti",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "a metà: senza pensilina",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p31",
+    "posizione": [17.242031, 40.472553],
+    "via": "Corso Umberto I",
+    "dove": "ang. Via Domenico Acclavio",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "a metà: senza pensilina",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 12
+   },
+   {
+    "id": "p32",
+    "posizione": [17.23725, 40.473495],
+    "via": "Corso Umberto I",
+    "dove": "ang. Via Regina Margherita",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 20
+   },
+   {
+    "id": "p33",
+    "posizione": [17.252097, 40.514069],
+    "via": "Via del Tratturello",
+    "dove": "verso la statale",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 3
+   },
+   {
+    "id": "p34",
+    "posizione": [17.233024, 40.497338],
+    "via": "Via Grazia Deledda",
+    "dove": "ang. Via Santissimi Angeli Custodi",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p35",
+    "posizione": [17.23119, 40.49615],
+    "via": "Via Archimede",
+    "dove": "ang. Via San Francesco d'Assisi",
+    "linee": {
+     "rossa": "andata e ritorno",
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": true,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "in cantiere",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p36",
+    "posizione": [17.258389, 40.465751],
+    "via": "Via Polibio",
+    "dove": "ang. Via Livio Andronico",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Tre Carrare-Battisti",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 23
+   },
+   {
+    "id": "p37",
+    "posizione": [17.268024, 40.462177],
+    "via": "Via Dante Alighieri",
+    "dove": "ang. Via Benevento",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 6
+   },
+   {
+    "id": "p38",
+    "posizione": [17.267456, 40.458326],
+    "via": "Viale Trentino",
+    "dove": "ang. Via Lago di Molveno",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p39",
+    "posizione": [17.273763, 40.458099],
+    "via": "Via Carducci",
+    "dove": "ang. Via Fratelli Rosselli",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 19
+   },
+   {
+    "id": "p40",
+    "posizione": [17.280776, 40.461272],
+    "via": "Viale Unicef",
+    "dove": "ang. Piazzale Padre Adiuto Putignani",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 25
+   },
+   {
+    "id": "p41",
+    "posizione": [17.292362, 40.459194],
+    "via": "Via Emilio Consiglio",
+    "dove": "ang. Via Antonio e Giuseppe Rizzo",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "non valutabile",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 18
+   },
+   {
+    "id": "p42",
+    "posizione": [17.298348, 40.465903],
+    "via": "Via Benedetto Croce",
+    "dove": "ang. via per San Giorgio Jonico",
+    "linee": {
+     "rossa": "andata e ritorno"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": true,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 4
+   },
+   {
+    "id": "p43",
+    "posizione": [17.256299, 40.467684],
+    "via": "Via Socrate",
+    "dove": "ang. Via Falanto",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Tre Carrare-Battisti",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 8
+   },
+   {
+    "id": "p44",
+    "posizione": [17.25263, 40.469028],
+    "via": "Via Colonnello Cugini",
+    "dove": "ang. Via Leonida da Taranto",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "in cantiere",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 4
+   },
+   {
+    "id": "p45",
+    "posizione": [17.258677, 40.464129],
+    "via": "Via Dante Alighieri",
+    "dove": "ang. Via Pio XII",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Tre Carrare-Battisti",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 17
+   },
+   {
+    "id": "p46",
+    "posizione": [17.250157, 40.466156],
+    "via": "Via Tito Minniti",
+    "dove": "ang. Via Guglielmo Oberdan",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "in cantiere",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 16
+   },
+   {
+    "id": "p47",
+    "posizione": [17.267875, 40.459304],
+    "via": "Via Lago d'Arvo",
+    "dove": "ang. Viale Magna Grecia",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 35
+   },
+   {
+    "id": "p48",
+    "posizione": [17.266234, 40.517315],
+    "via": "Viale della Liberazione",
+    "dove": "presso Viale Quattro Novembre",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "non valutabile (foto di notte)",
+    "rilevata": "16 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p49",
+    "posizione": [17.265447, 40.517455],
+    "via": "Viale della Liberazione",
+    "dove": "presso Viale della Repubblica",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "non valutabile (foto di notte)",
+    "rilevata": "16 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 11
+   },
+   {
+    "id": "p50",
+    "posizione": [17.22945, 40.492231],
+    "via": "Via Masaccio",
+    "dove": "ang. Via Ugo Foscolo",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p51",
+    "posizione": [17.281386, 40.529715],
+    "via": "Viale del Turismo",
+    "dove": "ang. Via Amendola",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 3
+   },
+   {
+    "id": "p52",
+    "posizione": [17.281441, 40.525835],
+    "via": "Viale del Turismo",
+    "dove": "ang. Viale del Lavoro",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p53",
+    "posizione": [17.269511, 40.519322],
+    "via": "Viale Giuseppe Cannata",
+    "dove": "ang. Via Achille Grandi",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p54",
+    "posizione": [17.25171, 40.513692],
+    "via": "Via del Tratturello",
+    "dove": "verso la statale",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Paolo VI",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "12 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 7
+   },
+   {
+    "id": "p55",
+    "posizione": [17.22802, 40.489356],
+    "via": "Via Niccolò Machiavelli",
+    "dove": "ang. Via Raimondello Orsini",
+    "linee": {
+     "rossa": "ritorno",
+     "blu": "ritorno"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "a metà: senza pensilina",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p56",
+    "posizione": [17.230287, 40.48897],
+    "via": "Via Galeso",
+    "dove": "ang. Via Cervaro",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p57",
+    "posizione": [17.251631, 40.467432],
+    "via": "Via Leonida",
+    "dove": "ang. Via Giuseppe Mazzini",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "in cantiere",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p58",
+    "posizione": [17.251102, 40.465725],
+    "via": "Via Leonida",
+    "dove": "ang. Via Guglielmo Oberdan",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p59",
+    "posizione": [17.253894, 40.461594],
+    "via": "Corso Italia",
+    "dove": "ang. Via Ottavio Argentina",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Italia-Montegranaro",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 3
+   },
+   {
+    "id": "p60",
+    "posizione": [17.255316, 40.459804],
+    "via": "Corso Italia",
+    "dove": "ang. Via Marche",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Italia-Montegranaro",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p61",
+    "posizione": [17.258263, 40.456292],
+    "via": "Corso Italia",
+    "dove": "ang. Via Ettore D'Amore",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Italia-Montegranaro",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p62",
+    "posizione": [17.260445, 40.453741],
+    "via": "Corso Italia",
+    "dove": "ang. Via Caduti di Nassirya",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Italia-Montegranaro",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p63",
+    "posizione": [17.262106, 40.451759],
+    "via": "Corso Italia",
+    "dove": "ang. Via Lago di Scanno",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 4
+   },
+   {
+    "id": "p64",
+    "posizione": [17.266, 40.44962],
+    "via": "Via Lago Maggiore",
+    "dove": "ang. Corso Italia",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": true,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 6
+   },
+   {
+    "id": "p66",
+    "posizione": [17.271112, 40.448402],
+    "via": "Via Lago di Montepulciano",
+    "dove": "ang. Via Umberto Candelli",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p67",
+    "posizione": [17.271627, 40.448276],
+    "via": "Via Lago di Montepulciano",
+    "dove": "ang. Via Lago d'Albano",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 5
+   },
+   {
+    "id": "p68",
+    "posizione": [17.275877, 40.44812],
+    "via": "Via Lago di Montepulciano",
+    "dove": "ang. Via Golfo di Taranto",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p69",
+    "posizione": [17.280033, 40.448126],
+    "via": "Via Lago di Levico",
+    "dove": "ang. Via Lago di Montepulciano",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p70",
+    "posizione": [17.281629, 40.451258],
+    "via": "Via Lago di Levico",
+    "dove": "ang. Via Fratelli Di Comite",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": true,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p71",
+    "posizione": [17.264586, 40.448875],
+    "via": "Via Golfo di Taranto",
+    "dove": "presso Via Lago di Nemi",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p72",
+    "posizione": [17.260977, 40.447162],
+    "via": "Via Lago di Nemi",
+    "dove": "ang. Via Scoglio del Tonno",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 4
+   },
+   {
+    "id": "p73",
+    "posizione": [17.261815, 40.44362],
+    "via": "Via Scoglio del Tonno",
+    "dove": "ang. Via Lago d'Averno",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p75",
+    "posizione": [17.260067, 40.442633],
+    "via": "Via Cripta del Redentore",
+    "dove": "ang. Via Lago d'Averno",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p76",
+    "posizione": [17.263243, 40.43951],
+    "via": "Via Scoglio del Tonno",
+    "dove": "ang. Via Lago di Piediluco",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p77",
+    "posizione": [17.267094, 40.435828],
+    "via": "Via Scoglio del Tonno",
+    "dove": "ang. Via Ospedalicchio",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p78",
+    "posizione": [17.267747, 40.43523],
+    "via": "Via Scoglio del Tonno",
+    "dove": "ang. Via Lago Verde",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p79",
+    "posizione": [17.265779, 40.432551],
+    "via": "Viale del Rinascimento",
+    "dove": "presso Via Etolia",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p80",
+    "posizione": [17.260922, 40.432727],
+    "via": "Viale del Rinascimento",
+    "dove": "ang. Via Attica",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p81",
+    "posizione": [17.258126, 40.428435],
+    "via": "Viale Unità d'Italia",
+    "dove": "ang. Via Aleardo Aleardi",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 3
+   },
+   {
+    "id": "p82",
+    "posizione": [17.261033, 40.42057],
+    "via": "Viale Unità d'Italia",
+    "dove": "ang. Via Mediterraneo",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p83",
+    "posizione": [17.261179, 40.420108],
+    "via": "Viale Unità d'Italia",
+    "dove": "ang. Via Mediterraneo",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p84",
+    "posizione": [17.262627, 40.41551],
+    "via": "Via Mediterraneo",
+    "dove": "presso Via Tommaso Gentile",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 5
+   },
+   {
+    "id": "p85",
+    "posizione": [17.264516, 40.41212],
+    "via": "Via Mediterraneo",
+    "dove": "ang. Via Bettinelli",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p86",
+    "posizione": [17.266542, 40.408457],
+    "via": "Via Mediterraneo",
+    "dove": "ang. Via Fior di Miosotis",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p87",
+    "posizione": [17.268725, 40.405555],
+    "via": "Viale Franchina",
+    "dove": "ang. Passeggiata Caterina Lojucco",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "p88",
+    "posizione": [17.26457, 40.402416],
+    "via": "Via Carlo Magno",
+    "dove": "ang. Via Federico II",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p89",
+    "posizione": [17.262442, 40.401449],
+    "via": "Via Gregorio VII",
+    "dove": "ang. Via Caledonie",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p90",
+    "posizione": [17.261576, 40.401611],
+    "via": "Via Gregorio VII",
+    "dove": "ang. Via Caledonie",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p91",
+    "posizione": [17.259825, 40.400078],
+    "via": "Circonvallazione dei Fiori",
+    "dove": "ang. Via Gregorio VII",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p92",
+    "posizione": [17.259597, 40.398106],
+    "via": "Via Lama",
+    "dove": "ang. Circonvallazione dei Fiori",
+    "linee": {
+     "blu": "andata"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p93",
+    "posizione": [17.261089, 40.39788],
+    "via": "Via Lama",
+    "dove": "ang. Via Carlo Magno",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": true,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p94",
+    "posizione": [17.266101, 40.409094],
+    "via": "Via Mediterraneo",
+    "dove": "ang. Via Fior di Miosotis",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "San Vito-Lama-Carelli",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 5
+   },
+   {
+    "id": "p95",
+    "posizione": [17.265035, 40.412748],
+    "via": "Via Vincenzo Martellotta",
+    "dove": "ang. Via Dino Campana",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 6
+   },
+   {
+    "id": "p96",
+    "posizione": [17.264189, 40.415723],
+    "via": "Viale Unità d'Italia",
+    "dove": "ang. Via Bernardino Luini",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 3
+   },
+   {
+    "id": "p97",
+    "posizione": [17.259145, 40.428369],
+    "via": "Viale Unità d'Italia",
+    "dove": "ang. Via Rita Levi Montalcini",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Talsano",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 2
+   },
+   {
+    "id": "p98",
+    "posizione": [17.264345, 40.449334],
+    "via": "Via Golfo di Taranto",
+    "dove": "ang. Via Ancona",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 3
+   },
+   {
+    "id": "p99",
+    "posizione": [17.22975, 40.49198],
+    "via": "Via Ugo Foscolo",
+    "dove": "ang. Via Masaccio",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Tamburi",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": false,
+    "linea_o_senso_da_confermare": true,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 0
+   },
+   {
+    "id": "p100",
+    "posizione": [17.2652, 40.44989],
+    "via": "Via Lago Maggiore",
+    "dove": "ang. Corso Italia",
+    "linee": {
+     "blu": "ritorno"
+    },
+    "quartiere": "Salinella",
+    "capolinea": false,
+    "vista_sul_posto": true,
+    "posizione_stimata": true,
+    "linea_o_senso_da_confermare": false,
+    "stato": "completa",
+    "rilevata": "13 dicembre 2026",
+    "metri_dal_percorso_ufficiale": 1
+   },
+   {
+    "id": "s1",
+    "posizione": [17.233577, 40.473433],
+    "via": "Piazza Castello",
+    "dove": "prima del ponte girevole",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Città Vecchia",
+    "capolinea": false,
+    "vista_sul_posto": false,
+    "posizione_stimata": true,
+    "linea_o_senso_da_confermare": true,
+    "stato": "segnalata da lettori, da verificare",
+    "rilevata": null,
+    "metri_dal_percorso_ufficiale": 81
+   },
+   {
+    "id": "s2",
+    "posizione": [17.228313, 40.475578],
+    "via": "Corso Vittorio Emanuele II",
+    "dove": "verso il Duomo",
+    "linee": {
+     "rossa": "andata",
+     "blu": "andata"
+    },
+    "quartiere": "Città Vecchia",
+    "capolinea": false,
+    "vista_sul_posto": false,
+    "posizione_stimata": true,
+    "linea_o_senso_da_confermare": true,
+    "stato": "segnalata da lettori, da verificare",
+    "rilevata": null,
+    "metri_dal_percorso_ufficiale": 215
+   },
+   {
+    "id": "s3",
+    "posizione": [17.297836, 40.4608],
+    "via": "Parcheggio di un centro commerciale",
+    "dove": "lato ovest del parcheggio",
+    "linee": {
+     "rossa": "ritorno"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": false,
+    "vista_sul_posto": false,
+    "posizione_stimata": true,
+    "linea_o_senso_da_confermare": true,
+    "stato": "segnalata da lettori, da verificare",
+    "rilevata": null,
+    "metri_dal_percorso_ufficiale": 22
+   },
+   {
+    "id": "s4",
+    "posizione": [17.298635, 40.4609],
+    "via": "Parcheggio di un centro commerciale",
+    "dove": "corsia interna del parcheggio",
+    "linee": {
+     "rossa": "andata"
+    },
+    "quartiere": "Solito-Corvisea",
+    "capolinea": false,
+    "vista_sul_posto": false,
+    "posizione_stimata": true,
+    "linea_o_senso_da_confermare": true,
+    "stato": "segnalata da lettori, da verificare",
+    "rilevata": null,
+    "metri_dal_percorso_ufficiale": 90
+   },
+   {
+    "id": "s5",
+    "posizione": [17.25126, 40.46254],
+    "via": "Via Japigia",
+    "dove": "fra via Leonida e corso Italia",
+    "linee": {
+     "blu": "andata e ritorno"
+    },
+    "quartiere": "Borgo",
+    "capolinea": false,
+    "vista_sul_posto": false,
+    "posizione_stimata": true,
+    "linea_o_senso_da_confermare": true,
+    "stato": "segnalata da lettori, da verificare",
+    "rilevata": null,
+    "metri_dal_percorso_ufficiale": 0
+   }
+  ],
+  "fonte": "Postilva, osservatorio sul BRT di Taranto, https://brt.postilva.it/ (ultimo giro: 13 dicembre 2026)",
+  "licenza": "tutti i diritti riservati; dati usati con il permesso dell'associazione, riferito da Michele il 22 dicembre 2026. Non sono coperti dalla licenza aperta del progetto: chi vuole riusarli deve chiedere a Postilva",
+  "modifiche": "estratti: aggiunti il nostro quartiere e la distanza dal percorso ufficiale; tolte foto e note",
+  "nota": "rilievo indipendente, non un elenco ufficiale: il servizio non è ancora partito",
   "numeri_ufficiali": {
    "rossa": 72,
    "blu-talsano": 84,
@@ -595,7 +2368,7 @@
   "fonti": [
    5
   ],
-  "nota": "il totale dichiarato è circa 160: i rami della Blu hanno fermate in comune"
+  "nota_numeri": "il Comune dichiara circa 160 fermate in tutto; il suo modo di contarle non è spiegato"
  },
  "costi": [
   {
