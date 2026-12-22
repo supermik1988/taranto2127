@@ -182,7 +182,7 @@ export function LotCard({ state, lotId, onRequest, onClose }: { state: GameState
             data-testid={`strada-${path}`}
             onClick={() =>
               onRequest({ kind: 'convert-lot', lotId: lot.id, path }, `Destinare «${lotName(lot.id)}» a ${PATH_NAMES[path]}`, [
-                ...(lot.path !== 'idle' ? ['Il progetto in corso sul lotto si annulla.'] : []),
+                ...(lot.path !== 'idle' ? ['Il progetto in corso sul lotto si annulla e chi ci lavora perde il posto.'] : []),
                 ...describeProject(content.rules.projects[content.rules.lotConversion[path]]!, content),
               ])
             }
@@ -191,7 +191,7 @@ export function LotCard({ state, lotId, onRequest, onClose }: { state: GameState
           </button>
         ))}
         {lot.path !== 'idle' && (
-          <button type="button" onClick={() => onRequest({ kind: 'convert-lot', lotId: lot.id, path: 'idle' }, 'Fermare il lotto', ['Il progetto in corso sul lotto si annulla.'])}>
+          <button type="button" onClick={() => onRequest({ kind: 'convert-lot', lotId: lot.id, path: 'idle' }, 'Fermare il lotto', ['Il progetto in corso sul lotto si annulla e chi ci lavora perde il posto.'])}>
             fermare
           </button>
         )}

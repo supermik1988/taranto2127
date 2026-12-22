@@ -214,14 +214,14 @@ export class PlaySession {
                   label: PATH_NAMES[path],
                   next: () =>
                     this.confirm({ kind: 'convert-lot', lotId: lot.id, path }, [
-                      `Destinare il lotto a ${PATH_NAMES[path]}${lot.path !== 'idle' ? ' (il progetto in corso sul lotto si annulla)' : ''}:`,
+                      `Destinare il lotto a ${PATH_NAMES[path]}${lot.path !== 'idle' ? ' (il progetto in corso sul lotto si annulla e chi ci lavora perde il posto)' : ''}:`,
                       ...describeProject(def, this.content),
                     ]),
                 };
               }),
               ...(lot.path === 'idle'
                 ? []
-                : [{ label: 'fermare il lotto', next: () => this.confirm({ kind: 'convert-lot', lotId: lot.id, path: 'idle' }, ['Il progetto in corso sul lotto si annulla.']) }]),
+                : [{ label: 'fermare il lotto', next: () => this.confirm({ kind: 'convert-lot', lotId: lot.id, path: 'idle' }, ['Il progetto in corso sul lotto si annulla e chi ci lavora perde il posto.']) }]),
             ],
             'Nessuna scelta.',
           ),

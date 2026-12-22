@@ -69,7 +69,7 @@ cittadini a regole, primo capitolo con i traguardi.
 | PC di Michele, Intel HD 630, vista vicina, livello PC | 24-29 immagini al secondo | 22 dicembre |
 | PC di Michele, GTX 1050, stessa vista | 57 immagini al secondo | 22 dicembre |
 | PC di Michele, Intel HD 630, livello telefono | 33 immagini al secondo | 22 dicembre |
-| Test | 789 brevi, 58 lunghi | 22 dicembre, prima di M1 |
+| Test | 812 brevi, 58 lunghi | 22 dicembre |
 
 Il browser di prova usa da solo la scheda integrata; con `--force_high_performance_gpu` usa la
 dedicata.
