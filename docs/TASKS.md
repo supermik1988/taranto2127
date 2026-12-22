@@ -10,7 +10,7 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 | --- | --- | --- |
 | R1 | Regole e documenti | chiusa il 22 dicembre 2026 |
 | M1 | Difetti del motore | chiusa il 22 dicembre 2026 |
-| C5 | Città nuova più leggera e più solida | in revisione |
+| C5 | Città nuova più leggera e più solida | pronta: mancano il sì di Michele e la misura sul telefono |
 | T2 | Tappa 2 sulla città nuova | da scrivere quando M1 e C5 sono finite |
 
 ## R1 — Regole e documenti
@@ -98,8 +98,11 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
   Il rumore ora si legge da una trama invece di calcolarsi per ogni punto, e da lontano suolo e mare
   non cercano ombre che nessuno fa: da 26 a 20 ms.
 - **Misure del 22 dicembre**, a computer libero, livello scelto dal gioco, spostando la mappa: Intel
-  43 immagini al secondo da lontano, 60 sugli uliveti, 48 sul lungomare; GTX 1050 60 in tutte e tre.
+  46 immagini al secondo da lontano, 60 sugli uliveti, 47 sul lungomare; GTX 1050 60 in tutte e tre.
   Manca la misura sul telefono.
+- **Revisione di Sonnet 5.6:** nessun difetto grave, tre medi e otto minori. Corretti tutti tranne uno:
+  oltre la soglia le ombre di palme e lampioni spariscono insieme a quelle degli edifici; a vista non si
+  nota. Resta scoperta la fluidità mentre si attraversano zone non ancora costruite.
 - **Dopo, non qui:** pendenza del Ponte Girevole (servono le quote vere delle sponde, dall'analista),
   superfici che tremolano, altri ritocchi grafici.
 
