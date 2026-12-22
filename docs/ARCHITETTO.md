@@ -69,7 +69,7 @@ cittadini a regole, primo capitolo con i traguardi.
 | PC di Michele, Intel HD 630, vista vicina, livello PC | 24-29 immagini al secondo | 22 dicembre |
 | PC di Michele, GTX 1050, stessa vista | 57 immagini al secondo | 22 dicembre |
 | PC di Michele, Intel HD 630, livello telefono | 33 immagini al secondo | 22 dicembre |
-| Test | 789 brevi, 58 lunghi | 16 dicembre |
+| Test | 789 brevi, 58 lunghi | 22 dicembre, prima di M1 |
 
 Il browser di prova usa da solo la scheda integrata; con `--force_high_performance_gpu` usa la
 dedicata.
@@ -78,8 +78,8 @@ dedicata.
 casuale 30-60%; ognuna delle quattro strade 40-80%, con non più di 25 punti tra migliore e peggiore;
 prudente 40-70%; nessuna azione 0-10%, con dissesto mediano tra 2045 e 2065. Blu meglio di Red; le
 scelte scorrette convengono subito e costano dopo; almeno una partita Red su venti finisce con la
-città che si volta. Il 22 dicembre, su 200 partite: Blu 39%, Red 16%, casuale 51%, strade 45-72%
-(27 punti di distanza), prudente 51%, nessuna azione 0%. Si rifà su 1.000 partite dopo M1.
+città che si volta. Dopo M1 sono tutti rispettati: Blu 64%, Red 17%, casuale 36%, strade 49-67%,
+prudente 43%, nessuna azione 1%. L'equilibrio però è fragile: vedi `BILANCIAMENTO.md`.
 
 ## 5. Cose da tenere d'occhio
 

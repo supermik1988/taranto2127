@@ -7,7 +7,7 @@ import { ActionError, advanceTurn, applyAction, createInitialState, type Action,
 import { expect, it } from 'vitest';
 import { loadContent } from './index.js';
 
-const REFERENCE = { calibrationVersion: '0.3-stime', print: '?' };
+const REFERENCE = { calibrationVersion: '0.3-stime', print: '5e48a85c' };
 
 /** FNV-1a a 32 bit del testo. */
 function fingerprint(text: string): string {

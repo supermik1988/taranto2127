@@ -121,7 +121,9 @@ export const randomBot: Bot = {
   nome: 'Casuale',
   decide(state, rules, rng) {
     const pick = <T,>(xs: readonly T[]): T => xs[rng.int(0, xs.length - 1)]!;
-    const definitions = Object.keys(rules.projects);
+    // Solo ciò che un giocatore può scegliere: le riconversioni passano da convert-lot.
+    const lotDefs = new Set(Object.values(rules.lotConversion));
+    const definitions = Object.keys(rules.projects).filter((id) => !lotDefs.has(id));
     const policies = Object.keys(rules.policies);
     const actions: Action[] = [];
     for (let i = rng.int(0, 4); i > 0; i--) {

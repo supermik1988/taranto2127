@@ -377,9 +377,9 @@ describe('la città reagisce, con i contenuti veri', () => {
 });
 
 describe('partite casuali con i contenuti veri', { timeout: 120_000 }, () => {
-  // Versione breve su due semi: il seme 1 finisce in dissesto, il 6 arriva al 2127.
+  // Versione breve su due semi: il seme 1 finisce in dissesto, il 5 arriva al 2127.
   // Quella su 20 semi sta in content.lungo.ts (pnpm test:lungo).
-  const seeds = [1, 6];
+  const seeds = [1, 5];
   const finals = new Map<number, GameState>();
 
   it('100 turni di gioco casuale su due semi restano validi, con forza lavoro costante', () => {
