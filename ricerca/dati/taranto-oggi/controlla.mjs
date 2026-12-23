@@ -62,7 +62,10 @@ for (const r of fatti) {
   if (f.data && !/^20\d\d(-\d\d){0,2}$/.test(f.data)) no(`${f.id}: data «${f.data}»`);
   if (!/^(Documentato|Ipotesi): /.test(f.che_cosa_provoca)) no(`${f.id}: «che cosa provoca» non dice se è documentato o ipotesi`);
   const ids = f.fonte.split(';');
-  for (const id of ids) fonti.has(id) ? usate.add(id) : no(`${f.id}: fonte ${id} inesistente`);
+  for (const id of ids) {
+    if (fonti.has(id)) usate.add(id);
+    else no(`${f.id}: fonte ${id} inesistente`);
+  }
   if (f.quanto_e_sicuro === 'confermato' && ids.length < 2 && !/^(atto|ente)/.test(f.tipo_di_fonte)) no(`${f.id}: confermato con una sola fonte`);
 }
 
