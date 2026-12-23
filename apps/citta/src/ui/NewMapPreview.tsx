@@ -1,12 +1,16 @@
 /**
  * Anteprima della città nuova in stile «gioco» (C4, D43): solo la mappa, senza partita, con le
- * misure di fluidità in vista. Si apre con `?mappa=gioco`; `?dettaglio=pc` o `telefono` forza il
- * livello. Il resto del gioco resta sulla mappa di oggi finché la città nuova non è completa.
+ * misure di fluidità in vista. Si apre con `?mappa=gioco`; `?dettaglio=pc`, `leggero` o `telefono`
+ * forza il livello. Il resto del gioco resta sulla mappa di oggi finché la città nuova non è completa.
  */
 import type { GameSceneApi, GameSceneInfo } from '@taranto2127/city-map/gioco/scene';
+import type { Detail } from '@taranto2127/city-map/gioco/detail';
 import { useEffect, useRef, useState } from 'react';
 import { markStarted } from '../boot.js';
 import { T } from '../texts.js';
+import { watchContext } from './context-loss.js';
+import { Credits } from './Menu.js';
+import { measureLines } from './scene-measures.js';
 
 type Status = 'loading' | 'ready' | 'failed';
 
@@ -16,28 +20,44 @@ const loadModules = async () => {
     import('@taranto2127/city-map/gioco/data'),
     import('@taranto2127/city-map/gioco/detail'),
   ]);
-  return { createGameScene: scene.createGameScene, loadCityData: data.loadCityData, chooseDetail: detail.chooseDetail };
+  return { createGameScene: scene.createGameScene, loadCityData: data.loadCityData, chooseDetail: detail.chooseDetail, gpuName: detail.gpuName };
 };
 
 /** Le misure in una riga, per chi guarda la fluidità sul proprio dispositivo. */
 function measureText(i: GameSceneInfo): string {
-  const deg = (r: number) => Math.round((r * 180) / Math.PI);
-  return [
-    `${Math.round(i.fps)} img/s · 95° percentile ${i.p95.toFixed(1)} ms`,
-    `${(i.triangles / 1e6).toFixed(2)} M triangoli · ${i.calls} disegni`,
-    `distanza ${Math.round(i.view.distance)} m · inclinazione ${deg(i.view.tilt)}° · dettaglio ${i.detail === 'pc' ? 'PC' : 'telefono'}`,
-  ].join('\n');
+  return [`${Math.round(i.fps)} img/s · 95° percentile ${i.p95.toFixed(1)} ms${i.resting ? ' · a riposo' : ''}`, ...measureLines(i)].join('\n');
 }
 
 export function NewMapPreview() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const sceneRef = useRef<GameSceneApi | null>(null);
+  const creditsButton = useRef<HTMLButtonElement>(null);
+  const creditsPanel = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>('loading');
-  const [detail, setDetail] = useState<'pc' | 'telefono'>('pc');
+  const [detail, setDetail] = useState<Detail>('pc');
   const [measures, setMeasures] = useState('');
+  const [credits, setCredits] = useState(false);
   const [portrait, setPortrait] = useState(false);
 
   // La pagina è partita: la sentinella d'avvio di index.html non deve più coprirla.
   useEffect(() => markStarted(), []);
+
+  // Con i crediti aperti la tastiera è loro: Esc chiude, i tasti non muovono la mappa, il fuoco torna sul pulsante.
+  useEffect(() => {
+    if (!credits) return;
+    const button = creditsButton.current;
+    sceneRef.current?.setKeyboard(false);
+    creditsPanel.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCredits(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      sceneRef.current?.setKeyboard(true);
+      button?.focus();
+    };
+  }, [credits]);
 
   useEffect(() => {
     const surface = canvas.current;
@@ -48,23 +68,32 @@ export function NewMapPreview() {
     const fail = () => {
       if (!cancelled) setStatus('failed');
     };
-    // Il browser può sospendere la grafica; se non la riattiva, lo si dice.
-    let lostTimer: ReturnType<typeof setTimeout> | undefined;
-    const onLost = (e: Event) => {
-      e.preventDefault();
-      lostTimer = setTimeout(fail, 5000);
-    };
-    const onRestored = () => clearTimeout(lostTimer);
-    surface.addEventListener('webglcontextlost', onLost);
-    surface.addEventListener('webglcontextrestored', onRestored);
+    // Un errore nel disegno ferma la mappa: il ritorno della grafica non la fa ripartire.
+    let broken = false;
+    const unwatch = watchContext(surface, {
+      onGone: fail,
+      onBack: () => {
+        if (!cancelled && !broken && api !== null) setStatus('ready');
+      },
+    });
 
     (async () => {
       const modules = await loadModules();
-      const chosen = modules.chooseDetail(window.matchMedia('(pointer: coarse)').matches, new URLSearchParams(location.search).get('dettaglio'));
+      const chosen = modules.chooseDetail(window.matchMedia('(pointer: coarse)').matches, new URLSearchParams(location.search).get('dettaglio'), modules.gpuName());
       const data = await modules.loadCityData();
       if (cancelled) return;
-      api = modules.createGameScene({ canvas: surface, data, detail: chosen });
+      api = modules.createGameScene({
+        canvas: surface,
+        data,
+        detail: chosen,
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        onError: () => {
+          broken = true;
+          fail();
+        },
+      });
       (window as unknown as { taranto2127Gioco?: GameSceneApi }).taranto2127Gioco = api;
+      sceneRef.current = api;
       setDetail(chosen);
       setStatus('ready');
       const built = api;
@@ -77,10 +106,9 @@ export function NewMapPreview() {
     return () => {
       cancelled = true;
       clearInterval(timer);
-      clearTimeout(lostTimer);
-      surface.removeEventListener('webglcontextlost', onLost);
-      surface.removeEventListener('webglcontextrestored', onRestored);
+      unwatch();
       delete (window as unknown as { taranto2127Gioco?: GameSceneApi }).taranto2127Gioco;
+      sceneRef.current = null;
       api?.dispose();
     };
   }, []);
@@ -122,11 +150,20 @@ export function NewMapPreview() {
       <div className="new-map-footer">
         {status === 'ready' && (
           <p className="new-map-help">
-            <strong>{T.newMap.title}</strong> · {detail === 'pc' ? T.newMap.help.pc : T.newMap.help.phone}
+            <strong>{T.newMap.title}</strong> · {detail === 'telefono' ? T.newMap.help.phone : T.newMap.help.pc}
           </p>
         )}
-        <p className="new-map-credits">{T.newMap.credits}</p>
+        <button type="button" ref={creditsButton} className="new-map-credits-button" onClick={() => setCredits(true)} data-testid="crediti-gioco">
+          {T.menu.credits}
+        </button>
       </div>
+      {credits && (
+        <div className="layer" onClick={(e) => e.target === e.currentTarget && setCredits(false)}>
+          <div ref={creditsPanel} tabIndex={-1} className="layer-panel" role="dialog" aria-modal="true" aria-labelledby="titolo-crediti-gioco">
+            <Credits titleId="titolo-crediti-gioco" onClose={() => setCredits(false)} />
+          </div>
+        </div>
+      )}
       {portrait && (
         <div className="portrait-notice" role="alert" data-testid="gira-telefono">
           <h2>{T.portrait.title}</h2>

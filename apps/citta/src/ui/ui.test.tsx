@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Session, type Notice } from '../session.js';
 import { memoryStorage, sampleSave } from '../test-support.js';
 import { T } from '../texts.js';
+import { CompareWindow, LotWorks, PlanWindow, SkipWindow, StopWindow } from './Build.js';
 import { DilemmaWindow } from './DilemmaWindow.js';
 import { EndWindow } from './EndWindow.js';
 import { LoadingScreen, MapFailure } from './LoadingScreen.js';
@@ -130,6 +131,9 @@ describe('menu', () => {
     expect(out).toContain('© OpenStreetMap contributors');
     expect(out).toContain('ODbL');
     expect(out).toContain('https://www.openstreetmap.org/copyright');
+    // Le note obbligatorie delle immagini e del rilievo stanno solo qui, non sulla mappa (D51).
+    expect(out).toContain('Contains modified Copernicus Sentinel data 2026');
+    expect(out).toContain('all rights reserved');
   });
 });
 
@@ -171,5 +175,73 @@ describe('luoghi', () => {
     expect(out).toContain(place.name);
     expect(out).toContain(place.description.slice(0, 20));
     expect(out).toContain(`aria-label="${T.close}"`);
+    // «Porta la vista qui» solo dove la mappa ci sa andare (città nuova).
+    expect(out).not.toContain(T.places.show);
+    expect(renderToStaticMarkup(<PlaceCard place={place} titleId="t" onClose={noop} onShow={noop} />)).toContain(T.places.show);
+    // Lo stato del lotto si legge anche qui: le etichette sulla mappa i lettori di schermo non le vedono.
+    expect(renderToStaticMarkup(<PlaceCard place={place} titleId="t" onClose={noop} status={T.lots.looks.lavori} />)).toContain(T.lots.looks.lavori);
+  });
+});
+
+describe('costruire su un lotto', () => {
+  const lotId = 'lotto-parchi-minerali';
+  const lot = { content, lotId, lotName: 'Parchi minerali', titleId: 't', onClose: noop };
+  const state = newSession().getView().state;
+  const building = sampleSave(content).state; // un cantiere per l'energia sul primo lotto
+  const yes = () => true;
+
+  it('un lotto fermo offre solo di trasformarlo', () => {
+    const out = renderToStaticMarkup(<LotWorks state={state} content={content} lotId={lotId} onBuild={noop} onSkip={noop} onStop={noop} />);
+    expect(out).toContain(T.build.transform);
+    expect(out).not.toContain('data-testid="ferma"');
+    expect(out).not.toContain('data-testid="fasi"');
+  });
+
+  it('un cantiere mostra le fasi e si può fermare', () => {
+    const out = renderToStaticMarkup(<LotWorks state={building} content={content} lotId={building.plantLots[0]!.id} onBuild={noop} onSkip={noop} onStop={noop} />);
+    expect(out.match(/aria-current="step"/g)).toHaveLength(1);
+    expect(out).toContain(T.build.stopWorks);
+  });
+
+  it('il confronto mostra le quattro strade; quella di adesso è spenta e dice perché', () => {
+    const out = renderToStaticMarkup(<CompareWindow {...lot} state={building} lotId={building.plantLots[0]!.id} onChoose={noop} />);
+    for (const name of Object.values(T.build.paths)) expect(out).toContain(name);
+    // Spenta ma raggiungibile con Tab: così il perché si sente anche con un lettore di schermo.
+    expect(out.match(/aria-disabled="true"/g)).toHaveLength(1);
+    expect(out).toContain(T.build.already);
+  });
+
+  it('l’anteprima dice durata, costo per fondo, vantaggi e svantaggi, e non ha numeri senza nome', () => {
+    for (const path of ['green-steel', 'remediation', 'energy', 'sea-culture'] as const) {
+      const out = renderToStaticMarkup(<PlanWindow {...lot} state={state} path={path} onAct={yes} />);
+      for (const text of [T.build.years, T.build.good, T.build.bad, T.build.start, T.build.funds.state]) expect(out, path).toContain(text);
+      expect(out, path).not.toMatch(/undefined|NaN|districts\.|-0,0/);
+    }
+  });
+
+  it('la scorciatoia dice che cosa si salta e mai quanto si rischia', () => {
+    for (const phase of ['permitting', 'tender'] as const) {
+      const s = structuredClone(building);
+      Object.assign(s.projects[0]!, { phase, turnsLeftInPhase: 2 });
+      const out = renderToStaticMarkup(<SkipWindow {...lot} state={s} lotId={s.plantLots[0]!.id} onAct={yes} />);
+      expect(out).toContain(T.build.skipWhat[phase]);
+      expect(out).toContain(T.build.skipRule);
+      expect(out).not.toMatch(/%|probabil|rischi|scandal/i);
+    }
+  });
+
+  it('a partita finita non si offre niente e nessuna finestra resta vuota', () => {
+    const s = { ...structuredClone(building), status: 'ended-2127' as const };
+    Object.assign(s.projects[0]!, { phase: 'permitting' });
+    const id = s.plantLots[0]!.id;
+    expect(renderToStaticMarkup(<LotWorks state={s} content={content} lotId={id} onBuild={noop} onSkip={noop} onStop={noop} />)).not.toContain('<button');
+    expect(renderToStaticMarkup(<SkipWindow {...lot} state={s} lotId={id} onAct={yes} />)).toContain(T.build.impossible);
+    expect(renderToStaticMarkup(<StopWindow {...lot} state={s} lotId={id} onAct={yes} />)).toContain(T.build.impossible);
+  });
+
+  it('fermare chiede conferma e dice che i soldi spesi non tornano', () => {
+    const out = renderToStaticMarkup(<StopWindow {...lot} state={building} lotId={building.plantLots[0]!.id} onAct={yes} />);
+    expect(out).toContain(T.build.replacesWorks);
+    expect(out).toContain('data-testid="annulla"');
   });
 });

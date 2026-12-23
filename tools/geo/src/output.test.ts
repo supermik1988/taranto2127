@@ -20,7 +20,7 @@ const zona = json('zona.json') as { mappe: { minX: number; minY: number; maxX: n
 describe('i file della città', () => {
   it('ci sono tutti, e solo questi', () => {
     expect(names).toEqual([
-      'aree.json', 'colture.json', 'colture.png', 'costa.json', 'edifici.json', 'mare.json', 'simboli.json',
+      'aree.json', 'colture.json', 'colture.png', 'costa.json', 'edifici.json', 'lotti.json', 'mare.json', 'simboli.json',
       'strade.json', 'terreno.json', 'terreno.png', 'zona.json',
     ]);
   });

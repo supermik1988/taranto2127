@@ -109,7 +109,10 @@ export interface UrbanGround {
   green: string;
 }
 
-/** Pixel RGBA sRGB, riga 0 a sud come vuole una texture; alfa 255 dove è costruito. */
+/**
+ * Pixel RGBA sRGB, riga 0 a sud come vuole una texture; alfa 255 dove è costruito. Nelle aree industriali
+ * anche «non classificato» è grigio: sono piazzali che il satellite scambiava per acqua (C5).
+ */
 export function cropColors(codes: Uint8Array, g: CellGrid, urban?: UrbanGround): Uint8Array<ArrayBuffer> {
   const town = urban && { built: rgb(urban.built), grey: rgb(urban.grey), green: rgb(urban.green) };
   const out = new Uint8Array(g.cols * g.rows * 4);
@@ -120,7 +123,7 @@ export function cropColors(codes: Uint8Array, g: CellGrid, urban?: UrbanGround):
       const code = codes[r * g.cols + c]!;
       const use = urban ? urban.uses[r * g.cols + c]! : 0;
       const [red, green, blue] =
-        town && use === 2 ? town.green : town && code === 6 ? (use === 1 ? town.grey : town.built) : cropColor(code, g.x0 + g.stepX * c, y);
+        town && use === 2 ? town.green : town && use === 1 && code === UNCLASSIFIED ? town.grey : town && code === 6 ? (use === 1 ? town.grey : town.built) : cropColor(code, g.x0 + g.stepX * c, y);
       const k = 4 * (row * g.cols + c);
       out[k] = red;
       out[k + 1] = green;

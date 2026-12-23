@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { areaCentroid, inside, orient, piecesInside, roundLine, roundRing, signedArea, vertexMean, type Rect } from './geometry.js';
 import { decodePng, encodePng } from './png.js';
 import { SCALE_X, analystToGame, fromLatLon, GAME, projectionNote, type Pt } from './projection.js';
-import { bareEarth, fillRings, type BareEarthOptions, type Grid } from './raster.js';
+import { bareEarth, fillRings, type BareEarthOptions, type Grid, keepRealWater } from './raster.js';
 
 /** Zona delle mappe: tutta Taranto, da Paolo VI a Lama e San Vito (come nella prova di stile). */
 export const MAP_AREA: Rect = { minX: -7240, minY: -10600, maxX: 9600, maxY: 5484 };
@@ -209,11 +209,24 @@ export function buildCity(dir: string): CityFiles {
   for (let r = r0; r < r1; r++) {
     for (let c = c0; c < c1; c++) cut[(r - r0) * (c1 - c0) + (c - c0)] = cropImg.samples[r * cg.colonne + c]!;
   }
-  png['colture.png'] = encodePng(c1 - c0, r1 - r0, 1, cut);
+  const code = (name: string): number => {
+    const found = Object.entries(crops.lettura.legenda).find(([, v]) => v === name);
+    if (!found) throw new Error(`Colture: manca la classe ${name}`);
+    return Number(found[0]);
+  };
+  const cutGrid: Grid = { cols: c1 - c0, rows: r1 - r0, x0: cg.primo_centro.x + c0 * cg.passo_m, y0: cg.primo_centro.y - r0 * cg.passo_m, step: cg.passo_m };
+  const ponds = objects(dir, 'osm/acque.json')
+    .filter((o) => o.forma === 'area' && o.pianta && !['mare', 'costa'].includes(o.tipo ?? ''))
+    .map((o) => o.pianta!);
+  const inland = code('acque_interne');
+  const clean = keepRealWater(cut, cutGrid, ponds, inland, code('non_classificato'));
+  summary['celle di acqua interna'] = clean.filter((v) => v === inland).length;
+  png['colture.png'] = encodePng(c1 - c0, r1 - r0, 1, clean);
   json['colture.json'] = {
     ...header(`${SENTINEL}; carta grezza delle colture dell'analista (colture/), maschere da ${OSM}`, 'Copernicus Sentinel: uso libero con attribuzione; maschere OpenStreetMap: ODbL 1.0'),
     stima: true,
     lettura: 'PNG a 8 bit, un canale: il valore è il codice della classe; riga 0 a nord; il centro della cella (r, c) è x = x0 + passoX·c, y = y0 − passoY·r',
+    acqua: 'acque interne solo dentro gli specchi d\'acqua di OpenStreetMap (osm/acque.json) o a una cella da essi: altrove la carta satellitare scambia per acqua superfici scure e bagnate',
     legenda: crops.lettura.legenda,
     ...gridNote(cg, cg.primo_centro.x + c0 * cg.passo_m, cg.primo_centro.y - r0 * cg.passo_m, c1 - c0, r1 - r0),
   };

@@ -32,6 +32,8 @@ export function bindBrowser(session: Session, win: BrowserWindow): () => void {
       session.hold('hidden');
       session.saveNow();
     } else {
+      // Il tempo passato in secondo piano non è gioco: si ricomincia a contare da qui.
+      last = null;
       session.release('hidden');
     }
   };

@@ -1,0 +1,191 @@
+{
+  "fonte": "Contorni disegnati dall'architetto (T2a, 22 dicembre 2026) sulle sagome di edifici.json e dell'area industriale (© OpenStreetMap contributors). Quale parte dello stabilimento inventato ILSIDER stia in quale blocco è una scelta di gioco, non un dato.",
+  "licenza": "ODbL 1.0 per la parte ricavata da OpenStreetMap",
+  "stima": true,
+  "proiezione": {
+    "descrizione": "metri dal centro del plastico, x verso est e y verso nord; stessa formula di apps/game/scripts/geo-utili.ts",
+    "lat0": 40.495,
+    "lon0": 17.206,
+    "metri_per_grado_lon": 84654.701,
+    "metri_per_grado_lat": 110540,
+    "formula": "x = (lon - lon0) * metri_per_grado_lon; y = (lat - lat0) * metri_per_grado_lat"
+  },
+  "formato": "lotti: contorno in metri interi, anello antiorario senza ripetere il primo punto; stabilimento: anelli dell'area industriale, copiati dal plastico; quartieri senza contorno: centro e raggio per il tocco, in metri; «vista», se c'è, è l'inquadratura da usare quando il quartiere è fuori dalla zona giocabile (x, y, distanza, inclinazione e azimut in radianti).",
+  "lotti": {
+    "lotto-parchi-minerali": {
+      "motivazione": "I depositi a ridosso dei Tamburi: i due grandi capannoni di copertura e il piazzale accanto.",
+      "contorno": [
+        [130, -52],
+        [374, -433],
+        [559, -389],
+        [856, -189],
+        [1441, 204],
+        [1537, 396],
+        [1167, 737],
+        [781, 441],
+        [130, 256]
+      ]
+    },
+    "lotto-cokerie": {
+      "motivazione": "Il blocco subito a nord dei parchi minerali, con le file strette parallele.",
+      "contorno": [
+        [163, 330],
+        [774, 515],
+        [1167, 811],
+        [1300, 1063],
+        [1181, 1337],
+        [626, 1281],
+        [63, 1226],
+        [-4, 744]
+      ]
+    },
+    "lotto-altoforni": {
+      "motivazione": "Il blocco a nord-est con gli impianti rotondi.",
+      "contorno": [
+        [681, 1330],
+        [1181, 1381],
+        [1337, 1559],
+        [1241, 2078],
+        [1144, 2122],
+        [885, 2041],
+        [707, 1848],
+        [656, 1685]
+      ]
+    },
+    "lotto-acciaieria": {
+      "motivazione": "Il gruppo di capannoni a ovest, chiuso dall'anello dei binari.",
+      "contorno": [
+        [-2670, 1033],
+        [-2281, 959],
+        [-1930, 689],
+        [-1515, 1033],
+        [-1781, 1485],
+        [-2056, 1789],
+        [-2300, 1707],
+        [-2730, 1374],
+        [-2730, 1133]
+      ]
+    },
+    "lotto-laminatoi": {
+      "motivazione": "I capannoni lunghi e affiancati al centro dello stabilimento.",
+      "contorno": [
+        [-781, 1485],
+        [-567, 1226],
+        [-278, 1207],
+        [174, 1559],
+        [204, 1774],
+        [-78, 2167],
+        [-596, 2144],
+        [-967, 1848]
+      ]
+    },
+    "lotto-banchine": {
+      "motivazione": "Il quinto sporgente: stesso contorno del plastico, che segue già le sponde del pontile.",
+      "contorno": [
+        [-3912, 191],
+        [-3543, 529],
+        [-3709, 710],
+        [-4077, 371]
+      ]
+    }
+  },
+  "stabilimento": [
+    [
+      [-2928, 1201],
+      [-2930, 1107],
+      [-2946, 1048],
+      [-2894, 1007],
+      [-2879, 948],
+      [-2891, 893],
+      [-2568, 403],
+      [-2405, 254],
+      [-2284, 188],
+      [-2233, 212],
+      [-2197, 255],
+      [-2025, 377],
+      [-1835, 479],
+      [-1175, 712],
+      [-1109, 745],
+      [-938, 805],
+      [-531, 850],
+      [-150, 322],
+      [-175, 282],
+      [-29, 92],
+      [339, -442],
+      [363, -467],
+      [381, -471],
+      [445, -414],
+      [476, -397],
+      [569, -406],
+      [782, -264],
+      [1463, 214],
+      [1560, 340],
+      [1583, 421],
+      [1233, 2203],
+      [1183, 2313],
+      [1039, 2585],
+      [1007, 2667],
+      [844, 2721],
+      [850, 2740],
+      [821, 2751],
+      [658, 2893],
+      [507, 2985],
+      [-628, 2985],
+      [-1113, 2657],
+      [-1583, 2325],
+      [-1439, 2157],
+      [-1694, 1966],
+      [-1849, 1868],
+      [-1956, 1975],
+      [-2190, 1897],
+      [-2396, 1803],
+      [-2684, 1609],
+      [-2862, 1470],
+      [-3111, 1291]
+    ],
+    [
+      [-4130, -16],
+      [-3386, 664],
+      [-3247, 469],
+      [-3009, 704],
+      [-2926, 772],
+      [-2930, 777],
+      [-2921, 801],
+      [-2928, 812],
+      [-2951, 813],
+      [-3166, 1119],
+      [-3182, 1153],
+      [-3207, 1158],
+      [-3212, 1182],
+      [-3225, 1186],
+      [-3276, 1151],
+      [-3283, 1133],
+      [-3423, 989],
+      [-3431, 973],
+      [-4301, 173],
+      [-4263, 132],
+      [-4266, 127]
+    ]
+  ],
+  "quartieri": {
+    "paolo-vi": {
+      "motivazione": "Centro di «Quartiere Paolo VI» in aree.json; raggio stimato.",
+      "x": 6091,
+      "y": 3148,
+      "raggio": 900
+    },
+    "talsano-lama-san-vito": {
+      "motivazione": "Fuori dalla zona giocabile: centro tra i tre abitati di aree.json; la vista guarda verso sud dal limite.",
+      "x": 3200,
+      "y": -9400,
+      "raggio": 2600,
+      "vista": {
+        "x": 3300,
+        "y": -6200,
+        "distanza": 3600,
+        "inclinazione": 1.2,
+        "azimut": 3.14
+      }
+    }
+  }
+}

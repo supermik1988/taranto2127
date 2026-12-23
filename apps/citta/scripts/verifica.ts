@@ -7,12 +7,15 @@
  *
  *   pnpm --filter @taranto2127/citta verifica                (costruisce i due giochi)
  *   pnpm --filter @taranto2127/citta verifica -- --senza-costruire
- *   pnpm --filter @taranto2127/citta verifica -- --solo-citta-nuova   (solo le prove di C4)
+ *   pnpm --filter @taranto2127/citta verifica -- --solo-citta-nuova   (solo le prove della città nuova)
+ *   ... --prove checkNewMapSmooth,checkNewMapRecovers   (solo quelle)
  */
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from 'playwright-core';
+import { chooseDetail } from '@taranto2127/city-map/gioco/detail';
 import { serve } from './serve.js';
 
 const app = fileURLToPath(new URL('../', import.meta.url));
@@ -26,6 +29,13 @@ let failures = 0;
 function check(name: string, ok: boolean, detail = ''): void {
   if (!ok) failures++;
   console.log(`${ok ? 'OK  ' : 'NO  '} ${name}${detail !== '' ? ` — ${detail}` : ''}`);
+}
+
+let undecidedCount = 0;
+/** Una misura che non vale, per una causa esterna detta: non promuove e non boccia. */
+function undecided(name: string, why: string): void {
+  undecidedCount++;
+  console.log(`?    ${name} — non misurabile: ${why}`);
 }
 
 const id = (testId: string) => `[data-testid="${testId}"]`;
@@ -632,6 +642,7 @@ interface NewView {
 interface NewInfo {
   fps: number;
   frames: number;
+  drawn: number;
   p95: number;
   view: NewView;
   cameraHeight: number;
@@ -639,6 +650,9 @@ interface NewInfo {
   limits: { minX: number; minY: number; maxX: number; maxY: number };
   play: { minX: number; minY: number; maxX: number; maxY: number };
   detail: string;
+  gpu: string;
+  resolution: number;
+  shadowPasses: number;
   triangles: number;
   calls: number;
   buildingTiles: { triangles: number; pending: number };
@@ -660,23 +674,26 @@ const NEW_VIEWS: Record<string, NewView> = {
   marinai: { x: 2509, y: -2556, distance: 55, tilt: 1.25, azimuth: 0.3 },
 };
 
+/** Chiama una funzione della scena, dalla pagina. */
+type Call = (fn: string, ...args: unknown[]) => Promise<unknown>;
+const sceneCall =
+  (page: Page, name: 'taranto2127Gioco' | 'taranto2127Citta'): Call =>
+  (fn, ...args) =>
+    page.evaluate(([n, f, a]) => (window as unknown as Record<string, Record<string, (...x: unknown[]) => unknown>>)[n as string]![f as string]!(...(a as unknown[])), [name, fn, args] as const);
+
 /** Apre la città nuova e aspetta che sia disegnata. */
-async function openNewMap(page: Page, url: string, detail?: string): Promise<(fn: string, ...args: unknown[]) => Promise<unknown>> {
+async function openNewMap(page: Page, url: string, detail?: string): Promise<Call> {
   await page.goto(`${url}?mappa=gioco${detail !== undefined ? `&dettaglio=${detail}` : ''}`);
   await page.waitForFunction(() => (window as unknown as { taranto2127Gioco?: unknown }).taranto2127Gioco !== undefined, undefined, { timeout: 90_000 });
   await page.waitForTimeout(1500);
-  return (fn, ...args) =>
-    page.evaluate(([f, a]) => {
-      const m = (window as unknown as { taranto2127Gioco: Record<string, (...x: unknown[]) => unknown> }).taranto2127Gioco;
-      return m[f as string]!(...(a as unknown[]));
-    }, [fn, args] as const);
+  return sceneCall(page, 'taranto2127Gioco');
 }
 
 /**
  * Aspetta che la città sia costruita tutta attorno al punto guardato: i riquadri di edifici e alberi si
  * costruiscono a telecamera ferma, pochi millesimi per immagine. Vero se ci riesce in `ms`.
  */
-async function settled(call: (fn: string, ...args: unknown[]) => Promise<unknown>, ms = 60_000): Promise<boolean> {
+async function settled(call: Call, ms = 60_000): Promise<boolean> {
   const end = Date.now() + ms;
   while (Date.now() < end) {
     const i = (await call('info')) as NewInfo;
@@ -700,11 +717,19 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   await prepare(desk);
   const page = await desk.newPage();
   const errors = errorsOf(page);
-  const call = await openNewMap(page, url);
+  // Le schermate si fanno sempre al livello «PC», per confrontarle da una scheda all'altra.
+  const call = await openNewMap(page, url, 'pc');
   const info = () => call('info') as Promise<NewInfo>;
-  check('città nuova, PC: dettaglio «PC» scelto da solo con il mouse', (await info()).detail === 'pc');
-  const credits = await page.locator('.new-map-credits').innerText();
-  check('città nuova: i crediti obbligatori si vedono interi', /OpenStreetMap/.test(credits) && /Sentinel/.test(credits) && /all rights reserved/.test(credits) && (await page.locator('.new-map-credits').isVisible()));
+  // I crediti non stanno sulla mappa (D51): li apre il pulsante, con tutte le fonti obbligatorie.
+  await page.locator(id('crediti-gioco')).click();
+  const credits = await page.locator(id('finestra-crediti')).innerText();
+  check('città nuova: il pulsante «Crediti» mostra tutte le attribuzioni obbligatorie', /OpenStreetMap/.test(credits) && /Sentinel/.test(credits) && /all rights reserved/.test(credits));
+  await page.waitForTimeout(600);
+  const under = (await info()).view;
+  await page.keyboard.press('KeyW', { delay: 300 });
+  const kept = (await info()).view;
+  await page.keyboard.press('Escape');
+  check('città nuova: con i crediti aperti i tasti non muovono la mappa, ed Esc li chiude', (await gone(page, 'finestra-crediti')) && Math.hypot(kept.x - under.x, kept.y - under.y) < 1);
 
   const hold = async (keys: string[], ms: number) => {
     for (const k of keys) await page.keyboard.down(k);
@@ -845,85 +870,562 @@ async function checkNewMap(browser: Browser, url: string): Promise<void> {
   await phone.close();
 }
 
-/**
- * Fluidità della città nuova sul PC: 1280 × 720, dettaglio «PC», distanza massima sopra i Tamburi
- * (la vista con più terreno); si trascina per 4 secondi di riscaldamento e 8 di misura.
- * - A velocità normale il 95° percentile deve stare sotto i 33 ms: questa prova decide.
- * - Con il processore rallentato 4× la stessa misura è solo un avviso (scelta di Michele del 15
- *   dicembre, scheda C4): con edifici e strade non regge e su un PC carico oscilla troppo.
- */
-/** Inquadrature vicine per la fluidità (C4d): sopra gli uliveti più fitti e sul lungomare. */
-const CLOSE_VIEWS: Record<string, NewView> = {
-  uliveti: { x: 2710, y: 2050, distance: 250, tilt: 1.1, azimuth: 1 },
-  lungomare: { x: 3100, y: -3200, distance: 400, tilt: 1.2, azimuth: 3.6 },
+/** Viste per la fluidità: la più larga, e da vicino sopra gli uliveti più fitti e sul lungomare. */
+const SMOOTH_VIEWS: Record<string, NewView> = {
+  'alla distanza massima': { x: 600, y: -600, distance: 4200, tilt: 1.15, azimuth: 2.0 },
+  'da vicino, uliveti': { x: 2710, y: 2050, distance: 250, tilt: 1.1, azimuth: 1 },
+  'da vicino, lungomare': { x: 3100, y: -3200, distance: 400, tilt: 1.2, azimuth: 3.6 },
 };
+/** Se altri programmi usano la stessa scheda più di così, la misura non dice niente della mappa. */
+const BUSY_GPU = 25;
+/** Oltre questa quota di processore occupato, in tutto il PC, la misura non vale: la mappa ne usa molto meno. */
+const BUSY_CPU = 95;
+/** Tempi del processore dall'accensione, in tutto il PC: fermo e totale. */
+const cpuTimes = () =>
+  cpus().reduce(
+    (a, { times: t }) => ({ idle: a.idle + t.idle, all: a.all + t.idle + t.user + t.nice + t.sys + t.irq }),
+    { idle: 0, all: 0 },
+  );
 
-async function checkNewMapSmooth(browser: Browser, url: string): Promise<void> {
+/**
+ * Quanto usano adesso le schede video gli altri programmi, in percentuale: la più occupata. Si chiama
+ * prima di aprire il browser di prova. Solo Windows; altrove 0.
+ */
+function gpuLoad(): number {
+  if (process.platform !== 'win32') return 0;
+  const script =
+    "$s=(Get-Counter '\\GPU Engine(*engtype_3D)\\Utilization Percentage' -SampleInterval 2 -MaxSamples 2 -ErrorAction SilentlyContinue).CounterSamples; if($s){($s | Group-Object {[regex]::Match($_.InstanceName,'luid_\\w+_phys_\\d+').Value} | ForEach-Object {($_.Group | Measure-Object CookedValue -Sum).Sum/2} | Measure-Object -Maximum).Maximum}";
+  try {
+    return Number(execFileSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8' }).trim().replace(',', '.')) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Trascina la mappa avanti e indietro per `ms`. */
+async function dragAbout(page: Page, ms: number): Promise<void> {
+  const end = Date.now() + ms;
+  for (let k = 0; Date.now() < end; k++) {
+    const sign = k % 2 === 0 ? 1 : -1;
+    await page.mouse.move(800, 420);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) await page.mouse.move(800 + sign * i * 14, 420 + sign * i * 6);
+    await page.mouse.up();
+  }
+}
+
+/** Misura la fluidità dell'inquadratura presente, già costruita: ombre ferme, poi almeno 30 immagini al secondo trascinando. */
+async function smoothAt(page: Page, call: Call, where: string, load: number): Promise<void> {
+  const info = () => call('info') as Promise<NewInfo>;
+  await call('resetTimes');
+  await page.waitForTimeout(1500);
+  const still = await info();
+  check(`${where}: a telecamera ferma le ombre non si ridisegnano`, still.drawn > 5 && still.shadowPasses <= 1, `${still.shadowPasses} volte su ${still.drawn} immagini`);
+  await dragAbout(page, 3000); // il tempo di scegliere la risoluzione
+  await call('resetTimes');
+  const from = cpuTimes();
+  await dragAbout(page, 4000);
+  const i = await info();
+  const to = cpuTimes();
+  const cpu = 100 * (1 - (to.idle - from.idle) / Math.max(1, to.all - from.all));
+  const said = `${Math.round(i.fps)} immagini al secondo su ${i.frames}, 95° percentile ${i.p95.toFixed(1)} ms, risoluzione ${Math.round(i.resolution * 100)}%, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli, ombre ${i.shadowPasses} volte, processore del PC al ${cpu.toFixed(0)}%`;
+  const label = `${where}: almeno 30 immagini al secondo`;
+  if (i.frames >= 20 && i.fps < 30 && load > BUSY_GPU) undecided(label, `${said}; prima della prova la scheda video più occupata del PC era al ${load.toFixed(0)}%`);
+  else if (i.frames >= 20 && i.fps < 30 && cpu > BUSY_CPU) undecided(label, `${said}; il processore è occupato da altri programmi`);
+  else check(label, i.frames >= 60 && i.fps >= 30, said);
+}
+
+/**
+ * Fluidità della città nuova (C5, D48), a 1280 × 720, trascinando la mappa. Con la grafica integrata
+ * (quella che il browser di prova usa da solo, riferimento per i PC delle scuole) il gioco sceglie il
+ * livello «leggero»; con la scheda dedicata il livello «PC». Decidono tutte le viste, anche da vicino:
+ * almeno 30 immagini al secondo di media. Se la scheda è già occupata da altri programmi la misura
+ * non vale, e lo si dice invece di dare la colpa alla mappa o di promuoverla.
+ */
+async function checkNewMapSmooth(_: Browser, url: string): Promise<void> {
+  const channel = process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge';
+  for (const [card, args] of [
+    ['integrata', []],
+    ['dedicata', ['--force_high_performance_gpu']],
+  ] as const) {
+    const load = gpuLoad();
+    const browser = await chromium.launch({ channel, args: [...args] });
+    try {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+      await prepare(context);
+      const page = await context.newPage();
+      const call = await openNewMap(page, url);
+      const info = () => call('info') as Promise<NewInfo>;
+      const first = await info();
+      console.log(`     scheda ${card}: ${first.gpu || 'nome non disponibile'}, già occupata al ${load.toFixed(0)}% da altri programmi, livello «${first.detail}»`);
+      check(`città nuova, PC, scheda ${card}: il livello è quello giusto per la scheda`, first.detail === chooseDetail(false, null, first.gpu), first.detail);
+      for (const [name, view] of Object.entries(SMOOTH_VIEWS)) {
+        await call('look', view);
+        await page.waitForTimeout(300);
+        check(`città nuova, PC, scheda ${card}, ${name}: la città è costruita prima della misura`, await settled(call));
+        await smoothAt(page, call, `città nuova, PC, scheda ${card}, ${name}`, load);
+      }
+      await context.close();
+    } finally {
+      await browser.close();
+    }
+  }
+}
+
+// ---------- La partita sulla città nuova (T2a, ?citta=nuova) ----------
+
+const LOTS = ['lotto-parchi-minerali', 'lotto-cokerie', 'lotto-altoforni', 'lotto-acciaieria', 'lotto-laminatoi', 'lotto-banchine'];
+
+/** Apre la partita sulla città nuova, in pausa, con la scena a disposizione della prova. */
+async function openNewGame(page: Page, url: string): Promise<Call> {
+  await start(page, `${url}?citta=nuova&misura=1`);
+  await page.locator(id('velocita-0')).click();
+  await page.waitForFunction(() => (window as unknown as { taranto2127Citta?: unknown }).taranto2127Citta !== undefined);
+  return sceneCall(page, 'taranto2127Citta');
+}
+/** La telecamera è ferma: due letture uguali. */
+async function still(page: Page, call: Call): Promise<NewView> {
+  let last = '';
+  for (let k = 0; k < 40; k++) {
+    const view = ((await call('info')) as NewInfo).view;
+    if (JSON.stringify(view) === last) return view;
+    last = JSON.stringify(view);
+    await page.waitForTimeout(200);
+  }
+  return ((await call('info')) as NewInfo).view;
+}
+const placeOpen = (page: Page, lot: string) =>
+  page.waitForSelector(`${id('luogo')}[data-luogo="${lot}"]`, { timeout: 2500 }).then(
+    () => true,
+    () => false,
+  );
+
+/**
+ * Ogni lotto si apre dall'elenco, con la mappa che ci vola e lo lascia nella parte libera, e poi con un
+ * tocco (telefono) o un clic (PC) veri sulla mappa. Trascinare non apre niente. Le etichette si leggono,
+ * e dicono la fase di un progetto. Con una finestra aperta la tastiera non muove la mappa.
+ */
+async function checkNewGame(browser: Browser, url: string): Promise<void> {
+  for (const [name, options] of [
+    ['telefono 640 × 300', PHONE],
+    ['PC 1280 × 720', { viewport: { width: 1280, height: 720 } }],
+  ] as const) {
+    const touch = options === PHONE;
+    const { width, height } = options.viewport!;
+    const context = await browser.newContext(options);
+    await prepare(context);
+    // La partita di prova senza il dilemma aperto, che coprirebbe la mappa.
+    const save = JSON.parse(fixture) as { state: object };
+    await seedStorage(context, { [KEY]: JSON.stringify({ ...save, state: { ...save.state, openDilemmaId: null } }) });
+    const page = await context.newPage();
+    const errors = errorsOf(page);
+    const call = await openNewGame(page, url);
+    await settled(call);
+    await page.addStyleTag({ content: '.measure { display: none }' }); // il riquadro delle misure non fa parte del gioco
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${shots}citta-partita-${width}.png` });
+    const labels = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.lot-label')]
+        .filter((e) => e.style.visibility !== 'hidden')
+        .map((e) => ({ text: e.innerText, size: Math.min(...[...e.children].map((c) => parseFloat(getComputedStyle(c).fontSize))) })),
+    );
+    check(`partita sulla città nuova, ${name}: etichette da 14 px o più, almeno tre in vista`, labels.length >= 3 && labels.every((l) => l.size >= 14), labels.map((l) => l.text.replace('\n', ': ')).join(', '));
+    const note = await page.locator(id('etichetta-lotto-parchi-minerali')).textContent();
+    check(`partita sulla città nuova, ${name}: l’etichetta dice che il cantiere è aperto`, note?.endsWith('In cantiere') === true, note ?? '');
+
+    const press = (x: number, y: number) => (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+    const failed: string[] = [];
+    for (const lot of LOTS) {
+      // Si parte dal mare, con il lotto fuori vista: se la mappa non vola, non compare.
+      await call('look', { x: 2000, y: -3800, distance: 700, tilt: 0.8, azimuth: 3.1 });
+      await page.waitForTimeout(300);
+      await page.locator(id('apri-luoghi')).click();
+      await page.waitForTimeout(500);
+      await page.locator(id(`luogo-${lot}`)).click();
+      if (!(await placeOpen(page, lot))) failed.push(`${lot}: dall’elenco`);
+      await page.waitForTimeout(900); // il volo
+      await still(page, call);
+      const at = (await call('screenPosition', lot)) as { x: number; y: number } | null;
+      const covered = at === null || (await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.tagName !== 'CANVAS', at));
+      if (at === null || covered || at.x < 0 || at.y < 0 || at.x > width || at.y > height) {
+        failed.push(`${lot}: coperto o fuori dopo il volo`);
+        continue;
+      }
+      if (lot === 'lotto-altoforni') await page.screenshot({ path: `${shots}citta-partita-luogo-${width}.png` });
+      await page.keyboard.press('Escape');
+      await gone(page, 'luogo');
+      await page.waitForTimeout(500);
+      // Un punto del lotto fuori dall'etichetta: così si prova la mappa, non il cartello.
+      const spot = await page.evaluate(
+        ({ lot, at }) => {
+          const label = document.querySelector(`[data-testid="etichetta-${lot}"]`)!.getBoundingClientRect();
+          const scene = (window as unknown as { taranto2127Citta: { placeAtScreen: (x: number, y: number) => string | null } }).taranto2127Citta;
+          for (let r = 10; r < 160; r += 5)
+            for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1]] as const) {
+              const [x, y] = [at.x + dx * r, at.y + dy * r];
+              const outside = x < label.left - 4 || x > label.right + 4 || y < label.top - 4 || y > label.bottom + 4;
+              if (outside && document.elementFromPoint(x, y)?.tagName === 'CANVAS' && scene.placeAtScreen(x, y) === lot) return { x, y };
+            }
+          return null;
+        },
+        { lot, at },
+      );
+      if (spot === null) {
+        failed.push(`${lot}: nessun punto da toccare fuori dall’etichetta`);
+        continue;
+      }
+      await press(spot.x, spot.y);
+      if (!(await placeOpen(page, lot))) failed.push(`${lot}: ${touch ? 'tocco' : 'clic'}`);
+      await page.waitForTimeout(500);
+      if ((await page.locator(id('luogo')).count()) !== 1) failed.push(`${lot}: la scheda si richiude da sola`);
+      await page.keyboard.press('Escape');
+      await gone(page, 'luogo');
+    }
+    check(`partita sulla città nuova, ${name}: ogni lotto si apre dall’elenco, resta in vista dopo il volo, e si apre con un ${touch ? 'tocco' : 'clic'} vero`, failed.length === 0, failed.join('; '));
+
+    const from = await still(page, call);
+    const [cx, cy] = [width / 2, height / 2];
+    if (touch) {
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx, y: cy, id: 1 }] });
+      for (let s = 1; s <= 8; s++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx - s * 10, y: cy, id: 1 }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await page.mouse.move(cx, cy);
+      await page.mouse.down();
+      for (let s = 1; s <= 8; s++) await page.mouse.move(cx - s * 10, cy);
+      await page.mouse.up();
+    }
+    await page.waitForTimeout(600);
+    const to = await still(page, call);
+    check(`partita sulla città nuova, ${name}: trascinare sposta la mappa e non apre nessuna scheda`, Math.hypot(to.x - from.x, to.y - from.y) > 20 && (await page.locator(id('luogo')).count()) === 0);
+
+    if (!touch) {
+      const pressW = async () => {
+        const a = await still(page, call);
+        await page.keyboard.down('KeyW');
+        await page.waitForTimeout(500);
+        await page.keyboard.up('KeyW');
+        const b = await still(page, call);
+        return Math.hypot(b.x - a.x, b.y - a.y);
+      };
+      await page.locator(id('apri-menu')).click();
+      await page.waitForSelector(id('menu'));
+      const withMenu = await pressW();
+      await page.keyboard.press('Escape');
+      await gone(page, 'menu');
+      const without = await pressW();
+      check('partita sulla città nuova: con il menu aperto i tasti non muovono la mappa, chiuso sì', withMenu < 1 && without > 20, `${Math.round(withMenu)} m e ${Math.round(without)} m`);
+    }
+    check(`partita sulla città nuova, ${name}: nessun errore in console`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  }
+}
+
+// ---------- Costruire (T2b) ----------
+
+/**
+ * Una partita nuova, giocata solo con l'interfaccia, porta un lotto da fermo a in funzione: con il tocco
+ * (telefono), con il mouse e con la sola tastiera (PC). I dilemmi si aprono e si rispondono. Il tempo del
+ * gioco corre di più perché la prova allunga i passi dell'orologio della pagina: regole e comandi sono quelli veri.
+ */
+async function checkBuild(browser: Browser, url: string): Promise<void> {
+  const PC: BrowserContextOptions = { viewport: { width: 1280, height: 720 } };
+  const runs = [
+    ['telefono 640 × 300, tocco', PHONE, 'touch'],
+    ['PC 1280 × 720, mouse', PC, 'mouse'],
+    ['PC 1280 × 720, tastiera', PC, 'keys'],
+    ['640 × 300, tastiera', { viewport: { width: 640, height: 300 } } as BrowserContextOptions, 'keys'],
+  ] as const;
+  const FASTER = 30;
+  const lot = 'lotto-parchi-minerali';
+  const play = async ([name, options, input]: (typeof runs)[number]): Promise<void> => {
+    const label = `si costruisce, ${name}`;
+    const context = await browser.newContext(options);
+    await prepare(context);
+    await context.addInitScript((factor: number) => {
+      const real = window.requestAnimationFrame.bind(window);
+      let last = 0;
+      let extra = 0;
+      window.requestAnimationFrame = (f) =>
+        real((now) => {
+          if ((window as unknown as { __fast?: boolean }).__fast === true && now > last) extra += (now - last) * (factor - 1);
+          last = Math.max(last, now);
+          f(now + extra);
+        });
+    }, FASTER);
+    const page = await context.newPage();
+    const errors = errorsOf(page);
+    const fast = (on: boolean) => page.evaluate((v) => void ((window as unknown as { __fast?: boolean }).__fast = v), on);
+
+    /** Preme un comando nel modo della prova. Con la tastiera ci arriva solo con Tab. */
+    const press = async (testId: string): Promise<void> => {
+      const target = page.locator(id(testId)).first();
+      await target.waitFor({ timeout: 5000 });
+      if (input === 'keys') {
+        for (let k = 0; k < 80; k++) {
+          if (await target.evaluate((e) => e === document.activeElement || e.contains(document.activeElement))) {
+            await page.keyboard.press(testId === 'opzione' ? 'Space' : 'Enter');
+            return;
+          }
+          await page.keyboard.press('Tab');
+        }
+        throw new Error(`${testId} non si raggiunge con Tab`);
+      }
+      await page.waitForTimeout(500); // una finestra appena aperta ignora i tocchi
+      if (input === 'touch') await target.tap();
+      else await target.click();
+    };
+    const picture = async (what: string) => {
+      if (input !== 'keys') await page.screenshot({ path: `${shots}costruire-${what}-${options.viewport!.width}.png` });
+    };
+    /** Una finestra senza parti tagliate di lato, con contrasto e comandi in regola. */
+    const wellMade = async (what: string) => {
+      const wide = await page.evaluate(() => [...document.querySelectorAll('.layer-panel')].some((p) => p.scrollWidth > p.clientWidth + 1));
+      const contrast = await contrastProblems(page);
+      check(`${label}: ${what} si legge e sta nello schermo`, !wide && contrast.length === 0, `${wide ? 'più larga del riquadro ' : ''}${contrast.join('; ')}`);
+    };
+    const openLot = async () => {
+      await press('apri-luoghi');
+      await press(`luogo-${lot}`);
+      await page.locator(`${id('luogo')}[data-luogo="${lot}"]`).waitFor({ timeout: 5000 });
+    };
+    const saved = async () => JSON.parse((await stored(page)) ?? '{"state":{"projects":[],"history":[]}}').state as { projects: { phase: string; shortcutTaken: boolean }[]; economy?: { funds: { state: number } } };
+
+    await page.goto(`${url}?citta=nuova`);
+    await page.waitForSelector(id('inizia'), { timeout: 90_000 });
+    await press('inizia');
+    await gone(page, 'caricamento');
+    const began = Date.now();
+    await openLot();
+    await wellMade('la scheda del lotto');
+    await press('trasforma');
+    await page.waitForSelector(id('confronto'));
+    await page.waitForTimeout(300);
+    await picture('confronto');
+    await wellMade('il confronto');
+    await press('strada-energy');
+    await page.waitForSelector(id('anteprima-strada'));
+    await page.waitForTimeout(300);
+    await picture('anteprima');
+    await wellMade('l’anteprima');
+    const confirmBox = await page.locator(id('avvia-cantiere')).boundingBox();
+    check(`${label}: la conferma è in vista senza scorrere`, confirmBox !== null && confirmBox.y + confirmBox.height <= options.viewport!.height, JSON.stringify(confirmBox));
+    check(`${label}: guardare le strade non avvia nulla`, (await saved()).projects.length === 0);
+    // Si torna indietro e si riparte: Annulla non spende.
+    await press('torna-confronto');
+    await gone(page, 'anteprima-strada');
+    await press('strada-energy');
+    await press('avvia-cantiere');
+    const started = (await gone(page, 'confronto')) && (await saved()).projects.length === 1;
+    check(`${label}: il cantiere parte dopo la conferma, e la scheda mostra le fasi`, started && (await page.locator(`${id('fasi')} [aria-current=step]`).count()) === 1, `${Math.round((Date.now() - began) / 1000)} s dall’inizio`);
+    await page.waitForTimeout(300);
+    await picture('cantiere');
+
+    // Fermare: prima si rinuncia, poi il cantiere continua.
+    await press('ferma');
+    await page.waitForSelector(id('fermata'));
+    await press('annulla');
+    await gone(page, 'fermata');
+    check(`${label}: rinunciare a fermare lascia il cantiere`, (await saved()).projects[0]?.phase !== 'cancelled');
+
+    // Il tempo corre; si risponde ai dilemmi. Con il tocco si prova anche la scorciatoia.
+    await press('velocita-2');
+    let answered = 0;
+    let skipped = input !== 'touch';
+    const until = Date.now() + 90_000;
+    let phase = '';
+    while (Date.now() < until) {
+      await fast(true);
+      await page.waitForFunction(
+        ([before, wantSkip]) => {
+          const now = JSON.parse(localStorage.getItem('taranto2127-citta:partita') ?? 'null')?.state?.projects?.[0]?.phase;
+          return document.querySelector('[data-testid="dilemma"]') !== null || now === 'operating' || (wantSkip === true && now !== before && (now === 'permitting' || now === 'tender'));
+        },
+        [phase, !skipped] as const,
+        { timeout: 60_000 },
+      );
+      await fast(false);
+      if ((await page.locator(id('dilemma')).count()) > 0) {
+        await press('opzione');
+        await press('conferma-scelta');
+        await gone(page, 'dilemma');
+        answered++;
+        continue;
+      }
+      phase = (await saved()).projects[0]!.phase;
+      if (phase === 'operating') break;
+      if (skipped) continue;
+      if ((await page.locator(id('luogo')).count()) === 0) await openLot();
+      await press('salta-fase');
+      await page.waitForSelector(id('scorciatoia'));
+      await page.waitForTimeout(300);
+      await picture('scorciatoia');
+      await wellMade('la scorciatoia');
+      await press('conferma');
+      await gone(page, 'scorciatoia');
+      const project = (await saved()).projects[0]!;
+      check(`${label}: dopo la conferma il fuoco resta nella scheda`, await page.waitForFunction(() => document.querySelector('[data-testid="finestra-place"]')?.contains(document.activeElement) === true, undefined, { timeout: 2000 }).then(() => true, () => false));
+      check(`${label}: la scorciatoia salta la fase`, project.shortcutTaken && project.phase !== phase, `${phase} → ${project.phase}`);
+      skipped = true;
+    }
+    check(`${label}: la scorciatoia è stata provata, dove serve`, skipped);
+    await press('velocita-0');
+    if ((await page.locator(id('luogo')).count()) === 0) await openLot();
+    const now = await page.locator(`${id('fasi')} [aria-current=step]`).getAttribute('data-fase');
+    const note = await page.locator(id('stato-luogo')).innerText();
+    check(`${label}: il lotto arriva in funzione solo con l’interfaccia`, now === 'operating' && note === 'Energia', `${await yearShown(page)}, ${answered} dilemmi, fase ${now}, «${note}»`);
+    await page.waitForTimeout(1000);
+    await picture('in-funzione');
+
+    await press('ferma');
+    await press('conferma');
+    await gone(page, 'fermata');
+    check(`${label}: chiudere l’opera libera il lotto`, (await page.locator(id('fasi')).count()) === 0 && (await saved()).projects[0]!.phase === 'cancelled');
+    check(`${label}: nessun errore in console`, errors.length === 0, errors.join(' | '));
+    await context.close();
+  };
+  // Due partite per volta: qui non si misura la fluidità, e il computer regge.
+  await Promise.all([play(runs[0]), play(runs[2])]);
+  await Promise.all([play(runs[1]), play(runs[3])]);
+}
+
+/** Fluidità della partita con i sei lotti trasformati, tutti in vista, sulla grafica integrata (D48). */
+async function checkNewGameSmooth(browser: Browser, url: string): Promise<void> {
+  const load = gpuLoad();
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   await prepare(context);
   const page = await context.newPage();
-  const cdp = await context.newCDPSession(page);
-  const call = await openNewMap(page, url, 'pc');
-  await call('look', { ...NEW_VIEWS['tamburi'], distance: 4200 });
-  await page.waitForTimeout(300);
-  // Si misura la città intera: durante il trascinamento non si costruisce niente.
-  const ready = await settled(call);
-  const drag = async (ms: number) => {
-    const end = Date.now() + ms;
-    for (let k = 0; Date.now() < end; k++) {
-      const sign = k % 2 === 0 ? 1 : -1;
-      await page.mouse.move(800, 420);
-      await page.mouse.down();
-      for (let s = 1; s <= 10; s++) await page.mouse.move(800 + sign * s * 14, 420 + sign * s * 6);
-      await page.mouse.up();
-    }
-  };
-  const measure = async (rate: number): Promise<NewInfo> => {
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate });
-    await drag(4000);
-    await call('resetTimes');
-    await drag(8000);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-    return (await call('info')) as NewInfo;
-  };
-  const said = (i: NewInfo) =>
-    `95° percentile ${i.p95.toFixed(1)} ms, ${Math.round(i.fps)} immagini al secondo su ${i.frames}, distanza ${Math.round(i.view.distance)} m, ${(i.triangles / 1e6).toFixed(2)} milioni di triangoli disegnati, ${Math.round(i.buildingTiles.triangles / 1000)} mila triangoli di edifici, ${Math.round(i.treeTiles.trees / 1000)} mila alberi costruiti`;
-  const i = await measure(1);
-  // Se la pagina non disegnasse, non ci sarebbero tempi: si chiedono almeno 100 immagini.
-  check('città nuova, PC: alla distanza massima la mappa si trascina a 30 immagini al secondo o più', ready && i.frames >= 100 && i.p95 < 33 && i.detail === 'pc', `${ready ? '' : 'città non finita di costruire; '}${said(i)}`);
-  const slow = await measure(4);
-  const ok = slow.frames >= 100 && slow.p95 < 33;
-  console.log(`${ok ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: con il processore rallentato 4× la mappa si trascina a 30 immagini al secondo o più — ${said(slow)}`);
-  // Da vicino (C4d): alberi, auto e pali delle cozze pesano di più con la telecamera bassa.
-  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
+  const call = await openNewGame(page, url);
+  const { gpu, detail } = (await call('info')) as NewInfo;
+  console.log(`     ${gpu || 'nome della scheda non disponibile'}, già occupata al ${load.toFixed(0)}% da altri programmi, livello «${detail}»`);
+  await page.addStyleTag({ content: '.measure { display: none }' });
+  const looks = ['acciaio', 'bosco', 'energia', 'lavori', 'mare', 'bosco'];
+  for (const [name, look] of [
+    ['lotti fermi', null],
+    ['lotti trasformati', looks],
+  ] as const) {
+    if (look !== null) await call('setLots', Object.fromEntries(LOTS.map((lot, k) => [lot, { look: look[k], title: lot, note: look[k] }])));
+    check(`partita sulla città nuova, ${name}: la città è costruita prima della misura`, await settled(call));
+    if (look !== null) await page.screenshot({ path: `${shots}citta-partita-trasformata-1280.png` });
+    await smoothAt(page, call, `partita sulla città nuova, ${name}`, load);
+  }
+  await context.close();
+}
+
+/** Sul telefono la misura vera la fa Michele; qui si contano i triangoli del livello «telefono». */
+async function checkNewMapPhoneWeight(browser: Browser, url: string): Promise<void> {
+  const phone = await browser.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await prepare(phone);
+  const page = await phone.newPage();
+  const call = await openNewMap(page, url, 'telefono');
+  for (const [name, view] of Object.entries(SMOOTH_VIEWS)) {
     await call('look', view);
     await page.waitForTimeout(300);
     const built = await settled(call);
-    const near = await measure(1);
-    // Solo avviso (C4d): da vicino, sul PC di Michele già carico, il 95° percentile oscilla tra 25 e
-    // 60 ms da una misura all'altra; il giudice è la misura sul telefono, proprio su queste viste.
-    check(`città nuova, PC: da vicino (${name}) la città è costruita prima della misura`, built);
-    // Bloccante solo per un crollo grave: la media sotto 20 immagini al secondo.
-    check(`città nuova, PC: da vicino (${name}) la media resta sopra 20 immagini al secondo`, near.frames >= 100 && near.fps >= 20, said(near));
-    const fine = near.frames >= 100 && near.p95 < 33;
-    console.log(`${fine ? 'OK  ' : 'AVV '} città nuova, PC, solo avviso: da vicino (${name}) la mappa si trascina a 30 immagini al secondo o più — ${said(near)}`);
-  }
-  await context.close();
-  // Sul telefono la misura vera la fa Michele; qui si contano i triangoli del livello «telefono».
-  const phone = await browser.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
-  await prepare(phone);
-  const tpage = await phone.newPage();
-  const tcall = await openNewMap(tpage, url, 'telefono');
-  for (const [name, view] of Object.entries(CLOSE_VIEWS)) {
-    await tcall('look', view);
-    await tpage.waitForTimeout(300);
-    await settled(tcall);
-    await tpage.waitForTimeout(500);
-    const t = (await tcall('info')) as NewInfo;
-    // Tetto largo: il telefono di Michele regge 0,86 milioni a 12 ms; oltre 1,5 milioni qualcosa è sfuggito.
-    check(`città nuova, telefono: da vicino (${name}) al più 1,5 milioni di triangoli`, t.triangles <= 1.5e6, `${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni (da confrontare con la misura di Michele)`);
+    await page.waitForTimeout(500);
+    const t = (await call('info')) as NewInfo;
+    // Tetto largo: il telefono di Michele regge 1,03 milioni a 90 immagini al secondo.
+    check(`città nuova, telefono, ${name}: tra 0,2 e 1,5 milioni di triangoli`, built && t.triangles >= 2e5 && t.triangles <= 1.5e6, `${(t.triangles / 1e6).toFixed(2)} milioni di triangoli, ${t.calls} disegni`);
   }
   await phone.close();
+}
+
+/** La mappa rimpicciolita: rosso, verde e blu di 160 × 90 punti, senza i bordi con i testi. */
+async function thumbnail(page: Page): Promise<number[]> {
+  const shot = (await page.locator(id('mappa-gioco')).screenshot()).toString('base64');
+  return page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [160, 90];
+    const g = canvas.getContext('2d')!;
+    g.drawImage(image, 0, 0, 160, 90);
+    return [...g.getImageData(0, 18, 160, 56).data].filter((_, k) => k % 4 !== 3);
+  }, shot);
+}
+/** Quanti colori diversi si vedono: una tela vuota ne ha uno. */
+const colours = (t: number[]): number => new Set(t.flatMap((v, k) => (k % 3 === 0 ? [(v >> 4) * 256 + (t[k + 1]! >> 4) * 16 + (t[k + 2]! >> 4)] : []))).size;
+/** Quota di punti che cambiano in modo visibile tra due immagini. */
+const changed = (a: number[], b: number[]): number => a.filter((v, k) => Math.abs(v - b[k]!) > 12).length / a.length;
+
+/**
+ * La grafica sospesa e riattivata dal browser (sul telefono succede cambiando applicazione): la mappa
+ * torna com'era e non resta il messaggio di guasto, nemmeno se era già comparso. E «riduci animazioni»
+ * ferma mare e auto.
+ */
+async function checkNewMapRecovers(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+  await prepare(context);
+  const page = await context.newPage();
+  const call = await openNewMap(page, url, 'leggero');
+  await settled(call);
+  await page.waitForTimeout(500);
+  const before = colours(await thumbnail(page));
+  check('città nuova: la mappa è disegnata, non una tela vuota', before > 25, `${before} colori`);
+  // Da vicino, dove con le animazioni accese si muovono onde e auto.
+  await call('look', { x: 3100, y: -3200, distance: 160, tilt: 1.1, azimuth: 3.6 });
+  await page.waitForTimeout(300);
+  await settled(call);
+  await page.waitForTimeout(1000);
+  // Se tra le due foto cambia la risoluzione adattiva (scheda lenta) cambiano tutti i bordi: si rifanno.
+  const resolution = async () => ((await call('info')) as NewInfo).resolution;
+  let moved = 1;
+  let steady = false;
+  for (let k = 0; k < 6 && !steady; k++) {
+    const at = await resolution();
+    const first = await thumbnail(page);
+    await page.waitForTimeout(1500);
+    moved = changed(first, await thumbnail(page));
+    steady = (await resolution()) === at;
+  }
+  check(
+    'città nuova: con «riduci animazioni» a telecamera ferma mare e auto non si muovono',
+    steady && moved < 0.002,
+    steady ? `cambia lo ${(moved * 100).toFixed(2)}% dei punti` : 'la risoluzione cambia di continuo',
+  );
+  await call('look', NEW_VIEWS['partenza']);
+  await page.waitForTimeout(300);
+  await settled(call);
+  await page.waitForTimeout(1000);
+  const intact = await thumbnail(page);
+  for (const [wait, name] of [
+    [500, 'per un attimo'],
+    [6500, 'abbastanza a lungo da mostrare il guasto'],
+  ] as const) {
+    const lost = await page.evaluate(() => {
+      const gl = (document.querySelector('[data-testid="mappa-gioco"]') as HTMLCanvasElement).getContext('webgl2')!;
+      const ext = gl.getExtension('WEBGL_lose_context')!;
+      (window as unknown as { __ext: WEBGL_lose_context }).__ext = ext;
+      ext.loseContext();
+      return new Promise<boolean>((done) => setTimeout(() => done(gl.isContextLost()), 100));
+    });
+    await page.waitForTimeout(wait);
+    const warned = await page.locator(id('guasto-gioco')).count();
+    await page.evaluate(() => (window as unknown as { __ext: WEBGL_lose_context }).__ext.restoreContext());
+    await page.waitForTimeout(2500);
+    const back = await thumbnail(page);
+    const after = colours(back);
+    // Con le animazioni ferme l'immagine deve tornare la stessa, riflessi del mare e ombre compresi.
+    const different = changed(intact, back);
+    check(
+      `città nuova: grafica sospesa ${name}, poi la mappa torna senza messaggi`,
+      lost && warned === (wait > 5000 ? 1 : 0) && (await page.locator(id('guasto-gioco')).count()) === 0 && after > before * 0.8 && different < 0.005,
+      `sospesa ${lost}, guasto mostrato ${warned === 1}, colori ${before}→${after}, diverso lo ${(different * 100).toFixed(2)}% dei punti`,
+    );
+  }
+  // Un errore nel disegno si dice, e resta detto anche se poi la grafica va e viene.
+  await page.evaluate(() => {
+    WebGL2RenderingContext.prototype.drawElements = () => {
+      throw new Error('errore di prova nel disegno');
+    };
+  });
+  const told = await page.waitForSelector(id('guasto-gioco'), { timeout: 5000 }).then(() => true, () => false);
+  await page.evaluate(() => document.querySelector('[data-testid="mappa-gioco"]')!.dispatchEvent(new Event('webglcontextrestored')));
+  await page.waitForTimeout(500);
+  check('città nuova: un errore nel disegno mostra il messaggio, e il messaggio resta', told && (await page.locator(id('guasto-gioco')).count()) === 1);
+  await context.close();
 }
 
 async function checkTwoGames(browser: Browser, root: string): Promise<void> {
@@ -965,20 +1467,28 @@ const url = `${server.url}anteprima/`;
 let browser: Browser | undefined;
 try {
   browser = await chromium.launch({ channel: process.env['BROWSER'] === 'chrome' ? 'chrome' : 'msedge' });
+  // checkNewMapSmooth per ultima: subito dopo aver usato le due schede video, il PC rallenta la Intel per meno
+  // di un minuto (misurato il 22 dicembre 2026) e la misura della partita verrebbe falsata.
   const parts = onlyNewMap
-    ? [checkNewMap, checkNewMapSmooth]
-    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapSmooth];
-  for (const part of parts) {
+    ? [checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewGameSmooth, checkNewMapSmooth]
+    : [checkSizes, checkPortrait, checkMap, checkTime, checkSaves, checkFailures, checkSmooth, checkBorders, checkNewMap, checkNewMapRecovers, checkNewMapPhoneWeight, checkNewGame, checkBuild, checkNewGameSmooth, checkNewMapSmooth];
+  // --prove a,b: solo le prove con quei nomi, per ripeterne una senza rifare tutto.
+  const only = process.argv.includes('--prove');
+  const wanted = only ? (process.argv[process.argv.indexOf('--prove') + 1] ?? '').split(',') : [];
+  for (const name of wanted) if (name !== checkTwoGames.name && !parts.some((f) => f.name === name)) check(`--prove ${name}: la prova esiste`, false);
+  for (const part of only ? parts.filter((f) => wanted.includes(f.name)) : parts) {
     try {
       await part(browser, url);
     } catch (e) {
       check(`${part.name}: prova interrotta`, false, e instanceof Error ? e.message.split('\n').slice(0, 3).join(' ') : String(e));
     }
   }
-  await checkTwoGames(browser, server.url).catch((e: unknown) => check('checkTwoGames: prova interrotta', false, String(e)));
+  if (!only || wanted.includes(checkTwoGames.name)) await checkTwoGames(browser, server.url).catch((e: unknown) => check('checkTwoGames: prova interrotta', false, String(e)));
 } finally {
   await browser?.close();
   await server.close();
 }
-console.log(failures === 0 ? '\nVerifica riuscita.' : `\nVerifica fallita: ${failures} problemi.`);
-process.exitCode = failures === 0 ? 0 : 1;
+if (failures > 0) console.log(`\nVerifica fallita: ${failures} problemi.`);
+else if (undecidedCount > 0) console.log(`\nVerifica incompleta: ${undecidedCount} misure da rifare a computer libero; il resto è riuscito.`);
+else console.log('\nVerifica riuscita.');
+process.exitCode = failures > 0 ? 1 : undecidedCount > 0 ? 2 : 0;

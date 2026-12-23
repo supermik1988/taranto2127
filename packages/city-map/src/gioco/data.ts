@@ -4,6 +4,7 @@
  */
 import coast from '../../../content/geo/citta/costa.json';
 import crops from '../../../content/geo/citta/colture.json';
+import lots from '../../../content/geo/citta/lotti.json';
 import sea from '../../../content/geo/citta/mare.json';
 import landmarks from '../../../content/geo/citta/simboli.json';
 import terrain from '../../../content/geo/citta/terreno.json';
@@ -12,6 +13,7 @@ import cityStyle from '../../../content/geo/stile-citta.json';
 import type { BuildingData, Place } from './buildings.js';
 import type { HarbourData } from './harbour.js';
 import type { LandmarkData } from './landmarks.js';
+import type { LotData } from './lots.js';
 import type { RailData, RoadData } from './roads.js';
 import type { Polygon, Pt } from './sea.js';
 import { HeightGrid, decimetersFromRgba, type CellGrid, type Rect } from './terrain.js';
@@ -42,6 +44,8 @@ export interface CityData {
   areas: { quarters: Record<string, Pt[]>; places: Place[]; uses: Record<string, Pt[][]> };
   /** Luoghi simbolo (C4a, `simboli.json`). */
   landmarks: LandmarkData[];
+  /** Contorni dei lotti e dei quartieri che si toccano (T2a, `lotti.json`). */
+  lots: LotData;
 }
 
 async function json<T>(url: string): Promise<T> {
@@ -101,5 +105,6 @@ export async function loadCityData(): Promise<CityData> {
     coast: coast as unknown as HarbourData,
     areas: { quarters: areas.quartieri, places: areas.luoghi, uses: areas.usi },
     landmarks: landmarks.simboli as LandmarkData[],
+    lots: lots as unknown as LotData,
   };
 }

@@ -47,8 +47,8 @@ cresceva, la domanda più importante, se il gioco diverte, è rimasta senza risp
 | --- | --- | --- |
 | 0 | Regole | Fatta il 30 novembre |
 | 1 | Fondamenta di `apps/citta` | In `main` e in anteprima. La città nuova (C4a-C4e) è finita il 16 dicembre, ma vive a sé con `?mappa=gioco`: il nuovo gioco usa ancora la mappa isometrica |
-| 2 | Cuore giocabile | **Non iniziata.** È il prossimo traguardo, dopo M1 e C5 |
-| 3 | Tutti i quartieri nel motore | Dati dell'analista pronti nel ramo `ricerca/dati-citta` (ultimo lavoro 9 dicembre), da portare nel motore |
+| 2 | Cuore giocabile | Piano approvato il 22 dicembre (`TASKS.md`, T2). M1 e C5 sono in `main`; T2a (la partita sulla città nuova, `?citta=nuova`) è chiusa; in corso T2b, si costruisce. Poi la prova 1 di Michele |
+| 3 | Tutti i quartieri nel motore | Dati dell'analista pronti nel ramo `ricerca/dati-citta` (ultimo lavoro 22 dicembre: 56 luoghi, bonifiche, autobus rapidi), da portare nel motore |
 | 4 | Cittadini che ragionano | Profili ed esame nel ramo `ricerca/cervello-cittadini` (ultimo lavoro 30 novembre). `packages/voices` è vuoto, il server non esiste |
 | 5-7 | Tutta la città, finale, lancio | Dopo |
 
@@ -66,13 +66,14 @@ cittadini a regole, primo capitolo con i traguardi.
 | Che cosa | Valore | Quando |
 | --- | --- | --- |
 | Telefono di Michele, città nuova, cinque viste | 90 immagini al secondo, 95° percentile 12,1-12,6 ms | 16 dicembre |
-| PC di Michele, Intel HD 630, vista vicina, livello PC | 24-29 immagini al secondo | 22 dicembre |
-| PC di Michele, GTX 1050, stessa vista | 57 immagini al secondo | 22 dicembre |
-| PC di Michele, Intel HD 630, livello telefono | 33 immagini al secondo | 22 dicembre |
-| Test | 812 brevi, 58 lunghi | 22 dicembre |
+| Telefono di Michele, città nuova dopo C5, sette viste | 88-90 immagini al secondo, 95° percentile 11,7-12,3 ms | 22 dicembre |
+| PC di Michele, Intel HD 630, livello leggero (C5): lontano, uliveti, lungomare | 46, 60, 47 immagini al secondo | 22 dicembre |
+| PC di Michele, GTX 1050, livello PC (C5), stesse viste | 60 in tutte e tre | 22 dicembre |
+| Test | 867 brevi, 58 lunghi | 22 dicembre |
 
 Il browser di prova usa da solo la scheda integrata; con `--force_high_performance_gpu` usa la
-dedicata.
+dedicata. Le prime misure del 22 dicembre (24-29 e 33 sulla Intel) non valgono: la mappa pubblicata era
+aperta in Chrome e occupava la stessa scheda. La verifica ora controlla prima scheda e processore.
 
 **Obiettivi di bilanciamento**, su 1.000 partite per bot (arrivo al 2127): Blu 40-70%; Red 15-45%;
 casuale 30-60%; ognuna delle quattro strade 40-80%, con non più di 25 punti tra migliore e peggiore;

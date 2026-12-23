@@ -9,12 +9,12 @@ export type ReadySeconds = number | null;
 function read(map: MapControls | null, readySeconds: ReadySeconds): string[] {
   const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
   const navigation = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
-  const frames = map === null ? null : summarizeFrames(map.scene.tempi());
+  const measured = map?.measures();
+  const frames = measured === undefined ? null : summarizeFrames(measured.times);
   const megabytes = downloadedBytes([...navigation, ...resources]) / 1_000_000;
   return [
     frames === null ? 'Immagini: misura in corso' : `Immagini: ${frames.fps.toFixed(0)} al secondo · 95° percentile ${frames.p95Ms.toFixed(1)} ms`,
-    `Dettaglio: ${map === null ? '—' : map.scene.livello()}`,
-    `Zoom: ${map === null ? '—' : map.scene.info().ppm.toFixed(2)} pixel per metro`,
+    ...(measured?.lines ?? []),
     `Pronto in: ${readySeconds === null ? '—' : `${readySeconds.toFixed(1)} s`}`,
     `Scaricati in questa apertura: ${megabytes.toFixed(2)} MB`,
     `Schermo: ${innerWidth} × ${innerHeight} · densità ${devicePixelRatio}`,
@@ -40,7 +40,7 @@ export function MeasurePanel({ map, readySeconds }: { map: MutableRefObject<MapC
       {lines.map((line) => (
         <p key={line.slice(0, 12)}>{line}</p>
       ))}
-      <button type="button" onClick={() => map.current?.scene.azzeraTempi()} data-testid="azzera-misure">
+      <button type="button" onClick={() => map.current?.resetMeasures()} data-testid="azzera-misure">
         Azzera
       </button>
     </section>

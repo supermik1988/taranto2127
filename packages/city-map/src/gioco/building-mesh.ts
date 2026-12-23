@@ -4,7 +4,7 @@
  * dalle coordinate della facciata: niente triangoli in più. Da lontano le facciate diventano pulite.
  */
 import * as THREE from 'three';
-import { FACADE, PART, boundsDistance, type Floats, type TileBuilder, type TileGroup } from './buildings.js';
+import { FACADE, PART, boundsDistance, type Floats, type TileBuffers, type TileBuilder, type TileGroup } from './buildings.js';
 import { GLSL_COMMON, linear } from './glsl.js';
 import { BUILDING_FILL } from './settings.js';
 
@@ -130,6 +130,19 @@ export function buildingMaterial(s: FacadeStyle): THREE.MeshLambertMaterial {
   return m;
 }
 
+/** La geometria di un riquadro finito. */
+export function tileGeometry(b: TileBuffers): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  // Copie della misura giusta: i buffer della costruzione, raddoppiati, si buttano.
+  g.setAttribute('position', new THREE.BufferAttribute(b.positions.copy(), 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(toNormalBytes(b.normals), 3, true));
+  g.setAttribute('color', new THREE.BufferAttribute(toColorBytes(b.colors), 3, true));
+  g.setAttribute('facade', new THREE.BufferAttribute(b.facade.copy(), 4));
+  g.setAttribute('info', new THREE.BufferAttribute(toInfoBytes(b.info), 4));
+  g.computeBoundingSphere();
+  return g;
+}
+
 export interface BuildingLayer {
   group: THREE.Group;
   /**
@@ -161,14 +174,7 @@ export function createBuildings(groups: readonly TileGroup[], builder: (g: TileG
     slot.built = true;
     const b = t.buffers;
     if (b.positions.length === 0) return true;
-    const g = new THREE.BufferGeometry();
-    // Copie della misura giusta: i buffer della costruzione, raddoppiati, si buttano.
-    g.setAttribute('position', new THREE.BufferAttribute(b.positions.copy(), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(toNormalBytes(b.normals), 3, true));
-    g.setAttribute('color', new THREE.BufferAttribute(toColorBytes(b.colors), 3, true));
-    g.setAttribute('facade', new THREE.BufferAttribute(b.facade.copy(), 4));
-    g.setAttribute('info', new THREE.BufferAttribute(toInfoBytes(b.info), 4));
-    g.computeBoundingSphere();
+    const g = tileGeometry(b);
     const mesh = new THREE.Mesh(g, material);
     mesh.name = `edifici-${t.key}`;
     mesh.castShadow = true;

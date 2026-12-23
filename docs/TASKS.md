@@ -10,8 +10,8 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
 | --- | --- | --- |
 | R1 | Regole e documenti | chiusa il 22 dicembre 2026 |
 | M1 | Difetti del motore | chiusa il 22 dicembre 2026 |
-| C5 | Città nuova più leggera e più solida | la prossima |
-| T2 | Tappa 2 sulla città nuova | da scrivere quando M1 e C5 sono finite |
+| C5 | Città nuova più leggera e più solida | chiusa il 22 dicembre 2026 |
+| T2 | Tappa 2 sulla città nuova | piano approvato il 22 dicembre 2026; T2a pronta per la prova |
 
 ## R1 — Regole e documenti
 
@@ -88,16 +88,144 @@ Ordine approvato da Michele il 22 dicembre 2026 (D47):
      versione precisa; prove anche sui rami, non solo dopo l'unione.
 - **Finita quando:** 30 immagini al secondo sulla grafica integrata, da vicino e da lontano; misura
   di Michele sul telefono non peggiore di quella di C4e; ogni punto ha una prova.
+- **Aggiunte in corso d'opera:** `.github/workflows/prove.yml` (prove sui rami); a telecamera ferma da
+  un secondo e mezzo la mappa scende a circa 30 immagini al secondo (`idle.ts`); la verifica misura
+  quanto scheda video e processore sono occupati da altri programmi e in quel caso scrive «non
+  misurabile» invece di «NO»; tolto l'avviso con il processore rallentato di 4 volte, che non diceva
+  nulla sulla scheda video. Skill lette: `router`, `performance-optimization`, `threejs-scene-setup`,
+  `threejs-materials-lighting`.
+- **Che cosa pesava** (Intel HD 630, 1280 × 720, vista più lontana): il terreno, circa 20 ms su 30.
+  Il rumore ora si legge da una trama invece di calcolarsi per ogni punto, e da lontano suolo e mare
+  non cercano ombre che nessuno fa: da 26 a 20 ms.
+- **Misure del 22 dicembre**, a computer libero, livello scelto dal gioco, spostando la mappa: Intel
+  46 immagini al secondo da lontano, 60 sugli uliveti, 47 sul lungomare; GTX 1050 60 in tutte e tre.
+  Telefono di Michele (Adreno 722), sette viste: 88-90 immagini al secondo, 95° percentile 11,7-12,3 ms;
+  con C4e erano 90 e 12,1-12,6. Non è peggiorato.
+- **Macchie azzurre rimaste:** controllate il 22 dicembre. Nello stabilimento sono vasche vere, segnate da
+  OpenStreetMap (551 celle su 551). Nel Borgo ne restano 10, ai bordi delle aree portuali: ritocco dopo.
+- **Revisione di Sonnet 5.6:** nessun difetto grave, tre medi e otto minori. Corretti tutti tranne uno:
+  oltre la soglia le ombre di palme e lampioni spariscono insieme a quelle degli edifici; a vista non si
+  nota. Resta scoperta la fluidità mentre si attraversano zone non ancora costruite.
 - **Dopo, non qui:** pendenza del Ponte Girevole (servono le quote vere delle sponde, dall'analista),
   superfici che tremolano, altri ritocchi grafici.
 
-## T2 — Tappa 2: cuore giocabile (traccia)
+## T2 — Tappa 2: cuore giocabile (piano approvato da Michele il 22 dicembre 2026)
 
-Il piano si scrive e si fa approvare quando M1 e C5 sono finite. Punti fermi (D47): la città nuova
-entra nel gioco con un interruttore; si parte dai sei lotti dello stabilimento; si finisce quando
-Michele gioca 15 minuti e dice se vuole continuare. Alla mappa servono almeno: aspetto dei lotti per
-stato, tocco su un lotto distinto dal trascinamento, etichette, «porta la vista qui», area libera dai
-comandi, tastiera spenta con una finestra aperta, crediti Copernicus nella finestra dei crediti.
+**La domanda.** Dopo 15 minuti Michele vuole continuare? Se no ci si ferma e si corregge qui.
+
+**Da dove si parte.** Il motore sa già fare progetti a fasi, scorciatoie, economia, dilemmi. Nel nuovo
+gioco, però, toccare un lotto mostra solo nome e descrizione: non si può ancora costruire nulla.
+
+**Scelta principale.** Il documento di progetto mette tutto in questa tappa, poi la prova. Qui la prova si
+anticipa: appena si può costruire Michele gioca, e ciò che dice decide che cosa fare dopo. Così non si
+costruiscono obiettivi e cittadini sopra un gesto che non diverte.
+
+| Parte | Che cosa si può fare alla fine | Dove si lavora |
+| --- | --- | --- |
+| T2a | Si gioca sulla città nuova: sei lotti riconoscibili, si toccano, l'elenco dei luoghi porta la vista lì | `city-map/gioco`, `apps/citta` |
+| T2b | Si costruisce: confronto fra le strade, anteprima, conferma, cantiere che avanza, scorciatoie, annullamento | `apps/citta`, `sim` solo in lettura |
+| **Prova 1** | **Michele gioca 15 minuti.** Continuare, correggere o cambiare | — |
+| T2c | Ritmo e scopo: accelerare con le casse della città, interventi rapidi di 1-2 anni, primo capitolo con tre traguardi, guida | `sim`, `content`, `apps/citta` |
+| T2d | La città risponde: gruppi di cittadini a regole, nuvolette, persone che arrivano e partono | `agents`, `sim`, `apps/citta` |
+| **Prova 2** | **Michele gioca 15 minuti.** È la fine della tappa | — |
+
+Ogni parte ha il suo ramo, la revisione di Sonnet 5.6, il clone pulito e il sì di Michele.
+
+**T2a — la città nuova nel gioco**
+- Un interruttore: `?citta=nuova` apre il gioco sulla città nuova. Senza, resta la mappa di oggi finché
+  Michele non decide il cambio.
+- Aspetto dei lotti dallo stato del motore (`looks.ts`): fermo, in cantiere con la fase, trasformato in
+  uno dei quattro modi. Forme semplici: la grafica curata aspetta (D47).
+- Toccare un lotto è distinto dal trascinare. Etichette leggibili, «porta la vista qui», lotto scelto in
+  evidenza, area libera dai comandi, tastiera della mappa spenta con una finestra aperta, crediti
+  Copernicus nella finestra dei crediti.
+- I sei contorni in `lotti.json` sono tracciati a mano: si controllano sugli edifici della città nuova.
+- **Finita quando:** la verifica apre ogni lotto con tocco e mouse; restano almeno 30 immagini al secondo
+  sulla Intel e la misura sul telefono non peggiora.
+- **Ramo:** `task/T2a-citta-nel-gioco`. **Chi:** architetto; rivede Sonnet 5.6.
+- **File:** `packages/city-map/src/gioco/`, `packages/city-map/src/free-area.ts`,
+  `packages/content/geo/citta/lotti.json`, `packages/content/geo/stile-citta.json`,
+  `tools/geo/src/output.test.ts` (solo l'elenco dei file), `apps/citta/`, `docs/`.
+- **Contorni:** quelli di `packages/content/geo/lotti.json` non seguivano gli edifici (Laminatoi per metà
+  fuori dallo stabilimento, Altoforni oltre la recinzione). I nuovi stanno in `citta/lotti.json`; i vecchi
+  restano per il gioco attuale.
+- **Aggiunto su richiesta di Michele (D51):** via la striscia delle attribuzioni dalla mappa di prova; un
+  pulsante «Crediti» apre la stessa finestra di Opzioni → Crediti.
+- **Aggiunto in corso d'opera:** sul telefono la scheda di un luogo sta di fianco, più stretta, così
+  accanto si vede il lotto; un'etichetta sotto un comando sparisce; il riquadro delle misure compare dopo
+  «Inizia» e lascia passare i tocchi.
+- **Testi nuovi, da approvare:** «Porta la vista qui»; sulle etichette «Fermo», «In cantiere», «Acciaio,
+  forni nuovi», «Bonificato», «Energia», «Mare e cultura», «In progettazione», «In autorizzazione», «In
+  gara»; nei crediti le righe su immagini satellitari e rilievo.
+- **Skill lette:** `router`, `camera-systems`, `game-ui-ux`, `threejs-scene-setup`,
+  `threejs-materials-lighting`, `performance-optimization`.
+- **Misure del 22 dicembre**, Intel HD 630, 1280 × 720, tre giri a computer libero: 54-58 immagini al
+  secondo con i lotti fermi, 41-44 con i lotti trasformati. In fondo alla verifica completa erano 31 e 32,
+  con scatti: l'ipotesi del browser aperto da undici minuti è stata smentita (vedi T2b).
+- **Misura di Michele sul telefono, 22 dicembre** (Adreno 722, versione `5f713b3`, lotti fermi): 89 immagini
+  al secondo, 95° percentile 12,4 ms, 0,94 milioni di triangoli, pronto in 4,1 s. Come prima (88-90): **T2a
+  chiusa**.
+- **Revisione di Sonnet 5.6:** nessun difetto grave, due medi, quattro minori, tutti corretti. I medi: Esc
+  non chiudeva i crediti sulla mappa di prova; la verifica dei lotti toccava l'etichetta e non la mappa.
+
+**T2b — si costruisce**
+- Scheda del lotto: che cosa c'è, che cosa si può fare, a che punto è il cantiere.
+- Prima della conferma: durata minima e massima, costo per fondo, vantaggi e svantaggi per quartiere. I
+  conti li fa il motore; quelli di `tools/play/src/describe.ts` si spostano dove li usano entrambi.
+- Se un'azione non è possibile si dice perché. Nessun tocco spende da solo. Le scorciatoie dicono che
+  cosa si salta, mai quanto si rischia.
+- I testi nuovi li approva Michele prima della pubblicazione.
+- **Finita quando:** una partita automatica trasforma un lotto dall'inizio all'esercizio usando solo
+  l'interfaccia, a 640 × 300 e 1280 × 720, anche da tastiera.
+- **Ramo:** `task/T2b-costruire`. **Chi:** architetto; rivede Sonnet 5.6.
+- **File:** `apps/citta/`, `tools/play/src/describe.ts` (resta lì: `apps/citta` lo importa già; si aggiunge
+  il costo per fondo), `docs/`. `packages/sim` solo in lettura.
+- **Scelte:**
+  - Solo con `?citta=nuova`, come T2a.
+  - Quattro gesti: lotto, «Trasforma il lotto», strada, «Avvia il cantiere». Spende solo l'ultimo. Con
+    queste finestre aperte il tempo è fermo.
+  - Nel confronto ogni strada ha gli stessi quattro dati (durata, costo, posti stabili, aria nel quartiere
+    più vicino), nell'ordine dei dati: nessuna è presentata come migliore (regola 5).
+  - Vantaggio o svantaggio lo decide il motore (`scaleBeneficial`), non un elenco nell'interfaccia.
+  - L'aria è la differenza a cui il quartiere arriva con gli anni, calcolata con le regole del motore: cambia
+    da lotto a lotto. Un test la confronta con 60 anni di partita.
+  - Motivi, attese e posti persi vengono provando l'azione su una copia della partita.
+- **Testi nuovi:** il blocco `build` di `apps/citta/src/texts.ts`. Michele ha dato il sì alla pubblicazione il
+  22 dicembre dopo aver ricevuto le schermate.
+- **Skill lette:** `router`, `game-ui-ux`, `prototype-fast`.
+- **Verifica:** `checkBuild` in `apps/citta/scripts/verifica.ts` gioca quattro partite solo con i comandi:
+  tocco, mouse, tastiera a 1280 × 720 e a 640 × 300. Il tempo vi corre 30 volte più in fretta.
+- **Revisione di Sonnet 5.6:** un difetto grave, tre medi, cinque minori, corretti. Il grave: cambiando strada
+  a un'opera in funzione, o chiudendola, non si diceva che cosa finisce (per una bonifica, il calo
+  dell'esposizione ai Tamburi). I medi: finestre vuote a partita finita; aria prevista falsata dalla polvere
+  del cantiere; segno delle fasi assente sui browser più vecchi. Resta così: a 640 × 300 la tabella degli
+  effetti si scorre, le prime righe si vedono.
+- **Misure del 22 dicembre**, Intel HD 630, 1280 × 720, verifica completa verde: 52 immagini al secondo con i
+  lotti fermi, 46 trasformati. Manca la misura sul telefono con un cantiere aperto.
+- **Il calo in fondo alla verifica (26-32 immagini al secondo, scatti da 220 ms) è spiegato.** L'ipotesi del
+  browser aperto da molto era sbagliata. Provati uno alla volta: altre prove prima, browser fermo 75 s, una
+  sola scheda video: nessun calo (37-59). Subito dopo la prova che usa Intel e poi NVIDIA: calo, anche con un
+  browser nuovo. Con un minuto di attesa sparisce (60 e 39). La misura della partita ora viene prima; la
+  soglia non cambia. Perché il PC rallenti in quel minuto non è stato accertato.
+- **Fuori scheda:** `packages/city-map/src/gioco/lots.test.ts`, solo il test sugli aspetti dei lotti. Durava
+  2,3-3,5 s da solo su un limite di 5 e a computer occupato cadeva: ora è una prova per aspetto, con gli stessi controlli.
+
+**Prova 1 — come si giudica.** Michele gioca senza istruzioni. Si guarda: se avvia un cantiere entro 30
+secondi, quando si annoia, se capisce perché la città cambia. **Si continua** se vuole vedere che cosa
+succede dopo. **Si corregge** se un solo punto dà fastidio, per esempio le attese. **Ci si ferma** se
+costruire non interessa nemmeno dopo la correzione.
+
+**T2c e T2d** si scrivono in dettaglio dopo la prova 1. Cambiano il contratto (`state.ts`) e l'equilibrio,
+che è fragile: dopo ognuna si rifà `pnpm balance -- --partite 1000`.
+
+**Non qui:** nuovi quartieri e luoghi dell'analista, autobus rapidi (tappa 3), modello linguistico (tappa
+4), ritocchi grafici, ponte.
+
+## Dopo — Ponte Girevole alla quota giusta
+
+Piano stradale a circa 10 m sul mare (tra 9 e 12, stima dichiarata: vedi D50), quasi piano e alla stessa
+quota sulle due sponde; sotto, muri quasi verticali e una banchina bassa sui due lati. Il nostro terreno
+dà circa 8 m sul lato del Borgo: la strada va raccordata. Si fa dopo la prova 1 (D47).
 
 ---
 

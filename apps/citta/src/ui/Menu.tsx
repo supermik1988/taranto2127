@@ -94,6 +94,8 @@ export function Credits({ titleId, onClose }: { titleId: string; onClose: () => 
             {T.credits.map}
           </a>
         </li>
+        <li>{T.credits.satellite}</li>
+        <li>{T.credits.terrain}</li>
         <li>{T.credits.images}</li>
         <li>{T.credits.fonts}</li>
       </ul>
