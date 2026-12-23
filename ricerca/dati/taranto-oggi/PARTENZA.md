@@ -17,7 +17,7 @@ La zona comprende anche la base navale. Dei 417 residenti, 396 sono nella base: 
 
 1. 417 abitanti nel 2023, erano 184 nel 2021. È soprattutto un luogo di lavoro. [[23]](FONTI.md#f23) [[24]](FONTI.md#f24)
 2. Nel primo semestre 2026 le merci sono calate dell'11,1%; quelle solide, legate allo stabilimento, del 40%. [[104]](FONTI.md#f104)
-3. Il terminal container è quasi vuoto. Il 22 dicembre è partita la revoca della concessione, e il gestore ha fatto causa all'autorità portuale per i fondali. [[22]](FONTI.md#f22) [[107]](FONTI.md#f107)
+3. Il terminal container è quasi vuoto. Il 22 dicembre è stato avviato il procedimento di decadenza della concessione, che non è ancora la decadenza definitiva; il gestore ha fatto causa all'autorità portuale per i fondali. [[22]](FONTI.md#f22) [[107]](FONTI.md#f107)
 4. I fondi per il polo dell'eolico in mare sono scesi da 28,5 a 13,94 milioni. [[111]](FONTI.md#f111) [[112]](FONTI.md#f112)
 5. Le crociere vanno meglio: 28 arrivi e oltre 100.000 passeggeri nel 2026. [[114]](FONTI.md#f114) [[115]](FONTI.md#f115)
 
@@ -34,7 +34,7 @@ La zona comprende anche la base navale. Dei 417 residenti, 396 sono nella base: 
 1. 2.959 abitanti nel 2023, 100 in meno in due anni. È tra i quartieri con più bambini: il 17,6% ha meno di 15 anni. [[23]](FONTI.md#f23) [[24]](FONTI.md#f24)
 2. Il 71,4% delle case è vuoto o usato da non residenti. [[23]](FONTI.md#f23)
 3. Alcuni palazzi crollano: a novembre 2026 un tetto ha colpito la casa accanto e un isolato è stato chiuso. [[127]](FONTI.md#f127) [[128]](FONTI.md#f128)
-4. Il Comune possiede circa il 60% degli edifici, ma dice di non conoscerne le condizioni. [[129]](FONTI.md#f129)
+4. Il Comune dichiara di aver acquisito circa il 60% degli immobili della zona, ma dice di non conoscerne le condizioni. [[129]](FONTI.md#f129)
 5. Ci sono molti cantieri: case popolari di via Garibaldi, nove ipogei, primi 12 locali da riaprire. [[132]](FONTI.md#f132) [[137]](FONTI.md#f137) [[135]](FONTI.md#f135)
 
 **Bisogni più sentiti**

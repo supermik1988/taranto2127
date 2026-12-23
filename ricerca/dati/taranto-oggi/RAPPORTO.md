@@ -38,7 +38,7 @@ L'ordine è una nostra valutazione.
 7. I **lavori in Città Vecchia:** case popolari di via Garibaldi, nove ipogei, primi 12 locali da riaprire. [[132]](FONTI.md#f132) [[137]](FONTI.md#f137) [[135]](FONTI.md#f135)
 8. Gli **otto nuovi parchi,** oltre 84 milioni: partite le prime tre gare. [[40]](FONTI.md#f40)
 9. Il **nuovo ponte girevole,** 25 milioni: progetto pronto, apertura promessa nel 2028. [[69]](FONTI.md#f69)
-10. Il **porto:** avviata il 22 dicembre la revoca della concessione del terminal container. [[22]](FONTI.md#f22)
+10. Il **porto:** avviato il 22 dicembre il procedimento di decadenza della concessione del terminal container. Non è ancora la decadenza definitiva. [[22]](FONTI.md#f22)
 
 ## Lo stabilimento e il lavoro
 
@@ -199,7 +199,7 @@ L'ordine è una nostra valutazione.
 **La risposta: mancano case accessibili, ma tante sono vuote.**
 
 - **Vuote.** Città Vecchia 71,4%, Lido Azzurro 28,4%, Borgo 21,9%, Paolo VI 5,5%. Sono comprese le seconde case. [[23]](FONTI.md#f23)
-- **Pericolanti.** A novembre in Città Vecchia è crollato un tetto e un palazzo vicino a una scuola è stato dichiarato a rischio. Il Comune possiede circa il 60% degli edifici della zona. [[127]](FONTI.md#f127) [[128]](FONTI.md#f128) [[129]](FONTI.md#f129)
+- **Pericolanti.** A novembre in Città Vecchia è crollato un tetto e un palazzo vicino a una scuola è stato dichiarato a rischio. Il Comune dichiara di aver acquisito circa il 60% degli immobili della zona. [[127]](FONTI.md#f127) [[128]](FONTI.md#f128) [[129]](FONTI.md#f129)
 - **Popolari.** Circa 500 famiglie in lista. In programma 78 case nuove a Paolo VI. In via Garibaldi i lavori sono avanti. [[133]](FONTI.md#f133) [[132]](FONTI.md#f132)
 - **La paura di non tornare.** Ad aprile gli inquilini di un palazzo popolare hanno ricevuto l'avviso di uscire per i lavori. Non so come sia finita. [[130]](FONTI.md#f130)
 - **A prezzo agevolato.** Annunciate 140 case e 96 locali in Città Vecchia. L'azienda precisa che non sono case popolari. [[134]](FONTI.md#f134)

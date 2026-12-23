@@ -27,7 +27,7 @@ I numeri tra parentesi quadre portano alle fonti. I numeri completi sono in [fat
 
 **7. Meno acciaio, meno porto.** Lo stabilimento rallenta e si ferma [D] → nel primo semestre 2026 le merci solide nel porto calano del 40% [D] → il terminal container non le sostituisce: 16.114 container nel 2024 contro 245.000 l'anno previsti [D] → 327 ex addetti restano con un'indennità che scade a fine anno [D] → il porto perde persone che sanno fare quel lavoro [I]. Fonti: [[104]](FONTI.md#f104) [[105]](FONTI.md#f105) [[113]](FONTI.md#f113) [[22]](FONTI.md#f22) [[109]](FONTI.md#f109)
 
-**8. Fondali non scavati, terminal vuoto.** I fondali non vengono scavati entro il 2021 [D, posizione del gestore] → il gestore non porta i container promessi [D] → l'autorità portuale avvia la revoca e il gestore va in tribunale [D] → mentre si discute nessun altro investe [I] → anche i nuovi lavori slittano [I]. Fonti: [[107]](FONTI.md#f107) [[22]](FONTI.md#f22)
+**8. Fondali non scavati, terminal vuoto.** I fondali non vengono scavati entro il 2021 [D, posizione del gestore] → il gestore non porta i container promessi [D] → l'autorità portuale avvia il procedimento di decadenza della concessione, non ancora definitiva, e il gestore va in tribunale [D] → mentre si discute nessun altro investe [I] → anche i nuovi lavori slittano [I]. Fonti: [[107]](FONTI.md#f107) [[22]](FONTI.md#f22)
 
 **9. L'impianto del gas e la fiducia.** Un'azienda propone un grande impianto per il gas nel porto [D] → gli abitanti di Lido Azzurro protestano per la distanza dalle case [D] → Comune e Provincia sono contrari, la Regione chiede altri studi [D] → il quartiere non capisce chi decide [I] → cresce la sfiducia anche verso altri progetti utili [I]. Fonti: [[118]](FONTI.md#f118) [[117]](FONTI.md#f117) [[116]](FONTI.md#f116)
 
@@ -45,7 +45,7 @@ I numeri tra parentesi quadre portano alle fonti. I numeri completi sono in [fat
 
 ## Case e Città Vecchia
 
-**15. Palazzi vuoti che crollano.** In Città Vecchia il 71,4% delle case è vuoto o usato da non residenti [D] → il Comune possiede circa il 60% degli edifici ma non ne conosce le condizioni [D] → un tetto crolla e colpisce la casa accanto, un isolato viene chiuso [D] → chi può se ne va [I] → restano più case vuote, che si rovinano [I]. Fonti: [[23]](FONTI.md#f23) [[129]](FONTI.md#f129) [[127]](FONTI.md#f127) [[128]](FONTI.md#f128)
+**15. Palazzi vuoti che crollano.** In Città Vecchia il 71,4% delle case è vuoto o usato da non residenti [D] → il Comune dichiara di aver acquisito circa il 60% degli immobili della zona ma non ne conosce le condizioni [D] → un tetto crolla e colpisce la casa accanto, un isolato viene chiuso [D] → chi può se ne va [I] → restano più case vuote, che si rovinano [I]. Fonti: [[23]](FONTI.md#f23) [[129]](FONTI.md#f129) [[127]](FONTI.md#f127) [[128]](FONTI.md#f128)
 
 **16. Spostare le famiglie prima di avere una casa pronta.** Per rifare un palazzo popolare in Città Vecchia gli inquilini devono uscire [D], e ai Tamburi le case parcheggio da demolire ospitano almeno 100 famiglie senza titolo [D] → chi esce teme di non rientrare e i residenti delle zone vicine ai nuovi alloggi protestano [D] → i lavori slittano [I] → le case si rovinano ancora [I]. Fonti: [[130]](FONTI.md#f130) [[35]](FONTI.md#f35)
 
