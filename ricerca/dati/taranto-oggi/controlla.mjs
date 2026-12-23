@@ -87,13 +87,13 @@ for (const r of catene) {
   for (const p of r.split('→')) if (!/\[[DI][\],]/.test(p)) no(`CATENE: passaggio senza segno in ${nome}: ${p.trim().slice(0, 50)}`);
 }
 for (const r of leggi('PARTENZA.md').split('\n').filter((x) => /^\d\. /.test(x))) {
-  if (!/FONTI\.md#|brt\.json/.test(r)) no(`PARTENZA: riga senza fonte «${r.slice(0, 50)}»`);
+  if (!/FONTI\.md#|brt\.json|aree-candidate\.csv/.test(r)) no(`PARTENZA: riga senza fonte «${r.slice(0, 50)}»`);
 }
 for (const id of fonti) if (!usate.has(id)) no(`FONTI: ${id} mai usata`);
 
 // Nomi: persone vietate ovunque, aziende private ovunque, aziende pubbliche solo nel rapporto e tra le fonti
 const impronta = (p) => createHash('sha256').update(p).digest('hex').slice(0, 10);
-const VIETATI = new Set('9663b32728 9acde1a6f1 86b9bf5d7b 09dd447115 7a0087f1b9 ba0370c980 94aa9c6dbe e0acfdf35b a287834f01 6adf7507b8 b4d11c07aa c3f01efafd aa46d12dbd ea81a78d05 4603f89dac 26fe9f179f 5e5a8e8e85 529aa6ed1b d9eb3f2e13 3dbe0d3aca ed01af4fa5 de67fb0e16 648c4b67dd 2b2ca45eb2 e0a10e5d56 458dab6994 5ea7df7bbb e826a8c83a a80e3d1bc6 4dcf857b11 c86267fcf9 4ffb6bb387 16a0309a63 fa3e14a0b9 9ba3a747d2 895afd2675 89fae6878a 02be5b5816 ecfa04e435 c11cb5fe1f 9b0204b4ca 295562f049 3bcc231305 69270affc7 7b35777db2 c5a08240d9 023dc90f9a 681a5d28bf 0427f2e6ca 642796f7fc ea834f966b eaf8250cba'.split(' '));
+const VIETATI = new Set('9663b32728 9acde1a6f1 86b9bf5d7b 09dd447115 7a0087f1b9 ba0370c980 94aa9c6dbe e0acfdf35b a287834f01 6adf7507b8 b4d11c07aa c3f01efafd aa46d12dbd ea81a78d05 4603f89dac 26fe9f179f 5e5a8e8e85 529aa6ed1b d9eb3f2e13 3dbe0d3aca ed01af4fa5 de67fb0e16 648c4b67dd 2b2ca45eb2 e0a10e5d56 458dab6994 5ea7df7bbb e826a8c83a a80e3d1bc6 4dcf857b11 c86267fcf9 4ffb6bb387 16a0309a63 fa3e14a0b9 9ba3a747d2 895afd2675 89fae6878a 02be5b5816 ecfa04e435 c11cb5fe1f 9b0204b4ca 295562f049 3bcc231305 69270affc7 7b35777db2 c5a08240d9 023dc90f9a 681a5d28bf 0427f2e6ca 642796f7fc ea834f966b eaf8250cba 20bb8638bf 42312c72c0 de7ce2d5a6 c83d7e111f c9fab5875b 908d133120 d9d8e58bce 5ae36654de 001152c7f4 c69bcbe41f d1ecd25f4f dffd53cbd7 78c299aab1 dc571e60d5 84da8a252f d8c3063b1f 0d61d3f02f fb219a456a 1dab5e6490 dbb7ac3261 616d9affbe'.split(' '));
 const SOLO_RAPPORTO = new Set('2cb9d2eea4 aec3dfe1ee 2145156fe2'.split(' '));
 for (const nome of ['fatti.csv', 'RAPPORTO.md', 'CATENE.md', 'PARTENZA.md', 'FONTI.md']) {
   const t = leggi(nome).replace(/\]\([^)]*\)/g, ']').toLowerCase();

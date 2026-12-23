@@ -1,39 +1,41 @@
 # Taranto oggi: rapporto per Michele
 
-Analista dei dati, 23 dicembre 2026. Prima consegna: stabilimento, Tamburi, cinque temi. I numeri tra parentesi quadre portano alle fonti.
+Analista dei dati, 23 dicembre 2026. Seconda consegna: tutta la città. I numeri tra parentesi quadre portano alle fonti.
 
 ## In breve
 
-- **Lo stabilimento è fermo.** L'area a caldo è spenta dal 6 novembre e la decisione è definitiva. C'è un possibile compratore, ma il primo nuovo forno sarà a regime nel 2032.
-- **L'azienda da risanare è quella dei rifiuti, non quella dei trasporti.** Per i rifiuti è partito il percorso di liquidazione volontaria, ma il servizio continua: non è un fallimento. Per i trasporti non ho trovato nessun atto di fallimento.
-- **Il bus rapido non parte il 1° gennaio 2027.** Ora il Comune parla di luglio 2027, senza una data certa.
-- **L'ospedale nuovo apre a tappe:** ambulatori da ottobre 2027, reparti entro marzo 2028.
-- **Sui negozi del centro manca un conteggio.** La città perde più della provincia, ma nessuno pubblica quanti negozi del Borgo sono chiusi.
+- **Lo stabilimento è fermo.** L'area a caldo è spenta dal 6 novembre e la decisione è definitiva. C'è un possibile compratore, ma il primo nuovo forno sarà a regime nel 2032. [[03]](FONTI.md#f03) [[14]](FONTI.md#f14)
+- **Il porto si svuota insieme allo stabilimento,** e la concessione del terminal container è finita in tribunale. [[104]](FONTI.md#f104) [[22]](FONTI.md#f22) [[107]](FONTI.md#f107)
+- **In Città Vecchia crollano palazzi.** Il Comune ne possiede molti, ma dice di non conoscerne le condizioni. [[127]](FONTI.md#f127) [[129]](FONTI.md#f129)
+- **I soldi europei ci sono, ma si spendono piano:** 803 milioni assegnati, poco più di 3 spesi secondo un parlamentare. [[152]](FONTI.md#f152) [[151]](FONTI.md#f151)
+- **L'azienda da risanare è quella dei rifiuti, non quella dei trasporti.** Per i rifiuti è partito il percorso di liquidazione volontaria, ma il servizio continua: non è un fallimento. [[100]](FONTI.md#f100) [[96]](FONTI.md#f96)
+- **Il bus rapido non parte il 1° gennaio 2027.** Ora il Comune parla di luglio 2027, senza una data certa. [[52]](FONTI.md#f52)
+- **L'ospedale nuovo apre a tappe:** ambulatori da ottobre 2027, reparti entro marzo 2028. [[60]](FONTI.md#f60)
 
 ## I dieci problemi più grossi
 
 L'ordine è una nostra valutazione.
 
-1. **Lavoro sospeso.** Fino a 6.964 lavoratori in cassa integrazione a Taranto, coperti solo fino al 28 febbraio 2027. [[03]](FONTI.md#f03) [[08]](FONTI.md#f08)
+1. **Lavoro sospeso.** Fino a 6.964 lavoratori in cassa integrazione a Taranto, coperti solo fino al 28 febbraio 2027. Un nuovo lavoro richiede anni, con qualunque strada. [[03]](FONTI.md#f03) [[08]](FONTI.md#f08) [[14]](FONTI.md#f14)
 2. **Ditte esterne senza soldi.** Circa 42 milioni di fatture arretrate, secondo le ditte. Oltre 2.500 licenziamenti avviati e poi sospesi. [[10]](FONTI.md#f10) [[11]](FONTI.md#f11) [[12]](FONTI.md#f12)
-3. **Anni di attesa** tra la chiusura e un nuovo lavoro, con qualunque strada si scelga. [[14]](FONTI.md#f14) [[16]](FONTI.md#f16)
-4. **Amianto e bonifica** da fare prima di riusare le aree. [[02]](FONTI.md#f02) [[17]](FONTI.md#f17)
-5. **Tamburi che si svuota:** case che valgono poco, negozi che chiudono, indennizzi che non bastano. [[32]](FONTI.md#f32) [[33]](FONTI.md#f33) [[36]](FONTI.md#f36)
-6. **Azienda dei rifiuti da risanare,** con 43 milioni di debiti e raccolta differenziata bassa. [[91]](FONTI.md#f91) [[96]](FONTI.md#f96) [[92]](FONTI.md#f92)
-7. **Negozi in difficoltà** per meno incassi, affitti e parcheggi. [[21]](FONTI.md#f21) [[53]](FONTI.md#f53)
-8. **Bus rapido in ritardo:** in alcune strade i parcheggi sono già stati tolti, i bus non ci sono ancora. [[52]](FONTI.md#f52)
-9. **Pronto soccorso pieno e pochi medici,** mentre l'ospedale nuovo aspetta 1.200 assunzioni. [[66]](FONTI.md#f66) [[64]](FONTI.md#f64)
-10. **Collegamenti deboli:** due ponti con lavori, pochi treni diretti. [[68]](FONTI.md#f68) [[70]](FONTI.md#f70) [[72]](FONTI.md#f72)
+3. **Giovani che partono.** Quasi uno su due di quelli che cercano lavoro non lo trova. In un anno la provincia ha perso 2.170 alunni. [[154]](FONTI.md#f154) [[155]](FONTI.md#f155)
+4. **Porto in crisi:** merci dimezzate dal 2016, fondali non scavati, 327 ex addetti con l'indennità in scadenza. [[106]](FONTI.md#f106) [[107]](FONTI.md#f107) [[109]](FONTI.md#f109)
+5. **Amianto e bonifica** da fare prima di riusare le aree dello stabilimento. [[02]](FONTI.md#f02) [[17]](FONTI.md#f17)
+6. **Tamburi che si svuota:** case che valgono poco, negozi che chiudono, indennizzi che non bastano. [[32]](FONTI.md#f32) [[33]](FONTI.md#f33) [[36]](FONTI.md#f36)
+7. **Città Vecchia pericolante** e famiglie che temono di non poter tornare a casa dopo i lavori. [[127]](FONTI.md#f127) [[130]](FONTI.md#f130)
+8. **Rifiuti:** azienda da risanare con 43 milioni di debiti, differenziata bassa, costi in aumento. [[91]](FONTI.md#f91) [[92]](FONTI.md#f92) [[149]](FONTI.md#f149)
+9. **Cure difficili:** pronto soccorso pieno, pochi medici di base, lunghe attese per l'assistenza agli anziani. [[66]](FONTI.md#f66) [[163]](FONTI.md#f163) [[164]](FONTI.md#f164)
+10. **Centro e collegamenti:** negozi in difficoltà, bus rapido in ritardo con una parte dei parcheggi già tolta, due ponti con lavori. [[21]](FONTI.md#f21) [[52]](FONTI.md#f52) [[68]](FONTI.md#f68)
 
 ## I dieci cambiamenti già in corso
 
 1. La **trattativa di vendita** dello stabilimento: bozza di contratto entro il 29 gennaio 2027. [[15]](FONTI.md#f15) [[14]](FONTI.md#f14)
-2. Il **piano del Governo per altre industrie,** approvato il 22 dicembre. [[16]](FONTI.md#f16)
-3. Gli **aiuti al reddito:** 45 milioni per i dipendenti e 83 per le ditte esterne. [[02]](FONTI.md#f02)
-4. Il **bus rapido:** cantieri quasi finiti, servizio da avviare. [[51]](FONTI.md#f51) [[52]](FONTI.md#f52)
-5. Il **nuovo ospedale:** edificio quasi pronto, prove e autorizzazioni da fare. [[61]](FONTI.md#f61) [[65]](FONTI.md#f65)
-6. Il **risanamento dell'azienda dei rifiuti:** il Consiglio comunale ha preso atto del piano il 22 dicembre. [[96]](FONTI.md#f96)
-7. I **lavori ai Tamburi:** strade, piazze, bosco urbano, mercato. [[39]](FONTI.md#f39) [[38]](FONTI.md#f38) [[42]](FONTI.md#f42)
+2. Il **piano del Governo per altre industrie,** approvato il 22 dicembre, e gli **aiuti al reddito:** 45 milioni per i dipendenti, 83 per le ditte esterne. [[16]](FONTI.md#f16) [[02]](FONTI.md#f02)
+3. Il **bus rapido:** cantieri quasi finiti, servizio da avviare. [[51]](FONTI.md#f51) [[52]](FONTI.md#f52)
+4. Il **nuovo ospedale:** edificio quasi pronto, prove e autorizzazioni da fare. [[61]](FONTI.md#f61) [[65]](FONTI.md#f65)
+5. Il **risanamento dell'azienda dei rifiuti:** il Consiglio comunale ha preso atto del piano il 22 dicembre. [[96]](FONTI.md#f96)
+6. I **lavori ai Tamburi:** strade, piazze, bosco urbano, mercato. [[39]](FONTI.md#f39) [[38]](FONTI.md#f38) [[42]](FONTI.md#f42)
+7. I **lavori in Città Vecchia:** case popolari di via Garibaldi, nove ipogei, primi 12 locali da riaprire. [[132]](FONTI.md#f132) [[137]](FONTI.md#f137) [[135]](FONTI.md#f135)
 8. Gli **otto nuovi parchi,** oltre 84 milioni: partite le prime tre gare. [[40]](FONTI.md#f40)
 9. Il **nuovo ponte girevole,** 25 milioni: progetto pronto, apertura promessa nel 2028. [[69]](FONTI.md#f69)
 10. Il **porto:** avviata il 22 dicembre la revoca della concessione del terminal container. [[22]](FONTI.md#f22)
@@ -84,7 +86,7 @@ L'ordine è una nostra valutazione.
 - **Che cosa manca.** L'elettricità al deposito, 154 semafori da collegare, l'accordo con la Regione sui rimborsi, la riorganizzazione delle altre linee. [[50]](FONTI.md#f50) [[49]](FONTI.md#f49)
 - **Costi.** 264,6 milioni per le due linee, dallo Stato. [[47]](FONTI.md#f47)
 - **Cantieri.** Il Comune aveva annunciato la fine entro il 7 dicembre. Il 16 dicembre un'associazione di artigiani ha visto lavori ancora aperti. [[51]](FONTI.md#f51)
-- **Parcheggi.** Finora ne è stata tolta solo una parte: diversi posti in via Leonida e il tratto vicino al mercato di via Dante. Pochi metri più avanti sono rimasti. Ai Tamburi, in via Masaccio, l'eliminazione è prevista. [[52]](FONTI.md#f52) [[53]](FONTI.md#f53) [[45]](FONTI.md#f45) Un giornale parlava di circa 2.500 posti da togliere. Il Comune ne promette 500 nuovi e ne ha recuperati 75. Un conteggio ufficiale non è pubblicato. [[57]](FONTI.md#f57) [[55]](FONTI.md#f55) [[58]](FONTI.md#f58)
+- **Parcheggi.** Finora ne è stata tolta solo una parte: un tratto di via Leonida, vicino al mercato del Borgo. Pochi metri più avanti sono rimasti. Ai Tamburi, in via Masaccio, l'eliminazione è prevista. [[52]](FONTI.md#f52) [[53]](FONTI.md#f53) [[45]](FONTI.md#f45) Un giornale parlava di circa 2.500 posti da togliere. Il Comune ne promette 500 nuovi e ne ha recuperati 75. Un conteggio ufficiale non è pubblicato. [[57]](FONTI.md#f57) [[55]](FONTI.md#f55) [[58]](FONTI.md#f58)
 - **Negozi.** In via Dante e corso Italia alcuni dichiarano il 60-70% di incassi in meno. Nessuno lo ha verificato. [[53]](FONTI.md#f53)
 - **Traffico.** Non ho trovato dati misurati prima e dopo i lavori.
 
@@ -165,9 +167,135 @@ L'ordine è una nostra valutazione.
 
 **Il contratto dei trasporti** sarebbe prorogato fino al 2028. Lo scrive una sola fonte. [[97]](FONTI.md#f97)
 
+## Tema 6. Soldi del Comune
+
+**La risposta: sulla carta ci sono 920 milioni, ma il Comune può sceglierne poco più di 200.** Il resto è già legato a progetti precisi. [[146]](FONTI.md#f146)
+
+- **Tasse non riscosse.** Il Comune tiene fermi 36,4 milioni per soldi che teme di non incassare. Nei primi sei mesi del 2026 ha chiesto 15,35 milioni di tasse arretrate. [[146]](FONTI.md#f146) [[147]](FONTI.md#f147)
+- **Debiti.** Ha allungato 47 mutui per oltre 40 milioni. Risparmia 1,2 milioni in due anni e paga di più dal 2028. [[148]](FONTI.md#f148)
+- **Rifiuti.** Il servizio costa 54,7 milioni, contro 50,3 nel 2025: la tassa può salire. [[149]](FONTI.md#f149) Un altro articolo parla di 61 milioni: conta voci diverse, che non ho potuto confrontare. [[146]](FONTI.md#f146)
+- **Fondi europei.** A Taranto spettano 803 milioni, da usare entro il 2030. [[152]](FONTI.md#f152)
+    - **Spesi:** poco più di 3 milioni, dice un parlamentare. Il programma nazionale, che comprende la Sardegna, dichiara 417,3 milioni certificati. Un conto ufficiale solo per Taranto non c'è. [[151]](FONTI.md#f151) [[150]](FONTI.md#f150)
+    - **A rischio:** la Regione teme di perdere circa 145 milioni, spostati su un progetto per l'idrogeno. Chi segue il piano per il Governo risponde che Taranto non perde nulla. [[152]](FONTI.md#f152) [[151]](FONTI.md#f151)
+
+**Che cosa provoca.** Pochi soldi liberi vogliono dire scegliere: ogni salvataggio toglie margine ad altro (nostra ipotesi).
+
+## Tema 7. Persone
+
+**La risposta: la provincia perde abitanti, soprattutto giovani.**
+
+- **Chi parte.** In dieci anni la provincia ha perso oltre il 5% degli abitanti. [[154]](FONTI.md#f154)
+- **Lavoro.** La disoccupazione è al 17,5% e arriva al 48,7% tra i 15 e i 24 anni. [[158]](FONTI.md#f158) [[154]](FONTI.md#f154)
+- **Che cosa pensano i ragazzi.** Su 350 studenti sentiti, il 62% crede di dover andare via. Il 68,3% resterebbe, con un lavoro adeguato. [[154]](FONTI.md#f154)
+- **Scuola.** 2.170 alunni in meno in un anno. Il 44,4% delle scuole dell'infanzia ha classi piccole ed è a rischio. [[155]](FONTI.md#f155) [[156]](FONTI.md#f156) [[157]](FONTI.md#f157)
+- **Preparazione.** All'ultimo anno delle superiori il 57,4% ha competenze insufficienti in matematica. [[159]](FONTI.md#f159)
+- **Povertà.** Il 31,6% dei pugliesi vive in povertà relativa. Per la sola città non ho trovato il dato. [[158]](FONTI.md#f158) Nella zona di Tamburi, Paolo VI, Città Vecchia e Lido Azzurro il reddito medio stimato è di circa 21.700 euro, contro circa 24.000 nei quartieri a sud-est. È una nostra stima, fatta con soli tre codici postali. [[103]](FONTI.md#f103)
+- **Anziani e stranieri.** Il quartiere più anziano è Italia-Montegranaro, con il 19% di persone dai 75 anni in su. Gli stranieri sono soprattutto al Borgo, il 9%. [[23]](FONTI.md#f23)
+- **Università.** Medicina ha 83 posti a Taranto. [[160]](FONTI.md#f160)
+- **Non trovato:** il numero di ragazzi che lasciano la scuola in città.
+
+## Tema 8. Case
+
+**La risposta: mancano case accessibili, ma tante sono vuote.**
+
+- **Vuote.** Città Vecchia 71,4%, Lido Azzurro 28,4%, Borgo 21,9%, Paolo VI 5,5%. Sono comprese le seconde case. [[23]](FONTI.md#f23)
+- **Pericolanti.** A novembre in Città Vecchia è crollato un tetto e un palazzo vicino a una scuola è stato dichiarato a rischio. Il Comune possiede circa il 60% degli edifici della zona. [[127]](FONTI.md#f127) [[128]](FONTI.md#f128) [[129]](FONTI.md#f129)
+- **Popolari.** Circa 500 famiglie in lista. In programma 78 case nuove a Paolo VI. In via Garibaldi i lavori sono avanti. [[133]](FONTI.md#f133) [[132]](FONTI.md#f132)
+- **La paura di non tornare.** Ad aprile gli inquilini di un palazzo popolare hanno ricevuto l'avviso di uscire per i lavori. Non so come sia finita. [[130]](FONTI.md#f130)
+- **A prezzo agevolato.** Annunciate 140 case e 96 locali in Città Vecchia. L'azienda precisa che non sono case popolari. [[134]](FONTI.md#f134)
+- **Affitti.** Un giornale li descrive in aumento, senza numeri. [[162]](FONTI.md#f162)
+- **Non trovato:** prezzi per zona da una fonte ufficiale e numero di affitti brevi.
+
+## Tema 9. Porto e mare
+
+**La risposta: il porto ha dimezzato le merci in dieci anni e cerca un nuovo mestiere.** [[106]](FONTI.md#f106)
+
+- **Merci.** 12,2 milioni di tonnellate nel 2025, contro 24,7 nel 2016. Nel primo semestre 2026 un altro -11,1%. Da aprile però crescono i prodotti petroliferi. [[106]](FONTI.md#f106) [[104]](FONTI.md#f104)
+- **Container.** 16.114 nel 2024, contro i 245.000 l'anno previsti. Il gestore dà la colpa ai fondali, l'autorità portuale al gestore. Decide il tribunale. [[113]](FONTI.md#f113) [[22]](FONTI.md#f22) [[107]](FONTI.md#f107)
+- **Persone.** 327 ex addetti (307 secondo un'altra fonte sindacale) sono sospesi da oltre dodici anni. L'indennità scade il 31 dicembre 2026. Non ho trovato conferma della proroga. [[109]](FONTI.md#f109) [[110]](FONTI.md#f110)
+- **Crociere.** 28 arrivi e oltre 100.000 passeggeri. [[114]](FONTI.md#f114) [[115]](FONTI.md#f115)
+- **Cozze.** Nel secondo seno del Mar Piccolo è morto tutto il prodotto pronto. La Regione chiede lo stato di calamità. [[120]](FONTI.md#f120)
+- **Marina Militare.** All'Arsenale lavorano circa 800 civili su 1.428 previsti. Annunciati 182 milioni e 157 assunzioni. [[125]](FONTI.md#f125) [[126]](FONTI.md#f126)
+- **Eolico in mare.** Fondi per il porto scesi da 28,5 a 13,94 milioni. [[111]](FONTI.md#f111) [[112]](FONTI.md#f112)
+- **Non trovato:** dati recenti sulla pesca.
+
+**L'impianto per il gas.** È il progetto che divide di più.
+
+| Chi | Posizione |
+| --- | --- |
+| Residenti di Lido Azzurro | contrari: a circa 800 metri dalle case, secondo loro [[118]](FONTI.md#f118) |
+| Comune e Provincia | contrari [[117]](FONTI.md#f117) |
+| Regione | chiede altri studi, senza dire no [[117]](FONTI.md#f117) [[118]](FONTI.md#f118) |
+| Comitato tecnico dei Vigili del fuoco | primo parere favorevole sulla sicurezza [[118]](FONTI.md#f118) |
+
+Il gas servirebbe a produrre un materiale per i forni elettrici, scrive un giornale. L'altra azienda che voleva comprare lo stabilimento dice che il suo piano non ne avrebbe bisogno. [[119]](FONTI.md#f119)
+
+## Tema 10. Salute e servizi
+
+**La risposta: è difficile trovare un medico di base e l'assistenza a casa arriva tardi.**
+
+- **Medici di base.** Un cittadino ha contato sul portale regionale solo 2 medici su 106 aperti a nuovi pazienti. [[163]](FONTI.md#f163)
+- **Anziani.** Fino a otto mesi di attesa per l'assistenza a casa, dicono i sindacati. Alla fine del 2023 il Comune non aveva usato oltre 6,6 milioni. [[164]](FONTI.md#f164)
+- **Asili nido.** Nove restano pubblici; due nuovi, a Paolo VI e a Talsano, vanno a privati. [[165]](FONTI.md#f165) [[166]](FONTI.md#f166)
+- **Non trovato:** tempi ufficiali delle visite specialistiche e un quadro dei luoghi della cultura.
+
+## Tema 11. Ambiente
+
+- **Rifiuti e differenziata:** vedi il tema 5.
+- **Allagamenti.** Colpiscono Talsano, Lama e San Vito. Un comitato chiede un piano con tempi certi. [[167]](FONTI.md#f167) [[168]](FONTI.md#f168)
+- **Acqua.** L'impianto per rendere potabile l'acqua del fiume Tara è in costruzione, con un ricorso in tribunale. Non ho trovato l'esito. [[170]](FONTI.md#f170)
+- **Caldo.** L'effetto più documentato è sulle cozze. [[120]](FONTI.md#f120) Non ho trovato misure del caldo quartiere per quartiere.
+- **Costa.** Ripuliti 12 punti del Mar Piccolo. D'estate la strada delle spiagge si blocca. [[123]](FONTI.md#f123) [[169]](FONTI.md#f169)
+- **Classifica ambientale:** 94ª su 106 città. [[99]](FONTI.md#f99) [[93]](FONTI.md#f93)
+- **Non trovato:** dati recenti sugli scarichi in mare.
+
+## Tema 12. Che cosa è rimasto dei Giochi
+
+**La risposta: gli impianti ci sono, ma per molti manca ancora chi li gestisca.** I Giochi si sono svolti dal 21 agosto al 3 settembre 2026. [[174]](FONTI.md#f174)
+
+| Impianto | Gestione |
+| --- | --- |
+| Centro sportivo Magna Grecia, parco della Salinella, stadio di Talsano | procedura conclusa a ottobre [[173]](FONTI.md#f173) |
+| Stadio del calcio | nessuna offerta nota al 23 dicembre; scadenza il 29 [[171]](FONTI.md#f171) |
+| Palazzetto grande | due proposte in esame a ottobre [[173]](FONTI.md#f173) |
+| Palazzetto e pista di atletica della Salinella | una proposta in esame a ottobre [[173]](FONTI.md#f173) |
+
+A ottobre lo stadio era già tornato in uso, ma in altri impianti mancavano le rifiniture. [[173]](FONTI.md#f173) L'organizzazione è costata, in previsione, 98,81 milioni: il conto finale non è approvato. [[172]](FONTI.md#f172)
+
+**Non trovato:** quante persone usano oggi gli impianti.
+
+## Tema 13. Sicurezza e fiducia
+
+- **Reati.** 14.644 denunce in provincia nel 2025, il 4,4% in meno. La provincia è 88ª su 106. Sono denunce: non misurano la paura né ciò che non viene denunciato. [[175]](FONTI.md#f175)
+- **Voto.** Al ballottaggio per il Comune, a giugno 2025, ha votato il 47,08%. Alle regionali di novembre il 33,59%. [[176]](FONTI.md#f176) [[177]](FONTI.md#f177)
+- **Proteste.** I motivi trovati sono sei: lavoro, bus rapido, impianto del gas, rifiuti, allagamenti, autobus serali. [[11]](FONTI.md#f11) [[59]](FONTI.md#f59) [[116]](FONTI.md#f116) [[140]](FONTI.md#f140) [[168]](FONTI.md#f168) [[74]](FONTI.md#f74)
+- **Una protesta che ha pesato.** L'impianto per i rifiuti da costruzione vicino a Paolo VI non si fa: l'azienda ha rinunciato. Un partito lo attribuisce anche ai pareri tecnici negativi. [[143]](FONTI.md#f143) [[144]](FONTI.md#f144)
+
+## Tema 14. I grandi progetti, a che punto sono
+
+| Progetto | A che punto è |
+| --- | --- |
+| Acciaio con forni elettrici | promesso, contratto da firmare [[14]](FONTI.md#f14) |
+| Altre industrie | promesse, soldi totali non dichiarati [[17]](FONTI.md#f17) |
+| Impianto per il gas nel porto | promesso e contestato [[118]](FONTI.md#f118) |
+| 140 case agevolate in Città Vecchia | promesse [[134]](FONTI.md#f134) |
+| Fondali del porto | promessi, primi lavori previsti nel 2027 [[107]](FONTI.md#f107) |
+| Nuovo ponte girevole | finanziato [[69]](FONTI.md#f69) |
+| Otto parchi | finanziati, prime gare partite [[40]](FONTI.md#f40) |
+| Polo dell'eolico in mare | finanziato, ma con i fondi dimezzati [[112]](FONTI.md#f112) |
+| Bus rapido | iniziato, in ritardo [[52]](FONTI.md#f52) |
+| Nuovo ospedale | iniziato, quasi finito l'edificio [[61]](FONTI.md#f61) |
+| Case popolari di via Garibaldi | iniziate, tre edifici vicini alla consegna a luglio [[133]](FONTI.md#f133) |
+| Ipogei della Città Vecchia | iniziati [[137]](FONTI.md#f137) |
+| Ferrovia per Potenza | iniziata, mancano molti fondi [[73]](FONTI.md#f73) |
+| Acqua dal fiume Tara | iniziata, ricorso in tribunale [[170]](FONTI.md#f170) |
+| Inceneritore | fermo dal 2013 [[90]](FONTI.md#f90) |
+| Impianti dei Giochi | usati per i Giochi, gestione da completare [[173]](FONTI.md#f173) |
+| Impianto rifiuti vicino a Paolo VI | abbandonato [[143]](FONTI.md#f143) |
+
 ## Che cosa ho verificato e che cosa è incerto
 
-**Verificato** (atti ufficiali o almeno due fonti): spegnimento dell'area a caldo, numeri massimi della cassa integrazione, trattativa in esclusiva, piano del Governo, rinvio del bus rapido, date dell'ospedale, avvio del percorso di liquidazione volontaria dell'azienda dei rifiuti (due testate che citano il Comune, atto non trovato).
+**Verificato** (atti ufficiali o almeno due fonti): spegnimento dell'area a caldo, numeri massimi della cassa integrazione, trattativa in esclusiva, piano del Governo, rinvio del bus rapido, date dell'ospedale, avvio del percorso di liquidazione volontaria dell'azienda dei rifiuti (due testate che citano il Comune, atto non trovato), calo delle merci nel porto, causa sui fondali, moria delle cozze, crolli in Città Vecchia, calo degli alunni.
 
 **Incerto**
 
@@ -178,9 +306,15 @@ L'ordine è una nostra valutazione.
 - Quanti negozi del Borgo siano chiusi.
 - Quante case dei Tamburi siano vuote e quanto valgano oggi.
 - Se le regole sulle scuole nei giorni di vento valgano ancora.
+- Se l'indennità degli ex addetti del porto sia stata prorogata.
+- Quanto dei fondi europei sia stato speso davvero a Taranto.
+- Se gli inquilini usciti dal palazzo popolare in Città Vecchia siano rientrati.
 
 **Limiti del lavoro**
 
+- **Correzione alla prima consegna.** Avevo messo a Italia-Montegranaro il mercato di via Leonida: è nel Borgo. Ho controllato le vie sulla mappa e corretto.
+- Molti dati su lavoro, scuola e reati valgono per la provincia, non per la città.
+- I bisogni di alcuni quartieri restano incompleti: nella scheda c'è scritto «non trovato».
 - Molti dati ufficiali, come quelli sull'aria, li ho letti attraverso i giornali e non nel documento originale. Nella tabella è scritto.
 - Due giornali e il sito del Consiglio regionale vietano la lettura automatica: non li ho usati.
 - Giornali diversi possono riprendere la stessa agenzia. «Confermato» vuol dire due testate o un atto ufficiale, non sempre due inchieste separate.
