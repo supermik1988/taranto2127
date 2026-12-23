@@ -58,7 +58,7 @@ Questa è la prima consegna: sono completi **Area industriale, Tamburi e Borgo**
 
 1. 24.670 abitanti nel 2023. [[23]](FONTI.md#f23)
 2. Alcuni negozi di corso Italia e via Dante dichiarano il 60-70% di incassi in meno per i cantieri: dato non confermato. [[53]](FONTI.md#f53)
-3. Vicino al mercato i parcheggi sono stati tolti prima dell'arrivo dei bus. [[53]](FONTI.md#f53)
+3. Vicino al mercato, in un tratto di strada, i parcheggi sono stati tolti prima dell'arrivo dei bus. Pochi metri più avanti sono rimasti. [[53]](FONTI.md#f53)
 
 **Bisogni emersi:** parcheggi; date certe per il bus rapido; risarcimenti ai negozi. [[53]](FONTI.md#f53) [[59]](FONTI.md#f59) [[52]](FONTI.md#f52)
 

@@ -5,7 +5,7 @@ Analista dei dati, 23 dicembre 2026. Prima consegna: stabilimento, Tamburi, cinq
 ## In breve
 
 - **Lo stabilimento è fermo.** L'area a caldo è spenta dal 6 novembre e la decisione è definitiva. C'è un possibile compratore, ma il primo nuovo forno sarà a regime nel 2032.
-- **Non è l'azienda dei trasporti a essere in liquidazione: è quella dei rifiuti.** Per i trasporti non ho trovato nessun atto di fallimento. Ha però guadagnato molto meno.
+- **L'azienda da risanare è quella dei rifiuti, non quella dei trasporti.** Per i rifiuti è partito il percorso di liquidazione volontaria, ma il servizio continua: non è un fallimento. Per i trasporti non ho trovato nessun atto di fallimento.
 - **Il bus rapido non parte il 1° gennaio 2027.** Ora il Comune parla di luglio 2027, senza una data certa.
 - **L'ospedale nuovo apre a tappe:** ambulatori da ottobre 2027, reparti entro marzo 2028.
 - **Sui negozi del centro manca un conteggio.** La città perde più della provincia, ma nessuno pubblica quanti negozi del Borgo sono chiusi.
@@ -19,9 +19,9 @@ L'ordine è una nostra valutazione.
 3. **Anni di attesa** tra la chiusura e un nuovo lavoro, con qualunque strada si scelga. [[14]](FONTI.md#f14) [[16]](FONTI.md#f16)
 4. **Amianto e bonifica** da fare prima di riusare le aree. [[02]](FONTI.md#f02) [[17]](FONTI.md#f17)
 5. **Tamburi che si svuota:** case che valgono poco, negozi che chiudono, indennizzi che non bastano. [[32]](FONTI.md#f32) [[33]](FONTI.md#f33) [[36]](FONTI.md#f36)
-6. **Azienda dei rifiuti in liquidazione,** con 43 milioni di debiti e raccolta differenziata bassa. [[91]](FONTI.md#f91) [[96]](FONTI.md#f96) [[92]](FONTI.md#f92)
+6. **Azienda dei rifiuti da risanare,** con 43 milioni di debiti e raccolta differenziata bassa. [[91]](FONTI.md#f91) [[96]](FONTI.md#f96) [[92]](FONTI.md#f92)
 7. **Negozi in difficoltà** per meno incassi, affitti e parcheggi. [[21]](FONTI.md#f21) [[53]](FONTI.md#f53)
-8. **Bus rapido in ritardo:** parcheggi già tolti, bus non ancora attivi. [[52]](FONTI.md#f52)
+8. **Bus rapido in ritardo:** in alcune strade i parcheggi sono già stati tolti, i bus non ci sono ancora. [[52]](FONTI.md#f52)
 9. **Pronto soccorso pieno e pochi medici,** mentre l'ospedale nuovo aspetta 1.200 assunzioni. [[66]](FONTI.md#f66) [[64]](FONTI.md#f64)
 10. **Collegamenti deboli:** due ponti con lavori, pochi treni diretti. [[68]](FONTI.md#f68) [[70]](FONTI.md#f70) [[72]](FONTI.md#f72)
 
@@ -32,7 +32,7 @@ L'ordine è una nostra valutazione.
 3. Gli **aiuti al reddito:** 45 milioni per i dipendenti e 83 per le ditte esterne. [[02]](FONTI.md#f02)
 4. Il **bus rapido:** cantieri quasi finiti, servizio da avviare. [[51]](FONTI.md#f51) [[52]](FONTI.md#f52)
 5. Il **nuovo ospedale:** edificio quasi pronto, prove e autorizzazioni da fare. [[61]](FONTI.md#f61) [[65]](FONTI.md#f65)
-6. Il **risanamento dell'azienda dei rifiuti,** votato il 22 dicembre. [[96]](FONTI.md#f96) [[97]](FONTI.md#f97)
+6. Il **risanamento dell'azienda dei rifiuti:** il Consiglio comunale ha preso atto del piano il 22 dicembre. [[96]](FONTI.md#f96)
 7. I **lavori ai Tamburi:** strade, piazze, bosco urbano, mercato. [[39]](FONTI.md#f39) [[38]](FONTI.md#f38) [[42]](FONTI.md#f42)
 8. Gli **otto nuovi parchi,** oltre 84 milioni: partite le prime tre gare. [[40]](FONTI.md#f40)
 9. Il **nuovo ponte girevole,** 25 milioni: progetto pronto, apertura promessa nel 2028. [[69]](FONTI.md#f69)
@@ -84,7 +84,7 @@ L'ordine è una nostra valutazione.
 - **Che cosa manca.** L'elettricità al deposito, 154 semafori da collegare, l'accordo con la Regione sui rimborsi, la riorganizzazione delle altre linee. [[50]](FONTI.md#f50) [[49]](FONTI.md#f49)
 - **Costi.** 264,6 milioni per le due linee, dallo Stato. [[47]](FONTI.md#f47)
 - **Cantieri.** Il Comune aveva annunciato la fine entro il 7 dicembre. Il 16 dicembre un'associazione di artigiani ha visto lavori ancora aperti. [[51]](FONTI.md#f51)
-- **Parcheggi.** Un giornale parlava di circa 2.500 posti da togliere. Il Comune ne promette 500 nuovi e ne ha recuperati 75. Un conteggio ufficiale non è pubblicato. [[57]](FONTI.md#f57) [[55]](FONTI.md#f55) [[58]](FONTI.md#f58)
+- **Parcheggi.** Finora ne è stata tolta solo una parte: diversi posti in via Leonida e il tratto vicino al mercato di via Dante. Pochi metri più avanti sono rimasti. Ai Tamburi, in via Masaccio, l'eliminazione è prevista. [[52]](FONTI.md#f52) [[53]](FONTI.md#f53) [[45]](FONTI.md#f45) Un giornale parlava di circa 2.500 posti da togliere. Il Comune ne promette 500 nuovi e ne ha recuperati 75. Un conteggio ufficiale non è pubblicato. [[57]](FONTI.md#f57) [[55]](FONTI.md#f55) [[58]](FONTI.md#f58)
 - **Negozi.** In via Dante e corso Italia alcuni dichiarano il 60-70% di incassi in meno. Nessuno lo ha verificato. [[53]](FONTI.md#f53)
 - **Traffico.** Non ho trovato dati misurati prima e dopo i lavori.
 
@@ -140,11 +140,11 @@ L'ordine è una nostra valutazione.
 
 ## Tema 5. Aziende comunali
 
-**La risposta: sono due società diverse. Quella in liquidazione è quella dei rifiuti.**
+**La risposta: sono due società diverse. Quella che ha avviato la liquidazione volontaria è quella dei rifiuti.**
 
 | | Trasporti (Kyma Mobilità, ex Amat) | Rifiuti (Kyma Ambiente, ex Amiu) |
 | --- | --- | --- |
-| Situazione | attiva, nessun atto di fallimento trovato | liquidazione volontaria, servizio che continua [[96]](FONTI.md#f96) |
+| Situazione | attiva, nessun atto di fallimento trovato | percorso di liquidazione volontaria avviato dai soci il 21 dicembre; servizio che continua [[100]](FONTI.md#f100) [[101]](FONTI.md#f101) |
 | Risultato 2025 | utile di circa 265.000 euro [[83]](FONTI.md#f83) | perdita di 39,43 milioni [[91]](FONTI.md#f91) |
 | Debiti | non trovati | 43,12 milioni [[91]](FONTI.md#f91) |
 | Dipendenti | non trovati; costo del personale 23 milioni [[89]](FONTI.md#f89) | 303, più 136 interinali [[90]](FONTI.md#f90) |
@@ -153,13 +153,21 @@ L'ordine è una nostra valutazione.
 
 **Trasporti.** L'utile è sceso del 93% in un anno. [[84]](FONTI.md#f84) La ragioneria del Comune ha scritto «criticità finanziarie» e chiede verifiche; l'azienda risponde che non c'è emergenza. [[87]](FONTI.md#f87) [[85]](FONTI.md#f85) Forse la voce sul fallimento nasce da qui, o dal nome simile: è una mia ipotesi. Un giornale aveva parlato di una bozza in perdita di quasi 2 milioni: il bilancio approvato non la conferma. [[86]](FONTI.md#f86)
 
-**Rifiuti.** Il 22 dicembre il Consiglio ha votato con 18 sì, 4 no e un astenuto. L'idea è un accordo con i creditori, controllato dal tribunale, mentre il lavoro continua. [[96]](FONTI.md#f96) Gran parte della perdita nasce dall'inceneritore, fermo dal 2013, che ora vale 29 milioni in meno nei conti. [[90]](FONTI.md#f90) Una bozza precedente dava una perdita di 11,98 milioni: i conti sono stati rifatti. [[89]](FONTI.md#f89)
+**Rifiuti.** Le parole giuste sono tre, e non vogliono dire la stessa cosa:
+
+- **Percorso di liquidazione volontaria.** Lo ha avviato l'assemblea dei soci il 21 dicembre. Lo riferiscono i giornali, citando l'ufficio stampa del Comune. [[100]](FONTI.md#f100) [[101]](FONTI.md#f101)
+- **Presa d'atto del piano di risanamento.** L'ha votata il Consiglio comunale il 22 dicembre, con 18 sì, 4 no e un astenuto. [[96]](FONTI.md#f96)
+- **Concordato preventivo in continuità.** È un accordo con i creditori, controllato dal tribunale, mentre il lavoro continua. È lo strumento proposto: se ne parla già nel verbale ufficiale del Consiglio del 13 novembre. [[102]](FONTI.md#f102)
+
+**Non ho trovato l'atto ufficiale del 21 dicembre né la delibera del 22.** Finché non sono pubblicati, «liquidazione volontaria» resta un'espressione del Comune riportata dalla stampa.
+
+ Gran parte della perdita nasce dall'inceneritore, fermo dal 2013, che ora vale 29 milioni in meno nei conti. [[90]](FONTI.md#f90) Una bozza precedente dava una perdita di 11,98 milioni: i conti sono stati rifatti. [[89]](FONTI.md#f89)
 
 **Il contratto dei trasporti** sarebbe prorogato fino al 2028. Lo scrive una sola fonte. [[97]](FONTI.md#f97)
 
 ## Che cosa ho verificato e che cosa è incerto
 
-**Verificato** (atti ufficiali o almeno due fonti): spegnimento dell'area a caldo, numeri massimi della cassa integrazione, trattativa in esclusiva, piano del Governo, rinvio del bus rapido, date dell'ospedale, liquidazione dell'azienda dei rifiuti.
+**Verificato** (atti ufficiali o almeno due fonti): spegnimento dell'area a caldo, numeri massimi della cassa integrazione, trattativa in esclusiva, piano del Governo, rinvio del bus rapido, date dell'ospedale, avvio del percorso di liquidazione volontaria dell'azienda dei rifiuti (due testate che citano il Comune, atto non trovato).
 
 **Incerto**
 

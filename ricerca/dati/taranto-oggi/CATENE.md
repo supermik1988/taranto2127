@@ -45,7 +45,7 @@ I numeri tra parentesi quadre portano alle fonti. I numeri completi sono in [fat
 
 ## Bus rapido e viabilità
 
-**16. Il costo arriva prima del vantaggio.** Si costruiscono le corsie [D] → spariscono parcheggi e spazi per scaricare le merci [D] → alcuni negozi dichiarano il 60-70% di incassi in meno [D, dato non confermato] → proteste [D]. Intanto il bus slitta a luglio 2027 [D] → per mesi la città paga il disagio senza avere il servizio [D]. Fonti: [[53]](FONTI.md#f53) [[52]](FONTI.md#f52) [[59]](FONTI.md#f59)
+**16. Il costo arriva prima del vantaggio.** Si costruiscono le corsie [D] → in alcune strade si perde una parte dei parcheggi e degli spazi per le merci [D] → alcuni negozi dichiarano il 60-70% di incassi in meno [D, dato non confermato] → proteste [D]. Intanto il bus slitta a luglio 2027 [D] → per mesi la città paga il disagio senza avere il servizio [D]. Fonti: [[53]](FONTI.md#f53) [[52]](FONTI.md#f52) [[59]](FONTI.md#f59)
 
 **17. Senza ascolto la protesta cresce.** I commercianti chiedono modifiche [D] → il Consiglio respinge la mozione e loro lasciano l'aula [D] → la protesta continua in strada [D] → la fiducia scende anche verso le opere utili [I]. Il sindaco stesso ammette che servivano più confronti prima dei lavori [D]. Fonti: [[54]](FONTI.md#f54) [[55]](FONTI.md#f55) [[56]](FONTI.md#f56)
 
@@ -67,7 +67,7 @@ I numeri tra parentesi quadre portano alle fonti. I numeri completi sono in [fat
 
 ## Aziende comunali
 
-**25. I debiti dei rifiuti.** L'inceneritore resta fermo dal 2013 [D] → non pagare per anni fisco e contributi produce 7,49 milioni di sanzioni e interessi [D] → nel 2025 la perdita arriva a 39,43 milioni, 29 dei quali per il minor valore dell'impianto [D] → liquidazione volontaria, con il servizio che continua [D] → i creditori accettano di incassare meno oppure il piano salta [I]. Fonti: [[90]](FONTI.md#f90) [[91]](FONTI.md#f91) [[96]](FONTI.md#f96)
+**25. I debiti dei rifiuti.** L'inceneritore resta fermo dal 2013 [D] → non pagare per anni fisco e contributi produce 7,49 milioni di sanzioni e interessi [D] → nel 2025 la perdita arriva a 39,43 milioni, 29 dei quali per il minor valore dell'impianto [D] → i soci avviano il percorso di liquidazione volontaria e il Consiglio prende atto del piano di risanamento [D] → il servizio continua e si propone un concordato con i creditori [D] → i creditori accettano di incassare meno oppure il piano salta [I]. Fonti: [[90]](FONTI.md#f90) [[91]](FONTI.md#f91) [[100]](FONTI.md#f100) [[96]](FONTI.md#f96) [[102]](FONTI.md#f102)
 
 **26. Raccolta che non cresce.** Impianto di separazione fermo [D] → il Comune paga un privato per carta e cartone [D] → la raccolta differenziata resta lontana dall'obiettivo del 40% [D] → più rifiuti in discarica e più costi [I] → tassa più alta o meno servizi [I]. Fonti: [[93]](FONTI.md#f93) [[98]](FONTI.md#f98) [[92]](FONTI.md#f92)
 
